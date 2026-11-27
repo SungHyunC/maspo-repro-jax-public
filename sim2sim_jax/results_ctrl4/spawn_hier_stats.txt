@@ -1,0 +1,7 @@
+tests/spawn_hier_stats.py 1000 (2026-10-19 ~14:45): commander-env spawn (training_level 2, paper4), HHMARL vs JAX, initial commander observations
+1000 resets per env, 93 non-constant features (3 aircraft x 42); KS critical value 0.061
+features beyond the critical value: 4 (about 5 expected by chance)
+  aircraft 1 feature 10: KS 0.070  mean HHMARL -0.056 JAX +0.031  std 0.689 / 0.708
+  aircraft 1 feature  3: KS 0.068  mean HHMARL -0.017 JAX +0.009  std 0.237 / 0.247
+  aircraft 1 feature 23: KS 0.064  mean HHMARL +0.005 JAX -0.011  std 0.232 / 0.236
+  aircraft 0 feature 13: KS 0.061  mean HHMARL +0.005 JAX -0.010  std 0.207 / 0.209

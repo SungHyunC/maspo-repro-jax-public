@@ -1,0 +1,53 @@
+{
+ "tag": "d1b_mars_s3_35M",
+ "status": "done",
+ "battle_seed": 100203,
+ "label": "D1b-FT MA-MARS · 시드 3",
+ "policy_dir": "/home/moiq/sunghyun/GoogleDrive_MASPO_repro/sim2sim_jax/hh_runs_v4/hier_d1b_mars_s3_35M",
+ "runs_dir": "/home/moiq/sunghyun/GoogleDrive_MASPO_repro/sim2sim_jax/hh_runs_v4",
+ "started": "2026-11-20 16:22:50",
+ "steps_from": "table1",
+ "render_s": 29.8,
+ "encode": {
+  "mode": "crf 31"
+ },
+ "encode_s": 4.2,
+ "probe": {
+  "codec": "h264",
+  "width": 640,
+  "height": 360,
+  "fps": 30.0,
+  "duration_s": 39.43,
+  "decodes": true,
+  "decode_errors": ""
+ },
+ "mode": "hier",
+ "conditions": "",
+ "result": {
+  "outcome": "loss",
+  "steps": 224,
+  "t": 332.2,
+  "kills": 0,
+  "red_crashes": 0,
+  "blue_shot_down": 2,
+  "blue_crashes": 1,
+  "red_lost": 0,
+  "blue_lost": 3,
+  "time_up": false,
+  "opp_dead": 0,
+  "opp_shot": 0,
+  "own_dead": 3,
+  "own_shot": 2,
+  "n_opp": 3,
+  "n_own": 3,
+  "result": "loss",
+  "episode": 1,
+  "seed": 100203
+ },
+ "patches": [],
+ "frame_skip": 3,
+ "speed": 9.0,
+ "bytes": 1302453,
+ "duration_s": 39.43,
+ "wall_s": 34.7
+}

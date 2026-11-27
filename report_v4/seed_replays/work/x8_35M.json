@@ -1,0 +1,53 @@
+{
+ "tag": "x8_35M",
+ "status": "done",
+ "battle_seed": 100203,
+ "label": "X · C2 + 승패 보상 · 시드 2",
+ "policy_dir": "/home/moiq/sunghyun/GoogleDrive_MASPO_repro/sim2sim_jax/hh_runs_v4/hier_x8_35M",
+ "runs_dir": "/home/moiq/sunghyun/GoogleDrive_MASPO_repro/sim2sim_jax/hh_runs_v4",
+ "started": "2026-11-20 16:43:11",
+ "steps_from": "table1",
+ "render_s": 30.0,
+ "encode": {
+  "mode": "crf 31"
+ },
+ "encode_s": 4.1,
+ "probe": {
+  "codec": "h264",
+  "width": 640,
+  "height": 360,
+  "fps": 30.0,
+  "duration_s": 35.47,
+  "decodes": true,
+  "decode_errors": ""
+ },
+ "mode": "hier",
+ "conditions": "",
+ "result": {
+  "outcome": "win",
+  "steps": 266,
+  "t": 395.2,
+  "kills": 1,
+  "red_crashes": 2,
+  "blue_shot_down": 1,
+  "blue_crashes": 0,
+  "red_lost": 3,
+  "blue_lost": 1,
+  "time_up": false,
+  "opp_dead": 3,
+  "opp_shot": 1,
+  "own_dead": 1,
+  "own_shot": 1,
+  "n_opp": 3,
+  "n_own": 3,
+  "result": "win",
+  "episode": 1,
+  "seed": 100203
+ },
+ "patches": [],
+ "frame_skip": 4,
+ "speed": 12.0,
+ "bytes": 1309940,
+ "duration_s": 35.47,
+ "wall_s": 34.8
+}

@@ -1,0 +1,53 @@
+{
+ "tag": "x7_35M",
+ "status": "done",
+ "battle_seed": 100203,
+ "label": "X · MA-MARS 미세조정 · 시드 1",
+ "policy_dir": "/home/moiq/sunghyun/GoogleDrive_MASPO_repro/sim2sim_jax/hh_runs_v4/hier_x7_35M",
+ "runs_dir": "/home/moiq/sunghyun/GoogleDrive_MASPO_repro/sim2sim_jax/hh_runs_v4",
+ "started": "2026-11-20 16:42:25",
+ "steps_from": "table1",
+ "render_s": 31.7,
+ "encode": {
+  "mode": "crf 31"
+ },
+ "encode_s": 3.9,
+ "probe": {
+  "codec": "h264",
+  "width": 640,
+  "height": 360,
+  "fps": 30.0,
+  "duration_s": 35.33,
+  "decodes": true,
+  "decode_errors": ""
+ },
+ "mode": "hier",
+ "conditions": "",
+ "result": {
+  "outcome": "win",
+  "steps": 330,
+  "t": 492.1,
+  "kills": 1,
+  "red_crashes": 2,
+  "blue_shot_down": 0,
+  "blue_crashes": 1,
+  "red_lost": 3,
+  "blue_lost": 1,
+  "time_up": false,
+  "opp_dead": 3,
+  "opp_shot": 1,
+  "own_dead": 1,
+  "own_shot": 0,
+  "n_opp": 3,
+  "n_own": 3,
+  "result": "win",
+  "episode": 1,
+  "seed": 100203
+ },
+ "patches": [],
+ "frame_skip": 5,
+ "speed": 15.0,
+ "bytes": 1251876,
+ "duration_s": 35.33,
+ "wall_s": 36.2
+}

@@ -1,0 +1,7 @@
+{
+ "step": 35001000,
+ "kl_coef": 0.0,
+ "algorithm": "spo",
+ "task": "hier_spec",
+ "skills": "runs_v4"
+}

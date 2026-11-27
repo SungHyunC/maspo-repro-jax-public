@@ -1,0 +1,5240 @@
+{
+ "commanders": {
+  "maspo": {
+   "none": {
+    "win": 70.4,
+    "draw": 6.2,
+    "loss": 23.4,
+    "own_crash": 0.88,
+    "opp_crash": 1.66,
+    "attack": 50.2,
+    "episodes": 500
+   },
+   "shield_own": {
+    "win": 86.6,
+    "draw": 6.2,
+    "loss": 7.2,
+    "own_crash": 0.23,
+    "opp_crash": 1.91,
+    "attack": 47.9,
+    "episodes": 500
+   },
+   "safe_own": {
+    "win": 91.8,
+    "draw": 0.4,
+    "loss": 7.8,
+    "own_crash": 0.49,
+    "opp_crash": 1.99,
+    "attack": 52.0,
+    "episodes": 500
+   },
+   "safe_shield": {
+    "win": 94.6,
+    "draw": 0.8,
+    "loss": 4.6,
+    "own_crash": 0.12,
+    "opp_crash": 2.05,
+    "attack": 50.0,
+    "episodes": 500
+   },
+   "hybrid": {
+    "win": 85.0,
+    "draw": 1.8,
+    "loss": 13.2,
+    "own_crash": 0.71,
+    "opp_crash": 1.72,
+    "attack": 17.2,
+    "episodes": 500
+   },
+   "hybrid_shield": {
+    "win": 92.0,
+    "draw": 1.4,
+    "loss": 6.6,
+    "own_crash": 0.39,
+    "opp_crash": 1.88,
+    "attack": 16.2,
+    "episodes": 500
+   },
+   "condopp": {
+    "win": 40.0,
+    "draw": 2.6,
+    "loss": 57.4,
+    "own_crash": 1.11,
+    "opp_crash": 1.29,
+    "attack": 49.3,
+    "episodes": 500
+   },
+   "shield_fence": {
+    "win": 86.6,
+    "draw": 7.2,
+    "loss": 6.2,
+    "own_crash": 0.21,
+    "opp_crash": 1.91,
+    "attack": 48.2,
+    "episodes": 500
+   },
+   "safe_shield_fence": {
+    "win": 94.6,
+    "draw": 1.0,
+    "loss": 4.4,
+    "own_crash": 0.12,
+    "opp_crash": 2.04,
+    "attack": 50.0,
+    "episodes": 500
+   },
+   "condopp_shield": {
+    "win": 65.6,
+    "draw": 6.2,
+    "loss": 28.2,
+    "own_crash": 0.34,
+    "opp_crash": 1.77,
+    "attack": 46.2,
+    "episodes": 500
+   },
+   "shield_geo": {
+    "win": 91.2,
+    "draw": 6.4,
+    "loss": 2.4,
+    "own_crash": 0.12,
+    "opp_crash": 1.9,
+    "attack": 48.4,
+    "episodes": 500
+   },
+   "safe_shield_geo": {
+    "win": 96.0,
+    "draw": 1.0,
+    "loss": 3.0,
+    "own_crash": 0.08,
+    "opp_crash": 2.05,
+    "attack": 50.1,
+    "episodes": 500
+   }
+  },
+  "base_maspo_s2_30M": {
+   "none": {
+    "win": 76.6,
+    "draw": 1.8,
+    "loss": 21.6,
+    "own_crash": 0.89,
+    "opp_crash": 1.75,
+    "attack": 48.9,
+    "episodes": 500
+   },
+   "shield_own": {
+    "win": 90.8,
+    "draw": 1.4,
+    "loss": 7.8,
+    "own_crash": 0.24,
+    "opp_crash": 1.96,
+    "attack": 48.5,
+    "episodes": 500
+   },
+   "safe_own": {
+    "win": 90.2,
+    "draw": 0.2,
+    "loss": 9.6,
+    "own_crash": 0.4,
+    "opp_crash": 1.96,
+    "attack": 52.5,
+    "episodes": 500
+   },
+   "safe_shield": {
+    "win": 94.0,
+    "draw": 1.0,
+    "loss": 5.0,
+    "own_crash": 0.16,
+    "opp_crash": 2.03,
+    "attack": 51.8,
+    "episodes": 500
+   },
+   "hybrid": {
+    "win": 86.0,
+    "draw": 0.6,
+    "loss": 13.4,
+    "own_crash": 0.74,
+    "opp_crash": 1.78,
+    "attack": 17.3,
+    "episodes": 500
+   },
+   "hybrid_shield": {
+    "win": 90.4,
+    "draw": 1.6,
+    "loss": 8.0,
+    "own_crash": 0.45,
+    "opp_crash": 1.87,
+    "attack": 16.7,
+    "episodes": 500
+   },
+   "condopp": {
+    "win": 47.4,
+    "draw": 1.8,
+    "loss": 50.8,
+    "own_crash": 1.08,
+    "opp_crash": 1.4,
+    "attack": 49.7,
+    "episodes": 500
+   },
+   "shield_fence": {
+    "win": 93.0,
+    "draw": 1.4,
+    "loss": 5.6,
+    "own_crash": 0.19,
+    "opp_crash": 1.98,
+    "attack": 48.7,
+    "episodes": 500
+   },
+   "safe_shield_fence": {
+    "win": 95.6,
+    "draw": 1.2,
+    "loss": 3.2,
+    "own_crash": 0.11,
+    "opp_crash": 2.05,
+    "attack": 51.8,
+    "episodes": 500
+   },
+   "condopp_shield": {
+    "win": 69.4,
+    "draw": 5.0,
+    "loss": 25.6,
+    "own_crash": 0.37,
+    "opp_crash": 1.89,
+    "attack": 47.8,
+    "episodes": 500
+   },
+   "shield_geo": {
+    "win": 96.2,
+    "draw": 1.8,
+    "loss": 2.0,
+    "own_crash": 0.07,
+    "opp_crash": 2.01,
+    "attack": 48.8,
+    "episodes": 500
+   },
+   "safe_shield_geo": {
+    "win": 96.0,
+    "draw": 1.4,
+    "loss": 2.6,
+    "own_crash": 0.07,
+    "opp_crash": 1.97,
+    "attack": 51.7,
+    "episodes": 500
+   }
+  },
+  "base_maspo_s3_30M": {
+   "none": {
+    "win": 80.0,
+    "draw": 4.8,
+    "loss": 15.2,
+    "own_crash": 0.64,
+    "opp_crash": 1.63,
+    "attack": 43.8,
+    "episodes": 500
+   },
+   "shield_own": {
+    "win": 90.6,
+    "draw": 4.0,
+    "loss": 5.4,
+    "own_crash": 0.15,
+    "opp_crash": 1.82,
+    "attack": 43.1,
+    "episodes": 500
+   },
+   "safe_own": {
+    "win": 91.8,
+    "draw": 1.4,
+    "loss": 6.8,
+    "own_crash": 0.32,
+    "opp_crash": 1.88,
+    "attack": 49.6,
+    "episodes": 500
+   },
+   "safe_shield": {
+    "win": 95.0,
+    "draw": 1.2,
+    "loss": 3.8,
+    "own_crash": 0.09,
+    "opp_crash": 1.96,
+    "attack": 48.4,
+    "episodes": 500
+   },
+   "hybrid": {
+    "win": 88.8,
+    "draw": 1.8,
+    "loss": 9.4,
+    "own_crash": 0.65,
+    "opp_crash": 1.72,
+    "attack": 15.9,
+    "episodes": 500
+   },
+   "hybrid_shield": {
+    "win": 93.2,
+    "draw": 2.6,
+    "loss": 4.2,
+    "own_crash": 0.35,
+    "opp_crash": 1.79,
+    "attack": 14.9,
+    "episodes": 500
+   },
+   "condopp": {
+    "win": 50.4,
+    "draw": 1.2,
+    "loss": 48.4,
+    "own_crash": 0.91,
+    "opp_crash": 1.36,
+    "attack": 47.5,
+    "episodes": 500
+   },
+   "shield_fence": {
+    "win": 90.8,
+    "draw": 4.4,
+    "loss": 4.8,
+    "own_crash": 0.15,
+    "opp_crash": 1.83,
+    "attack": 43.1,
+    "episodes": 500
+   },
+   "safe_shield_fence": {
+    "win": 95.2,
+    "draw": 0.8,
+    "loss": 4.0,
+    "own_crash": 0.09,
+    "opp_crash": 1.96,
+    "attack": 48.6,
+    "episodes": 500
+   },
+   "condopp_shield": {
+    "win": 68.4,
+    "draw": 6.0,
+    "loss": 25.6,
+    "own_crash": 0.37,
+    "opp_crash": 1.75,
+    "attack": 43.8,
+    "episodes": 500
+   },
+   "shield_geo": {
+    "win": 93.8,
+    "draw": 3.8,
+    "loss": 2.4,
+    "own_crash": 0.1,
+    "opp_crash": 1.87,
+    "attack": 43.4,
+    "episodes": 500
+   },
+   "safe_shield_geo": {
+    "win": 94.0,
+    "draw": 2.6,
+    "loss": 3.4,
+    "own_crash": 0.08,
+    "opp_crash": 1.84,
+    "attack": 47.9,
+    "episodes": 500
+   }
+  },
+  "base_maspo_s4_30M": {
+   "none": {
+    "win": 85.8,
+    "draw": 1.0,
+    "loss": 13.2,
+    "own_crash": 0.59,
+    "opp_crash": 1.69,
+    "attack": 48.5,
+    "episodes": 500
+   },
+   "shield_own": {
+    "win": 94.2,
+    "draw": 1.6,
+    "loss": 4.2,
+    "own_crash": 0.09,
+    "opp_crash": 1.83,
+    "attack": 47.9,
+    "episodes": 500
+   },
+   "safe_own": {
+    "win": 93.6,
+    "draw": 1.4,
+    "loss": 5.0,
+    "own_crash": 0.27,
+    "opp_crash": 1.87,
+    "attack": 51.2,
+    "episodes": 500
+   },
+   "safe_shield": {
+    "win": 95.0,
+    "draw": 2.6,
+    "loss": 2.4,
+    "own_crash": 0.07,
+    "opp_crash": 1.9,
+    "attack": 50.4,
+    "episodes": 500
+   },
+   "hybrid": {
+    "win": 88.8,
+    "draw": 2.2,
+    "loss": 9.0,
+    "own_crash": 0.58,
+    "opp_crash": 1.72,
+    "attack": 16.7,
+    "episodes": 500
+   },
+   "hybrid_shield": {
+    "win": 93.4,
+    "draw": 2.8,
+    "loss": 3.8,
+    "own_crash": 0.35,
+    "opp_crash": 1.82,
+    "attack": 15.8,
+    "episodes": 500
+   },
+   "condopp": {
+    "win": 55.4,
+    "draw": 3.0,
+    "loss": 41.6,
+    "own_crash": 0.7,
+    "opp_crash": 1.5,
+    "attack": 47.5,
+    "episodes": 500
+   },
+   "shield_fence": {
+    "win": 94.4,
+    "draw": 1.8,
+    "loss": 3.8,
+    "own_crash": 0.09,
+    "opp_crash": 1.83,
+    "attack": 48.0,
+    "episodes": 500
+   },
+   "safe_shield_fence": {
+    "win": 95.0,
+    "draw": 2.2,
+    "loss": 2.8,
+    "own_crash": 0.07,
+    "opp_crash": 1.9,
+    "attack": 50.4,
+    "episodes": 500
+   },
+   "condopp_shield": {
+    "win": 68.2,
+    "draw": 6.0,
+    "loss": 25.8,
+    "own_crash": 0.26,
+    "opp_crash": 1.75,
+    "attack": 45.0,
+    "episodes": 500
+   },
+   "shield_geo": {
+    "win": 96.2,
+    "draw": 1.8,
+    "loss": 2.0,
+    "own_crash": 0.05,
+    "opp_crash": 1.97,
+    "attack": 47.9,
+    "episodes": 500
+   },
+   "safe_shield_geo": {
+    "win": 96.4,
+    "draw": 2.4,
+    "loss": 1.2,
+    "own_crash": 0.04,
+    "opp_crash": 1.91,
+    "attack": 50.7,
+    "episodes": 500
+   }
+  },
+  "base_maspo_s5_30M": {
+   "none": {
+    "win": 87.0,
+    "draw": 1.6,
+    "loss": 11.4,
+    "own_crash": 0.65,
+    "opp_crash": 1.81,
+    "attack": 46.7,
+    "episodes": 500
+   },
+   "shield_own": {
+    "win": 93.6,
+    "draw": 2.2,
+    "loss": 4.2,
+    "own_crash": 0.24,
+    "opp_crash": 1.94,
+    "attack": 46.5,
+    "episodes": 500
+   },
+   "safe_own": {
+    "win": 95.0,
+    "draw": 0.2,
+    "loss": 4.8,
+    "own_crash": 0.33,
+    "opp_crash": 1.94,
+    "attack": 48.7,
+    "episodes": 500
+   },
+   "safe_shield": {
+    "win": 94.0,
+    "draw": 1.2,
+    "loss": 4.8,
+    "own_crash": 0.18,
+    "opp_crash": 1.94,
+    "attack": 48.3,
+    "episodes": 500
+   },
+   "hybrid": {
+    "win": 88.6,
+    "draw": 2.0,
+    "loss": 9.4,
+    "own_crash": 0.66,
+    "opp_crash": 1.81,
+    "attack": 15.4,
+    "episodes": 500
+   },
+   "hybrid_shield": {
+    "win": 89.8,
+    "draw": 3.0,
+    "loss": 7.2,
+    "own_crash": 0.47,
+    "opp_crash": 1.85,
+    "attack": 14.5,
+    "episodes": 500
+   },
+   "condopp": {
+    "win": 50.2,
+    "draw": 2.6,
+    "loss": 47.2,
+    "own_crash": 0.94,
+    "opp_crash": 1.42,
+    "attack": 45.0,
+    "episodes": 500
+   },
+   "shield_fence": {
+    "win": 94.0,
+    "draw": 2.2,
+    "loss": 3.8,
+    "own_crash": 0.23,
+    "opp_crash": 1.94,
+    "attack": 46.8,
+    "episodes": 500
+   },
+   "safe_shield_fence": {
+    "win": 94.8,
+    "draw": 1.0,
+    "loss": 4.2,
+    "own_crash": 0.18,
+    "opp_crash": 1.95,
+    "attack": 48.6,
+    "episodes": 500
+   },
+   "condopp_shield": {
+    "win": 66.0,
+    "draw": 5.8,
+    "loss": 28.2,
+    "own_crash": 0.41,
+    "opp_crash": 1.8,
+    "attack": 43.7,
+    "episodes": 500
+   },
+   "shield_geo": {
+    "win": 91.8,
+    "draw": 5.4,
+    "loss": 2.8,
+    "own_crash": 0.06,
+    "opp_crash": 1.94,
+    "attack": 45.8,
+    "episodes": 500
+   },
+   "safe_shield_geo": {
+    "win": 97.2,
+    "draw": 0.6,
+    "loss": 2.2,
+    "own_crash": 0.04,
+    "opp_crash": 1.98,
+    "attack": 47.2,
+    "episodes": 500
+   }
+  },
+  "base_maspo_s6_30M": {
+   "none": {
+    "win": 74.4,
+    "draw": 2.0,
+    "loss": 23.6,
+    "own_crash": 0.87,
+    "opp_crash": 1.68,
+    "attack": 49.6,
+    "episodes": 500
+   },
+   "shield_own": {
+    "win": 88.2,
+    "draw": 3.4,
+    "loss": 8.4,
+    "own_crash": 0.25,
+    "opp_crash": 1.9,
+    "attack": 50.3,
+    "episodes": 500
+   },
+   "safe_own": {
+    "win": 90.8,
+    "draw": 0.8,
+    "loss": 8.4,
+    "own_crash": 0.38,
+    "opp_crash": 1.89,
+    "attack": 53.2,
+    "episodes": 500
+   },
+   "safe_shield": {
+    "win": 93.6,
+    "draw": 0.8,
+    "loss": 5.6,
+    "own_crash": 0.17,
+    "opp_crash": 1.97,
+    "attack": 52.9,
+    "episodes": 500
+   },
+   "hybrid": {
+    "win": 86.8,
+    "draw": 4.0,
+    "loss": 9.2,
+    "own_crash": 0.72,
+    "opp_crash": 1.7,
+    "attack": 15.7,
+    "episodes": 500
+   },
+   "hybrid_shield": {
+    "win": 89.2,
+    "draw": 5.0,
+    "loss": 5.8,
+    "own_crash": 0.5,
+    "opp_crash": 1.77,
+    "attack": 15.0,
+    "episodes": 500
+   },
+   "condopp": {
+    "win": 39.6,
+    "draw": 8.4,
+    "loss": 52.0,
+    "own_crash": 0.96,
+    "opp_crash": 1.27,
+    "attack": 47.9,
+    "episodes": 500
+   },
+   "shield_fence": {
+    "win": 88.6,
+    "draw": 3.0,
+    "loss": 8.4,
+    "own_crash": 0.23,
+    "opp_crash": 1.91,
+    "attack": 50.1,
+    "episodes": 500
+   },
+   "safe_shield_fence": {
+    "win": 94.2,
+    "draw": 2.0,
+    "loss": 3.8,
+    "own_crash": 0.14,
+    "opp_crash": 1.89,
+    "attack": 52.8,
+    "episodes": 500
+   },
+   "condopp_shield": {
+    "win": 59.6,
+    "draw": 9.6,
+    "loss": 30.8,
+    "own_crash": 0.38,
+    "opp_crash": 1.65,
+    "attack": 46.9,
+    "episodes": 500
+   },
+   "shield_geo": {
+    "win": 91.4,
+    "draw": 6.6,
+    "loss": 2.0,
+    "own_crash": 0.09,
+    "opp_crash": 1.91,
+    "attack": 50.0,
+    "episodes": 500
+   },
+   "safe_shield_geo": {
+    "win": 95.2,
+    "draw": 3.4,
+    "loss": 1.4,
+    "own_crash": 0.07,
+    "opp_crash": 1.9,
+    "attack": 52.8,
+    "episodes": 500
+   }
+  },
+  "base_maspo_s7_30M": {
+   "none": {
+    "win": 60.0,
+    "draw": 5.0,
+    "loss": 35.0,
+    "own_crash": 1.19,
+    "opp_crash": 1.59,
+    "attack": 35.9,
+    "episodes": 500
+   },
+   "shield_own": {
+    "win": 79.0,
+    "draw": 5.6,
+    "loss": 15.4,
+    "own_crash": 0.53,
+    "opp_crash": 1.83,
+    "attack": 35.4,
+    "episodes": 500
+   },
+   "safe_own": {
+    "win": 74.8,
+    "draw": 1.6,
+    "loss": 23.6,
+    "own_crash": 0.81,
+    "opp_crash": 1.81,
+    "attack": 39.9,
+    "episodes": 500
+   },
+   "safe_shield": {
+    "win": 85.2,
+    "draw": 3.0,
+    "loss": 11.8,
+    "own_crash": 0.43,
+    "opp_crash": 1.95,
+    "attack": 39.8,
+    "episodes": 500
+   },
+   "hybrid": {
+    "win": 78.2,
+    "draw": 8.0,
+    "loss": 13.8,
+    "own_crash": 0.91,
+    "opp_crash": 1.67,
+    "attack": 11.7,
+    "episodes": 500
+   },
+   "hybrid_shield": {
+    "win": 82.2,
+    "draw": 8.8,
+    "loss": 9.0,
+    "own_crash": 0.57,
+    "opp_crash": 1.79,
+    "attack": 11.1,
+    "episodes": 500
+   },
+   "condopp": {
+    "win": 38.4,
+    "draw": 2.6,
+    "loss": 59.0,
+    "own_crash": 0.99,
+    "opp_crash": 1.23,
+    "attack": 42.5,
+    "episodes": 500
+   },
+   "shield_fence": {
+    "win": 84.4,
+    "draw": 7.8,
+    "loss": 7.8,
+    "own_crash": 0.35,
+    "opp_crash": 1.89,
+    "attack": 35.2,
+    "episodes": 500
+   },
+   "safe_shield_fence": {
+    "win": 86.4,
+    "draw": 5.6,
+    "loss": 8.0,
+    "own_crash": 0.28,
+    "opp_crash": 1.95,
+    "attack": 39.6,
+    "episodes": 500
+   },
+   "condopp_shield": {
+    "win": 49.4,
+    "draw": 7.0,
+    "loss": 43.6,
+    "own_crash": 0.56,
+    "opp_crash": 1.56,
+    "attack": 40.8,
+    "episodes": 500
+   },
+   "shield_geo": {
+    "win": 86.2,
+    "draw": 9.2,
+    "loss": 4.6,
+    "own_crash": 0.12,
+    "opp_crash": 1.94,
+    "attack": 36.4,
+    "episodes": 500
+   },
+   "safe_shield_geo": {
+    "win": 89.0,
+    "draw": 5.8,
+    "loss": 5.2,
+    "own_crash": 0.12,
+    "opp_crash": 1.98,
+    "attack": 39.5,
+    "episodes": 500
+   }
+  },
+  "base_maspo_s8_30M": {
+   "none": {
+    "win": 74.6,
+    "draw": 6.6,
+    "loss": 18.8,
+    "own_crash": 0.81,
+    "opp_crash": 1.55,
+    "attack": 54.0,
+    "episodes": 500
+   },
+   "shield_own": {
+    "win": 92.0,
+    "draw": 3.4,
+    "loss": 4.6,
+    "own_crash": 0.14,
+    "opp_crash": 1.81,
+    "attack": 52.2,
+    "episodes": 500
+   },
+   "safe_own": {
+    "win": 94.2,
+    "draw": 0.6,
+    "loss": 5.2,
+    "own_crash": 0.38,
+    "opp_crash": 1.87,
+    "attack": 54.4,
+    "episodes": 500
+   },
+   "safe_shield": {
+    "win": 95.6,
+    "draw": 1.4,
+    "loss": 3.0,
+    "own_crash": 0.09,
+    "opp_crash": 1.88,
+    "attack": 53.6,
+    "episodes": 500
+   },
+   "hybrid": {
+    "win": 88.0,
+    "draw": 2.6,
+    "loss": 9.4,
+    "own_crash": 0.73,
+    "opp_crash": 1.76,
+    "attack": 18.6,
+    "episodes": 500
+   },
+   "hybrid_shield": {
+    "win": 93.4,
+    "draw": 2.6,
+    "loss": 4.0,
+    "own_crash": 0.36,
+    "opp_crash": 1.86,
+    "attack": 17.0,
+    "episodes": 500
+   },
+   "condopp": {
+    "win": 47.6,
+    "draw": 1.4,
+    "loss": 51.0,
+    "own_crash": 1.07,
+    "opp_crash": 1.35,
+    "attack": 50.6,
+    "episodes": 500
+   },
+   "shield_fence": {
+    "win": 92.8,
+    "draw": 2.8,
+    "loss": 4.4,
+    "own_crash": 0.13,
+    "opp_crash": 1.82,
+    "attack": 52.1,
+    "episodes": 500
+   },
+   "safe_shield_fence": {
+    "win": 96.0,
+    "draw": 1.8,
+    "loss": 2.2,
+    "own_crash": 0.08,
+    "opp_crash": 1.89,
+    "attack": 53.6,
+    "episodes": 500
+   },
+   "condopp_shield": {
+    "win": 71.8,
+    "draw": 6.0,
+    "loss": 22.2,
+    "own_crash": 0.26,
+    "opp_crash": 1.83,
+    "attack": 47.6,
+    "episodes": 500
+   },
+   "shield_geo": {
+    "win": 93.0,
+    "draw": 5.0,
+    "loss": 2.0,
+    "own_crash": 0.08,
+    "opp_crash": 1.89,
+    "attack": 52.8,
+    "episodes": 500
+   },
+   "safe_shield_geo": {
+    "win": 96.6,
+    "draw": 1.6,
+    "loss": 1.8,
+    "own_crash": 0.07,
+    "opp_crash": 1.91,
+    "attack": 53.1,
+    "episodes": 500
+   }
+  },
+  "base_maspo_rllib_s1_30M": {
+   "none": {
+    "win": 88.4,
+    "draw": 2.8,
+    "loss": 8.8,
+    "own_crash": 0.52,
+    "opp_crash": 1.85,
+    "attack": 54.4,
+    "episodes": 500
+   },
+   "shield_own": {
+    "win": 95.0,
+    "draw": 1.8,
+    "loss": 3.2,
+    "own_crash": 0.08,
+    "opp_crash": 1.97,
+    "attack": 54.2,
+    "episodes": 500
+   },
+   "safe_own": {
+    "win": 92.6,
+    "draw": 1.8,
+    "loss": 5.6,
+    "own_crash": 0.23,
+    "opp_crash": 1.88,
+    "attack": 56.2,
+    "episodes": 500
+   },
+   "safe_shield": {
+    "win": 96.6,
+    "draw": 1.2,
+    "loss": 2.2,
+    "own_crash": 0.03,
+    "opp_crash": 1.98,
+    "attack": 55.9,
+    "episodes": 500
+   },
+   "hybrid": {
+    "win": 88.8,
+    "draw": 2.0,
+    "loss": 9.2,
+    "own_crash": 0.65,
+    "opp_crash": 1.94,
+    "attack": 16.6,
+    "episodes": 500
+   },
+   "hybrid_shield": {
+    "win": 92.2,
+    "draw": 3.8,
+    "loss": 4.0,
+    "own_crash": 0.43,
+    "opp_crash": 2.01,
+    "attack": 16.3,
+    "episodes": 500
+   },
+   "condopp": {
+    "win": 58.8,
+    "draw": 6.2,
+    "loss": 35.0,
+    "own_crash": 0.69,
+    "opp_crash": 1.52,
+    "attack": 60.9,
+    "episodes": 500
+   },
+   "shield_fence": {
+    "win": 94.4,
+    "draw": 2.8,
+    "loss": 2.8,
+    "own_crash": 0.08,
+    "opp_crash": 1.95,
+    "attack": 53.8,
+    "episodes": 500
+   },
+   "safe_shield_fence": {
+    "win": 95.4,
+    "draw": 2.0,
+    "loss": 2.6,
+    "own_crash": 0.06,
+    "opp_crash": 2.01,
+    "attack": 56.7,
+    "episodes": 500
+   },
+   "condopp_shield": {
+    "win": 71.2,
+    "draw": 10.8,
+    "loss": 18.0,
+    "own_crash": 0.16,
+    "opp_crash": 1.79,
+    "attack": 60.1,
+    "episodes": 500
+   },
+   "shield_geo": {
+    "win": 96.6,
+    "draw": 2.2,
+    "loss": 1.2,
+    "own_crash": 0.05,
+    "opp_crash": 2.01,
+    "attack": 53.8,
+    "episodes": 500
+   },
+   "safe_shield_geo": {
+    "win": 96.8,
+    "draw": 2.0,
+    "loss": 1.2,
+    "own_crash": 0.03,
+    "opp_crash": 2.0,
+    "attack": 56.0,
+    "episodes": 500
+   }
+  },
+  "base_maspo_rllib_s2_30M": {
+   "none": {
+    "win": 89.4,
+    "draw": 1.6,
+    "loss": 9.0,
+    "own_crash": 0.57,
+    "opp_crash": 1.88,
+    "attack": 56.3,
+    "episodes": 500
+   },
+   "shield_own": {
+    "win": 95.4,
+    "draw": 1.6,
+    "loss": 3.0,
+    "own_crash": 0.08,
+    "opp_crash": 1.97,
+    "attack": 55.9,
+    "episodes": 500
+   },
+   "safe_own": {
+    "win": 95.0,
+    "draw": 1.4,
+    "loss": 3.6,
+    "own_crash": 0.25,
+    "opp_crash": 1.9,
+    "attack": 58.3,
+    "episodes": 500
+   },
+   "safe_shield": {
+    "win": 96.2,
+    "draw": 1.0,
+    "loss": 2.8,
+    "own_crash": 0.05,
+    "opp_crash": 1.91,
+    "attack": 58.7,
+    "episodes": 500
+   },
+   "hybrid": {
+    "win": 90.8,
+    "draw": 2.4,
+    "loss": 6.8,
+    "own_crash": 0.63,
+    "opp_crash": 1.94,
+    "attack": 17.0,
+    "episodes": 500
+   },
+   "hybrid_shield": {
+    "win": 91.6,
+    "draw": 4.0,
+    "loss": 4.4,
+    "own_crash": 0.37,
+    "opp_crash": 1.97,
+    "attack": 16.4,
+    "episodes": 500
+   },
+   "condopp": {
+    "win": 56.4,
+    "draw": 3.4,
+    "loss": 40.2,
+    "own_crash": 0.8,
+    "opp_crash": 1.51,
+    "attack": 59.3,
+    "episodes": 500
+   },
+   "shield_fence": {
+    "win": 95.6,
+    "draw": 2.4,
+    "loss": 2.0,
+    "own_crash": 0.09,
+    "opp_crash": 2.0,
+    "attack": 55.5,
+    "episodes": 500
+   },
+   "safe_shield_fence": {
+    "win": 95.8,
+    "draw": 1.4,
+    "loss": 2.8,
+    "own_crash": 0.05,
+    "opp_crash": 1.92,
+    "attack": 57.6,
+    "episodes": 500
+   },
+   "condopp_shield": {
+    "win": 75.8,
+    "draw": 6.8,
+    "loss": 17.4,
+    "own_crash": 0.19,
+    "opp_crash": 1.85,
+    "attack": 58.7,
+    "episodes": 500
+   },
+   "shield_geo": {
+    "win": 95.8,
+    "draw": 3.8,
+    "loss": 0.4,
+    "own_crash": 0.06,
+    "opp_crash": 2.01,
+    "attack": 55.4,
+    "episodes": 500
+   },
+   "safe_shield_geo": {
+    "win": 96.2,
+    "draw": 2.4,
+    "loss": 1.4,
+    "own_crash": 0.03,
+    "opp_crash": 1.94,
+    "attack": 57.8,
+    "episodes": 500
+   }
+  },
+  "base_maspo_rllib_s3_30M": {
+   "none": {
+    "win": 72.4,
+    "draw": 7.4,
+    "loss": 20.2,
+    "own_crash": 0.96,
+    "opp_crash": 1.66,
+    "attack": 51.2,
+    "episodes": 500
+   },
+   "shield_own": {
+    "win": 88.0,
+    "draw": 7.0,
+    "loss": 5.0,
+    "own_crash": 0.27,
+    "opp_crash": 1.95,
+    "attack": 51.7,
+    "episodes": 500
+   },
+   "safe_own": {
+    "win": 85.4,
+    "draw": 7.2,
+    "loss": 7.4,
+    "own_crash": 0.46,
+    "opp_crash": 1.92,
+    "attack": 51.6,
+    "episodes": 500
+   },
+   "safe_shield": {
+    "win": 89.0,
+    "draw": 5.8,
+    "loss": 5.2,
+    "own_crash": 0.24,
+    "opp_crash": 1.96,
+    "attack": 52.7,
+    "episodes": 500
+   },
+   "hybrid": {
+    "win": 80.2,
+    "draw": 7.4,
+    "loss": 12.4,
+    "own_crash": 0.94,
+    "opp_crash": 1.79,
+    "attack": 13.3,
+    "episodes": 500
+   },
+   "hybrid_shield": {
+    "win": 83.6,
+    "draw": 8.4,
+    "loss": 8.0,
+    "own_crash": 0.67,
+    "opp_crash": 1.9,
+    "attack": 13.3,
+    "episodes": 500
+   },
+   "condopp": {
+    "win": 49.0,
+    "draw": 6.8,
+    "loss": 44.2,
+    "own_crash": 1.06,
+    "opp_crash": 1.42,
+    "attack": 64.3,
+    "episodes": 500
+   },
+   "shield_fence": {
+    "win": 87.6,
+    "draw": 9.2,
+    "loss": 3.2,
+    "own_crash": 0.2,
+    "opp_crash": 1.95,
+    "attack": 51.1,
+    "episodes": 500
+   },
+   "safe_shield_fence": {
+    "win": 93.0,
+    "draw": 3.8,
+    "loss": 3.2,
+    "own_crash": 0.14,
+    "opp_crash": 1.99,
+    "attack": 52.9,
+    "episodes": 500
+   },
+   "condopp_shield": {
+    "win": 67.2,
+    "draw": 14.8,
+    "loss": 18.0,
+    "own_crash": 0.35,
+    "opp_crash": 1.86,
+    "attack": 62.8,
+    "episodes": 500
+   },
+   "shield_geo": {
+    "win": 84.2,
+    "draw": 13.0,
+    "loss": 2.8,
+    "own_crash": 0.05,
+    "opp_crash": 1.84,
+    "attack": 49.5,
+    "episodes": 500
+   },
+   "safe_shield_geo": {
+    "win": 93.8,
+    "draw": 5.6,
+    "loss": 0.6,
+    "own_crash": 0.03,
+    "opp_crash": 1.99,
+    "attack": 52.6,
+    "episodes": 500
+   }
+  },
+  "base_maspo_rllib_s4_30M": {
+   "none": {
+    "win": 93.8,
+    "draw": 1.2,
+    "loss": 5.0,
+    "own_crash": 0.35,
+    "opp_crash": 1.72,
+    "attack": 56.9,
+    "episodes": 500
+   },
+   "shield_own": {
+    "win": 96.4,
+    "draw": 1.4,
+    "loss": 2.2,
+    "own_crash": 0.04,
+    "opp_crash": 1.78,
+    "attack": 56.9,
+    "episodes": 500
+   },
+   "safe_own": {
+    "win": 97.4,
+    "draw": 0.4,
+    "loss": 2.2,
+    "own_crash": 0.21,
+    "opp_crash": 1.82,
+    "attack": 59.2,
+    "episodes": 500
+   },
+   "safe_shield": {
+    "win": 97.4,
+    "draw": 0.4,
+    "loss": 2.2,
+    "own_crash": 0.05,
+    "opp_crash": 1.86,
+    "attack": 59.2,
+    "episodes": 500
+   },
+   "hybrid": {
+    "win": 89.6,
+    "draw": 0.6,
+    "loss": 9.8,
+    "own_crash": 0.55,
+    "opp_crash": 1.81,
+    "attack": 16.7,
+    "episodes": 500
+   },
+   "hybrid_shield": {
+    "win": 91.4,
+    "draw": 1.6,
+    "loss": 7.0,
+    "own_crash": 0.35,
+    "opp_crash": 1.89,
+    "attack": 16.2,
+    "episodes": 500
+   },
+   "condopp": {
+    "win": 69.4,
+    "draw": 3.8,
+    "loss": 26.8,
+    "own_crash": 0.5,
+    "opp_crash": 1.65,
+    "attack": 57.6,
+    "episodes": 500
+   },
+   "shield_fence": {
+    "win": 96.2,
+    "draw": 1.6,
+    "loss": 2.2,
+    "own_crash": 0.04,
+    "opp_crash": 1.78,
+    "attack": 56.9,
+    "episodes": 500
+   },
+   "safe_shield_fence": {
+    "win": 98.0,
+    "draw": 0.6,
+    "loss": 1.4,
+    "own_crash": 0.07,
+    "opp_crash": 1.84,
+    "attack": 59.0,
+    "episodes": 500
+   },
+   "condopp_shield": {
+    "win": 74.6,
+    "draw": 9.0,
+    "loss": 16.4,
+    "own_crash": 0.15,
+    "opp_crash": 1.75,
+    "attack": 59.4,
+    "episodes": 500
+   },
+   "shield_geo": {
+    "win": 95.0,
+    "draw": 2.4,
+    "loss": 2.6,
+    "own_crash": 0.06,
+    "opp_crash": 1.79,
+    "attack": 56.1,
+    "episodes": 500
+   },
+   "safe_shield_geo": {
+    "win": 98.0,
+    "draw": 0.8,
+    "loss": 1.2,
+    "own_crash": 0.06,
+    "opp_crash": 1.84,
+    "attack": 58.9,
+    "episodes": 500
+   }
+  },
+  "base_maspo_rllib_s5_30M": {
+   "none": {
+    "win": 81.0,
+    "draw": 6.8,
+    "loss": 12.2,
+    "own_crash": 0.79,
+    "opp_crash": 1.8,
+    "attack": 67.3,
+    "episodes": 500
+   },
+   "shield_own": {
+    "win": 92.0,
+    "draw": 6.4,
+    "loss": 1.6,
+    "own_crash": 0.06,
+    "opp_crash": 2.01,
+    "attack": 66.8,
+    "episodes": 500
+   },
+   "safe_own": {
+    "win": 96.6,
+    "draw": 0.4,
+    "loss": 3.0,
+    "own_crash": 0.27,
+    "opp_crash": 1.98,
+    "attack": 66.1,
+    "episodes": 500
+   },
+   "safe_shield": {
+    "win": 97.6,
+    "draw": 1.0,
+    "loss": 1.4,
+    "own_crash": 0.04,
+    "opp_crash": 2.02,
+    "attack": 66.5,
+    "episodes": 500
+   },
+   "hybrid": {
+    "win": 88.8,
+    "draw": 1.8,
+    "loss": 9.4,
+    "own_crash": 0.64,
+    "opp_crash": 1.91,
+    "attack": 19.7,
+    "episodes": 500
+   },
+   "hybrid_shield": {
+    "win": 92.8,
+    "draw": 2.0,
+    "loss": 5.2,
+    "own_crash": 0.38,
+    "opp_crash": 2.03,
+    "attack": 19.2,
+    "episodes": 500
+   },
+   "condopp": {
+    "win": 47.4,
+    "draw": 8.6,
+    "loss": 44.0,
+    "own_crash": 1.06,
+    "opp_crash": 1.39,
+    "attack": 70.7,
+    "episodes": 500
+   },
+   "shield_fence": {
+    "win": 92.0,
+    "draw": 5.4,
+    "loss": 2.6,
+    "own_crash": 0.06,
+    "opp_crash": 2.02,
+    "attack": 66.6,
+    "episodes": 500
+   },
+   "safe_shield_fence": {
+    "win": 97.0,
+    "draw": 1.0,
+    "loss": 2.0,
+    "own_crash": 0.05,
+    "opp_crash": 2.05,
+    "attack": 66.8,
+    "episodes": 500
+   },
+   "condopp_shield": {
+    "win": 68.6,
+    "draw": 15.6,
+    "loss": 15.8,
+    "own_crash": 0.25,
+    "opp_crash": 1.84,
+    "attack": 68.5,
+    "episodes": 500
+   },
+   "shield_geo": {
+    "win": 91.0,
+    "draw": 7.0,
+    "loss": 2.0,
+    "own_crash": 0.04,
+    "opp_crash": 2.0,
+    "attack": 67.1,
+    "episodes": 500
+   },
+   "safe_shield_geo": {
+    "win": 97.8,
+    "draw": 1.6,
+    "loss": 0.6,
+    "own_crash": 0.02,
+    "opp_crash": 2.08,
+    "attack": 66.8,
+    "episodes": 500
+   }
+  },
+  "base_maspo_rllib_s6_30M": {
+   "none": {
+    "win": 84.4,
+    "draw": 2.4,
+    "loss": 13.2,
+    "own_crash": 0.66,
+    "opp_crash": 1.61,
+    "attack": 62.2,
+    "episodes": 500
+   },
+   "shield_own": {
+    "win": 94.4,
+    "draw": 4.0,
+    "loss": 1.6,
+    "own_crash": 0.04,
+    "opp_crash": 1.82,
+    "attack": 61.3,
+    "episodes": 500
+   },
+   "safe_own": {
+    "win": 95.6,
+    "draw": 0.6,
+    "loss": 3.8,
+    "own_crash": 0.32,
+    "opp_crash": 1.81,
+    "attack": 62.8,
+    "episodes": 500
+   },
+   "safe_shield": {
+    "win": 98.2,
+    "draw": 0.4,
+    "loss": 1.4,
+    "own_crash": 0.04,
+    "opp_crash": 1.91,
+    "attack": 62.6,
+    "episodes": 500
+   },
+   "hybrid": {
+    "win": 89.4,
+    "draw": 1.4,
+    "loss": 9.2,
+    "own_crash": 0.67,
+    "opp_crash": 1.82,
+    "attack": 19.4,
+    "episodes": 500
+   },
+   "hybrid_shield": {
+    "win": 94.6,
+    "draw": 1.6,
+    "loss": 3.8,
+    "own_crash": 0.37,
+    "opp_crash": 1.89,
+    "attack": 19.4,
+    "episodes": 500
+   },
+   "condopp": {
+    "win": 50.2,
+    "draw": 9.6,
+    "loss": 40.2,
+    "own_crash": 0.95,
+    "opp_crash": 1.41,
+    "attack": 66.1,
+    "episodes": 500
+   },
+   "shield_fence": {
+    "win": 95.8,
+    "draw": 3.0,
+    "loss": 1.2,
+    "own_crash": 0.03,
+    "opp_crash": 1.88,
+    "attack": 61.6,
+    "episodes": 500
+   },
+   "safe_shield_fence": {
+    "win": 97.4,
+    "draw": 1.0,
+    "loss": 1.6,
+    "own_crash": 0.04,
+    "opp_crash": 1.91,
+    "attack": 62.5,
+    "episodes": 500
+   },
+   "condopp_shield": {
+    "win": 74.8,
+    "draw": 12.2,
+    "loss": 13.0,
+    "own_crash": 0.14,
+    "opp_crash": 1.89,
+    "attack": 65.4,
+    "episodes": 500
+   },
+   "shield_geo": {
+    "win": 96.0,
+    "draw": 3.0,
+    "loss": 1.0,
+    "own_crash": 0.03,
+    "opp_crash": 1.88,
+    "attack": 61.5,
+    "episodes": 500
+   },
+   "safe_shield_geo": {
+    "win": 97.6,
+    "draw": 1.0,
+    "loss": 1.4,
+    "own_crash": 0.04,
+    "opp_crash": 1.92,
+    "attack": 62.5,
+    "episodes": 500
+   }
+  },
+  "base_maspo_rllib_s7_30M": {
+   "none": {
+    "win": 87.6,
+    "draw": 1.8,
+    "loss": 10.6,
+    "own_crash": 0.57,
+    "opp_crash": 1.76,
+    "attack": 65.8,
+    "episodes": 500
+   },
+   "shield_own": {
+    "win": 96.6,
+    "draw": 1.2,
+    "loss": 2.2,
+    "own_crash": 0.05,
+    "opp_crash": 1.9,
+    "attack": 65.3,
+    "episodes": 500
+   },
+   "safe_own": {
+    "win": 96.0,
+    "draw": 1.0,
+    "loss": 3.0,
+    "own_crash": 0.25,
+    "opp_crash": 1.82,
+    "attack": 66.7,
+    "episodes": 500
+   },
+   "safe_shield": {
+    "win": 98.8,
+    "draw": 0.0,
+    "loss": 1.2,
+    "own_crash": 0.03,
+    "opp_crash": 1.86,
+    "attack": 67.0,
+    "episodes": 500
+   },
+   "hybrid": {
+    "win": 91.6,
+    "draw": 0.6,
+    "loss": 7.8,
+    "own_crash": 0.52,
+    "opp_crash": 1.83,
+    "attack": 19.9,
+    "episodes": 500
+   },
+   "hybrid_shield": {
+    "win": 95.8,
+    "draw": 0.8,
+    "loss": 3.4,
+    "own_crash": 0.32,
+    "opp_crash": 1.9,
+    "attack": 19.8,
+    "episodes": 500
+   },
+   "condopp": {
+    "win": 58.0,
+    "draw": 7.8,
+    "loss": 34.2,
+    "own_crash": 0.75,
+    "opp_crash": 1.51,
+    "attack": 67.7,
+    "episodes": 500
+   },
+   "shield_fence": {
+    "win": 96.6,
+    "draw": 1.4,
+    "loss": 2.0,
+    "own_crash": 0.04,
+    "opp_crash": 1.92,
+    "attack": 65.8,
+    "episodes": 500
+   },
+   "safe_shield_fence": {
+    "win": 98.6,
+    "draw": 0.6,
+    "loss": 0.8,
+    "own_crash": 0.03,
+    "opp_crash": 1.87,
+    "attack": 66.6,
+    "episodes": 500
+   },
+   "condopp_shield": {
+    "win": 75.2,
+    "draw": 8.6,
+    "loss": 16.2,
+    "own_crash": 0.15,
+    "opp_crash": 1.83,
+    "attack": 65.6,
+    "episodes": 500
+   },
+   "shield_geo": {
+    "win": 96.4,
+    "draw": 2.0,
+    "loss": 1.6,
+    "own_crash": 0.03,
+    "opp_crash": 1.91,
+    "attack": 65.3,
+    "episodes": 500
+   },
+   "safe_shield_geo": {
+    "win": 97.8,
+    "draw": 0.6,
+    "loss": 1.6,
+    "own_crash": 0.02,
+    "opp_crash": 1.86,
+    "attack": 66.0,
+    "episodes": 500
+   }
+  },
+  "base_maspo_rllib_s8_30M": {
+   "none": {
+    "win": 82.2,
+    "draw": 6.4,
+    "loss": 11.4,
+    "own_crash": 0.73,
+    "opp_crash": 1.83,
+    "attack": 67.6,
+    "episodes": 500
+   },
+   "shield_own": {
+    "win": 92.4,
+    "draw": 5.6,
+    "loss": 2.0,
+    "own_crash": 0.04,
+    "opp_crash": 1.99,
+    "attack": 67.6,
+    "episodes": 500
+   },
+   "safe_own": {
+    "win": 97.4,
+    "draw": 0.4,
+    "loss": 2.2,
+    "own_crash": 0.29,
+    "opp_crash": 1.9,
+    "attack": 67.7,
+    "episodes": 500
+   },
+   "safe_shield": {
+    "win": 98.6,
+    "draw": 0.6,
+    "loss": 0.8,
+    "own_crash": 0.03,
+    "opp_crash": 1.95,
+    "attack": 67.7,
+    "episodes": 500
+   },
+   "hybrid": {
+    "win": 88.6,
+    "draw": 4.0,
+    "loss": 7.4,
+    "own_crash": 0.62,
+    "opp_crash": 1.87,
+    "attack": 21.6,
+    "episodes": 500
+   },
+   "hybrid_shield": {
+    "win": 93.2,
+    "draw": 3.8,
+    "loss": 3.0,
+    "own_crash": 0.33,
+    "opp_crash": 1.93,
+    "attack": 21.3,
+    "episodes": 500
+   },
+   "condopp": {
+    "win": 50.4,
+    "draw": 12.8,
+    "loss": 36.8,
+    "own_crash": 1.0,
+    "opp_crash": 1.4,
+    "attack": 69.8,
+    "episodes": 500
+   },
+   "shield_fence": {
+    "win": 92.4,
+    "draw": 6.2,
+    "loss": 1.4,
+    "own_crash": 0.04,
+    "opp_crash": 1.89,
+    "attack": 68.2,
+    "episodes": 500
+   },
+   "safe_shield_fence": {
+    "win": 98.6,
+    "draw": 0.6,
+    "loss": 0.8,
+    "own_crash": 0.02,
+    "opp_crash": 1.86,
+    "attack": 67.0,
+    "episodes": 500
+   },
+   "condopp_shield": {
+    "win": 74.8,
+    "draw": 10.0,
+    "loss": 15.2,
+    "own_crash": 0.19,
+    "opp_crash": 1.89,
+    "attack": 69.0,
+    "episodes": 500
+   },
+   "shield_geo": {
+    "win": 93.0,
+    "draw": 6.2,
+    "loss": 0.8,
+    "own_crash": 0.03,
+    "opp_crash": 1.89,
+    "attack": 68.1,
+    "episodes": 500
+   },
+   "safe_shield_geo": {
+    "win": 98.2,
+    "draw": 1.2,
+    "loss": 0.6,
+    "own_crash": 0.03,
+    "opp_crash": 1.97,
+    "attack": 67.6,
+    "episodes": 500
+   }
+  },
+  "shield_rllib_s1_30M": {
+   "none": {
+    "win": 72.2,
+    "draw": 2.4,
+    "loss": 25.4,
+    "own_crash": 1.12,
+    "opp_crash": 1.6,
+    "attack": 64.3,
+    "episodes": 500
+   },
+   "shield_own": {
+    "win": 90.4,
+    "draw": 3.8,
+    "loss": 5.8,
+    "own_crash": 0.11,
+    "opp_crash": 1.92,
+    "attack": 61.7,
+    "episodes": 500
+   },
+   "safe_shield": {
+    "win": 92.2,
+    "draw": 1.2,
+    "loss": 6.6,
+    "own_crash": 0.11,
+    "opp_crash": 1.97,
+    "attack": 63.4,
+    "episodes": 500
+   },
+   "condopp": {
+    "win": 43.8,
+    "draw": 7.8,
+    "loss": 48.4,
+    "own_crash": 1.25,
+    "opp_crash": 1.26,
+    "attack": 69.3,
+    "episodes": 500
+   },
+   "condopp_shield": {
+    "win": 75.0,
+    "draw": 9.0,
+    "loss": 16.0,
+    "own_crash": 0.13,
+    "opp_crash": 1.91,
+    "attack": 66.7,
+    "episodes": 500
+   }
+  },
+  "shield_rllib_s2_30M": {
+   "none": {
+    "win": 72.8,
+    "draw": 11.0,
+    "loss": 16.2,
+    "own_crash": 1.06,
+    "opp_crash": 1.66,
+    "attack": 67.5,
+    "episodes": 500
+   },
+   "shield_own": {
+    "win": 92.8,
+    "draw": 5.0,
+    "loss": 2.2,
+    "own_crash": 0.06,
+    "opp_crash": 1.93,
+    "attack": 66.6,
+    "episodes": 500
+   },
+   "safe_shield": {
+    "win": 98.4,
+    "draw": 0.2,
+    "loss": 1.4,
+    "own_crash": 0.04,
+    "opp_crash": 2.03,
+    "attack": 68.0,
+    "episodes": 500
+   },
+   "condopp": {
+    "win": 36.2,
+    "draw": 8.4,
+    "loss": 55.4,
+    "own_crash": 1.36,
+    "opp_crash": 1.15,
+    "attack": 72.2,
+    "episodes": 500
+   },
+   "condopp_shield": {
+    "win": 74.0,
+    "draw": 11.2,
+    "loss": 14.8,
+    "own_crash": 0.12,
+    "opp_crash": 1.93,
+    "attack": 71.0,
+    "episodes": 500
+   }
+  },
+  "shield_rllib_s3_30M": {
+   "none": {
+    "win": 71.6,
+    "draw": 4.0,
+    "loss": 24.4,
+    "own_crash": 0.96,
+    "opp_crash": 1.68,
+    "attack": 37.3,
+    "episodes": 500
+   },
+   "shield_own": {
+    "win": 86.6,
+    "draw": 7.8,
+    "loss": 5.6,
+    "own_crash": 0.32,
+    "opp_crash": 1.95,
+    "attack": 36.0,
+    "episodes": 500
+   },
+   "safe_shield": {
+    "win": 93.6,
+    "draw": 1.4,
+    "loss": 5.0,
+    "own_crash": 0.25,
+    "opp_crash": 2.01,
+    "attack": 39.1,
+    "episodes": 500
+   },
+   "condopp": {
+    "win": 41.0,
+    "draw": 1.0,
+    "loss": 58.0,
+    "own_crash": 1.28,
+    "opp_crash": 1.37,
+    "attack": 43.3,
+    "episodes": 500
+   },
+   "condopp_shield": {
+    "win": 74.8,
+    "draw": 4.0,
+    "loss": 21.2,
+    "own_crash": 0.35,
+    "opp_crash": 1.94,
+    "attack": 43.1,
+    "episodes": 500
+   }
+  }
+ },
+ "family": {
+  "HH|none": {
+   "k": 8,
+   "win": 76.1,
+   "draw": 3.6,
+   "loss": 20.3,
+   "own_crash": 0.81,
+   "opp_crash": 1.67,
+   "attack": 47.2,
+   "min_win": 60.0,
+   "max_win": 87.0
+  },
+  "HH|shield_own": {
+   "k": 8,
+   "win": 89.4,
+   "draw": 3.5,
+   "loss": 7.2,
+   "own_crash": 0.23,
+   "opp_crash": 1.88,
+   "attack": 46.5,
+   "min_win": 79.0,
+   "max_win": 94.2,
+   "d_win": 13.3,
+   "d_win_sd": 4.4,
+   "d_win_min": 6.6,
+   "d_win_max": 19.0,
+   "improved": 8,
+   "d_own_crash": -0.58,
+   "p": 0.0078
+  },
+  "HH|safe_own": {
+   "k": 8,
+   "win": 90.3,
+   "draw": 0.8,
+   "loss": 8.9,
+   "own_crash": 0.42,
+   "opp_crash": 1.9,
+   "attack": 50.2,
+   "min_win": 74.8,
+   "max_win": 95.0,
+   "d_win": 14.2,
+   "d_win_sd": 5.0,
+   "d_win_min": 7.8,
+   "d_win_max": 21.4,
+   "improved": 8,
+   "d_own_crash": -0.39,
+   "p": 0.0078
+  },
+  "HH|safe_shield": {
+   "k": 8,
+   "win": 93.4,
+   "draw": 1.5,
+   "loss": 5.1,
+   "own_crash": 0.16,
+   "opp_crash": 1.96,
+   "attack": 49.4,
+   "min_win": 85.2,
+   "max_win": 95.6,
+   "d_win": 17.3,
+   "d_win_sd": 6.6,
+   "d_win_min": 7.0,
+   "d_win_max": 25.2,
+   "improved": 8,
+   "d_own_crash": -0.65,
+   "p": 0.0078
+  },
+  "HH|hybrid": {
+   "k": 8,
+   "win": 86.3,
+   "draw": 2.9,
+   "loss": 10.8,
+   "own_crash": 0.71,
+   "opp_crash": 1.73,
+   "attack": 16.1,
+   "min_win": 78.2,
+   "max_win": 88.8,
+   "d_win": 10.2,
+   "d_win_sd": 5.7,
+   "d_win_min": 1.6,
+   "d_win_max": 18.2,
+   "improved": 8,
+   "d_own_crash": -0.1,
+   "p": 0.0078
+  },
+  "HH|hybrid_shield": {
+   "k": 8,
+   "win": 90.5,
+   "draw": 3.5,
+   "loss": 6.1,
+   "own_crash": 0.43,
+   "opp_crash": 1.83,
+   "attack": 15.2,
+   "min_win": 82.2,
+   "max_win": 93.4,
+   "d_win": 14.4,
+   "d_win_sd": 6.7,
+   "d_win_min": 2.8,
+   "d_win_max": 22.2,
+   "improved": 8,
+   "d_own_crash": -0.39,
+   "p": 0.0078
+  },
+  "HH|condopp": {
+   "k": 8,
+   "win": 46.1,
+   "draw": 3.0,
+   "loss": 50.9,
+   "own_crash": 0.97,
+   "opp_crash": 1.35,
+   "attack": 47.5,
+   "min_win": 38.4,
+   "max_win": 55.4,
+   "d_win": -30.0,
+   "d_win_sd": 4.6,
+   "d_win_min": -36.8,
+   "d_win_max": -21.6,
+   "improved": 0,
+   "d_own_crash": 0.16,
+   "p": 0.0078
+  },
+  "HH|shield_fence": {
+   "k": 8,
+   "win": 90.6,
+   "draw": 3.8,
+   "loss": 5.6,
+   "own_crash": 0.2,
+   "opp_crash": 1.89,
+   "attack": 46.5,
+   "min_win": 84.4,
+   "max_win": 94.4,
+   "d_win": 14.5,
+   "d_win_sd": 5.6,
+   "d_win_min": 7.0,
+   "d_win_max": 24.4,
+   "improved": 8,
+   "d_own_crash": -0.62,
+   "p": 0.0078
+  },
+  "HH|safe_shield_fence": {
+   "k": 8,
+   "win": 94.0,
+   "draw": 1.9,
+   "loss": 4.1,
+   "own_crash": 0.13,
+   "opp_crash": 1.95,
+   "attack": 49.4,
+   "min_win": 86.4,
+   "max_win": 96.0,
+   "d_win": 17.9,
+   "d_win_sd": 6.7,
+   "d_win_min": 7.8,
+   "d_win_max": 26.4,
+   "improved": 8,
+   "d_own_crash": -0.68,
+   "p": 0.0078
+  },
+  "HH|condopp_shield": {
+   "k": 8,
+   "win": 64.8,
+   "draw": 6.5,
+   "loss": 28.8,
+   "own_crash": 0.37,
+   "opp_crash": 1.75,
+   "attack": 45.2,
+   "min_win": 49.4,
+   "max_win": 71.8,
+   "d_win": -11.3,
+   "d_win_sd": 6.3,
+   "d_win_min": -21.0,
+   "d_win_max": -2.8,
+   "improved": 0,
+   "d_own_crash": -0.45,
+   "p": 0.0078
+  },
+  "HH|shield_geo": {
+   "k": 8,
+   "win": 92.5,
+   "draw": 5.0,
+   "loss": 2.5,
+   "own_crash": 0.09,
+   "opp_crash": 1.93,
+   "attack": 46.7,
+   "min_win": 86.2,
+   "max_win": 96.2,
+   "d_win": 16.4,
+   "d_win_sd": 6.6,
+   "d_win_min": 4.8,
+   "d_win_max": 26.2,
+   "improved": 8,
+   "d_own_crash": -0.73,
+   "p": 0.0078
+  },
+  "HH|safe_shield_geo": {
+   "k": 8,
+   "win": 95.0,
+   "draw": 2.4,
+   "loss": 2.6,
+   "own_crash": 0.07,
+   "opp_crash": 1.94,
+   "attack": 49.1,
+   "min_win": 89.0,
+   "max_win": 97.2,
+   "d_win": 19.0,
+   "d_win_sd": 6.9,
+   "d_win_min": 10.2,
+   "d_win_max": 29.0,
+   "improved": 8,
+   "d_own_crash": -0.74,
+   "p": 0.0078
+  },
+  "RL|none": {
+   "k": 8,
+   "win": 84.9,
+   "draw": 3.8,
+   "loss": 11.3,
+   "own_crash": 0.64,
+   "opp_crash": 1.76,
+   "attack": 60.2,
+   "min_win": 72.4,
+   "max_win": 93.8
+  },
+  "RL|shield_own": {
+   "k": 8,
+   "win": 93.8,
+   "draw": 3.6,
+   "loss": 2.6,
+   "own_crash": 0.08,
+   "opp_crash": 1.92,
+   "attack": 60.0,
+   "min_win": 88.0,
+   "max_win": 96.6,
+   "d_win": 8.9,
+   "d_win_sd": 3.9,
+   "d_win_min": 2.6,
+   "d_win_max": 15.6,
+   "improved": 8,
+   "d_own_crash": -0.56,
+   "p": 0.0078
+  },
+  "RL|safe_own": {
+   "k": 8,
+   "win": 94.5,
+   "draw": 1.6,
+   "loss": 3.9,
+   "own_crash": 0.29,
+   "opp_crash": 1.88,
+   "attack": 61.1,
+   "min_win": 85.4,
+   "max_win": 97.4,
+   "d_win": 9.6,
+   "d_win_sd": 4.8,
+   "d_win_min": 3.6,
+   "d_win_max": 15.6,
+   "improved": 8,
+   "d_own_crash": -0.36,
+   "p": 0.0078
+  },
+  "RL|safe_shield": {
+   "k": 8,
+   "win": 96.5,
+   "draw": 1.3,
+   "loss": 2.1,
+   "own_crash": 0.06,
+   "opp_crash": 1.93,
+   "attack": 61.3,
+   "min_win": 89.0,
+   "max_win": 98.8,
+   "d_win": 11.6,
+   "d_win_sd": 5.0,
+   "d_win_min": 3.6,
+   "d_win_max": 16.6,
+   "improved": 8,
+   "d_own_crash": -0.58,
+   "p": 0.0078
+  },
+  "RL|hybrid": {
+   "k": 8,
+   "win": 88.5,
+   "draw": 2.5,
+   "loss": 9.0,
+   "own_crash": 0.65,
+   "opp_crash": 1.86,
+   "attack": 18.0,
+   "min_win": 80.2,
+   "max_win": 91.6,
+   "d_win": 3.6,
+   "d_win_sd": 4.2,
+   "d_win_min": -4.2,
+   "d_win_max": 7.8,
+   "improved": 7,
+   "d_own_crash": 0.01,
+   "p": 0.0469
+  },
+  "RL|hybrid_shield": {
+   "k": 8,
+   "win": 91.9,
+   "draw": 3.2,
+   "loss": 4.8,
+   "own_crash": 0.4,
+   "opp_crash": 1.94,
+   "attack": 17.7,
+   "min_win": 83.6,
+   "max_win": 95.8,
+   "d_win": 7.0,
+   "d_win_sd": 5.2,
+   "d_win_min": -2.4,
+   "d_win_max": 11.8,
+   "improved": 7,
+   "d_own_crash": -0.24,
+   "p": 0.0234
+  },
+  "RL|condopp": {
+   "k": 8,
+   "win": 55.0,
+   "draw": 7.4,
+   "loss": 37.7,
+   "own_crash": 0.85,
+   "opp_crash": 1.48,
+   "attack": 64.5,
+   "min_win": 47.4,
+   "max_win": 69.4,
+   "d_win": -30.0,
+   "d_win_sd": 4.1,
+   "d_win_min": -34.2,
+   "d_win_max": -23.4,
+   "improved": 0,
+   "d_own_crash": 0.21,
+   "p": 0.0078
+  },
+  "RL|shield_fence": {
+   "k": 8,
+   "win": 93.8,
+   "draw": 4.0,
+   "loss": 2.2,
+   "own_crash": 0.07,
+   "opp_crash": 1.92,
+   "attack": 59.9,
+   "min_win": 87.6,
+   "max_win": 96.6,
+   "d_win": 8.9,
+   "d_win_sd": 4.0,
+   "d_win_min": 2.4,
+   "d_win_max": 15.2,
+   "improved": 8,
+   "d_own_crash": -0.57,
+   "p": 0.0078
+  },
+  "RL|safe_shield_fence": {
+   "k": 8,
+   "win": 96.7,
+   "draw": 1.4,
+   "loss": 1.9,
+   "own_crash": 0.06,
+   "opp_crash": 1.93,
+   "attack": 61.1,
+   "min_win": 93.0,
+   "max_win": 98.6,
+   "d_win": 11.8,
+   "d_win_sd": 5.7,
+   "d_win_min": 4.2,
+   "d_win_max": 20.6,
+   "improved": 8,
+   "d_own_crash": -0.59,
+   "p": 0.0078
+  },
+  "RL|condopp_shield": {
+   "k": 8,
+   "win": 72.8,
+   "draw": 11.0,
+   "loss": 16.2,
+   "own_crash": 0.2,
+   "opp_crash": 1.84,
+   "attack": 63.7,
+   "min_win": 67.2,
+   "max_win": 75.8,
+   "d_win": -12.1,
+   "d_win_sd": 4.7,
+   "d_win_min": -19.2,
+   "d_win_max": -5.2,
+   "improved": 0,
+   "d_own_crash": -0.45,
+   "p": 0.0078
+  },
+  "RL|shield_geo": {
+   "k": 8,
+   "win": 93.5,
+   "draw": 5.0,
+   "loss": 1.6,
+   "own_crash": 0.04,
+   "opp_crash": 1.92,
+   "attack": 59.6,
+   "min_win": 84.2,
+   "max_win": 96.6,
+   "d_win": 8.6,
+   "d_win_sd": 3.5,
+   "d_win_min": 1.2,
+   "d_win_max": 11.8,
+   "improved": 8,
+   "d_own_crash": -0.6,
+   "p": 0.0078
+  },
+  "RL|safe_shield_geo": {
+   "k": 8,
+   "win": 97.0,
+   "draw": 1.9,
+   "loss": 1.1,
+   "own_crash": 0.03,
+   "opp_crash": 1.95,
+   "attack": 61.0,
+   "min_win": 93.8,
+   "max_win": 98.2,
+   "d_win": 12.1,
+   "d_win_sd": 5.8,
+   "d_win_min": 4.2,
+   "d_win_max": 21.4,
+   "improved": 8,
+   "d_own_crash": -0.61,
+   "p": 0.0078
+  },
+  "ALL|none": {
+   "k": 16,
+   "win": 80.5,
+   "draw": 3.7,
+   "loss": 15.8,
+   "own_crash": 0.73,
+   "opp_crash": 1.72,
+   "attack": 53.7,
+   "min_win": 60.0,
+   "max_win": 93.8
+  },
+  "ALL|shield_own": {
+   "k": 16,
+   "win": 91.6,
+   "draw": 3.5,
+   "loss": 4.9,
+   "own_crash": 0.16,
+   "opp_crash": 1.9,
+   "attack": 53.2,
+   "min_win": 79.0,
+   "max_win": 96.6,
+   "d_win": 11.1,
+   "d_win_sd": 4.6,
+   "d_win_min": 2.6,
+   "d_win_max": 19.0,
+   "improved": 16,
+   "d_own_crash": -0.57,
+   "p": 0.0
+  },
+  "ALL|safe_own": {
+   "k": 16,
+   "win": 92.4,
+   "draw": 1.2,
+   "loss": 6.4,
+   "own_crash": 0.35,
+   "opp_crash": 1.89,
+   "attack": 55.6,
+   "min_win": 74.8,
+   "max_win": 97.4,
+   "d_win": 11.9,
+   "d_win_sd": 5.3,
+   "d_win_min": 3.6,
+   "d_win_max": 21.4,
+   "improved": 16,
+   "d_own_crash": -0.38,
+   "p": 0.0
+  },
+  "ALL|safe_shield": {
+   "k": 16,
+   "win": 95.0,
+   "draw": 1.4,
+   "loss": 3.6,
+   "own_crash": 0.11,
+   "opp_crash": 1.95,
+   "attack": 55.3,
+   "min_win": 85.2,
+   "max_win": 98.8,
+   "d_win": 14.5,
+   "d_win_sd": 6.4,
+   "d_win_min": 3.6,
+   "d_win_max": 25.2,
+   "improved": 16,
+   "d_own_crash": -0.62,
+   "p": 0.0
+  },
+  "ALL|hybrid": {
+   "k": 16,
+   "win": 87.4,
+   "draw": 2.7,
+   "loss": 9.9,
+   "own_crash": 0.68,
+   "opp_crash": 1.8,
+   "attack": 17.0,
+   "min_win": 78.2,
+   "max_win": 91.6,
+   "d_win": 6.9,
+   "d_win_sd": 5.9,
+   "d_win_min": -4.2,
+   "d_win_max": 18.2,
+   "improved": 15,
+   "d_own_crash": -0.05,
+   "p": 0.0004
+  },
+  "ALL|hybrid_shield": {
+   "k": 16,
+   "win": 91.2,
+   "draw": 3.4,
+   "loss": 5.5,
+   "own_crash": 0.42,
+   "opp_crash": 1.88,
+   "attack": 16.4,
+   "min_win": 82.2,
+   "max_win": 95.8,
+   "d_win": 10.7,
+   "d_win_sd": 6.9,
+   "d_win_min": -2.4,
+   "d_win_max": 22.2,
+   "improved": 15,
+   "d_own_crash": -0.31,
+   "p": 0.0001
+  },
+  "ALL|condopp": {
+   "k": 16,
+   "win": 50.5,
+   "draw": 5.2,
+   "loss": 44.3,
+   "own_crash": 0.91,
+   "opp_crash": 1.41,
+   "attack": 56.0,
+   "min_win": 38.4,
+   "max_win": 69.4,
+   "d_win": -30.0,
+   "d_win_sd": 4.2,
+   "d_win_min": -36.8,
+   "d_win_max": -21.6,
+   "improved": 0,
+   "d_own_crash": 0.18,
+   "p": 0.0
+  },
+  "ALL|shield_fence": {
+   "k": 16,
+   "win": 92.2,
+   "draw": 3.9,
+   "loss": 3.9,
+   "own_crash": 0.14,
+   "opp_crash": 1.91,
+   "attack": 53.2,
+   "min_win": 84.4,
+   "max_win": 96.6,
+   "d_win": 11.7,
+   "d_win_sd": 5.5,
+   "d_win_min": 2.4,
+   "d_win_max": 24.4,
+   "improved": 16,
+   "d_own_crash": -0.59,
+   "p": 0.0
+  },
+  "ALL|safe_shield_fence": {
+   "k": 16,
+   "win": 95.3,
+   "draw": 1.7,
+   "loss": 3.0,
+   "own_crash": 0.1,
+   "opp_crash": 1.94,
+   "attack": 55.3,
+   "min_win": 86.4,
+   "max_win": 98.6,
+   "d_win": 14.8,
+   "d_win_sd": 6.8,
+   "d_win_min": 4.2,
+   "d_win_max": 26.4,
+   "improved": 16,
+   "d_own_crash": -0.63,
+   "p": 0.0
+  },
+  "ALL|condopp_shield": {
+   "k": 16,
+   "win": 68.8,
+   "draw": 8.7,
+   "loss": 22.5,
+   "own_crash": 0.28,
+   "opp_crash": 1.79,
+   "attack": 54.5,
+   "min_win": 49.4,
+   "max_win": 75.8,
+   "d_win": -11.7,
+   "d_win_sd": 5.4,
+   "d_win_min": -21.0,
+   "d_win_max": -2.8,
+   "improved": 0,
+   "d_own_crash": -0.45,
+   "p": 0.0
+  },
+  "ALL|shield_geo": {
+   "k": 16,
+   "win": 93.0,
+   "draw": 5.0,
+   "loss": 2.0,
+   "own_crash": 0.07,
+   "opp_crash": 1.92,
+   "attack": 53.1,
+   "min_win": 84.2,
+   "max_win": 96.6,
+   "d_win": 12.5,
+   "d_win_sd": 6.5,
+   "d_win_min": 1.2,
+   "d_win_max": 26.2,
+   "improved": 16,
+   "d_own_crash": -0.66,
+   "p": 0.0
+  },
+  "ALL|safe_shield_geo": {
+   "k": 16,
+   "win": 96.0,
+   "draw": 2.1,
+   "loss": 1.8,
+   "own_crash": 0.05,
+   "opp_crash": 1.95,
+   "attack": 55.1,
+   "min_win": 89.0,
+   "max_win": 98.2,
+   "d_win": 15.5,
+   "d_win_sd": 7.1,
+   "d_win_min": 4.2,
+   "d_win_max": 29.0,
+   "improved": 16,
+   "d_own_crash": -0.68,
+   "p": 0.0
+  },
+  "S2|none": {
+   "k": 3,
+   "win": 72.2,
+   "draw": 5.8,
+   "loss": 22.0,
+   "own_crash": 1.05,
+   "opp_crash": 1.65,
+   "attack": 56.4,
+   "min_win": 71.6,
+   "max_win": 72.8
+  },
+  "S2|shield_own": {
+   "k": 3,
+   "win": 89.9,
+   "draw": 5.5,
+   "loss": 4.5,
+   "own_crash": 0.16,
+   "opp_crash": 1.93,
+   "attack": 54.8,
+   "min_win": 86.6,
+   "max_win": 92.8,
+   "d_win": 17.7,
+   "d_win_sd": 2.5,
+   "d_win_min": 15.0,
+   "d_win_max": 20.0,
+   "improved": 3,
+   "d_own_crash": -0.88,
+   "p": 0.25
+  },
+  "S2|safe_shield": {
+   "k": 3,
+   "win": 94.7,
+   "draw": 0.9,
+   "loss": 4.3,
+   "own_crash": 0.13,
+   "opp_crash": 2.0,
+   "attack": 56.8,
+   "min_win": 92.2,
+   "max_win": 98.4,
+   "d_win": 22.5,
+   "d_win_sd": 2.8,
+   "d_win_min": 20.0,
+   "d_win_max": 25.6,
+   "improved": 3,
+   "d_own_crash": -0.91,
+   "p": 0.25
+  },
+  "S2|condopp": {
+   "k": 3,
+   "win": 40.3,
+   "draw": 5.7,
+   "loss": 53.9,
+   "own_crash": 1.3,
+   "opp_crash": 1.26,
+   "attack": 61.6,
+   "min_win": 36.2,
+   "max_win": 43.8,
+   "d_win": -31.9,
+   "d_win_sd": 4.2,
+   "d_win_min": -36.6,
+   "d_win_max": -28.4,
+   "improved": 0,
+   "d_own_crash": 0.25,
+   "p": 0.25
+  },
+  "S2|condopp_shield": {
+   "k": 3,
+   "win": 74.6,
+   "draw": 8.1,
+   "loss": 17.3,
+   "own_crash": 0.2,
+   "opp_crash": 1.93,
+   "attack": 60.3,
+   "min_win": 74.0,
+   "max_win": 75.0,
+   "d_win": 2.4,
+   "d_win_sd": 1.1,
+   "d_win_min": 1.2,
+   "d_win_max": 3.2,
+   "improved": 3,
+   "d_own_crash": -0.85,
+   "p": 0.25
+  }
+ },
+ "rule": {
+  "3|2": {
+   "win": 86.4,
+   "draw": 2.8,
+   "loss": 10.8,
+   "own_crash": 0.79,
+   "opp_crash": 1.93,
+   "attack": 20.8,
+   "episodes": 500
+  },
+  "3|3": {
+   "win": 83.0,
+   "draw": 2.0,
+   "loss": 15.0,
+   "own_crash": 0.81,
+   "opp_crash": 1.88,
+   "attack": 19.3,
+   "episodes": 500
+  },
+  "3|5": {
+   "win": 79.6,
+   "draw": 3.0,
+   "loss": 17.4,
+   "own_crash": 0.82,
+   "opp_crash": 1.76,
+   "attack": 18.1,
+   "episodes": 500
+  },
+  "4|2": {
+   "win": 86.0,
+   "draw": 2.6,
+   "loss": 11.4,
+   "own_crash": 0.8,
+   "opp_crash": 1.65,
+   "attack": 30.2,
+   "episodes": 500
+  },
+  "4|3": {
+   "win": 85.6,
+   "draw": 2.8,
+   "loss": 11.6,
+   "own_crash": 0.78,
+   "opp_crash": 1.62,
+   "attack": 29.9,
+   "episodes": 500
+  },
+  "4|5": {
+   "win": 81.4,
+   "draw": 3.0,
+   "loss": 15.6,
+   "own_crash": 0.87,
+   "opp_crash": 1.61,
+   "attack": 26.3,
+   "episodes": 500
+  },
+  "5|3": {
+   "win": 85.2,
+   "draw": 3.0,
+   "loss": 11.8,
+   "own_crash": 0.88,
+   "opp_crash": 1.53,
+   "attack": 39.4,
+   "episodes": 500
+  },
+  "6|2": {
+   "win": 75.4,
+   "draw": 7.2,
+   "loss": 17.4,
+   "own_crash": 1.05,
+   "opp_crash": 1.41,
+   "attack": 50.9,
+   "episodes": 500
+  },
+  "6|3": {
+   "win": 77.6,
+   "draw": 7.0,
+   "loss": 15.4,
+   "own_crash": 1.03,
+   "opp_crash": 1.42,
+   "attack": 50.3,
+   "episodes": 500
+  },
+  "6|5": {
+   "win": 76.6,
+   "draw": 7.6,
+   "loss": 15.8,
+   "own_crash": 1.01,
+   "opp_crash": 1.48,
+   "attack": 48.2,
+   "episodes": 500
+  },
+  "8|2": {
+   "win": 68.0,
+   "draw": 13.0,
+   "loss": 19.0,
+   "own_crash": 1.1,
+   "opp_crash": 1.38,
+   "attack": 64.3,
+   "episodes": 500
+  },
+  "8|3": {
+   "win": 69.2,
+   "draw": 12.4,
+   "loss": 18.4,
+   "own_crash": 1.14,
+   "opp_crash": 1.41,
+   "attack": 63.9,
+   "episodes": 500
+  },
+  "8|5": {
+   "win": 71.4,
+   "draw": 13.4,
+   "loss": 15.2,
+   "own_crash": 1.02,
+   "opp_crash": 1.43,
+   "attack": 60.7,
+   "episodes": 500
+  },
+  "rule_own_shield": {
+   "win": 95.8,
+   "draw": 2.4,
+   "loss": 1.8,
+   "own_crash": 0.4,
+   "opp_crash": 1.69,
+   "attack": 39.0,
+   "episodes": 500
+  },
+  "rule_both": {
+   "win": 49.0,
+   "draw": 2.2,
+   "loss": 48.8,
+   "own_crash": 1.13,
+   "opp_crash": 1.17,
+   "attack": 31.7,
+   "episodes": 500
+  },
+  "rule_safe_shield": {
+   "win": 96.6,
+   "draw": 1.0,
+   "loss": 2.4,
+   "own_crash": 0.3,
+   "opp_crash": 1.74,
+   "attack": 37.8,
+   "episodes": 500
+  }
+ },
+ "diag": {
+  "base_maspo_s4_30M": {
+   "none": {
+    "win": 92.4,
+    "crashes": 0.494,
+    "diverged": 0.0,
+    "boundary": 0.018,
+    "overload": 0.032,
+    "floor": 0.256,
+    "ceiling": 0.188,
+    "unexplained": 0.0,
+    "by_skill": {
+     "attack": 0.262,
+     "engage": 0.102,
+     "defend": 0.13
+    }
+   },
+   "shield_own": {
+    "win": 95.2,
+    "crashes": 0.084,
+    "diverged": 0.0,
+    "boundary": 0.036,
+    "overload": 0.026,
+    "floor": 0.022,
+    "ceiling": 0.0,
+    "unexplained": 0.0,
+    "by_skill": {
+     "attack": 0.02,
+     "engage": 0.024,
+     "defend": 0.04
+    }
+   },
+   "shield_fence": {
+    "win": 96.0,
+    "crashes": 0.092,
+    "diverged": 0.0,
+    "boundary": 0.048,
+    "overload": 0.032,
+    "floor": 0.012,
+    "ceiling": 0.0,
+    "unexplained": 0.0,
+    "by_skill": {
+     "attack": 0.022,
+     "engage": 0.054,
+     "defend": 0.016
+    }
+   },
+   "shield_geo": {
+    "win": 96.2,
+    "crashes": 0.046,
+    "diverged": 0.0,
+    "boundary": 0.0,
+    "overload": 0.034,
+    "floor": 0.012,
+    "ceiling": 0.0,
+    "unexplained": 0.0,
+    "by_skill": {
+     "attack": 0.012,
+     "engage": 0.018,
+     "defend": 0.016
+    }
+   }
+  },
+  "base_maspo_s7_30M": {
+   "none": {
+    "win": 61.2,
+    "crashes": 1.216,
+    "diverged": 0.0,
+    "boundary": 0.454,
+    "overload": 0.05,
+    "floor": 0.47,
+    "ceiling": 0.242,
+    "unexplained": 0.0,
+    "by_skill": {
+     "attack": 0.482,
+     "engage": 0.162,
+     "defend": 0.572
+    }
+   },
+   "shield_own": {
+    "win": 78.4,
+    "crashes": 0.54,
+    "diverged": 0.0,
+    "boundary": 0.412,
+    "overload": 0.052,
+    "floor": 0.076,
+    "ceiling": 0.0,
+    "unexplained": 0.0,
+    "by_skill": {
+     "attack": 0.08,
+     "engage": 0.054,
+     "defend": 0.406
+    }
+   },
+   "shield_fence": {
+    "win": 87.0,
+    "crashes": 0.332,
+    "diverged": 0.0,
+    "boundary": 0.216,
+    "overload": 0.046,
+    "floor": 0.07,
+    "ceiling": 0.0,
+    "unexplained": 0.0,
+    "by_skill": {
+     "attack": 0.07,
+     "engage": 0.198,
+     "defend": 0.064
+    }
+   },
+   "shield_geo": {
+    "win": 86.2,
+    "crashes": 0.118,
+    "diverged": 0.0,
+    "boundary": 0.0,
+    "overload": 0.046,
+    "floor": 0.072,
+    "ceiling": 0.0,
+    "unexplained": 0.0,
+    "by_skill": {
+     "attack": 0.04,
+     "engage": 0.016,
+     "defend": 0.062
+    }
+   }
+  },
+  "base_maspo_rllib_s3_30M": {
+   "none": {
+    "win": 73.4,
+    "crashes": 0.932,
+    "diverged": 0.0,
+    "boundary": 0.192,
+    "overload": 0.024,
+    "floor": 0.308,
+    "ceiling": 0.408,
+    "unexplained": 0.0,
+    "by_skill": {
+     "attack": 0.564,
+     "engage": 0.064,
+     "defend": 0.304
+    }
+   },
+   "shield_own": {
+    "win": 83.6,
+    "crashes": 0.292,
+    "diverged": 0.0,
+    "boundary": 0.238,
+    "overload": 0.024,
+    "floor": 0.03,
+    "ceiling": 0.0,
+    "unexplained": 0.0,
+    "by_skill": {
+     "attack": 0.062,
+     "engage": 0.014,
+     "defend": 0.216
+    }
+   },
+   "shield_fence": {
+    "win": 82.4,
+    "crashes": 0.21,
+    "diverged": 0.0,
+    "boundary": 0.166,
+    "overload": 0.018,
+    "floor": 0.026,
+    "ceiling": 0.0,
+    "unexplained": 0.0,
+    "by_skill": {
+     "attack": 0.05,
+     "engage": 0.14,
+     "defend": 0.02
+    }
+   },
+   "shield_geo": {
+    "win": 84.2,
+    "crashes": 0.046,
+    "diverged": 0.0,
+    "boundary": 0.0,
+    "overload": 0.02,
+    "floor": 0.024,
+    "ceiling": 0.002,
+    "unexplained": 0.0,
+    "by_skill": {
+     "attack": 0.016,
+     "engage": 0.006,
+     "defend": 0.024
+    }
+   }
+  },
+  "base_maspo_rllib_s4_30M": {
+   "none": {
+    "win": 91.6,
+    "crashes": 0.456,
+    "diverged": 0.0,
+    "boundary": 0.01,
+    "overload": 0.034,
+    "floor": 0.292,
+    "ceiling": 0.12,
+    "unexplained": 0.0,
+    "by_skill": {
+     "attack": 0.246,
+     "engage": 0.074,
+     "defend": 0.136
+    }
+   },
+   "shield_own": {
+    "win": 94.8,
+    "crashes": 0.054,
+    "diverged": 0.0,
+    "boundary": 0.006,
+    "overload": 0.032,
+    "floor": 0.016,
+    "ceiling": 0.0,
+    "unexplained": 0.0,
+    "by_skill": {
+     "attack": 0.016,
+     "engage": 0.018,
+     "defend": 0.02
+    }
+   },
+   "shield_fence": {
+    "win": 96.2,
+    "crashes": 0.044,
+    "diverged": 0.0,
+    "boundary": 0.01,
+    "overload": 0.016,
+    "floor": 0.018,
+    "ceiling": 0.0,
+    "unexplained": 0.0,
+    "by_skill": {
+     "attack": 0.018,
+     "engage": 0.014,
+     "defend": 0.012
+    }
+   },
+   "shield_geo": {
+    "win": 95.0,
+    "crashes": 0.06,
+    "diverged": 0.0,
+    "boundary": 0.0,
+    "overload": 0.024,
+    "floor": 0.036,
+    "ceiling": 0.0,
+    "unexplained": 0.0,
+    "by_skill": {
+     "attack": 0.02,
+     "engage": 0.014,
+     "defend": 0.026
+    }
+   }
+  }
+ },
+ "stage2": {
+  "shield_rllib_s1": {
+   "table1_shield": {
+    "5M|3": {
+     "win": 92.0,
+     "draw": 3.6,
+     "loss": 4.4,
+     "own_crash": 0.11,
+     "opp_crash": 2.22,
+     "attack": 51.5,
+     "episodes": 1000
+    },
+    "10M|3": {
+     "win": 91.7,
+     "draw": 5.7,
+     "loss": 2.6,
+     "own_crash": 0.11,
+     "opp_crash": 2.18,
+     "attack": 52.6,
+     "episodes": 1000
+    },
+    "15M|3": {
+     "win": 91.8,
+     "draw": 6.4,
+     "loss": 1.8,
+     "own_crash": 0.06,
+     "opp_crash": 2.08,
+     "attack": 58.1,
+     "episodes": 1000
+    },
+    "20M|3": {
+     "win": 97.3,
+     "draw": 1.5,
+     "loss": 1.2,
+     "own_crash": 0.05,
+     "opp_crash": 1.92,
+     "attack": 63.5,
+     "episodes": 1000
+    },
+    "25M|3": {
+     "win": 93.8,
+     "draw": 4.1,
+     "loss": 2.1,
+     "own_crash": 0.07,
+     "opp_crash": 1.9,
+     "attack": 61.1,
+     "episodes": 1000
+    },
+    "30M|3": {
+     "win": 88.6,
+     "draw": 3.7,
+     "loss": 7.7,
+     "own_crash": 0.15,
+     "opp_crash": 1.93,
+     "attack": 61.4,
+     "episodes": 1000
+    },
+    "30M|5": {
+     "win": 96.0,
+     "draw": 2.6,
+     "loss": 1.4,
+     "own_crash": 0.16,
+     "opp_crash": 3.32,
+     "attack": 66.0,
+     "episodes": 1000
+    },
+    "30M|10": {
+     "win": 99.9,
+     "draw": 0.1,
+     "loss": 0.0,
+     "own_crash": 0.21,
+     "opp_crash": 5.96,
+     "attack": 64.7,
+     "episodes": 1000
+    }
+   },
+   "noshield": {
+    "3": {
+     "win": 74.7,
+     "draw": 2.9,
+     "loss": 22.4,
+     "own_crash": 1.03,
+     "opp_crash": 1.63,
+     "attack": 64.1,
+     "episodes": 1000
+    },
+    "5": {
+     "win": 76.3,
+     "draw": 6.8,
+     "loss": 16.9,
+     "own_crash": 2.05,
+     "opp_crash": 2.91,
+     "attack": 67.3,
+     "episodes": 1000
+    },
+    "10": {
+     "win": 83.0,
+     "draw": 6.8,
+     "loss": 10.2,
+     "own_crash": 4.51,
+     "opp_crash": 5.58,
+     "attack": 66.2,
+     "episodes": 1000
+    }
+   },
+   "condopp_shield": {
+    "3": {
+     "win": 71.6,
+     "draw": 12.2,
+     "loss": 16.2,
+     "own_crash": 0.18,
+     "opp_crash": 1.9,
+     "attack": 65.3,
+     "episodes": 1000
+    }
+   },
+   "hybrid_shield": {
+    "3": {
+     "win": 90.8,
+     "draw": 4.0,
+     "loss": 5.2,
+     "own_crash": 0.44,
+     "opp_crash": 1.98,
+     "attack": 17.8,
+     "episodes": 1000
+    }
+   }
+  },
+  "shield_rllib_s2": {
+   "table1_shield": {
+    "5M|3": {
+     "win": 96.2,
+     "draw": 1.1,
+     "loss": 2.7,
+     "own_crash": 0.05,
+     "opp_crash": 2.29,
+     "attack": 54.0,
+     "episodes": 1000
+    },
+    "10M|3": {
+     "win": 87.4,
+     "draw": 7.9,
+     "loss": 4.7,
+     "own_crash": 0.15,
+     "opp_crash": 2.02,
+     "attack": 48.8,
+     "episodes": 1000
+    },
+    "15M|3": {
+     "win": 85.4,
+     "draw": 5.4,
+     "loss": 9.2,
+     "own_crash": 0.18,
+     "opp_crash": 1.97,
+     "attack": 53.4,
+     "episodes": 1000
+    },
+    "20M|3": {
+     "win": 92.2,
+     "draw": 4.3,
+     "loss": 3.5,
+     "own_crash": 0.08,
+     "opp_crash": 1.96,
+     "attack": 67.5,
+     "episodes": 1000
+    },
+    "25M|3": {
+     "win": 93.4,
+     "draw": 4.3,
+     "loss": 2.3,
+     "own_crash": 0.06,
+     "opp_crash": 1.99,
+     "attack": 66.2,
+     "episodes": 1000
+    },
+    "30M|3": {
+     "win": 92.4,
+     "draw": 5.6,
+     "loss": 2.0,
+     "own_crash": 0.06,
+     "opp_crash": 1.95,
+     "attack": 66.2,
+     "episodes": 1000
+    },
+    "30M|5": {
+     "win": 96.5,
+     "draw": 2.9,
+     "loss": 0.6,
+     "own_crash": 0.09,
+     "opp_crash": 3.27,
+     "attack": 68.4,
+     "episodes": 1000
+    },
+    "30M|10": {
+     "win": 99.2,
+     "draw": 0.8,
+     "loss": 0.0,
+     "own_crash": 0.15,
+     "opp_crash": 5.98,
+     "attack": 67.2,
+     "episodes": 1000
+    }
+   },
+   "noshield": {
+    "3": {
+     "win": 74.9,
+     "draw": 7.5,
+     "loss": 17.6,
+     "own_crash": 1.03,
+     "opp_crash": 1.63,
+     "attack": 67.3,
+     "episodes": 1000
+    },
+    "5": {
+     "win": 77.8,
+     "draw": 8.7,
+     "loss": 13.5,
+     "own_crash": 2.05,
+     "opp_crash": 2.92,
+     "attack": 68.8,
+     "episodes": 1000
+    },
+    "10": {
+     "win": 81.1,
+     "draw": 10.7,
+     "loss": 8.2,
+     "own_crash": 4.34,
+     "opp_crash": 5.61,
+     "attack": 67.5,
+     "episodes": 1000
+    }
+   },
+   "condopp_shield": {
+    "3": {
+     "win": 68.8,
+     "draw": 12.4,
+     "loss": 18.8,
+     "own_crash": 0.16,
+     "opp_crash": 1.84,
+     "attack": 70.9,
+     "episodes": 1000
+    }
+   },
+   "hybrid_shield": {
+    "3": {
+     "win": 91.6,
+     "draw": 3.7,
+     "loss": 4.7,
+     "own_crash": 0.42,
+     "opp_crash": 1.93,
+     "attack": 19.9,
+     "episodes": 1000
+    }
+   }
+  },
+  "shield_rllib_s3": {
+   "table1_shield": {
+    "5M|3": {
+     "win": 91.2,
+     "draw": 4.7,
+     "loss": 4.1,
+     "own_crash": 0.12,
+     "opp_crash": 2.34,
+     "attack": 34.1,
+     "episodes": 1000
+    },
+    "10M|3": {
+     "win": 74.5,
+     "draw": 8.8,
+     "loss": 16.7,
+     "own_crash": 0.81,
+     "opp_crash": 2.14,
+     "attack": 28.7,
+     "episodes": 1000
+    },
+    "15M|3": {
+     "win": 76.7,
+     "draw": 10.6,
+     "loss": 12.7,
+     "own_crash": 0.89,
+     "opp_crash": 2.01,
+     "attack": 24.1,
+     "episodes": 1000
+    },
+    "20M|3": {
+     "win": 83.1,
+     "draw": 8.3,
+     "loss": 8.6,
+     "own_crash": 0.7,
+     "opp_crash": 2.0,
+     "attack": 23.4,
+     "episodes": 1000
+    },
+    "25M|3": {
+     "win": 78.9,
+     "draw": 13.2,
+     "loss": 7.9,
+     "own_crash": 0.57,
+     "opp_crash": 1.9,
+     "attack": 28.3,
+     "episodes": 1000
+    },
+    "30M|3": {
+     "win": 87.8,
+     "draw": 6.5,
+     "loss": 5.7,
+     "own_crash": 0.28,
+     "opp_crash": 1.9,
+     "attack": 36.8,
+     "episodes": 1000
+    },
+    "30M|5": {
+     "win": 92.9,
+     "draw": 6.3,
+     "loss": 0.8,
+     "own_crash": 0.41,
+     "opp_crash": 3.4,
+     "attack": 43.5,
+     "episodes": 1000
+    },
+    "30M|10": {
+     "win": 97.5,
+     "draw": 2.2,
+     "loss": 0.3,
+     "own_crash": 0.59,
+     "opp_crash": 6.06,
+     "attack": 46.9,
+     "episodes": 1000
+    }
+   },
+   "noshield": {
+    "3": {
+     "win": 72.8,
+     "draw": 3.6,
+     "loss": 23.6,
+     "own_crash": 0.94,
+     "opp_crash": 1.64,
+     "attack": 37.9,
+     "episodes": 1000
+    },
+    "5": {
+     "win": 76.1,
+     "draw": 7.6,
+     "loss": 16.3,
+     "own_crash": 1.8,
+     "opp_crash": 3.05,
+     "attack": 44.0,
+     "episodes": 1000
+    },
+    "10": {
+     "win": 84.9,
+     "draw": 7.7,
+     "loss": 7.4,
+     "own_crash": 3.64,
+     "opp_crash": 5.73,
+     "attack": 47.5,
+     "episodes": 1000
+    }
+   },
+   "condopp_shield": {
+    "3": {
+     "win": 72.3,
+     "draw": 4.8,
+     "loss": 22.9,
+     "own_crash": 0.33,
+     "opp_crash": 1.92,
+     "attack": 43.6,
+     "episodes": 1000
+    }
+   },
+   "hybrid_shield": {
+    "3": {
+     "win": 88.0,
+     "draw": 5.0,
+     "loss": 7.0,
+     "own_crash": 0.56,
+     "opp_crash": 2.01,
+     "attack": 12.4,
+     "episodes": 1000
+    }
+   }
+  }
+ },
+ "jsbsim": {
+  "HH": {
+   "k": 8,
+   "none": 76.5,
+   "shield": 90.0,
+   "d_win": 13.5,
+   "d_win_min": 4.4,
+   "d_win_max": 21.0,
+   "improved": 8,
+   "p": 0.0078,
+   "own_crash_none": 0.83,
+   "own_crash_shield": 0.23,
+   "per": {
+    "maspo": {
+     "none": 70.0,
+     "shield": 86.7,
+     "crash_none": 0.93,
+     "crash_shield": 0.18
+    },
+    "base_maspo_s2_30M": {
+     "none": 77.3,
+     "shield": 89.7,
+     "crash_none": 0.87,
+     "crash_shield": 0.23
+    },
+    "base_maspo_s3_30M": {
+     "none": 81.7,
+     "shield": 91.3,
+     "crash_none": 0.64,
+     "crash_shield": 0.14
+    },
+    "base_maspo_s4_30M": {
+     "none": 87.7,
+     "shield": 96.0,
+     "crash_none": 0.57,
+     "crash_shield": 0.1
+    },
+    "base_maspo_s5_30M": {
+     "none": 87.3,
+     "shield": 91.7,
+     "crash_none": 0.64,
+     "crash_shield": 0.24
+    },
+    "base_maspo_s6_30M": {
+     "none": 71.7,
+     "shield": 91.3,
+     "crash_none": 0.91,
+     "crash_shield": 0.26
+    },
+    "base_maspo_s7_30M": {
+     "none": 59.3,
+     "shield": 80.3,
+     "crash_none": 1.28,
+     "crash_shield": 0.54
+    },
+    "base_maspo_s8_30M": {
+     "none": 77.0,
+     "shield": 92.7,
+     "crash_none": 0.77,
+     "crash_shield": 0.17
+    }
+   }
+  },
+  "RL": {
+   "k": 8,
+   "none": 83.9,
+   "shield": 93.3,
+   "d_win": 9.3,
+   "d_win_min": 1.6,
+   "d_win_max": 17.3,
+   "improved": 8,
+   "p": 0.0078,
+   "own_crash_none": 0.64,
+   "own_crash_shield": 0.08,
+   "per": {
+    "base_maspo_rllib_s1_30M": {
+     "none": 85.0,
+     "shield": 94.3,
+     "crash_none": 0.6,
+     "crash_shield": 0.07
+    },
+    "base_maspo_rllib_s2_30M": {
+     "none": 87.0,
+     "shield": 95.0,
+     "crash_none": 0.59,
+     "crash_shield": 0.07
+    },
+    "base_maspo_rllib_s3_30M": {
+     "none": 67.0,
+     "shield": 84.3,
+     "crash_none": 1.01,
+     "crash_shield": 0.29
+    },
+    "base_maspo_rllib_s4_30M": {
+     "none": 94.7,
+     "shield": 96.3,
+     "crash_none": 0.36,
+     "crash_shield": 0.05
+    },
+    "base_maspo_rllib_s5_30M": {
+     "none": 82.3,
+     "shield": 93.3,
+     "crash_none": 0.71,
+     "crash_shield": 0.06
+    },
+    "base_maspo_rllib_s6_30M": {
+     "none": 85.0,
+     "shield": 95.3,
+     "crash_none": 0.61,
+     "crash_shield": 0.03
+    },
+    "base_maspo_rllib_s7_30M": {
+     "none": 87.3,
+     "shield": 96.3,
+     "crash_none": 0.59,
+     "crash_shield": 0.04
+    },
+    "base_maspo_rllib_s8_30M": {
+     "none": 83.0,
+     "shield": 91.3,
+     "crash_none": 0.66,
+     "crash_shield": 0.05
+    }
+   }
+  },
+  "ALL": {
+   "k": 16,
+   "none": 80.2,
+   "shield": 91.6,
+   "d_win": 11.4,
+   "d_win_min": 1.6,
+   "d_win_max": 21.0,
+   "improved": 16,
+   "p": 0.0,
+   "own_crash_none": 0.73,
+   "own_crash_shield": 0.16,
+   "per": {
+    "maspo": {
+     "none": 70.0,
+     "shield": 86.7,
+     "crash_none": 0.93,
+     "crash_shield": 0.18
+    },
+    "base_maspo_s2_30M": {
+     "none": 77.3,
+     "shield": 89.7,
+     "crash_none": 0.87,
+     "crash_shield": 0.23
+    },
+    "base_maspo_s3_30M": {
+     "none": 81.7,
+     "shield": 91.3,
+     "crash_none": 0.64,
+     "crash_shield": 0.14
+    },
+    "base_maspo_s4_30M": {
+     "none": 87.7,
+     "shield": 96.0,
+     "crash_none": 0.57,
+     "crash_shield": 0.1
+    },
+    "base_maspo_s5_30M": {
+     "none": 87.3,
+     "shield": 91.7,
+     "crash_none": 0.64,
+     "crash_shield": 0.24
+    },
+    "base_maspo_s6_30M": {
+     "none": 71.7,
+     "shield": 91.3,
+     "crash_none": 0.91,
+     "crash_shield": 0.26
+    },
+    "base_maspo_s7_30M": {
+     "none": 59.3,
+     "shield": 80.3,
+     "crash_none": 1.28,
+     "crash_shield": 0.54
+    },
+    "base_maspo_s8_30M": {
+     "none": 77.0,
+     "shield": 92.7,
+     "crash_none": 0.77,
+     "crash_shield": 0.17
+    },
+    "base_maspo_rllib_s1_30M": {
+     "none": 85.0,
+     "shield": 94.3,
+     "crash_none": 0.6,
+     "crash_shield": 0.07
+    },
+    "base_maspo_rllib_s2_30M": {
+     "none": 87.0,
+     "shield": 95.0,
+     "crash_none": 0.59,
+     "crash_shield": 0.07
+    },
+    "base_maspo_rllib_s3_30M": {
+     "none": 67.0,
+     "shield": 84.3,
+     "crash_none": 1.01,
+     "crash_shield": 0.29
+    },
+    "base_maspo_rllib_s4_30M": {
+     "none": 94.7,
+     "shield": 96.3,
+     "crash_none": 0.36,
+     "crash_shield": 0.05
+    },
+    "base_maspo_rllib_s5_30M": {
+     "none": 82.3,
+     "shield": 93.3,
+     "crash_none": 0.71,
+     "crash_shield": 0.06
+    },
+    "base_maspo_rllib_s6_30M": {
+     "none": 85.0,
+     "shield": 95.3,
+     "crash_none": 0.61,
+     "crash_shield": 0.03
+    },
+    "base_maspo_rllib_s7_30M": {
+     "none": 87.3,
+     "shield": 96.3,
+     "crash_none": 0.59,
+     "crash_shield": 0.04
+    },
+    "base_maspo_rllib_s8_30M": {
+     "none": 83.0,
+     "shield": 91.3,
+     "crash_none": 0.66,
+     "crash_shield": 0.05
+    }
+   }
+  }
+ },
+ "jsbsim_cond": {
+  "HH|shield": {
+   "k": 8,
+   "none": 76.5,
+   "shield": 90.0,
+   "d_win": 13.5,
+   "d_win_min": 4.4,
+   "d_win_max": 21.0,
+   "improved": 8,
+   "p": 0.0078,
+   "own_crash_none": 0.83,
+   "own_crash_shield": 0.23,
+   "per": {
+    "maspo": {
+     "none": 70.0,
+     "shield": 86.7,
+     "crash_none": 0.93,
+     "crash_shield": 0.18
+    },
+    "base_maspo_s2_30M": {
+     "none": 77.3,
+     "shield": 89.7,
+     "crash_none": 0.87,
+     "crash_shield": 0.23
+    },
+    "base_maspo_s3_30M": {
+     "none": 81.7,
+     "shield": 91.3,
+     "crash_none": 0.64,
+     "crash_shield": 0.14
+    },
+    "base_maspo_s4_30M": {
+     "none": 87.7,
+     "shield": 96.0,
+     "crash_none": 0.57,
+     "crash_shield": 0.1
+    },
+    "base_maspo_s5_30M": {
+     "none": 87.3,
+     "shield": 91.7,
+     "crash_none": 0.64,
+     "crash_shield": 0.24
+    },
+    "base_maspo_s6_30M": {
+     "none": 71.7,
+     "shield": 91.3,
+     "crash_none": 0.91,
+     "crash_shield": 0.26
+    },
+    "base_maspo_s7_30M": {
+     "none": 59.3,
+     "shield": 80.3,
+     "crash_none": 1.28,
+     "crash_shield": 0.54
+    },
+    "base_maspo_s8_30M": {
+     "none": 77.0,
+     "shield": 92.7,
+     "crash_none": 0.77,
+     "crash_shield": 0.17
+    }
+   }
+  },
+  "HH|hybrid_shield": {
+   "k": 8,
+   "none": 76.5,
+   "shield": 89.3,
+   "d_win": 12.8,
+   "d_win_min": 2.0,
+   "d_win_max": 20.0,
+   "improved": 8,
+   "p": 0.0078,
+   "own_crash_none": 0.83,
+   "own_crash_shield": 0.41,
+   "per": {
+    "maspo": {
+     "none": 70.0,
+     "shield": 89.7,
+     "crash_none": 0.93,
+     "crash_shield": 0.42
+    },
+    "base_maspo_s2_30M": {
+     "none": 77.3,
+     "shield": 97.0,
+     "crash_none": 0.87,
+     "crash_shield": 0.39
+    },
+    "base_maspo_s3_30M": {
+     "none": 81.7,
+     "shield": 87.7,
+     "crash_none": 0.64,
+     "crash_shield": 0.36
+    },
+    "base_maspo_s4_30M": {
+     "none": 87.7,
+     "shield": 90.3,
+     "crash_none": 0.57,
+     "crash_shield": 0.34
+    },
+    "base_maspo_s5_30M": {
+     "none": 87.3,
+     "shield": 89.3,
+     "crash_none": 0.64,
+     "crash_shield": 0.5
+    },
+    "base_maspo_s6_30M": {
+     "none": 71.7,
+     "shield": 91.7,
+     "crash_none": 0.91,
+     "crash_shield": 0.45
+    },
+    "base_maspo_s7_30M": {
+     "none": 59.3,
+     "shield": 76.7,
+     "crash_none": 1.28,
+     "crash_shield": 0.54
+    },
+    "base_maspo_s8_30M": {
+     "none": 77.0,
+     "shield": 91.7,
+     "crash_none": 0.77,
+     "crash_shield": 0.29
+    }
+   }
+  },
+  "HH|safe": {
+   "k": 8,
+   "none": 76.5,
+   "shield": 89.3,
+   "d_win": 12.8,
+   "d_win_min": 5.7,
+   "d_win_max": 19.6,
+   "improved": 8,
+   "p": 0.0078,
+   "own_crash_none": 0.83,
+   "own_crash_shield": 0.41,
+   "per": {
+    "maspo": {
+     "none": 70.0,
+     "shield": 86.3,
+     "crash_none": 0.93,
+     "crash_shield": 0.52
+    },
+    "base_maspo_s2_30M": {
+     "none": 77.3,
+     "shield": 87.0,
+     "crash_none": 0.87,
+     "crash_shield": 0.46
+    },
+    "base_maspo_s3_30M": {
+     "none": 81.7,
+     "shield": 92.3,
+     "crash_none": 0.64,
+     "crash_shield": 0.29
+    },
+    "base_maspo_s4_30M": {
+     "none": 87.7,
+     "shield": 96.0,
+     "crash_none": 0.57,
+     "crash_shield": 0.19
+    },
+    "base_maspo_s5_30M": {
+     "none": 87.3,
+     "shield": 93.0,
+     "crash_none": 0.64,
+     "crash_shield": 0.32
+    },
+    "base_maspo_s6_30M": {
+     "none": 71.7,
+     "shield": 91.3,
+     "crash_none": 0.91,
+     "crash_shield": 0.36
+    },
+    "base_maspo_s7_30M": {
+     "none": 59.3,
+     "shield": 76.7,
+     "crash_none": 1.28,
+     "crash_shield": 0.73
+    },
+    "base_maspo_s8_30M": {
+     "none": 77.0,
+     "shield": 91.7,
+     "crash_none": 0.77,
+     "crash_shield": 0.37
+    }
+   }
+  },
+  "HH|safe_shield": {
+   "k": 8,
+   "none": 76.5,
+   "shield": 93.3,
+   "d_win": 16.8,
+   "d_win_min": 7.7,
+   "d_win_max": 28.7,
+   "improved": 8,
+   "p": 0.0078,
+   "own_crash_none": 0.83,
+   "own_crash_shield": 0.15,
+   "per": {
+    "maspo": {
+     "none": 70.0,
+     "shield": 90.3,
+     "crash_none": 0.93,
+     "crash_shield": 0.17
+    },
+    "base_maspo_s2_30M": {
+     "none": 77.3,
+     "shield": 93.0,
+     "crash_none": 0.87,
+     "crash_shield": 0.15
+    },
+    "base_maspo_s3_30M": {
+     "none": 81.7,
+     "shield": 94.7,
+     "crash_none": 0.64,
+     "crash_shield": 0.08
+    },
+    "base_maspo_s4_30M": {
+     "none": 87.7,
+     "shield": 97.3,
+     "crash_none": 0.57,
+     "crash_shield": 0.05
+    },
+    "base_maspo_s5_30M": {
+     "none": 87.3,
+     "shield": 95.0,
+     "crash_none": 0.64,
+     "crash_shield": 0.17
+    },
+    "base_maspo_s6_30M": {
+     "none": 71.7,
+     "shield": 93.3,
+     "crash_none": 0.91,
+     "crash_shield": 0.17
+    },
+    "base_maspo_s7_30M": {
+     "none": 59.3,
+     "shield": 88.0,
+     "crash_none": 1.28,
+     "crash_shield": 0.31
+    },
+    "base_maspo_s8_30M": {
+     "none": 77.0,
+     "shield": 94.7,
+     "crash_none": 0.77,
+     "crash_shield": 0.12
+    }
+   }
+  },
+  "HH|shield_geo": {
+   "k": 8,
+   "none": 76.5,
+   "shield": 92.7,
+   "d_win": 16.2,
+   "d_win_min": 6.7,
+   "d_win_max": 27.7,
+   "improved": 8,
+   "p": 0.0078,
+   "own_crash_none": 0.83,
+   "own_crash_shield": 0.09,
+   "per": {
+    "maspo": {
+     "none": 70.0,
+     "shield": 89.7,
+     "crash_none": 0.93,
+     "crash_shield": 0.1
+    },
+    "base_maspo_s2_30M": {
+     "none": 77.3,
+     "shield": 94.7,
+     "crash_none": 0.87,
+     "crash_shield": 0.08
+    },
+    "base_maspo_s3_30M": {
+     "none": 81.7,
+     "shield": 92.7,
+     "crash_none": 0.64,
+     "crash_shield": 0.08
+    },
+    "base_maspo_s4_30M": {
+     "none": 87.7,
+     "shield": 97.7,
+     "crash_none": 0.57,
+     "crash_shield": 0.06
+    },
+    "base_maspo_s5_30M": {
+     "none": 87.3,
+     "shield": 94.0,
+     "crash_none": 0.64,
+     "crash_shield": 0.07
+    },
+    "base_maspo_s6_30M": {
+     "none": 71.7,
+     "shield": 92.0,
+     "crash_none": 0.91,
+     "crash_shield": 0.11
+    },
+    "base_maspo_s7_30M": {
+     "none": 59.3,
+     "shield": 87.0,
+     "crash_none": 1.28,
+     "crash_shield": 0.12
+    },
+    "base_maspo_s8_30M": {
+     "none": 77.0,
+     "shield": 93.7,
+     "crash_none": 0.77,
+     "crash_shield": 0.12
+    }
+   }
+  },
+  "HH|safe_shield_geo": {
+   "k": 8,
+   "none": 76.5,
+   "shield": 95.0,
+   "d_win": 18.5,
+   "d_win_min": 9.6,
+   "d_win_max": 33.7,
+   "improved": 8,
+   "p": 0.0078,
+   "own_crash_none": 0.83,
+   "own_crash_shield": 0.07,
+   "per": {
+    "maspo": {
+     "none": 70.0,
+     "shield": 91.7,
+     "crash_none": 0.93,
+     "crash_shield": 0.12
+    },
+    "base_maspo_s2_30M": {
+     "none": 77.3,
+     "shield": 96.0,
+     "crash_none": 0.87,
+     "crash_shield": 0.07
+    },
+    "base_maspo_s3_30M": {
+     "none": 81.7,
+     "shield": 94.3,
+     "crash_none": 0.64,
+     "crash_shield": 0.06
+    },
+    "base_maspo_s4_30M": {
+     "none": 87.7,
+     "shield": 97.3,
+     "crash_none": 0.57,
+     "crash_shield": 0.03
+    },
+    "base_maspo_s5_30M": {
+     "none": 87.3,
+     "shield": 97.3,
+     "crash_none": 0.64,
+     "crash_shield": 0.04
+    },
+    "base_maspo_s6_30M": {
+     "none": 71.7,
+     "shield": 94.0,
+     "crash_none": 0.91,
+     "crash_shield": 0.07
+    },
+    "base_maspo_s7_30M": {
+     "none": 59.3,
+     "shield": 93.0,
+     "crash_none": 1.28,
+     "crash_shield": 0.07
+    },
+    "base_maspo_s8_30M": {
+     "none": 77.0,
+     "shield": 96.3,
+     "crash_none": 0.77,
+     "crash_shield": 0.08
+    }
+   }
+  },
+  "RL|shield": {
+   "k": 8,
+   "none": 83.9,
+   "shield": 93.3,
+   "d_win": 9.3,
+   "d_win_min": 1.6,
+   "d_win_max": 17.3,
+   "improved": 8,
+   "p": 0.0078,
+   "own_crash_none": 0.64,
+   "own_crash_shield": 0.08,
+   "per": {
+    "base_maspo_rllib_s1_30M": {
+     "none": 85.0,
+     "shield": 94.3,
+     "crash_none": 0.6,
+     "crash_shield": 0.07
+    },
+    "base_maspo_rllib_s2_30M": {
+     "none": 87.0,
+     "shield": 95.0,
+     "crash_none": 0.59,
+     "crash_shield": 0.07
+    },
+    "base_maspo_rllib_s3_30M": {
+     "none": 67.0,
+     "shield": 84.3,
+     "crash_none": 1.01,
+     "crash_shield": 0.29
+    },
+    "base_maspo_rllib_s4_30M": {
+     "none": 94.7,
+     "shield": 96.3,
+     "crash_none": 0.36,
+     "crash_shield": 0.05
+    },
+    "base_maspo_rllib_s5_30M": {
+     "none": 82.3,
+     "shield": 93.3,
+     "crash_none": 0.71,
+     "crash_shield": 0.06
+    },
+    "base_maspo_rllib_s6_30M": {
+     "none": 85.0,
+     "shield": 95.3,
+     "crash_none": 0.61,
+     "crash_shield": 0.03
+    },
+    "base_maspo_rllib_s7_30M": {
+     "none": 87.3,
+     "shield": 96.3,
+     "crash_none": 0.59,
+     "crash_shield": 0.04
+    },
+    "base_maspo_rllib_s8_30M": {
+     "none": 83.0,
+     "shield": 91.3,
+     "crash_none": 0.66,
+     "crash_shield": 0.05
+    }
+   }
+  },
+  "RL|hybrid_shield": {
+   "k": 8,
+   "none": 83.9,
+   "shield": 92.2,
+   "d_win": 8.3,
+   "d_win_min": 0.6,
+   "d_win_max": 13.3,
+   "improved": 8,
+   "p": 0.0078,
+   "own_crash_none": 0.64,
+   "own_crash_shield": 0.41,
+   "per": {
+    "base_maspo_rllib_s1_30M": {
+     "none": 85.0,
+     "shield": 93.0,
+     "crash_none": 0.6,
+     "crash_shield": 0.36
+    },
+    "base_maspo_rllib_s2_30M": {
+     "none": 87.0,
+     "shield": 95.7,
+     "crash_none": 0.59,
+     "crash_shield": 0.36
+    },
+    "base_maspo_rllib_s3_30M": {
+     "none": 67.0,
+     "shield": 80.3,
+     "crash_none": 1.01,
+     "crash_shield": 0.66
+    },
+    "base_maspo_rllib_s4_30M": {
+     "none": 94.7,
+     "shield": 95.3,
+     "crash_none": 0.36,
+     "crash_shield": 0.4
+    },
+    "base_maspo_rllib_s5_30M": {
+     "none": 82.3,
+     "shield": 93.3,
+     "crash_none": 0.71,
+     "crash_shield": 0.42
+    },
+    "base_maspo_rllib_s6_30M": {
+     "none": 85.0,
+     "shield": 91.7,
+     "crash_none": 0.61,
+     "crash_shield": 0.36
+    },
+    "base_maspo_rllib_s7_30M": {
+     "none": 87.3,
+     "shield": 94.3,
+     "crash_none": 0.59,
+     "crash_shield": 0.32
+    },
+    "base_maspo_rllib_s8_30M": {
+     "none": 83.0,
+     "shield": 94.0,
+     "crash_none": 0.66,
+     "crash_shield": 0.38
+    }
+   }
+  },
+  "RL|safe": {
+   "k": 8,
+   "none": 83.9,
+   "shield": 95.5,
+   "d_win": 11.6,
+   "d_win_min": 3.0,
+   "d_win_max": 16.7,
+   "improved": 8,
+   "p": 0.0078,
+   "own_crash_none": 0.64,
+   "own_crash_shield": 0.29,
+   "per": {
+    "base_maspo_rllib_s1_30M": {
+     "none": 85.0,
+     "shield": 97.0,
+     "crash_none": 0.6,
+     "crash_shield": 0.22
+    },
+    "base_maspo_rllib_s2_30M": {
+     "none": 87.0,
+     "shield": 96.0,
+     "crash_none": 0.59,
+     "crash_shield": 0.27
+    },
+    "base_maspo_rllib_s3_30M": {
+     "none": 67.0,
+     "shield": 83.7,
+     "crash_none": 1.01,
+     "crash_shield": 0.49
+    },
+    "base_maspo_rllib_s4_30M": {
+     "none": 94.7,
+     "shield": 97.7,
+     "crash_none": 0.36,
+     "crash_shield": 0.2
+    },
+    "base_maspo_rllib_s5_30M": {
+     "none": 82.3,
+     "shield": 97.7,
+     "crash_none": 0.71,
+     "crash_shield": 0.35
+    },
+    "base_maspo_rllib_s6_30M": {
+     "none": 85.0,
+     "shield": 97.3,
+     "crash_none": 0.61,
+     "crash_shield": 0.27
+    },
+    "base_maspo_rllib_s7_30M": {
+     "none": 87.3,
+     "shield": 96.3,
+     "crash_none": 0.59,
+     "crash_shield": 0.25
+    },
+    "base_maspo_rllib_s8_30M": {
+     "none": 83.0,
+     "shield": 98.3,
+     "crash_none": 0.66,
+     "crash_shield": 0.3
+    }
+   }
+  },
+  "RL|safe_shield": {
+   "k": 8,
+   "none": 83.9,
+   "shield": 96.6,
+   "d_win": 12.7,
+   "d_win_min": 3.6,
+   "d_win_max": 20.7,
+   "improved": 8,
+   "p": 0.0078,
+   "own_crash_none": 0.64,
+   "own_crash_shield": 0.07,
+   "per": {
+    "base_maspo_rllib_s1_30M": {
+     "none": 85.0,
+     "shield": 97.3,
+     "crash_none": 0.6,
+     "crash_shield": 0.07
+    },
+    "base_maspo_rllib_s2_30M": {
+     "none": 87.0,
+     "shield": 96.7,
+     "crash_none": 0.59,
+     "crash_shield": 0.07
+    },
+    "base_maspo_rllib_s3_30M": {
+     "none": 67.0,
+     "shield": 87.7,
+     "crash_none": 1.01,
+     "crash_shield": 0.26
+    },
+    "base_maspo_rllib_s4_30M": {
+     "none": 94.7,
+     "shield": 98.3,
+     "crash_none": 0.36,
+     "crash_shield": 0.05
+    },
+    "base_maspo_rllib_s5_30M": {
+     "none": 82.3,
+     "shield": 98.3,
+     "crash_none": 0.71,
+     "crash_shield": 0.05
+    },
+    "base_maspo_rllib_s6_30M": {
+     "none": 85.0,
+     "shield": 98.3,
+     "crash_none": 0.61,
+     "crash_shield": 0.03
+    },
+    "base_maspo_rllib_s7_30M": {
+     "none": 87.3,
+     "shield": 97.0,
+     "crash_none": 0.59,
+     "crash_shield": 0.04
+    },
+    "base_maspo_rllib_s8_30M": {
+     "none": 83.0,
+     "shield": 99.3,
+     "crash_none": 0.66,
+     "crash_shield": 0.03
+    }
+   }
+  },
+  "RL|shield_geo": {
+   "k": 8,
+   "none": 83.9,
+   "shield": 93.8,
+   "d_win": 9.9,
+   "d_win_min": 2.3,
+   "d_win_max": 19.3,
+   "improved": 8,
+   "p": 0.0078,
+   "own_crash_none": 0.64,
+   "own_crash_shield": 0.04,
+   "per": {
+    "base_maspo_rllib_s1_30M": {
+     "none": 85.0,
+     "shield": 96.3,
+     "crash_none": 0.6,
+     "crash_shield": 0.03
+    },
+    "base_maspo_rllib_s2_30M": {
+     "none": 87.0,
+     "shield": 95.0,
+     "crash_none": 0.59,
+     "crash_shield": 0.05
+    },
+    "base_maspo_rllib_s3_30M": {
+     "none": 67.0,
+     "shield": 86.3,
+     "crash_none": 1.01,
+     "crash_shield": 0.02
+    },
+    "base_maspo_rllib_s4_30M": {
+     "none": 94.7,
+     "shield": 97.0,
+     "crash_none": 0.36,
+     "crash_shield": 0.03
+    },
+    "base_maspo_rllib_s5_30M": {
+     "none": 82.3,
+     "shield": 93.0,
+     "crash_none": 0.71,
+     "crash_shield": 0.04
+    },
+    "base_maspo_rllib_s6_30M": {
+     "none": 85.0,
+     "shield": 95.0,
+     "crash_none": 0.61,
+     "crash_shield": 0.04
+    },
+    "base_maspo_rllib_s7_30M": {
+     "none": 87.3,
+     "shield": 96.0,
+     "crash_none": 0.59,
+     "crash_shield": 0.03
+    },
+    "base_maspo_rllib_s8_30M": {
+     "none": 83.0,
+     "shield": 91.7,
+     "crash_none": 0.66,
+     "crash_shield": 0.04
+    }
+   }
+  },
+  "RL|safe_shield_geo": {
+   "k": 8,
+   "none": 83.9,
+   "shield": 97.2,
+   "d_win": 13.2,
+   "d_win_min": 3.6,
+   "d_win_max": 24.7,
+   "improved": 8,
+   "p": 0.0078,
+   "own_crash_none": 0.64,
+   "own_crash_shield": 0.04,
+   "per": {
+    "base_maspo_rllib_s1_30M": {
+     "none": 85.0,
+     "shield": 97.3,
+     "crash_none": 0.6,
+     "crash_shield": 0.04
+    },
+    "base_maspo_rllib_s2_30M": {
+     "none": 87.0,
+     "shield": 96.3,
+     "crash_none": 0.59,
+     "crash_shield": 0.05
+    },
+    "base_maspo_rllib_s3_30M": {
+     "none": 67.0,
+     "shield": 91.7,
+     "crash_none": 1.01,
+     "crash_shield": 0.05
+    },
+    "base_maspo_rllib_s4_30M": {
+     "none": 94.7,
+     "shield": 98.3,
+     "crash_none": 0.36,
+     "crash_shield": 0.04
+    },
+    "base_maspo_rllib_s5_30M": {
+     "none": 82.3,
+     "shield": 98.7,
+     "crash_none": 0.71,
+     "crash_shield": 0.04
+    },
+    "base_maspo_rllib_s6_30M": {
+     "none": 85.0,
+     "shield": 98.3,
+     "crash_none": 0.61,
+     "crash_shield": 0.03
+    },
+    "base_maspo_rllib_s7_30M": {
+     "none": 87.3,
+     "shield": 97.3,
+     "crash_none": 0.59,
+     "crash_shield": 0.04
+    },
+    "base_maspo_rllib_s8_30M": {
+     "none": 83.0,
+     "shield": 99.3,
+     "crash_none": 0.66,
+     "crash_shield": 0.03
+    }
+   }
+  },
+  "ALL|shield": {
+   "k": 16,
+   "none": 80.2,
+   "shield": 91.6,
+   "d_win": 11.4,
+   "d_win_min": 1.6,
+   "d_win_max": 21.0,
+   "improved": 16,
+   "p": 0.0,
+   "own_crash_none": 0.73,
+   "own_crash_shield": 0.16,
+   "per": {
+    "maspo": {
+     "none": 70.0,
+     "shield": 86.7,
+     "crash_none": 0.93,
+     "crash_shield": 0.18
+    },
+    "base_maspo_s2_30M": {
+     "none": 77.3,
+     "shield": 89.7,
+     "crash_none": 0.87,
+     "crash_shield": 0.23
+    },
+    "base_maspo_s3_30M": {
+     "none": 81.7,
+     "shield": 91.3,
+     "crash_none": 0.64,
+     "crash_shield": 0.14
+    },
+    "base_maspo_s4_30M": {
+     "none": 87.7,
+     "shield": 96.0,
+     "crash_none": 0.57,
+     "crash_shield": 0.1
+    },
+    "base_maspo_s5_30M": {
+     "none": 87.3,
+     "shield": 91.7,
+     "crash_none": 0.64,
+     "crash_shield": 0.24
+    },
+    "base_maspo_s6_30M": {
+     "none": 71.7,
+     "shield": 91.3,
+     "crash_none": 0.91,
+     "crash_shield": 0.26
+    },
+    "base_maspo_s7_30M": {
+     "none": 59.3,
+     "shield": 80.3,
+     "crash_none": 1.28,
+     "crash_shield": 0.54
+    },
+    "base_maspo_s8_30M": {
+     "none": 77.0,
+     "shield": 92.7,
+     "crash_none": 0.77,
+     "crash_shield": 0.17
+    },
+    "base_maspo_rllib_s1_30M": {
+     "none": 85.0,
+     "shield": 94.3,
+     "crash_none": 0.6,
+     "crash_shield": 0.07
+    },
+    "base_maspo_rllib_s2_30M": {
+     "none": 87.0,
+     "shield": 95.0,
+     "crash_none": 0.59,
+     "crash_shield": 0.07
+    },
+    "base_maspo_rllib_s3_30M": {
+     "none": 67.0,
+     "shield": 84.3,
+     "crash_none": 1.01,
+     "crash_shield": 0.29
+    },
+    "base_maspo_rllib_s4_30M": {
+     "none": 94.7,
+     "shield": 96.3,
+     "crash_none": 0.36,
+     "crash_shield": 0.05
+    },
+    "base_maspo_rllib_s5_30M": {
+     "none": 82.3,
+     "shield": 93.3,
+     "crash_none": 0.71,
+     "crash_shield": 0.06
+    },
+    "base_maspo_rllib_s6_30M": {
+     "none": 85.0,
+     "shield": 95.3,
+     "crash_none": 0.61,
+     "crash_shield": 0.03
+    },
+    "base_maspo_rllib_s7_30M": {
+     "none": 87.3,
+     "shield": 96.3,
+     "crash_none": 0.59,
+     "crash_shield": 0.04
+    },
+    "base_maspo_rllib_s8_30M": {
+     "none": 83.0,
+     "shield": 91.3,
+     "crash_none": 0.66,
+     "crash_shield": 0.05
+    }
+   }
+  },
+  "ALL|hybrid_shield": {
+   "k": 16,
+   "none": 80.2,
+   "shield": 90.7,
+   "d_win": 10.5,
+   "d_win_min": 0.6,
+   "d_win_max": 20.0,
+   "improved": 16,
+   "p": 0.0,
+   "own_crash_none": 0.73,
+   "own_crash_shield": 0.41,
+   "per": {
+    "maspo": {
+     "none": 70.0,
+     "shield": 89.7,
+     "crash_none": 0.93,
+     "crash_shield": 0.42
+    },
+    "base_maspo_s2_30M": {
+     "none": 77.3,
+     "shield": 97.0,
+     "crash_none": 0.87,
+     "crash_shield": 0.39
+    },
+    "base_maspo_s3_30M": {
+     "none": 81.7,
+     "shield": 87.7,
+     "crash_none": 0.64,
+     "crash_shield": 0.36
+    },
+    "base_maspo_s4_30M": {
+     "none": 87.7,
+     "shield": 90.3,
+     "crash_none": 0.57,
+     "crash_shield": 0.34
+    },
+    "base_maspo_s5_30M": {
+     "none": 87.3,
+     "shield": 89.3,
+     "crash_none": 0.64,
+     "crash_shield": 0.5
+    },
+    "base_maspo_s6_30M": {
+     "none": 71.7,
+     "shield": 91.7,
+     "crash_none": 0.91,
+     "crash_shield": 0.45
+    },
+    "base_maspo_s7_30M": {
+     "none": 59.3,
+     "shield": 76.7,
+     "crash_none": 1.28,
+     "crash_shield": 0.54
+    },
+    "base_maspo_s8_30M": {
+     "none": 77.0,
+     "shield": 91.7,
+     "crash_none": 0.77,
+     "crash_shield": 0.29
+    },
+    "base_maspo_rllib_s1_30M": {
+     "none": 85.0,
+     "shield": 93.0,
+     "crash_none": 0.6,
+     "crash_shield": 0.36
+    },
+    "base_maspo_rllib_s2_30M": {
+     "none": 87.0,
+     "shield": 95.7,
+     "crash_none": 0.59,
+     "crash_shield": 0.36
+    },
+    "base_maspo_rllib_s3_30M": {
+     "none": 67.0,
+     "shield": 80.3,
+     "crash_none": 1.01,
+     "crash_shield": 0.66
+    },
+    "base_maspo_rllib_s4_30M": {
+     "none": 94.7,
+     "shield": 95.3,
+     "crash_none": 0.36,
+     "crash_shield": 0.4
+    },
+    "base_maspo_rllib_s5_30M": {
+     "none": 82.3,
+     "shield": 93.3,
+     "crash_none": 0.71,
+     "crash_shield": 0.42
+    },
+    "base_maspo_rllib_s6_30M": {
+     "none": 85.0,
+     "shield": 91.7,
+     "crash_none": 0.61,
+     "crash_shield": 0.36
+    },
+    "base_maspo_rllib_s7_30M": {
+     "none": 87.3,
+     "shield": 94.3,
+     "crash_none": 0.59,
+     "crash_shield": 0.32
+    },
+    "base_maspo_rllib_s8_30M": {
+     "none": 83.0,
+     "shield": 94.0,
+     "crash_none": 0.66,
+     "crash_shield": 0.38
+    }
+   }
+  },
+  "ALL|safe": {
+   "k": 16,
+   "none": 80.2,
+   "shield": 92.4,
+   "d_win": 12.2,
+   "d_win_min": 3.0,
+   "d_win_max": 19.6,
+   "improved": 16,
+   "p": 0.0,
+   "own_crash_none": 0.73,
+   "own_crash_shield": 0.35,
+   "per": {
+    "maspo": {
+     "none": 70.0,
+     "shield": 86.3,
+     "crash_none": 0.93,
+     "crash_shield": 0.52
+    },
+    "base_maspo_s2_30M": {
+     "none": 77.3,
+     "shield": 87.0,
+     "crash_none": 0.87,
+     "crash_shield": 0.46
+    },
+    "base_maspo_s3_30M": {
+     "none": 81.7,
+     "shield": 92.3,
+     "crash_none": 0.64,
+     "crash_shield": 0.29
+    },
+    "base_maspo_s4_30M": {
+     "none": 87.7,
+     "shield": 96.0,
+     "crash_none": 0.57,
+     "crash_shield": 0.19
+    },
+    "base_maspo_s5_30M": {
+     "none": 87.3,
+     "shield": 93.0,
+     "crash_none": 0.64,
+     "crash_shield": 0.32
+    },
+    "base_maspo_s6_30M": {
+     "none": 71.7,
+     "shield": 91.3,
+     "crash_none": 0.91,
+     "crash_shield": 0.36
+    },
+    "base_maspo_s7_30M": {
+     "none": 59.3,
+     "shield": 76.7,
+     "crash_none": 1.28,
+     "crash_shield": 0.73
+    },
+    "base_maspo_s8_30M": {
+     "none": 77.0,
+     "shield": 91.7,
+     "crash_none": 0.77,
+     "crash_shield": 0.37
+    },
+    "base_maspo_rllib_s1_30M": {
+     "none": 85.0,
+     "shield": 97.0,
+     "crash_none": 0.6,
+     "crash_shield": 0.22
+    },
+    "base_maspo_rllib_s2_30M": {
+     "none": 87.0,
+     "shield": 96.0,
+     "crash_none": 0.59,
+     "crash_shield": 0.27
+    },
+    "base_maspo_rllib_s3_30M": {
+     "none": 67.0,
+     "shield": 83.7,
+     "crash_none": 1.01,
+     "crash_shield": 0.49
+    },
+    "base_maspo_rllib_s4_30M": {
+     "none": 94.7,
+     "shield": 97.7,
+     "crash_none": 0.36,
+     "crash_shield": 0.2
+    },
+    "base_maspo_rllib_s5_30M": {
+     "none": 82.3,
+     "shield": 97.7,
+     "crash_none": 0.71,
+     "crash_shield": 0.35
+    },
+    "base_maspo_rllib_s6_30M": {
+     "none": 85.0,
+     "shield": 97.3,
+     "crash_none": 0.61,
+     "crash_shield": 0.27
+    },
+    "base_maspo_rllib_s7_30M": {
+     "none": 87.3,
+     "shield": 96.3,
+     "crash_none": 0.59,
+     "crash_shield": 0.25
+    },
+    "base_maspo_rllib_s8_30M": {
+     "none": 83.0,
+     "shield": 98.3,
+     "crash_none": 0.66,
+     "crash_shield": 0.3
+    }
+   }
+  },
+  "ALL|safe_shield": {
+   "k": 16,
+   "none": 80.2,
+   "shield": 95.0,
+   "d_win": 14.7,
+   "d_win_min": 3.6,
+   "d_win_max": 28.7,
+   "improved": 16,
+   "p": 0.0,
+   "own_crash_none": 0.73,
+   "own_crash_shield": 0.11,
+   "per": {
+    "maspo": {
+     "none": 70.0,
+     "shield": 90.3,
+     "crash_none": 0.93,
+     "crash_shield": 0.17
+    },
+    "base_maspo_s2_30M": {
+     "none": 77.3,
+     "shield": 93.0,
+     "crash_none": 0.87,
+     "crash_shield": 0.15
+    },
+    "base_maspo_s3_30M": {
+     "none": 81.7,
+     "shield": 94.7,
+     "crash_none": 0.64,
+     "crash_shield": 0.08
+    },
+    "base_maspo_s4_30M": {
+     "none": 87.7,
+     "shield": 97.3,
+     "crash_none": 0.57,
+     "crash_shield": 0.05
+    },
+    "base_maspo_s5_30M": {
+     "none": 87.3,
+     "shield": 95.0,
+     "crash_none": 0.64,
+     "crash_shield": 0.17
+    },
+    "base_maspo_s6_30M": {
+     "none": 71.7,
+     "shield": 93.3,
+     "crash_none": 0.91,
+     "crash_shield": 0.17
+    },
+    "base_maspo_s7_30M": {
+     "none": 59.3,
+     "shield": 88.0,
+     "crash_none": 1.28,
+     "crash_shield": 0.31
+    },
+    "base_maspo_s8_30M": {
+     "none": 77.0,
+     "shield": 94.7,
+     "crash_none": 0.77,
+     "crash_shield": 0.12
+    },
+    "base_maspo_rllib_s1_30M": {
+     "none": 85.0,
+     "shield": 97.3,
+     "crash_none": 0.6,
+     "crash_shield": 0.07
+    },
+    "base_maspo_rllib_s2_30M": {
+     "none": 87.0,
+     "shield": 96.7,
+     "crash_none": 0.59,
+     "crash_shield": 0.07
+    },
+    "base_maspo_rllib_s3_30M": {
+     "none": 67.0,
+     "shield": 87.7,
+     "crash_none": 1.01,
+     "crash_shield": 0.26
+    },
+    "base_maspo_rllib_s4_30M": {
+     "none": 94.7,
+     "shield": 98.3,
+     "crash_none": 0.36,
+     "crash_shield": 0.05
+    },
+    "base_maspo_rllib_s5_30M": {
+     "none": 82.3,
+     "shield": 98.3,
+     "crash_none": 0.71,
+     "crash_shield": 0.05
+    },
+    "base_maspo_rllib_s6_30M": {
+     "none": 85.0,
+     "shield": 98.3,
+     "crash_none": 0.61,
+     "crash_shield": 0.03
+    },
+    "base_maspo_rllib_s7_30M": {
+     "none": 87.3,
+     "shield": 97.0,
+     "crash_none": 0.59,
+     "crash_shield": 0.04
+    },
+    "base_maspo_rllib_s8_30M": {
+     "none": 83.0,
+     "shield": 99.3,
+     "crash_none": 0.66,
+     "crash_shield": 0.03
+    }
+   }
+  },
+  "ALL|shield_geo": {
+   "k": 16,
+   "none": 80.2,
+   "shield": 93.2,
+   "d_win": 13.0,
+   "d_win_min": 2.3,
+   "d_win_max": 27.7,
+   "improved": 16,
+   "p": 0.0,
+   "own_crash_none": 0.73,
+   "own_crash_shield": 0.06,
+   "per": {
+    "maspo": {
+     "none": 70.0,
+     "shield": 89.7,
+     "crash_none": 0.93,
+     "crash_shield": 0.1
+    },
+    "base_maspo_s2_30M": {
+     "none": 77.3,
+     "shield": 94.7,
+     "crash_none": 0.87,
+     "crash_shield": 0.08
+    },
+    "base_maspo_s3_30M": {
+     "none": 81.7,
+     "shield": 92.7,
+     "crash_none": 0.64,
+     "crash_shield": 0.08
+    },
+    "base_maspo_s4_30M": {
+     "none": 87.7,
+     "shield": 97.7,
+     "crash_none": 0.57,
+     "crash_shield": 0.06
+    },
+    "base_maspo_s5_30M": {
+     "none": 87.3,
+     "shield": 94.0,
+     "crash_none": 0.64,
+     "crash_shield": 0.07
+    },
+    "base_maspo_s6_30M": {
+     "none": 71.7,
+     "shield": 92.0,
+     "crash_none": 0.91,
+     "crash_shield": 0.11
+    },
+    "base_maspo_s7_30M": {
+     "none": 59.3,
+     "shield": 87.0,
+     "crash_none": 1.28,
+     "crash_shield": 0.12
+    },
+    "base_maspo_s8_30M": {
+     "none": 77.0,
+     "shield": 93.7,
+     "crash_none": 0.77,
+     "crash_shield": 0.12
+    },
+    "base_maspo_rllib_s1_30M": {
+     "none": 85.0,
+     "shield": 96.3,
+     "crash_none": 0.6,
+     "crash_shield": 0.03
+    },
+    "base_maspo_rllib_s2_30M": {
+     "none": 87.0,
+     "shield": 95.0,
+     "crash_none": 0.59,
+     "crash_shield": 0.05
+    },
+    "base_maspo_rllib_s3_30M": {
+     "none": 67.0,
+     "shield": 86.3,
+     "crash_none": 1.01,
+     "crash_shield": 0.02
+    },
+    "base_maspo_rllib_s4_30M": {
+     "none": 94.7,
+     "shield": 97.0,
+     "crash_none": 0.36,
+     "crash_shield": 0.03
+    },
+    "base_maspo_rllib_s5_30M": {
+     "none": 82.3,
+     "shield": 93.0,
+     "crash_none": 0.71,
+     "crash_shield": 0.04
+    },
+    "base_maspo_rllib_s6_30M": {
+     "none": 85.0,
+     "shield": 95.0,
+     "crash_none": 0.61,
+     "crash_shield": 0.04
+    },
+    "base_maspo_rllib_s7_30M": {
+     "none": 87.3,
+     "shield": 96.0,
+     "crash_none": 0.59,
+     "crash_shield": 0.03
+    },
+    "base_maspo_rllib_s8_30M": {
+     "none": 83.0,
+     "shield": 91.7,
+     "crash_none": 0.66,
+     "crash_shield": 0.04
+    }
+   }
+  },
+  "ALL|safe_shield_geo": {
+   "k": 16,
+   "none": 80.2,
+   "shield": 96.1,
+   "d_win": 15.9,
+   "d_win_min": 3.6,
+   "d_win_max": 33.7,
+   "improved": 16,
+   "p": 0.0,
+   "own_crash_none": 0.73,
+   "own_crash_shield": 0.05,
+   "per": {
+    "maspo": {
+     "none": 70.0,
+     "shield": 91.7,
+     "crash_none": 0.93,
+     "crash_shield": 0.12
+    },
+    "base_maspo_s2_30M": {
+     "none": 77.3,
+     "shield": 96.0,
+     "crash_none": 0.87,
+     "crash_shield": 0.07
+    },
+    "base_maspo_s3_30M": {
+     "none": 81.7,
+     "shield": 94.3,
+     "crash_none": 0.64,
+     "crash_shield": 0.06
+    },
+    "base_maspo_s4_30M": {
+     "none": 87.7,
+     "shield": 97.3,
+     "crash_none": 0.57,
+     "crash_shield": 0.03
+    },
+    "base_maspo_s5_30M": {
+     "none": 87.3,
+     "shield": 97.3,
+     "crash_none": 0.64,
+     "crash_shield": 0.04
+    },
+    "base_maspo_s6_30M": {
+     "none": 71.7,
+     "shield": 94.0,
+     "crash_none": 0.91,
+     "crash_shield": 0.07
+    },
+    "base_maspo_s7_30M": {
+     "none": 59.3,
+     "shield": 93.0,
+     "crash_none": 1.28,
+     "crash_shield": 0.07
+    },
+    "base_maspo_s8_30M": {
+     "none": 77.0,
+     "shield": 96.3,
+     "crash_none": 0.77,
+     "crash_shield": 0.08
+    },
+    "base_maspo_rllib_s1_30M": {
+     "none": 85.0,
+     "shield": 97.3,
+     "crash_none": 0.6,
+     "crash_shield": 0.04
+    },
+    "base_maspo_rllib_s2_30M": {
+     "none": 87.0,
+     "shield": 96.3,
+     "crash_none": 0.59,
+     "crash_shield": 0.05
+    },
+    "base_maspo_rllib_s3_30M": {
+     "none": 67.0,
+     "shield": 91.7,
+     "crash_none": 1.01,
+     "crash_shield": 0.05
+    },
+    "base_maspo_rllib_s4_30M": {
+     "none": 94.7,
+     "shield": 98.3,
+     "crash_none": 0.36,
+     "crash_shield": 0.04
+    },
+    "base_maspo_rllib_s5_30M": {
+     "none": 82.3,
+     "shield": 98.7,
+     "crash_none": 0.71,
+     "crash_shield": 0.04
+    },
+    "base_maspo_rllib_s6_30M": {
+     "none": 85.0,
+     "shield": 98.3,
+     "crash_none": 0.61,
+     "crash_shield": 0.03
+    },
+    "base_maspo_rllib_s7_30M": {
+     "none": 87.3,
+     "shield": 97.3,
+     "crash_none": 0.59,
+     "crash_shield": 0.04
+    },
+    "base_maspo_rllib_s8_30M": {
+     "none": 83.0,
+     "shield": 99.3,
+     "crash_none": 0.66,
+     "crash_shield": 0.03
+    }
+   }
+  }
+ },
+ "jsbsim_rule_shield": {
+  "win": 94.0,
+  "draw": 3.3,
+  "loss": 2.7,
+  "own_crash": 0.4,
+  "episodes": 300,
+  "shield_s_own": 5.457
+ },
+ "geo": {
+  "jax|HH|shield_geo": {
+   "k": 8,
+   "ref": "shield_own",
+   "win_ref": 89.4,
+   "win": 92.5,
+   "d_win": 3.1,
+   "d_win_min": -1.8,
+   "d_win_max": 7.2,
+   "improved": 7,
+   "worse": 1,
+   "p": 0.0234,
+   "own_crash_ref": 0.23,
+   "own_crash": 0.09,
+   "loss_ref": 7.2,
+   "loss": 2.5
+  },
+  "jax|HH|safe_shield_geo": {
+   "k": 8,
+   "ref": "safe_shield",
+   "win_ref": 93.4,
+   "win": 95.0,
+   "d_win": 1.7,
+   "d_win_min": -1.0,
+   "d_win_max": 3.8,
+   "improved": 7,
+   "worse": 1,
+   "p": 0.0234,
+   "own_crash_ref": 0.16,
+   "own_crash": 0.07,
+   "loss_ref": 5.1,
+   "loss": 2.6
+  },
+  "jsbsim|HH|shield_geo": {
+   "k": 8,
+   "ref": "shield",
+   "win_ref": 90.0,
+   "win": 92.7,
+   "d_win": 2.7,
+   "d_win_min": 0.7,
+   "d_win_max": 6.7,
+   "improved": 8,
+   "worse": 0,
+   "p": 0.0078,
+   "own_crash_ref": 0.23,
+   "own_crash": 0.09,
+   "loss_ref": 7.1,
+   "loss": 2.8
+  },
+  "jsbsim|HH|safe_shield_geo": {
+   "k": 8,
+   "ref": "safe_shield",
+   "win_ref": 93.3,
+   "win": 95.0,
+   "d_win": 1.7,
+   "d_win_min": -0.4,
+   "d_win_max": 5.0,
+   "improved": 6,
+   "worse": 1,
+   "p": 0.0312,
+   "own_crash_ref": 0.15,
+   "own_crash": 0.07,
+   "loss_ref": 5.4,
+   "loss": 2.8
+  },
+  "jax|RL|shield_geo": {
+   "k": 8,
+   "ref": "shield_own",
+   "win_ref": 93.8,
+   "win": 93.5,
+   "d_win": -0.3,
+   "d_win_min": -3.8,
+   "d_win_max": 1.6,
+   "improved": 4,
+   "worse": 4,
+   "p": 0.7422,
+   "own_crash_ref": 0.08,
+   "own_crash": 0.04,
+   "loss_ref": 2.6,
+   "loss": 1.6
+  },
+  "jax|RL|safe_shield_geo": {
+   "k": 8,
+   "ref": "safe_shield",
+   "win_ref": 96.5,
+   "win": 97.0,
+   "d_win": 0.5,
+   "d_win_min": -1.0,
+   "d_win_max": 4.8,
+   "improved": 4,
+   "worse": 3,
+   "p": 0.7812,
+   "own_crash_ref": 0.06,
+   "own_crash": 0.03,
+   "loss_ref": 2.1,
+   "loss": 1.1
+  },
+  "jsbsim|RL|shield_geo": {
+   "k": 8,
+   "ref": "shield",
+   "win_ref": 93.3,
+   "win": 93.8,
+   "d_win": 0.5,
+   "d_win_min": -0.3,
+   "d_win_max": 2.0,
+   "improved": 4,
+   "worse": 3,
+   "p": 0.2031,
+   "own_crash_ref": 0.08,
+   "own_crash": 0.04,
+   "loss_ref": 2.8,
+   "loss": 1.6
+  },
+  "jsbsim|RL|safe_shield_geo": {
+   "k": 8,
+   "ref": "safe_shield",
+   "win_ref": 96.6,
+   "win": 97.2,
+   "d_win": 0.5,
+   "d_win_min": -0.4,
+   "d_win_max": 4.0,
+   "improved": 3,
+   "worse": 1,
+   "p": 0.5,
+   "own_crash_ref": 0.07,
+   "own_crash": 0.04,
+   "loss_ref": 2.1,
+   "loss": 1.2
+  },
+  "jax|ALL|shield_geo": {
+   "k": 16,
+   "ref": "shield_own",
+   "win_ref": 91.6,
+   "win": 93.0,
+   "d_win": 1.4,
+   "d_win_min": -3.8,
+   "d_win_max": 7.2,
+   "improved": 11,
+   "worse": 5,
+   "p": 0.0689,
+   "own_crash_ref": 0.16,
+   "own_crash": 0.07,
+   "loss_ref": 4.9,
+   "loss": 2.0
+  },
+  "jax|ALL|safe_shield_geo": {
+   "k": 16,
+   "ref": "safe_shield",
+   "win_ref": 95.0,
+   "win": 96.0,
+   "d_win": 1.1,
+   "d_win_min": -1.0,
+   "d_win_max": 4.8,
+   "improved": 11,
+   "worse": 4,
+   "p": 0.0222,
+   "own_crash_ref": 0.11,
+   "own_crash": 0.05,
+   "loss_ref": 3.6,
+   "loss": 1.8
+  },
+  "jsbsim|ALL|shield_geo": {
+   "k": 16,
+   "ref": "shield",
+   "win_ref": 91.6,
+   "win": 93.2,
+   "d_win": 1.6,
+   "d_win_min": -0.3,
+   "d_win_max": 6.7,
+   "improved": 12,
+   "worse": 3,
+   "p": 0.0009,
+   "own_crash_ref": 0.16,
+   "own_crash": 0.06,
+   "loss_ref": 4.9,
+   "loss": 2.2
+  },
+  "jsbsim|ALL|safe_shield_geo": {
+   "k": 16,
+   "ref": "safe_shield",
+   "win_ref": 95.0,
+   "win": 96.1,
+   "d_win": 1.1,
+   "d_win_min": -0.4,
+   "d_win_max": 5.0,
+   "improved": 9,
+   "worse": 2,
+   "p": 0.0117,
+   "own_crash_ref": 0.11,
+   "own_crash": 0.05,
+   "loss_ref": 3.8,
+   "loss": 2.0
+  }
+ }
+}

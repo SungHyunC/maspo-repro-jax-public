@@ -1,0 +1,123 @@
+{
+ "summary": {
+  "episodes": 1000,
+  "win": 0.724,
+  "draw": 0.06300000000000003,
+  "loss": 0.213,
+  "kills_per_ep": 2.617,
+  "own_losses_per_ep": 1.329,
+  "own_shot_per_ep": 0.417,
+  "mean_len": 381.318,
+  "unfinished": 0,
+  "option_freq": {
+   "attack": 0.5108,
+   "engage": 0.3197,
+   "defend": 0.1695
+  },
+  "bursts_used_own_per_ep": 22.407,
+  "bursts_used_opp_per_ep": 23.686,
+  "own_empty_frac": 0.58,
+  "opp_empty_frac": 0.5436666666666666,
+  "own_shotdowns_per_burst": 0.04462891060829205,
+  "opp_crashes_per_ep": 1.617,
+  "own_crashes_per_ep": 0.912,
+  "draws_own_out_of_ammo": 1.0,
+  "crash": {
+   "own": {
+    "crashes_per_ep": 0.912,
+    "by_reason_per_ep": {
+     "diverged": 0.0,
+     "boundary": 0.094,
+     "overload": 0.036,
+     "floor": 0.437,
+     "ceiling": 0.345,
+     "unexplained": 0.0
+    },
+    "by_skill": {
+     "attack": {
+      "crashes_per_ep": 0.502,
+      "boundary": 27,
+      "overload": 10,
+      "floor": 221,
+      "ceiling": 244
+     },
+     "engage": {
+      "crashes_per_ep": 0.206,
+      "boundary": 45,
+      "overload": 3,
+      "floor": 87,
+      "ceiling": 71
+     },
+     "defend": {
+      "crashes_per_ep": 0.204,
+      "boundary": 22,
+      "overload": 23,
+      "floor": 129,
+      "ceiling": 30
+     }
+    },
+    "by_airframe_per_ep": {
+     "A4": 0.485,
+     "f16": 0.427
+    },
+    "crash_time_s_quartiles": [
+     233.27499999993282,
+     320.4999999998535,
+     444.02499999974117
+    ]
+   },
+   "opp": {
+    "crashes_per_ep": 1.617,
+    "by_reason_per_ep": {
+     "diverged": 0.0,
+     "boundary": 0.027,
+     "overload": 0.021,
+     "floor": 0.663,
+     "ceiling": 0.906,
+     "unexplained": 0.0
+    },
+    "by_skill": {
+     "attack": {
+      "crashes_per_ep": 1.158,
+      "boundary": 17,
+      "overload": 2,
+      "floor": 477,
+      "ceiling": 662
+     },
+     "engage": {
+      "crashes_per_ep": 0.304,
+      "boundary": 7,
+      "overload": 1,
+      "floor": 135,
+      "ceiling": 161
+     },
+     "defend": {
+      "crashes_per_ep": 0.155,
+      "boundary": 3,
+      "overload": 18,
+      "floor": 51,
+      "ceiling": 83
+     }
+    },
+    "by_airframe_per_ep": {
+     "A4": 0.685,
+     "f16": 0.932
+    },
+    "crash_time_s_quartiles": [
+     208.29999999995553,
+     280.6999999998897,
+     422.2999999997609
+    ]
+   }
+  },
+  "skill_exec": "mean",
+  "no_ceiling": false,
+  "no_overload": false,
+  "commander": "runs_hier_v4/maspo",
+  "n": 3,
+  "strategy": "aggressive",
+  "horizon": 1000,
+  "num_missiles": 10,
+  "wall_s": 270.55554580688477
+ }
+}

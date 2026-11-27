@@ -1,0 +1,1026 @@
+<!DOCTYPE html>
+<html lang="ko">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>MA-SPO 재현 대시보드</title>
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=IBM+Plex+Mono:wght@400;500&family=IBM+Plex+Sans+KR:wght@400;500;600;700&display=swap" rel="stylesheet">
+<style>
+/* layout: summary first (tiles + findings), then one section per question; filters scope the commander charts */
+:root {
+  color-scheme: light;
+  --bg: #f4f6f8;
+  --surface: #fcfcfb;
+  --ink: #0f1a2b;
+  --ink-2: #4a5466;
+  --muted: #858b95;
+  --line: #e2e5e9;
+  --axis: #c3c7cd;
+  --accent: #1f4e8c;
+  --accent-wash: rgba(31, 78, 140, 0.08);
+  --s-paper: #2a78d6;
+  --s-base: #eb6834;
+  --s-tune: #1baf7a;
+  --s-ext: #6250d6;
+  --s-grey: #9aa0a8;
+  --good: #0ca30c;
+  --heat: 42, 120, 214;
+  --font-body: "IBM Plex Sans KR", system-ui, -apple-system, "Segoe UI", "Malgun Gothic", sans-serif;
+  --font-mono: "IBM Plex Mono", ui-monospace, "SFMono-Regular", Menlo, monospace;
+}
+@media (prefers-color-scheme: dark) {
+  :root:not([data-theme="light"]) {
+    color-scheme: dark;
+    --bg: #0e1116; --surface: #171a20; --ink: #eef0f3; --ink-2: #b9bfc9; --muted: #8a909a; --line: #2a2f37;
+    --axis: #3a4049; --accent: #8fb4ea; --accent-wash: rgba(143, 180, 234, 0.12);
+    --s-paper: #3987e5; --s-base: #d95926; --s-tune: #199e70; --s-ext: #9085e9; --s-grey: #6f7680;
+    --heat: 57, 135, 229;
+  }
+}
+:root[data-theme="dark"] {
+  color-scheme: dark;
+  --bg: #0e1116; --surface: #171a20; --ink: #eef0f3; --ink-2: #b9bfc9; --muted: #8a909a; --line: #2a2f37;
+  --axis: #3a4049; --accent: #8fb4ea; --accent-wash: rgba(143, 180, 234, 0.12);
+  --s-paper: #3987e5; --s-base: #d95926; --s-tune: #199e70; --s-ext: #9085e9; --s-grey: #6f7680;
+  --heat: 57, 135, 229;
+}
+* { box-sizing: border-box; }
+html, body { margin: 0; }
+body { background: var(--bg); color: var(--ink); font-family: var(--font-body); font-size: 15px; line-height: 1.55; }
+.wrap { max-width: 1180px; margin: 0 auto; padding: 0 20px 64px; }
+header.top { padding: 28px 0 18px; display: grid; gap: 8px; }
+.eyebrow { display: flex; gap: 8px; align-items: center; flex-wrap: wrap; font-size: 13px; color: var(--ink-2); }
+.pill { display: inline-flex; align-items: center; gap: 6px; padding: 2px 10px; border-radius: 999px; font-size: 12px;
+  border: 1px solid var(--line); background: var(--surface); color: var(--ink-2); }
+.pill.draft { border-color: var(--accent); color: var(--accent); background: var(--accent-wash); font-weight: 600; }
+h1 { font-size: 30px; line-height: 1.2; margin: 0; font-weight: 700; letter-spacing: -0.01em; text-wrap: balance; }
+.lede { margin: 0; max-width: 72ch; color: var(--ink-2); }
+nav.toc { position: sticky; top: 0; z-index: 5; background: var(--bg); border-bottom: 1px solid var(--line);
+  display: flex; gap: 4px; overflow-x: auto; padding: 8px 0; }
+nav.toc a { color: var(--ink-2); text-decoration: none; padding: 6px 12px; border-radius: 8px; white-space: nowrap; font-size: 14px; }
+nav.toc a:hover, nav.toc a:focus-visible { background: var(--accent-wash); color: var(--accent); outline: none; }
+section { padding-top: 30px; display: grid; gap: 14px; scroll-margin-top: 56px; }
+h2 { font-size: 21px; margin: 0; font-weight: 700; text-wrap: balance; }
+h3 { font-size: 16px; margin: 0; font-weight: 600; }
+.sub { margin: 0; color: var(--ink-2); max-width: 78ch; font-size: 14px; }
+.card { background: var(--surface); border: 1px solid var(--line); border-radius: 12px; padding: 18px 20px; display: grid; gap: 10px; min-width: 0; }
+.tiles { display: grid; grid-template-columns: repeat(auto-fit, minmax(230px, 1fr)); gap: 12px; }
+.tile .label { font-size: 13px; color: var(--ink-2); }
+.tile .value { font-size: 34px; font-weight: 700; line-height: 1.1; }
+.tile .note { font-size: 13px; color: var(--muted); }
+.findings { display: grid; grid-template-columns: repeat(auto-fit, minmax(260px, 1fr)); gap: 12px; }
+.finding { border-left: 3px solid var(--accent); padding: 4px 0 4px 12px; display: grid; gap: 4px; }
+.finding b { font-weight: 600; }
+.finding span { color: var(--ink-2); font-size: 14px; }
+.filters { display: flex; flex-wrap: wrap; gap: 14px 22px; align-items: center; }
+.seg { display: inline-flex; border: 1px solid var(--line); border-radius: 9px; overflow: hidden; background: var(--surface); }
+.seg button { font: inherit; font-size: 13.5px; border: 0; background: transparent; color: var(--ink-2); padding: 6px 12px; cursor: pointer; }
+.seg button + button { border-left: 1px solid var(--line); }
+.seg button[aria-pressed="true"] { background: var(--accent); color: var(--surface); font-weight: 600; }
+.seg button:focus-visible { outline: 2px solid var(--accent); outline-offset: -2px; }
+.flabel { font-size: 13px; color: var(--muted); margin-right: 6px; }
+.legend { display: flex; flex-wrap: wrap; gap: 6px 16px; font-size: 13px; color: var(--ink-2); }
+.key { display: inline-flex; align-items: center; gap: 6px; }
+.swatch { width: 10px; height: 10px; border-radius: 50%; display: inline-block; }
+.swatch.rect { border-radius: 3px; }
+.swatch.ring { background: transparent !important; border: 2px solid currentColor; }
+.chart { width: 100%; overflow-x: auto; }
+.chart svg { display: block; }
+svg text { font-family: var(--font-body); fill: var(--ink-2); font-size: 12px; }
+svg .tick { fill: var(--muted); font-size: 11px; font-variant-numeric: tabular-nums; }
+svg .glab { fill: var(--ink); font-weight: 600; font-size: 12.5px; }
+svg .val { fill: var(--ink); font-size: 12px; font-variant-numeric: tabular-nums; }
+.two { display: grid; grid-template-columns: repeat(auto-fit, minmax(340px, 1fr)); gap: 12px; }
+details summary { cursor: pointer; color: var(--accent); font-size: 14px; }
+table { border-collapse: collapse; width: 100%; font-size: 13px; }
+.tablewrap { overflow-x: auto; }
+th, td { padding: 6px 8px; border-bottom: 1px solid var(--line); text-align: right; white-space: nowrap; font-variant-numeric: tabular-nums; }
+th:first-child, td:first-child, th:nth-child(2), td:nth-child(2) { text-align: left; }
+th { color: var(--ink-2); font-weight: 600; }
+td.tag { font-family: var(--font-mono); font-size: 12px; color: var(--ink-2); }
+.status { display: grid; gap: 8px; }
+.job { display: grid; grid-template-columns: auto 1fr auto; gap: 10px; align-items: center; padding: 8px 10px; border: 1px solid var(--line); border-radius: 10px; background: var(--surface); }
+.chip { font-size: 12px; padding: 2px 8px; border-radius: 999px; white-space: nowrap; }
+.chip.run { background: var(--accent-wash); color: var(--accent); font-weight: 600; }
+.chip.wait { border: 1px solid var(--line); color: var(--muted); }
+.job .where { font-size: 12.5px; color: var(--muted); text-align: right; }
+ol.queue { margin: 0; padding-left: 22px; display: grid; gap: 4px; align-content: start; color: var(--ink-2); font-size: 14px; }
+dl.gloss { display: grid; grid-template-columns: max-content 1fr; gap: 6px 16px; margin: 0; font-size: 14px; }
+dl.gloss dt { font-weight: 600; }
+dl.gloss dd { margin: 0; color: var(--ink-2); }
+#tip { position: fixed; pointer-events: none; z-index: 20; background: var(--surface); border: 1px solid var(--line); border-radius: 8px;
+  padding: 8px 10px; font-size: 12.5px; box-shadow: 0 6px 18px rgba(0, 0, 0, 0.12); display: none; max-width: 280px; }
+#tip .tv { font-size: 15px; font-weight: 700; color: var(--ink); }
+#tip .tl { color: var(--ink-2); }
+.hit { fill: transparent; cursor: pointer; }
+.hit:focus { outline: none; }
+.hit:focus-visible + .mark, .hit:hover + .mark { stroke: var(--ink); }
+.replay { display: grid; grid-template-columns: minmax(220px, 300px) 1fr; gap: 16px; align-items: start; }
+.blist { display: grid; gap: 6px; }
+.blist h3 { font-size: 13px; color: var(--muted); font-weight: 600; margin: 8px 0 0; }
+.blist button { font: inherit; font-size: 14px; text-align: left; border: 1px solid var(--line); background: var(--surface);
+  color: var(--ink); border-radius: 9px; padding: 8px 10px; cursor: pointer; }
+.blist button[aria-pressed="true"] { border-color: var(--accent); background: var(--accent-wash); color: var(--accent); font-weight: 600; }
+.blist button:focus-visible { outline: 2px solid var(--accent); outline-offset: 1px; }
+.player { display: grid; gap: 10px; min-width: 0; }
+.player video { width: 100%; aspect-ratio: 16 / 9; background: #0e1116; border-radius: 10px; }
+.chips { display: flex; flex-wrap: wrap; gap: 6px; }
+.chip.res { border: 1px solid var(--line); color: var(--ink-2); }
+.chip.win { background: rgba(12, 163, 12, 0.12); color: var(--good); font-weight: 600; }
+.chip.loss { background: rgba(208, 59, 59, 0.12); color: #d03b3b; font-weight: 600; }
+@media (max-width: 760px) { .replay { grid-template-columns: 1fr; } }
+table.heat td.h { text-align: center; font-weight: 600; color: var(--ink); cursor: default; border: 2px solid var(--surface); }
+table.heat td.h:focus-visible { outline: 2px solid var(--accent); outline-offset: -2px; }
+table.heat th { text-align: center; }
+footer { margin-top: 36px; color: var(--muted); font-size: 12.5px; }
+@media (max-width: 640px) { h1 { font-size: 24px; } .tile .value { font-size: 28px; } dl.gloss { grid-template-columns: 1fr; } }
+@media (prefers-reduced-motion: reduce) { * { scroll-behavior: auto !important; } }
+</style>
+</head>
+<body>
+<div class="wrap">
+<header class="top">
+  <div class="eyebrow"><span>고려대학교 세종캠퍼스 졸업 연구</span><span>·</span><span id="updated"></span></div>
+  <h1>계층형 다중 에이전트 강화학습 공중전 재현 연구</h1>
+  <p class="lede">Selmonaj 외(2025)의 MA-SPO 지휘관이 보고한 Table I 승률이 재현되는지, 차이가 왜 생기는지, 승률을 정당하게 높일 수 있는지를 실험했습니다. 모든 수치는 결과 파일에서 자동으로 읽었습니다.</p>
+</header>
+<nav class="toc" aria-label="섹션">
+  <a href="#summary">요약</a><a href="#improve">3대3 올리기</a><a href="#commanders">지휘관 비교</a><a href="#causes">차이의 원인</a><a href="#ext">확장 실험</a><a href="#asym">수가 다른 전투</a><a href="#battles">전투 재생</a><a href="#progress">진행 상황</a><a href="#glossary">용어</a>
+</nav>
+
+<section id="summary">
+  <h2>요약</h2>
+  <div class="tiles" id="tiles"></div>
+  <div class="card"><div class="findings" id="findings"></div></div>
+</section>
+
+<section id="improve">
+  <h2>3대3 승률 올리기</h2>
+  <p class="sub">평가 조건(Table I 상대, 기체당 연사 10회, 같은 500판)은 그대로 두고 우리 편만 바꿨습니다. 지휘관은 다시 학습하지 않았습니다.
+    빈 고리는 같은 지휘관들을 바꾸지 않았을 때, 채운 점은 바꾼 뒤의 평균입니다. 점선은 논문의 3대3 값(90%)입니다. 점에 마우스를 올리면 자세한 값이 보입니다.</p>
+  <div class="filters" role="group" aria-label="지휘관 묶음">
+    <div><span class="flabel">지휘관</span><span class="seg" data-key="impfam"><button data-v="ALL">전체 16개</button><button data-v="HH">공개 코드식 8개</button><button data-v="RL">RLlib식 8개</button></span></div>
+  </div>
+  <div class="two">
+    <div class="card">
+      <h3>바꾼 것별 3대3 승률 (JAX, 지휘관 평균)</h3>
+      <div class="legend"><span class="key" style="color: var(--ink-2)"><span class="swatch ring"></span>바꾸지 않음 (같은 지휘관)</span><span class="key"><span class="swatch" style="background: var(--s-tune)"></span>바꾼 뒤</span></div>
+      <div class="chart" id="imp"></div>
+      <details><summary>표로 보기</summary><div class="tablewrap" id="imptable"></div></details>
+    </div>
+    <div class="card">
+      <h3>규칙 지휘관 (학습 없음, 비교 기준)</h3>
+      <p class="sub">공격 거리 안에 적이 있으면 공격, 회피 거리 안에서 적이 우리 뒤를 겨누면 회피, 아니면 접근합니다. 칸은 3대3 승률(%, 500판)입니다.</p>
+      <div class="tablewrap" id="rulegrid"></div>
+    </div>
+  </div>
+  <div class="card"><div class="findings" id="impfind"></div></div>
+  <div class="card" id="plancard">
+    <h3>시험 시점 계획(미리 보기)과 지휘관 앙상블 (JAX, 3대3)</h3>
+    <p class="sub">미리 보기: 결정할 때마다 기체 한 대씩, 행동 세 가지를 같은 난수로 8번씩 15초 앞까지 시뮬레이션해 보고, 개선이 표준오차보다 클 때만 지휘관의 선택을 바꿉니다.
+      상대 지휘관의 성향은 모른다고 두고(학습 때의 무작위 조합으로 가정), 지휘관은 다시 학습하지 않았습니다. 논문의 학습법과는 별개인 시스템 개선입니다.</p>
+    <div class="findings" id="planfind"></div>
+    <details><summary>지휘관별로 보기 (100판씩)</summary><div class="tablewrap" id="planper"></div></details>
+    <details><summary>강건성 확인과 앙상블 표</summary><div class="tablewrap" id="planchk"></div><div class="tablewrap" id="enstable"></div></details>
+  </div>
+</section>
+
+<section id="commanders">
+  <h2>지휘관별·시드별 승률</h2>
+  <p class="sub">점 하나가 학습한 지휘관 하나(시드 하나)입니다. 세로 막대는 같은 방법의 평균, 세로 선은 논문의 MA-SPO 값입니다. 점에 마우스를 올리면 승/무/패가 보입니다.</p>
+  <div class="filters" role="group" aria-label="보기 조건">
+    <div><span class="flabel">시뮬레이터</span><span class="seg" data-key="sim"><button data-v="jax10">JAX</button><button data-v="jsb10">JSBSim</button></span></div>
+    <div><span class="flabel">전투 크기</span><span class="seg" data-key="size"><button data-v="3">3대3</button><button data-v="5">5대5</button><button data-v="10">10대10</button></span></div>
+    <div><span class="flabel">탄약 규칙</span><span class="seg" data-key="rule"><button data-v="10">연사 10회 (공개 코드)</button><button data-v="inf">무제한</button></span></div>
+  </div>
+  <div class="card">
+    <div class="legend" id="glegend"></div>
+    <div class="chart" id="strip"></div>
+    <details><summary>표로 보기</summary><div class="tablewrap" id="table"></div></details>
+  </div>
+</section>
+
+<section id="causes">
+  <h2>차이의 원인</h2>
+  <div class="two">
+    <div class="card">
+      <h3>탄약 규칙에 따른 승률 (JAX, 위에서 고른 전투 크기)</h3>
+      <p class="sub">논문에 없는 "기체당 연사 10회" 규칙을 없애면 승률이 어떻게 바뀌는지 방법별 평균으로 봅니다.</p>
+      <div class="legend"><span class="key"><span class="swatch" style="background: var(--ink-2)"></span>연사 10회</span><span class="key" style="color: var(--ink-2)"><span class="swatch ring"></span>탄약 무제한</span></div>
+      <div class="chart" id="ammo"></div>
+    </div>
+    <div class="card">
+      <h3>우리 기체가 사라진 이유 (JSBSim, 3대3 300판, 판당 대수)</h3>
+      <p class="sub">손실의 대부분은 적에게 격추된 것이 아니라 고도 한계(바닥 2.5 km, 천장 10 km)를 벗어난 추락입니다.</p>
+      <div class="legend" id="crashlegend"></div>
+      <div class="chart" id="crash"></div>
+    </div>
+  </div>
+</section>
+
+<section id="ext">
+  <h2>확장 실험</h2>
+  <div class="two">
+    <div class="card">
+      <h3>학습된 지휘관끼리의 리그 (교차 대전 강도)</h3>
+      <p class="sub">지휘관 20개가 서로 500판씩 싸운 결과로 매긴 강도(Bradley–Terry Elo)입니다. 스크립트 상대 기준의 Table I 순위와 거의 같았습니다(순위 상관 0.89).</p>
+      <div class="legend" id="xplegend"></div>
+      <div class="chart" id="xp"></div>
+    </div>
+    <div class="card">
+      <h3>안전 스킬: 300초 비행 중 추락률</h3>
+      <p class="sub">스킬을 300초 비행과 고도 유지 보상으로 한 단계 더 학습한 결과입니다(1대1, 1,000판).</p>
+      <div class="legend"><span class="key" style="color: var(--ink-2)"><span class="swatch ring"></span>원래 스킬</span><span class="key"><span class="swatch" style="background: var(--s-ext)"></span>안전 스킬 (LF2-alt)</span></div>
+      <div class="chart" id="safe"></div>
+    </div>
+  </div>
+  <div class="card" id="retraincard">
+    <h3>다시 학습한 지휘관: 긴 전투 학습, 관측 보강(B2), 목표 선택(B4) (3대3)</h3>
+    <p class="sub">긴 전투 학습: RLlib식 기준 지휘관(30M)을 10M 스텝 더 학습하면서 학습 전투를 150초에서 Table I와 같은 1,000 지휘 스텝으로 늘리고, 승패 보상과 판마다 바뀌는 탄약 한도(5~1,000회)를 썼습니다.
+      같은 양을 논문 설정으로 더 학습한 대조군과 시드별로 짝지어 비교합니다(p: 짝 차이의 부호 뒤집기 검정). B2·B4는 처음부터 30M 스텝 학습했고 같은 시드 번호의 RLlib식 기준 지휘관과 비교합니다(짝지은 대조군이 아닙니다; p: 시드에 대한 부호 검정). 기준 8개 전체 평균과의 순열검정도 함께 적습니다. 시드가 다 끝나지 않은 결과는 잠정입니다.</p>
+    <div class="findings" id="retrainfind"></div>
+    <details><summary>짝 비교 표 (긴 전투 − 150초 대조군)</summary><div class="tablewrap" id="retrainpair"></div><div class="tablewrap" id="retrainseed"></div></details>
+    <details><summary>B2 · B4 표 (같은 시드 기준 지휘관과 비교)</summary><div class="tablewrap" id="retrainb24"></div></details>
+  </div>
+</section>
+
+<section id="asym">
+  <h2>수가 다른 전투</h2>
+  <p class="sub">3대3에서만 학습한 지휘관을 그대로 써서 우리 1~3대와 상대 1~5대를 싸우게 했습니다(JAX, Table I 상대, 조합마다 500판).
+    칸의 숫자는 우리 승률(%)이고 색이 진할수록 높습니다. 칸에 마우스를 올리면 승·무·패와 손실 내역이 보입니다.</p>
+  <div class="two" id="asymgrid"></div>
+  <div class="card"><div class="findings" id="asymfind"></div></div>
+</section>
+
+<section id="battles">
+  <h2>전투 재생</h2>
+  <p class="sub">원 논문 코드의 3D 렌더러로 JSBSim 전투를 그대로 녹화했습니다. 각 실험에서 대표적인 3대3 전투(Table I 조건) 하나씩입니다.
+    파랑은 우리 팀, 빨강은 스크립트 상대, 기체 앞 원뿔은 기관포 사격, 회색 원뿔은 기체를 잃은 곳입니다.</p>
+  <div class="card replay">
+    <div class="blist" id="blist" role="group" aria-label="재생할 전투"></div>
+    <div class="player">
+      <video id="bvideo" controls muted playsinline preload="metadata"></video>
+      <div class="chips" id="bchips"></div>
+      <p class="sub" id="bdesc"></p>
+    </div>
+  </div>
+</section>
+
+<section id="progress">
+  <h2>진행 상황</h2>
+  <div class="two">
+    <div class="card"><h3>지금 학습 중</h3><div class="status" id="running"></div></div>
+    <div class="card"><h3>대기 중 (순서대로)</h3><ol class="queue" id="queued"></ol></div>
+  </div>
+</section>
+
+<section id="glossary">
+  <h2>용어</h2>
+  <div class="card">
+    <dl class="gloss">
+      <dt>Table I</dt><dd>논문의 주 평가. 공격적인 스크립트 상대(공격·교전·방어 70/20/10%)와 3대3·5대5·10대10으로 1,000 지휘 스텝 동안 싸운 승률.</dd>
+      <dt>지휘관 / 스킬</dt><dd>지휘관은 1.5초마다 각 기체에 공격·교전·방어 중 하나를 고르고, 스킬은 0.1초마다 조종면과 기관포를 직접 조작합니다.</dd>
+      <dt>JAX / JSBSim</dt><dd>JSBSim은 논문이 쓴 비행 시뮬레이터(CPU), JAX는 같은 물리를 GPU로 옮긴 우리 구현. 두 곳에서 같은 정책의 승률이 통계적으로 같음을 확인했습니다.</dd>
+      <dt>공개 코드식 / RLlib식</dt><dd id="gimpl">지휘관 업데이트를 공개 코드 방식과 Ray RLlib 방식으로 각각 구현한 것.</dd>
+      <dt>시드</dt><dd>같은 설정에서 난수만 바꾼 독립 학습. 시드 사이의 차이가 재현 차이의 가장 큰 요인이었습니다.</dd>
+      <dt>C0 · C1 · C2 · X · V1</dt><dd>논문 방식 지휘관(시드 1, A)에서 설정을 하나씩 바꿔 5M 스텝 더 학습한 공정 대조 실험.</dd>
+      <dt>D1a · D1b</dt><dd>판마다 상대 전략 비율을 무작위로 바꿔 학습한 지휘관. D1b는 공격 비율 50% 이하만 쓰고 처음부터 학습한 것.</dd>
+      <dt>명세 게이밍</dt><dd>규칙의 허점을 이용한 승리. D1b는 상대의 탄약 고갈과 자멸을 기다려 이겼고, 탄약이 무제한이면 무너졌습니다.</dd>
+      <dt>탄약 규칙 무작위화</dt><dd>판마다 연사 한도를 5·10·20·50·1000 중 하나로 바꿔 학습한 지휘관. 어떤 규칙에서도 통하는지 보는 실험.</dd>
+      <dt>안전 스킬 (LF2-alt)</dt><dd>300초 비행과 고도 유지 보상(4~8.5 km 밖에서 감점)으로 한 단계 더 학습한 스킬.</dd>
+    </dl>
+  </div>
+</section>
+<footer id="foot"></footer>
+</div>
+<div id="tip" role="tooltip"></div>
+<script id="data" type="application/json">{"updated": "2026-11-23 19:02", "paper": {"MA-SPO": [90, 87, 83], "MA-PPO": [88, 82, 80], "FC-SPO": [0, 0, 0]}, "fams": [{"id": "HH", "label": "MA-SPO · 공개 코드식 업데이트", "group": "paper"}, {"id": "RL", "label": "MA-SPO · RLlib식 업데이트", "group": "paper"}, {"id": "PPO", "label": "MA-PPO · 공개 코드식 업데이트", "group": "base"}, {"id": "PPO_RL", "label": "MA-PPO · RLlib식 업데이트", "group": "base"}, {"id": "MARS", "label": "MA-MARS", "group": "base"}, {"id": "FC", "label": "FC-SPO (계층 없음)", "group": "base"}, {"id": "C0", "label": "C0 · 논문 설정으로 +5M", "group": "tune"}, {"id": "C1", "label": "C1 · 평가용 상대로 학습", "group": "tune"}, {"id": "C2", "label": "C2 · C1 + 1,000스텝 전투", "group": "tune"}, {"id": "X", "label": "X · C2 + 승패 보상", "group": "tune"}, {"id": "V1", "label": "V1 · 혼합 상대 + 1,000스텝 + 승패 보상", "group": "tune"}, {"id": "D1a", "label": "D1a · 상대 전략 무작위", "group": "tune"}, {"id": "D1bFT", "label": "D1b-FT · 상대 다양화, 미세조정", "group": "tune"}, {"id": "D1b", "label": "D1b · 상대 다양화, 처음부터", "group": "tune"}, {"id": "AMMO", "label": "탄약 무제한으로 학습", "group": "ext"}, {"id": "AMMORAND", "label": "탄약 규칙 무작위화 (D1b 설정)", "group": "ext"}, {"id": "SAFE", "label": "안전 스킬로 재학습", "group": "ext"}], "commanders": [{"fam": "HH", "tag": "maspo", "seed": 1, "jax10": {"3": [72.4, 6.3, 21.3], "5": [78.9, 5.8, 15.3], "10": [91.7, 2.6, 5.7]}, "jaxinf": {"3": [88.2, 0.0, 11.8], "5": [90.6, 0.1, 9.3], "10": [97.6, 0.0, 2.4]}, "jsb10": {"3": [70.0, 4.3, 25.7], "5": [78.5, 5.0, 16.5], "10": [93.0, 0.0, 7.0]}}, {"fam": "HH", "tag": "base_maspo_s2_30M", "seed": 2, "jax10": {"3": [76.1, 1.1, 22.8], "5": [80.7, 5.5, 13.8], "10": [92.1, 4.6, 3.3]}, "jaxinf": {"3": [91.2, -0.0, 8.8], "5": [93.7, 0.1, 6.2], "10": [98.2, 0.1, 1.7]}, "jsb10": {"3": [77.3, 0.3, 22.3], "5": [83.5, 4.5, 12.0], "10": [93.0, 5.0, 2.0]}}, {"fam": "HH", "tag": "base_maspo_s3_30M", "seed": 3, "jax10": {"3": [80.3, 3.9, 15.8], "5": [89.7, 3.2, 7.1], "10": [96.6, 1.4, 2.0]}, "jaxinf": {"3": [89.6, 0.4, 10.0], "5": [92.8, -0.0, 7.2], "10": [96.7, 0.1, 3.2]}, "jsb10": {"3": [81.7, 3.0, 15.3], "5": [91.0, 4.0, 5.0], "10": [94.0, 0.0, 6.0]}}, {"fam": "HH", "tag": "base_maspo_s4_30M", "seed": 4, "jax10": {"3": [88.7, 1.1, 10.2], "5": [92.0, 1.3, 6.7], "10": [97.9, 0.3, 1.8]}, "jaxinf": {"3": [92.0, 0.2, 7.8], "5": [93.9, 0.1, 6.0], "10": [97.9, 0.5, 1.6]}, "jsb10": {"3": [87.7, 1.7, 10.7], "5": [91.0, 3.0, 6.0], "10": [98.0, 1.0, 1.0]}}, {"fam": "HH", "tag": "base_maspo_s5_30M", "seed": 5, "jax10": {"3": [86.8, 1.9, 11.3], "5": [83.9, 8.2, 7.9], "10": [93.5, 4.6, 1.9]}, "jaxinf": {"3": [92.6, 0.1, 7.3], "5": [92.6, 0.2, 7.2], "10": [96.8, 0.1, 3.1]}, "jsb10": {"3": [87.3, 3.3, 9.3], "5": [88.5, 8.0, 3.5], "10": [93.0, 3.0, 4.0]}}, {"fam": "HH", "tag": "base_maspo_s6_30M", "seed": 6, "jax10": {"3": [77.5, 2.4, 20.1], "5": [82.0, 7.1, 10.9], "10": [90.5, 6.1, 3.4]}, "jaxinf": {"3": [90.5, 0.3, 9.2], "5": [93.9, 0.5, 5.6], "10": [98.1, 0.0, 1.9]}, "jsb10": {"3": [71.7, 5.0, 23.3], "5": [79.0, 5.5, 15.5], "10": [89.0, 9.0, 2.0]}}, {"fam": "HH", "tag": "base_maspo_s7_30M", "seed": 7, "jax10": {"3": [61.7, 3.6, 34.7], "5": [68.7, 7.9, 23.4], "10": [84.8, 9.2, 6.0]}, "jaxinf": {"3": [83.7, 2.9, 13.4], "5": [86.9, 1.5, 11.6], "10": [94.4, 0.6, 5.0]}, "jsb10": {"3": [59.3, 4.3, 36.3], "5": [76.0, 6.5, 17.5], "10": [87.0, 7.0, 6.0]}}, {"fam": "HH", "tag": "base_maspo_s8_30M", "seed": 8, "jax10": {"3": [75.7, 6.0, 18.3], "5": [79.0, 9.8, 11.2], "10": [90.2, 5.3, 4.5]}, "jaxinf": {"3": [91.1, -0.0, 8.9], "5": [92.4, -0.0, 7.6], "10": [97.9, 0.0, 2.1]}, "jsb10": {"3": [77.0, 6.0, 17.0], "5": [82.0, 6.5, 11.5], "10": [88.0, 8.0, 4.0]}}, {"fam": "RL", "tag": "base_maspo_rllib_s1_30M", "seed": 1, "jax10": {"3": [89.2, 2.1, 8.7], "5": [90.2, 4.5, 5.3], "10": [95.5, 3.2, 1.3]}, "jaxinf": {"3": [91.5, -0.0, 8.5], "5": [91.9, 0.1, 8.0], "10": [96.4, 0.1, 3.5]}, "jsb10": {"3": [85.0, 2.7, 12.3], "5": [92.0, 3.0, 5.0], "10": [97.0, 3.0, 0.0]}}, {"fam": "RL", "tag": "base_maspo_rllib_s2_30M", "seed": 2, "jax10": {"3": [88.7, 1.7, 9.6], "5": [90.7, 3.6, 5.7], "10": [96.3, 2.6, 1.1]}, "jaxinf": {"3": [90.0, -0.0, 10.0], "5": [94.1, 0.1, 5.8], "10": [95.4, 0.0, 4.6]}, "jsb10": {"3": [87.0, 3.7, 9.3], "5": [92.5, 4.5, 3.0], "10": [96.0, 3.0, 1.0]}}, {"fam": "RL", "tag": "base_maspo_rllib_s3_30M", "seed": 3, "jax10": {"3": [74.5, 8.0, 17.5], "5": [73.8, 13.9, 12.3], "10": [79.8, 15.6, 4.6]}, "jaxinf": {"3": [77.2, 5.4, 17.4], "5": [86.5, 3.9, 9.6], "10": [93.6, 2.0, 4.4]}, "jsb10": {"3": [67.0, 12.3, 20.7], "5": [69.0, 21.5, 9.5], "10": [82.0, 15.0, 3.0]}}, {"fam": "RL", "tag": "base_maspo_rllib_s4_30M", "seed": 4, "jax10": {"3": [93.8, 1.3, 4.9], "5": [95.6, 1.8, 2.6], "10": [99.3, 0.7, 0.0]}, "jaxinf": {"3": [94.1, 0.0, 5.9], "5": [94.9, 0.2, 4.9], "10": [97.9, 0.1, 2.0]}, "jsb10": {"3": [94.7, 1.3, 4.0], "5": [97.5, 0.5, 2.0], "10": [99.0, 1.0, 0.0]}}, {"fam": "RL", "tag": "base_maspo_rllib_s5_30M", "seed": 5, "jax10": {"3": [80.4, 6.9, 12.7], "5": [82.4, 9.3, 8.3], "10": [90.8, 6.9, 2.3]}, "jaxinf": {"3": [89.9, 0.1, 10.0], "5": [91.6, 0.4, 8.0], "10": [94.2, 0.2, 5.6]}, "jsb10": {"3": [82.3, 6.0, 11.7], "5": [87.0, 10.5, 2.5], "10": [94.0, 5.0, 1.0]}}, {"fam": "RL", "tag": "base_maspo_rllib_s6_30M", "seed": 6, "jax10": {"3": [87.3, 4.0, 8.7], "5": [86.4, 7.2, 6.4], "10": [94.0, 3.2, 2.8]}, "jaxinf": {"3": [91.4, -0.0, 8.6], "5": [93.6, 0.1, 6.3], "10": [96.9, 0.3, 2.8]}, "jsb10": {"3": [85.0, 5.0, 10.0], "5": [86.5, 7.5, 6.0], "10": [93.0, 2.0, 5.0]}}, {"fam": "RL", "tag": "base_maspo_rllib_s7_30M", "seed": 7, "jax10": {"3": [90.1, 2.3, 7.6], "5": [91.4, 3.4, 5.2], "10": [95.8, 1.9, 2.3]}, "jaxinf": {"3": [92.8, 0.3, 6.9], "5": [94.4, 0.4, 5.2], "10": [97.4, 0.0, 2.6]}, "jsb10": {"3": [87.3, 2.7, 10.0], "5": [89.0, 4.0, 7.0], "10": [95.0, 3.0, 2.0]}}, {"fam": "RL", "tag": "base_maspo_rllib_s8_30M", "seed": 8, "jax10": {"3": [84.5, 6.4, 9.1], "5": [84.8, 9.0, 6.2], "10": [88.8, 8.5, 2.7]}, "jaxinf": {"3": [90.3, -0.0, 9.7], "5": [93.9, 0.5, 5.6], "10": [94.4, 0.1, 5.5]}, "jsb10": {"3": [83.0, 8.0, 9.0], "5": [87.5, 8.5, 4.0], "10": [87.0, 10.0, 3.0]}}, {"fam": "PPO", "tag": "base_mappo_s1_30M", "seed": 1, "jax10": {"3": [73.7, 19.6, 6.7], "5": [74.3, 20.1, 5.6], "10": [84.8, 12.3, 2.9]}, "jaxinf": {"3": [63.5, 4.9, 31.6], "5": [61.8, 7.0, 31.2], "10": [62.8, 8.2, 29.0]}, "jsb10": {"3": [74.7, 19.3, 6.0], "5": [76.5, 19.5, 4.0], "10": [92.0, 8.0, 0.0]}}, {"fam": "PPO", "tag": "base_mappo_s2_30M", "seed": 2, "jax10": {"3": [64.5, 11.8, 23.7], "5": [71.3, 14.1, 14.6], "10": [79.9, 12.9, 7.2]}, "jaxinf": {"3": [74.4, 0.3, 25.3], "5": [78.3, 0.4, 21.3], "10": [84.5, 0.7, 14.8]}, "jsb10": {"3": [61.7, 13.0, 25.3], "5": [74.5, 13.5, 12.0], "10": [79.0, 17.0, 4.0]}}, {"fam": "PPO", "tag": "base_mappo_s3_30M", "seed": 3, "jax10": {"3": [64.3, 10.1, 25.6], "5": [58.6, 19.1, 22.3], "10": [71.2, 19.3, 9.5]}, "jaxinf": {"3": null, "5": null, "10": null}, "jsb10": {"3": [60.0, 12.7, 27.3], "5": [60.0, 17.0, 23.0], "10": [71.0, 16.0, 13.0]}}, {"fam": "PPO", "tag": "base_mappo_s4_30M", "seed": 4, "jax10": {"3": [74.0, 6.5, 19.5], "5": [80.6, 11.2, 8.2], "10": [87.7, 9.5, 2.8]}, "jaxinf": {"3": [67.9, 2.3, 29.8], "5": [71.3, 2.6, 26.1], "10": [74.6, 3.6, 21.8]}, "jsb10": {"3": [72.3, 6.3, 21.3], "5": [81.0, 11.5, 7.5], "10": [93.0, 5.0, 2.0]}}, {"fam": "PPO", "tag": "base_mappo_s5_30M", "seed": 5, "jax10": {"3": [50.3, 12.1, 37.6], "5": [52.0, 15.1, 32.9], "10": [50.1, 43.2, 6.7]}, "jaxinf": {"3": [12.5, 21.2, 66.3], "5": [7.9, 24.3, 67.8], "10": [1.7, 29.7, 68.6]}, "jsb10": {"3": [54.7, 11.0, 34.3], "5": [46.5, 25.5, 28.0], "10": [53.0, 40.0, 7.0]}}, {"fam": "PPO", "tag": "base_mappo_s6_30M", "seed": 6, "jax10": {"3": [56.4, 2.9, 40.7], "5": [60.6, 5.8, 33.6], "10": [70.3, 8.2, 21.5]}, "jaxinf": {"3": [22.0, 2.0, 76.0], "5": [22.5, 2.8, 74.7], "10": [18.7, 4.8, 76.5]}, "jsb10": {"3": [56.7, 3.0, 40.3], "5": [61.5, 6.0, 32.5], "10": [66.0, 13.0, 21.0]}}, {"fam": "PPO_RL", "tag": "base_mappo_rllib_s1_30M", "seed": 1, "jax10": {"3": [68.4, 11.4, 20.2], "5": [70.8, 17.7, 11.5], "10": [82.8, 15.0, 2.2]}, "jaxinf": {"3": [58.7, 4.7, 36.6], "5": [60.7, 6.5, 32.8], "10": [62.2, 12.5, 25.3]}, "jsb10": {"3": [65.3, 14.3, 20.3], "5": [75.0, 16.5, 8.5], "10": [83.0, 14.0, 3.0]}}, {"fam": "PPO_RL", "tag": "base_mappo_rllib_s2_30M", "seed": 2, "jax10": {"3": [81.4, 4.6, 14.0], "5": [84.5, 6.9, 8.6], "10": [89.6, 7.1, 3.3]}, "jaxinf": {"3": [84.5, 1.8, 13.7], "5": [87.8, 1.3, 10.9], "10": [90.6, 1.4, 8.0]}, "jsb10": {"3": [82.7, 7.0, 10.3], "5": [84.0, 5.5, 10.5], "10": [93.0, 4.0, 3.0]}}, {"fam": "PPO_RL", "tag": "base_mappo_rllib_s3_30M", "seed": 3, "jax10": {"3": [81.8, 11.0, 7.2], "5": [87.1, 8.3, 4.6], "10": [92.6, 6.3, 1.1]}, "jaxinf": {"3": [63.0, 3.3, 33.7], "5": [66.0, 4.1, 29.9], "10": [64.6, 4.9, 30.5]}, "jsb10": {"3": [81.0, 10.3, 8.7], "5": [88.0, 9.5, 2.5], "10": [91.0, 8.0, 1.0]}}, {"fam": "PPO_RL", "tag": "base_mappo_rllib_s4_30M", "seed": 4, "jax10": {"3": [68.1, 11.6, 20.3], "5": [67.6, 24.0, 8.4], "10": [81.2, 16.6, 2.2]}, "jaxinf": {"3": [84.4, 0.6, 15.0], "5": [86.4, 2.1, 11.5], "10": [91.9, 1.9, 6.2]}, "jsb10": {"3": [66.7, 10.7, 22.7], "5": [70.5, 21.0, 8.5], "10": [79.0, 17.0, 4.0]}}, {"fam": "PPO_RL", "tag": "base_mappo_rllib_s5_30M", "seed": 5, "jax10": {"3": [73.5, 13.6, 12.9], "5": [76.4, 14.8, 8.8], "10": [83.0, 12.1, 4.9]}, "jaxinf": {"3": [86.3, 1.0, 12.7], "5": [88.7, 0.7, 10.6], "10": [89.3, 1.0, 9.7]}, "jsb10": {"3": [76.3, 7.3, 16.3], "5": [78.0, 16.5, 5.5], "10": [83.0, 13.0, 4.0]}}, {"fam": "PPO_RL", "tag": "base_mappo_rllib_s6_30M", "seed": 6, "jax10": {"3": [69.2, 16.9, 13.9], "5": [77.8, 14.5, 7.7], "10": [89.7, 9.1, 1.2]}, "jaxinf": {"3": [51.6, 3.6, 44.8], "5": [55.6, 5.1, 39.3], "10": [59.4, 9.2, 31.4]}, "jsb10": {"3": [69.0, 18.7, 12.3], "5": [77.0, 15.0, 8.0], "10": [94.0, 6.0, 0.0]}}, {"fam": "PPO_RL", "tag": "base_mappo_rllib_s7_30M", "seed": 7, "jax10": {"3": [56.8, 18.5, 24.7], "5": [46.6, 31.3, 22.1], "10": [48.6, 40.0, 11.4]}, "jaxinf": {"3": [74.5, 0.8, 24.7], "5": [76.7, 1.5, 21.8], "10": [82.5, 1.6, 15.9]}, "jsb10": {"3": [56.3, 15.7, 28.0], "5": [39.0, 38.5, 22.5], "10": [52.0, 35.0, 13.0]}}, {"fam": "MARS", "tag": "mamars", "seed": 1, "jax10": {"3": [68.3, 3.2, 28.5], "5": [76.7, 6.5, 16.8], "10": [90.2, 5.5, 4.3]}, "jaxinf": {"3": null, "5": null, "10": null}, "jsb10": {"3": [66.0, 1.7, 32.3], "5": [79.5, 5.5, 15.0], "10": [95.0, 3.0, 2.0]}}, {"fam": "FC", "tag": "fcspo_v4", "seed": 1, "jax10": {"3": [4.2, 22.7, 73.1], "5": [2.1, 33.5, 64.4], "10": [2.5, 45.4, 52.1]}, "jaxinf": {"3": null, "5": null, "10": null}, "jsb10": {"3": [4.7, 23.3, 72.0], "5": [1.0, 36.5, 62.5], "10": [4.0, 49.0, 47.0]}}, {"fam": "C0", "tag": "fair_c0_s1_35M", "seed": 1, "jax10": {"3": [70.8, 2.7, 26.5], "5": [80.7, 6.8, 12.5], "10": [93.3, 3.6, 3.1]}, "jaxinf": {"3": [82.6, 0.2, 17.2], "5": [89.6, 0.6, 9.8], "10": [94.8, 0.4, 4.8]}, "jsb10": {"3": null, "5": null, "10": null}}, {"fam": "C0", "tag": "fair_c0_s2_35M", "seed": 2, "jax10": {"3": [77.7, 4.1, 18.2], "5": [79.0, 7.9, 13.1], "10": [90.4, 5.2, 4.4]}, "jaxinf": {"3": [90.7, 0.2, 9.1], "5": [92.4, 0.3, 7.3], "10": [96.5, 0.5, 3.0]}, "jsb10": {"3": null, "5": null, "10": null}}, {"fam": "C0", "tag": "fair_c0_s3_35M", "seed": 3, "jax10": {"3": [69.0, 6.0, 25.0], "5": [74.8, 10.3, 14.9], "10": [90.9, 4.9, 4.2]}, "jaxinf": {"3": [87.3, 0.3, 12.4], "5": [90.4, 0.1, 9.5], "10": [94.9, 0.3, 4.8]}, "jsb10": {"3": null, "5": null, "10": null}}, {"fam": "C1", "tag": "fair_c1_s1_35M", "seed": 1, "jax10": {"3": [62.2, 15.1, 22.7], "5": [63.8, 19.0, 17.2], "10": [78.3, 15.9, 5.8]}, "jaxinf": {"3": null, "5": null, "10": null}, "jsb10": {"3": null, "5": null, "10": null}}, {"fam": "C1", "tag": "fair_c1_s2_35M", "seed": 2, "jax10": {"3": [64.2, 20.6, 15.2], "5": [63.1, 25.6, 11.3], "10": [77.3, 19.7, 3.0]}, "jaxinf": {"3": null, "5": null, "10": null}, "jsb10": {"3": null, "5": null, "10": null}}, {"fam": "C1", "tag": "fair_c1_s3_35M", "seed": 3, "jax10": {"3": [69.5, 12.9, 17.6], "5": [71.7, 14.4, 13.9], "10": [83.8, 10.4, 5.8]}, "jaxinf": {"3": null, "5": null, "10": null}, "jsb10": {"3": null, "5": null, "10": null}}, {"fam": "C2", "tag": "fair_c2_s1_35M", "seed": 1, "jax10": {"3": [78.8, 16.7, 4.5], "5": [86.3, 11.5, 2.2], "10": [94.3, 5.7, 0.0]}, "jaxinf": {"3": null, "5": null, "10": null}, "jsb10": {"3": null, "5": null, "10": null}}, {"fam": "C2", "tag": "fair_c2_s2_35M", "seed": 2, "jax10": {"3": [78.7, 18.0, 3.3], "5": [81.1, 16.8, 2.1], "10": [88.9, 10.7, 0.4]}, "jaxinf": {"3": null, "5": null, "10": null}, "jsb10": {"3": null, "5": null, "10": null}}, {"fam": "C2", "tag": "fair_c2_s3_35M", "seed": 3, "jax10": {"3": [74.5, 20.5, 5.0], "5": [76.2, 20.6, 3.2], "10": [85.7, 14.0, 0.3]}, "jaxinf": {"3": null, "5": null, "10": null}, "jsb10": {"3": null, "5": null, "10": null}}, {"fam": "X", "tag": "x6_ftA30_35M", "seed": 1, "jax10": {"3": [87.2, 4.7, 8.1], "5": [88.9, 5.6, 5.5], "10": [96.0, 2.9, 1.1]}, "jaxinf": {"3": [87.8, 0.2, 12.0], "5": [90.9, 0.2, 8.9], "10": [96.0, 0.5, 3.5]}, "jsb10": {"3": [87.0, 4.7, 8.3], "5": [89.5, 7.0, 3.5], "10": [95.0, 4.0, 1.0]}}, {"fam": "X", "tag": "x8_ftA30_s2_35M", "seed": 2, "jax10": {"3": [86.7, 5.9, 7.4], "5": [90.2, 4.7, 5.1], "10": [96.7, 2.3, 1.0]}, "jaxinf": {"3": [86.6, 0.0, 13.4], "5": [90.5, 0.3, 9.2], "10": [94.5, 0.4, 5.1]}, "jsb10": {"3": [83.7, 5.7, 10.7], "5": [89.0, 7.0, 4.0], "10": [97.0, 2.0, 1.0]}}, {"fam": "X", "tag": "x10_ftA30_s3_35M", "seed": 3, "jax10": {"3": [89.7, 5.1, 5.2], "5": [94.5, 2.7, 2.8], "10": [98.7, 0.7, 0.6]}, "jaxinf": {"3": [88.9, 0.2, 10.9], "5": [90.1, 0.7, 9.2], "10": [95.8, 1.0, 3.2]}, "jsb10": {"3": [92.0, 3.7, 4.3], "5": [92.0, 6.5, 1.5], "10": [99.0, 1.0, 0.0]}}, {"fam": "V1", "tag": "v1_ftA30_mixed_35M", "seed": 1, "jax10": {"3": [83.5, 11.5, 5.0], "5": [89.4, 7.3, 3.3], "10": [97.5, 2.0, 0.5]}, "jaxinf": {"3": null, "5": null, "10": null}, "jsb10": {"3": [86.0, 9.0, 5.0], "5": [89.5, 7.0, 3.5], "10": [95.0, 4.0, 1.0]}}, {"fam": "V1", "tag": "v1_ftA30_mixed_s2_35M", "seed": 2, "jax10": {"3": [69.7, 21.1, 9.2], "5": [81.3, 15.1, 3.6], "10": [91.8, 7.6, 0.6]}, "jaxinf": {"3": null, "5": null, "10": null}, "jsb10": {"3": [72.7, 18.0, 9.3], "5": [76.5, 18.0, 5.5], "10": [93.0, 7.0, 0.0]}}, {"fam": "V1", "tag": "v1_ftA30_mixed_s3_35M", "seed": 3, "jax10": {"3": [62.8, 28.1, 9.1], "5": [73.1, 24.3, 2.6], "10": [82.2, 17.4, 0.4]}, "jaxinf": {"3": null, "5": null, "10": null}, "jsb10": {"3": [64.3, 25.3, 10.3], "5": [67.0, 30.0, 3.0], "10": [87.0, 13.0, 0.0]}}, {"fam": "D1a", "tag": "d1a_s1_35M", "seed": 1, "jax10": {"3": [90.8, 3.3, 5.9], "5": [95.5, 3.0, 1.5], "10": [99.1, 0.7, 0.2]}, "jaxinf": {"3": null, "5": null, "10": null}, "jsb10": {"3": [93.0, 2.0, 5.0], "5": [97.5, 2.0, 0.5], "10": [100.0, 0.0, 0.0]}}, {"fam": "D1a", "tag": "d1a_s2_35M", "seed": 2, "jax10": {"3": [89.0, 6.4, 4.6], "5": [94.1, 4.1, 1.8], "10": [97.8, 2.2, 0.0]}, "jaxinf": {"3": null, "5": null, "10": null}, "jsb10": {"3": [89.7, 6.7, 3.7], "5": [92.5, 5.0, 2.5], "10": [98.0, 2.0, 0.0]}}, {"fam": "D1a", "tag": "d1a_s3_35M", "seed": 3, "jax10": {"3": [88.6, 3.1, 8.3], "5": [93.1, 3.2, 3.7], "10": [98.5, 1.2, 0.3]}, "jaxinf": {"3": null, "5": null, "10": null}, "jsb10": {"3": [87.3, 4.7, 8.0], "5": [94.5, 2.0, 3.5], "10": [99.0, 1.0, 0.0]}}, {"fam": "D1bFT", "tag": "d1b_s1_35M", "seed": 1, "jax10": {"3": [86.1, 9.4, 4.5], "5": [91.3, 6.3, 2.4], "10": [97.8, 2.2, 0.0]}, "jaxinf": {"3": null, "5": null, "10": null}, "jsb10": {"3": [85.0, 8.7, 6.3], "5": [91.5, 7.5, 1.0], "10": [98.0, 2.0, 0.0]}}, {"fam": "D1bFT", "tag": "d1b_s2_35M", "seed": 2, "jax10": {"3": [80.0, 11.7, 8.3], "5": [89.1, 6.5, 4.4], "10": [97.8, 2.0, 0.2]}, "jaxinf": {"3": null, "5": null, "10": null}, "jsb10": {"3": [79.0, 11.0, 10.0], "5": [91.0, 6.0, 3.0], "10": [98.0, 1.0, 1.0]}}, {"fam": "D1bFT", "tag": "d1b_s3_35M", "seed": 3, "jax10": {"3": [84.8, 10.6, 4.6], "5": [91.2, 6.8, 2.0], "10": [98.2, 1.8, 0.0]}, "jaxinf": {"3": null, "5": null, "10": null}, "jsb10": {"3": [85.0, 8.7, 6.3], "5": [92.5, 6.5, 1.0], "10": [98.0, 2.0, 0.0]}}, {"fam": "D1b", "tag": "d1b_scratch_s1_30M", "seed": 1, "jax10": {"3": [90.7, 5.6, 3.7], "5": [90.2, 7.7, 2.1], "10": [97.6, 2.2, 0.2]}, "jaxinf": {"3": [57.3, 10.8, 31.9], "5": [58.6, 13.0, 28.4], "10": [55.5, 21.6, 22.9]}, "jsb10": {"3": [92.0, 4.7, 3.3], "5": [93.0, 6.5, 0.5], "10": [97.0, 3.0, 0.0]}}, {"fam": "D1b", "tag": "d1b_scratch_s2_30M", "seed": 2, "jax10": {"3": [90.1, 5.4, 4.5], "5": [93.8, 4.6, 1.6], "10": [97.7, 1.9, 0.4]}, "jaxinf": {"3": [64.2, 9.9, 25.9], "5": [64.6, 11.9, 23.5], "10": [73.1, 11.4, 15.5]}, "jsb10": {"3": [89.7, 4.7, 5.7], "5": [93.5, 4.5, 2.0], "10": [96.0, 3.0, 1.0]}}, {"fam": "D1b", "tag": "d1b_scratch_s3_30M", "seed": 3, "jax10": {"3": [84.4, 11.6, 4.0], "5": [89.0, 8.9, 2.1], "10": [96.4, 3.5, 0.1]}, "jaxinf": {"3": [55.9, 18.0, 26.1], "5": [59.4, 20.2, 20.4], "10": [59.1, 27.0, 13.9]}, "jsb10": {"3": [84.0, 11.7, 4.3], "5": [89.5, 8.5, 2.0], "10": [100.0, 0.0, 0.0]}}, {"fam": "AMMO", "tag": "base_maspo_ammo1000_s1_30M", "seed": 1, "jax10": {"3": [72.0, 1.9, 26.1], "5": [82.7, 1.9, 15.4], "10": [92.8, 1.3, 5.9]}, "jaxinf": {"3": [84.2, 0.0, 15.8], "5": [90.3, 0.1, 9.6], "10": [93.8, 0.1, 6.1]}, "jsb10": {"3": null, "5": null, "10": null}}, {"fam": "AMMO", "tag": "base_maspo_ammo1000_s2_30M", "seed": 2, "jax10": {"3": [69.9, 4.1, 26.0], "5": [73.1, 6.5, 20.4], "10": [86.6, 5.1, 8.3]}, "jaxinf": {"3": [90.3, -0.0, 9.7], "5": [92.6, -0.0, 7.4], "10": [96.9, 0.0, 3.1]}, "jsb10": {"3": null, "5": null, "10": null}}, {"fam": "AMMO", "tag": "base_maspo_ammo1000_s3_30M", "seed": 3, "jax10": {"3": [68.6, 3.2, 28.2], "5": [69.1, 6.8, 24.1], "10": [80.0, 6.1, 13.9]}, "jaxinf": {"3": [88.3, -0.0, 11.7], "5": [91.3, -0.0, 8.7], "10": [95.3, 0.0, 4.7]}, "jsb10": {"3": null, "5": null, "10": null}}, {"fam": "AMMORAND", "tag": "d1b_ammorand_s1_30M", "seed": 1, "jax10": {"3": [82.9, 10.9, 6.2], "5": [89.3, 7.9, 2.8], "10": [97.1, 2.7, 0.2]}, "jaxinf": {"3": [86.3, 1.5, 12.2], "5": [85.7, 1.6, 12.7], "10": [92.9, 1.7, 5.4]}, "jsb10": {"3": null, "5": null, "10": null}}, {"fam": "AMMORAND", "tag": "d1b_ammorand_s2_30M", "seed": 2, "jax10": {"3": [84.9, 9.5, 5.6], "5": [88.4, 9.2, 2.4], "10": [94.3, 5.4, 0.3]}, "jaxinf": {"3": [74.4, 5.7, 19.9], "5": [80.3, 6.7, 13.0], "10": [87.8, 5.1, 7.1]}, "jsb10": {"3": null, "5": null, "10": null}}, {"fam": "AMMORAND", "tag": "d1b_ammorand_s3_30M", "seed": 3, "jax10": {"3": [89.2, 5.6, 5.2], "5": [92.1, 5.3, 2.6], "10": [98.0, 1.7, 0.3]}, "jaxinf": {"3": [80.5, 4.1, 15.4], "5": [83.3, 3.8, 12.9], "10": [87.5, 4.6, 7.9]}, "jsb10": {"3": null, "5": null, "10": null}}, {"fam": "SAFE", "tag": "safe_maspo_s1_30M", "seed": 1, "jax10": {"3": [72.3, 14.2, 13.5], "5": [72.7, 17.2, 10.1], "10": [81.0, 16.2, 2.8]}, "jaxinf": {"3": null, "5": null, "10": null}, "jsb10": {"3": null, "5": null, "10": null}}, {"fam": "SAFE", "tag": "safe_maspo_s2_30M", "seed": 2, "jax10": {"3": [75.1, 11.1, 13.8], "5": [82.6, 11.3, 6.1], "10": [88.7, 9.6, 1.7]}, "jaxinf": {"3": null, "5": null, "10": null}, "jsb10": {"3": null, "5": null, "10": null}}, {"fam": "SAFE", "tag": "safe_maspo_s3_30M", "seed": 3, "jax10": {"3": [79.2, 10.4, 10.4], "5": [84.7, 10.0, 5.3], "10": [88.1, 9.8, 2.1]}, "jaxinf": {"3": null, "5": null, "10": null}, "jsb10": {"3": null, "5": null, "10": null}}], "crossplay": {"elo": {"HH1": -44.2, "HH2": 6.9, "HH3": 44.9, "HH4": 56.0, "HH5": 25.5, "RL1": 51.3, "RL2": 48.5, "RL3": -45.3, "RL4": 149.0, "RL5": -13.1, "D1b1": 63.0, "D1b2": 51.9, "D1b3": 53.0, "X1": 43.2, "X2": 45.6, "X3": 72.8, "MARS": -50.5, "PPO": -143.2, "ATK": -129.4, "SCR": -285.9}, "families": {"HH": ["HH1", "HH2", "HH3", "HH4", "HH5"], "RL": ["RL1", "RL2", "RL3", "RL4", "RL5"], "D1b": ["D1b1", "D1b2", "D1b3"], "X": ["X1", "X2", "X3"], "MARS": ["MARS"], "PPO": ["PPO"], "ATK": ["ATK"], "SCR": ["SCR"]}}, "crash": {"논문 방식 MA-SPO (시드 1)": {"shot": 0.48, "floor": 0.43, "ceiling": 0.35, "other": 0.12, "total": 1.38, "wdl": [70.3, 7.0, 22.7]}, "D1b (시드 1)": {"shot": 0.51, "floor": 0.16, "ceiling": 0.06, "other": 0.12, "total": 0.85, "wdl": [91.7, 4.0, 4.3]}, "'항상 공격' 규칙": {"shot": 0.38, "floor": 0.21, "ceiling": 0.93, "other": 0.2, "total": 1.72, "wdl": [57.3, 15.0, 27.7]}}, "safe": [{"skill": "공격 F-16", "orig": 40.9, "lf2alt": 19.7}, {"skill": "공격 A-4", "orig": 16.8, "lf2alt": 8.0}, {"skill": "추적 F-16", "orig": 24.1, "lf2alt": 9.6}, {"skill": "추적 A-4", "orig": 44.0, "lf2alt": 40.4}, {"skill": "회피 F-16", "orig": 12.5, "lf2alt": 8.3}, {"skill": "회피 A-4", "orig": 72.4, "lf2alt": 53.4}], "equiv": {"pairs": 126, "diff": -0.56, "tost": 1.05, "chi2": 132.3}, "scale": {"eval_files": 1932, "eval_episodes": 1636540, "commander_runs": 86, "commander_steps_M": 3634, "jax_skill_runs": 24}, "running": [{"name": "MA-SPO RLlib식, 시드 9", "since": "11-23 19:00:04", "where": "A100 1g"}, {"name": "MA-PPO 공개 코드식, 시드 8", "since": "11-23 14:39:12", "where": "A100 1g"}, {"name": "MA-PPO 공개 코드식, 시드 7", "since": "11-23 18:41:49", "where": "A100 3g"}, {"name": "MA-PPO RLlib식, 시드 8", "since": "11-23 13:07:30", "where": "A100 2g"}], "queued": ["MA-PPO RLlib식, 시드 9", "MA-SPO RLlib식, 시드 10", "MA-PPO RLlib식, 시드 10", "MA-SPO RLlib식, 시드 11", "MA-PPO RLlib식, 시드 11", "MA-SPO RLlib식, 시드 12", "MA-PPO RLlib식, 시드 12", "MA-SPO RLlib식, 시드 13", "MA-PPO RLlib식, 시드 13", "MA-SPO RLlib식, 시드 14", "MA-PPO RLlib식, 시드 14", "MA-SPO RLlib식, 시드 15", "MA-PPO RLlib식, 시드 15", "MA-SPO RLlib식, 시드 16", "MA-PPO RLlib식, 시드 16", "MA-SPO RLlib식, 시드 17", "MA-PPO RLlib식, 시드 17", "MA-SPO RLlib식, 시드 18", "MA-PPO RLlib식, 시드 18", "MA-SPO RLlib식, 시드 19", "MA-PPO RLlib식, 시드 19", "MA-SPO RLlib식, 시드 20", "MA-PPO RLlib식, 시드 20"], "asym": [{"tag": "base_maspo_s4_30M", "label": "MA-SPO 공개 코드식 · 시드 4", "cells": {"1v1": {"wdl": [87.4, 0.0, 12.6], "n": 500, "opp_lost": 0.87, "opp_crash": 0.45, "own_lost": 0.13, "own_crash": 0.05, "defend": 21}, "1v2": {"wdl": [57.2, 6.2, 36.6], "n": 500, "opp_lost": 1.39, "opp_crash": 0.96, "own_lost": 0.37, "own_crash": 0.09, "defend": 21}, "1v3": {"wdl": [43.4, 5.4, 51.2], "n": 500, "opp_lost": 1.88, "opp_crash": 1.31, "own_lost": 0.51, "own_crash": 0.16, "defend": 21}, "1v4": {"wdl": [35.6, 4.0, 60.4], "n": 500, "opp_lost": 2.2, "opp_crash": 1.59, "own_lost": 0.6, "own_crash": 0.17, "defend": 21}, "1v5": {"wdl": [29.2, 4.2, 66.6], "n": 500, "opp_lost": 2.42, "opp_crash": 1.9, "own_lost": 0.67, "own_crash": 0.18, "defend": 15}, "2v1": {"wdl": [94.8, 0.0, 5.2], "n": 500, "opp_lost": 0.95, "opp_crash": 0.5, "own_lost": 0.23, "own_crash": 0.12, "defend": 23}, "2v2": {"wdl": [75.4, 2.4, 22.2], "n": 500, "opp_lost": 1.67, "opp_crash": 1.17, "own_lost": 0.78, "own_crash": 0.46, "defend": 21}, "2v3": {"wdl": [66.0, 2.4, 31.6], "n": 500, "opp_lost": 2.38, "opp_crash": 1.66, "own_lost": 0.97, "own_crash": 0.52, "defend": 21}, "2v4": {"wdl": [50.2, 3.8, 46.0], "n": 500, "opp_lost": 2.87, "opp_crash": 2.14, "own_lost": 1.25, "own_crash": 0.7, "defend": 21}, "2v5": {"wdl": [42.0, 5.6, 52.4], "n": 500, "opp_lost": 3.27, "opp_crash": 2.58, "own_lost": 1.43, "own_crash": 0.67, "defend": 19}, "3v1": {"wdl": [99.6, 0.0, 0.4], "n": 500, "opp_lost": 1.0, "opp_crash": 0.31, "own_lost": 0.2, "own_crash": 0.09, "defend": 22}, "3v2": {"wdl": [95.2, 0.6, 4.2], "n": 500, "opp_lost": 1.94, "opp_crash": 1.1, "own_lost": 0.64, "own_crash": 0.32, "defend": 17}, "3v3": {"wdl": [89.2, 1.8, 9.0], "n": 500, "opp_lost": 2.83, "opp_crash": 1.78, "own_lost": 0.97, "own_crash": 0.5, "defend": 18}, "3v4": {"wdl": [80.8, 2.2, 17.0], "n": 500, "opp_lost": 3.64, "opp_crash": 2.44, "own_lost": 1.34, "own_crash": 0.63, "defend": 19}, "3v5": {"wdl": [75.4, 3.4, 21.2], "n": 500, "opp_lost": 4.44, "opp_crash": 3.24, "own_lost": 1.66, "own_crash": 0.82, "defend": 16}}}, {"tag": "base_maspo_rllib_s4_30M", "label": "MA-SPO RLlib식 · 시드 4 (가장 강한 시드)", "cells": {"1v1": {"wdl": [95.6, 0.0, 4.4], "n": 500, "opp_lost": 0.96, "opp_crash": 0.6, "own_lost": 0.04, "own_crash": 0.0, "defend": 18}, "1v2": {"wdl": [65.0, 2.8, 32.2], "n": 500, "opp_lost": 1.49, "opp_crash": 1.16, "own_lost": 0.32, "own_crash": 0.04, "defend": 20}, "1v3": {"wdl": [60.0, 2.2, 37.8], "n": 500, "opp_lost": 2.19, "opp_crash": 1.79, "own_lost": 0.38, "own_crash": 0.06, "defend": 19}, "1v4": {"wdl": [51.0, 2.6, 46.4], "n": 500, "opp_lost": 2.66, "opp_crash": 2.17, "own_lost": 0.46, "own_crash": 0.06, "defend": 19}, "1v5": {"wdl": [34.8, 15.8, 49.4], "n": 500, "opp_lost": 2.74, "opp_crash": 2.29, "own_lost": 0.49, "own_crash": 0.05, "defend": 12}, "2v1": {"wdl": [99.2, 0.0, 0.8], "n": 500, "opp_lost": 0.99, "opp_crash": 0.47, "own_lost": 0.13, "own_crash": 0.04, "defend": 13}, "2v2": {"wdl": [88.8, 0.8, 10.4], "n": 500, "opp_lost": 1.82, "opp_crash": 1.27, "own_lost": 0.56, "own_crash": 0.3, "defend": 17}, "2v3": {"wdl": [76.2, 3.4, 20.4], "n": 500, "opp_lost": 2.5, "opp_crash": 1.88, "own_lost": 0.82, "own_crash": 0.42, "defend": 17}, "2v4": {"wdl": [62.4, 6.4, 31.2], "n": 500, "opp_lost": 2.95, "opp_crash": 2.28, "own_lost": 1.08, "own_crash": 0.54, "defend": 17}, "2v5": {"wdl": [50.4, 11.2, 38.4], "n": 500, "opp_lost": 3.42, "opp_crash": 2.76, "own_lost": 1.24, "own_crash": 0.59, "defend": 15}, "3v1": {"wdl": [99.8, 0.0, 0.2], "n": 500, "opp_lost": 1.0, "opp_crash": 0.29, "own_lost": 0.12, "own_crash": 0.03, "defend": 13}, "3v2": {"wdl": [97.6, 0.6, 1.8], "n": 500, "opp_lost": 1.97, "opp_crash": 1.09, "own_lost": 0.54, "own_crash": 0.28, "defend": 14}, "3v3": {"wdl": [93.8, 1.2, 5.0], "n": 500, "opp_lost": 2.88, "opp_crash": 1.72, "own_lost": 0.76, "own_crash": 0.35, "defend": 15}, "3v4": {"wdl": [88.8, 1.8, 9.4], "n": 500, "opp_lost": 3.73, "opp_crash": 2.45, "own_lost": 1.09, "own_crash": 0.52, "defend": 16}, "3v5": {"wdl": [80.4, 8.4, 11.2], "n": 500, "opp_lost": 4.51, "opp_crash": 3.27, "own_lost": 1.36, "own_crash": 0.63, "defend": 13}}}], "improve": {"family": {"HH|none": {"k": 8, "win": 76.1, "draw": 3.6, "loss": 20.3, "own_crash": 0.81, "opp_crash": 1.67, "attack": 47.2, "min_win": 60.0, "max_win": 87.0}, "HH|shield_own": {"k": 8, "win": 89.4, "draw": 3.5, "loss": 7.2, "own_crash": 0.23, "opp_crash": 1.88, "attack": 46.5, "min_win": 79.0, "max_win": 94.2, "d_win": 13.3, "d_win_sd": 4.4, "d_win_min": 6.6, "d_win_max": 19.0, "improved": 8, "d_own_crash": -0.58, "p": 0.0078}, "HH|safe_own": {"k": 8, "win": 90.3, "draw": 0.8, "loss": 8.9, "own_crash": 0.42, "opp_crash": 1.9, "attack": 50.2, "min_win": 74.8, "max_win": 95.0, "d_win": 14.2, "d_win_sd": 5.0, "d_win_min": 7.8, "d_win_max": 21.4, "improved": 8, "d_own_crash": -0.39, "p": 0.0078}, "HH|safe_shield": {"k": 8, "win": 93.4, "draw": 1.5, "loss": 5.1, "own_crash": 0.16, "opp_crash": 1.96, "attack": 49.4, "min_win": 85.2, "max_win": 95.6, "d_win": 17.3, "d_win_sd": 6.6, "d_win_min": 7.0, "d_win_max": 25.2, "improved": 8, "d_own_crash": -0.65, "p": 0.0078}, "HH|hybrid": {"k": 8, "win": 86.3, "draw": 2.9, "loss": 10.8, "own_crash": 0.71, "opp_crash": 1.73, "attack": 16.1, "min_win": 78.2, "max_win": 88.8, "d_win": 10.2, "d_win_sd": 5.7, "d_win_min": 1.6, "d_win_max": 18.2, "improved": 8, "d_own_crash": -0.1, "p": 0.0078}, "HH|hybrid_shield": {"k": 8, "win": 90.5, "draw": 3.5, "loss": 6.1, "own_crash": 0.43, "opp_crash": 1.83, "attack": 15.2, "min_win": 82.2, "max_win": 93.4, "d_win": 14.4, "d_win_sd": 6.7, "d_win_min": 2.8, "d_win_max": 22.2, "improved": 8, "d_own_crash": -0.39, "p": 0.0078}, "HH|condopp": {"k": 8, "win": 46.1, "draw": 3.0, "loss": 50.9, "own_crash": 0.97, "opp_crash": 1.35, "attack": 47.5, "min_win": 38.4, "max_win": 55.4, "d_win": -30.0, "d_win_sd": 4.6, "d_win_min": -36.8, "d_win_max": -21.6, "improved": 0, "d_own_crash": 0.16, "p": 0.0078}, "HH|shield_fence": {"k": 8, "win": 90.6, "draw": 3.8, "loss": 5.6, "own_crash": 0.2, "opp_crash": 1.89, "attack": 46.5, "min_win": 84.4, "max_win": 94.4, "d_win": 14.5, "d_win_sd": 5.6, "d_win_min": 7.0, "d_win_max": 24.4, "improved": 8, "d_own_crash": -0.62, "p": 0.0078}, "HH|safe_shield_fence": {"k": 8, "win": 94.0, "draw": 1.9, "loss": 4.1, "own_crash": 0.13, "opp_crash": 1.95, "attack": 49.4, "min_win": 86.4, "max_win": 96.0, "d_win": 17.9, "d_win_sd": 6.7, "d_win_min": 7.8, "d_win_max": 26.4, "improved": 8, "d_own_crash": -0.68, "p": 0.0078}, "HH|condopp_shield": {"k": 8, "win": 64.8, "draw": 6.5, "loss": 28.8, "own_crash": 0.37, "opp_crash": 1.75, "attack": 45.2, "min_win": 49.4, "max_win": 71.8, "d_win": -11.3, "d_win_sd": 6.3, "d_win_min": -21.0, "d_win_max": -2.8, "improved": 0, "d_own_crash": -0.45, "p": 0.0078}, "HH|shield_geo": {"k": 8, "win": 92.5, "draw": 5.0, "loss": 2.5, "own_crash": 0.09, "opp_crash": 1.93, "attack": 46.7, "min_win": 86.2, "max_win": 96.2, "d_win": 16.4, "d_win_sd": 6.6, "d_win_min": 4.8, "d_win_max": 26.2, "improved": 8, "d_own_crash": -0.73, "p": 0.0078}, "HH|safe_shield_geo": {"k": 8, "win": 95.0, "draw": 2.4, "loss": 2.6, "own_crash": 0.07, "opp_crash": 1.94, "attack": 49.1, "min_win": 89.0, "max_win": 97.2, "d_win": 19.0, "d_win_sd": 6.9, "d_win_min": 10.2, "d_win_max": 29.0, "improved": 8, "d_own_crash": -0.74, "p": 0.0078}, "RL|none": {"k": 8, "win": 84.9, "draw": 3.8, "loss": 11.3, "own_crash": 0.64, "opp_crash": 1.76, "attack": 60.2, "min_win": 72.4, "max_win": 93.8}, "RL|shield_own": {"k": 8, "win": 93.8, "draw": 3.6, "loss": 2.6, "own_crash": 0.08, "opp_crash": 1.92, "attack": 60.0, "min_win": 88.0, "max_win": 96.6, "d_win": 8.9, "d_win_sd": 3.9, "d_win_min": 2.6, "d_win_max": 15.6, "improved": 8, "d_own_crash": -0.56, "p": 0.0078}, "RL|safe_own": {"k": 8, "win": 94.5, "draw": 1.6, "loss": 3.9, "own_crash": 0.29, "opp_crash": 1.88, "attack": 61.1, "min_win": 85.4, "max_win": 97.4, "d_win": 9.6, "d_win_sd": 4.8, "d_win_min": 3.6, "d_win_max": 15.6, "improved": 8, "d_own_crash": -0.36, "p": 0.0078}, "RL|safe_shield": {"k": 8, "win": 96.5, "draw": 1.3, "loss": 2.1, "own_crash": 0.06, "opp_crash": 1.93, "attack": 61.3, "min_win": 89.0, "max_win": 98.8, "d_win": 11.6, "d_win_sd": 5.0, "d_win_min": 3.6, "d_win_max": 16.6, "improved": 8, "d_own_crash": -0.58, "p": 0.0078}, "RL|hybrid": {"k": 8, "win": 88.5, "draw": 2.5, "loss": 9.0, "own_crash": 0.65, "opp_crash": 1.86, "attack": 18.0, "min_win": 80.2, "max_win": 91.6, "d_win": 3.6, "d_win_sd": 4.2, "d_win_min": -4.2, "d_win_max": 7.8, "improved": 7, "d_own_crash": 0.01, "p": 0.0469}, "RL|hybrid_shield": {"k": 8, "win": 91.9, "draw": 3.2, "loss": 4.8, "own_crash": 0.4, "opp_crash": 1.94, "attack": 17.7, "min_win": 83.6, "max_win": 95.8, "d_win": 7.0, "d_win_sd": 5.2, "d_win_min": -2.4, "d_win_max": 11.8, "improved": 7, "d_own_crash": -0.24, "p": 0.0234}, "RL|condopp": {"k": 8, "win": 55.0, "draw": 7.4, "loss": 37.7, "own_crash": 0.85, "opp_crash": 1.48, "attack": 64.5, "min_win": 47.4, "max_win": 69.4, "d_win": -30.0, "d_win_sd": 4.1, "d_win_min": -34.2, "d_win_max": -23.4, "improved": 0, "d_own_crash": 0.21, "p": 0.0078}, "RL|shield_fence": {"k": 8, "win": 93.8, "draw": 4.0, "loss": 2.2, "own_crash": 0.07, "opp_crash": 1.92, "attack": 59.9, "min_win": 87.6, "max_win": 96.6, "d_win": 8.9, "d_win_sd": 4.0, "d_win_min": 2.4, "d_win_max": 15.2, "improved": 8, "d_own_crash": -0.57, "p": 0.0078}, "RL|safe_shield_fence": {"k": 8, "win": 96.7, "draw": 1.4, "loss": 1.9, "own_crash": 0.06, "opp_crash": 1.93, "attack": 61.1, "min_win": 93.0, "max_win": 98.6, "d_win": 11.8, "d_win_sd": 5.7, "d_win_min": 4.2, "d_win_max": 20.6, "improved": 8, "d_own_crash": -0.59, "p": 0.0078}, "RL|condopp_shield": {"k": 8, "win": 72.8, "draw": 11.0, "loss": 16.2, "own_crash": 0.2, "opp_crash": 1.84, "attack": 63.7, "min_win": 67.2, "max_win": 75.8, "d_win": -12.1, "d_win_sd": 4.7, "d_win_min": -19.2, "d_win_max": -5.2, "improved": 0, "d_own_crash": -0.45, "p": 0.0078}, "RL|shield_geo": {"k": 8, "win": 93.5, "draw": 5.0, "loss": 1.6, "own_crash": 0.04, "opp_crash": 1.92, "attack": 59.6, "min_win": 84.2, "max_win": 96.6, "d_win": 8.6, "d_win_sd": 3.5, "d_win_min": 1.2, "d_win_max": 11.8, "improved": 8, "d_own_crash": -0.6, "p": 0.0078}, "RL|safe_shield_geo": {"k": 8, "win": 97.0, "draw": 1.9, "loss": 1.1, "own_crash": 0.03, "opp_crash": 1.95, "attack": 61.0, "min_win": 93.8, "max_win": 98.2, "d_win": 12.1, "d_win_sd": 5.8, "d_win_min": 4.2, "d_win_max": 21.4, "improved": 8, "d_own_crash": -0.61, "p": 0.0078}, "ALL|none": {"k": 16, "win": 80.5, "draw": 3.7, "loss": 15.8, "own_crash": 0.73, "opp_crash": 1.72, "attack": 53.7, "min_win": 60.0, "max_win": 93.8}, "ALL|shield_own": {"k": 16, "win": 91.6, "draw": 3.5, "loss": 4.9, "own_crash": 0.16, "opp_crash": 1.9, "attack": 53.2, "min_win": 79.0, "max_win": 96.6, "d_win": 11.1, "d_win_sd": 4.6, "d_win_min": 2.6, "d_win_max": 19.0, "improved": 16, "d_own_crash": -0.57, "p": 0.0}, "ALL|safe_own": {"k": 16, "win": 92.4, "draw": 1.2, "loss": 6.4, "own_crash": 0.35, "opp_crash": 1.89, "attack": 55.6, "min_win": 74.8, "max_win": 97.4, "d_win": 11.9, "d_win_sd": 5.3, "d_win_min": 3.6, "d_win_max": 21.4, "improved": 16, "d_own_crash": -0.38, "p": 0.0}, "ALL|safe_shield": {"k": 16, "win": 95.0, "draw": 1.4, "loss": 3.6, "own_crash": 0.11, "opp_crash": 1.95, "attack": 55.3, "min_win": 85.2, "max_win": 98.8, "d_win": 14.5, "d_win_sd": 6.4, "d_win_min": 3.6, "d_win_max": 25.2, "improved": 16, "d_own_crash": -0.62, "p": 0.0}, "ALL|hybrid": {"k": 16, "win": 87.4, "draw": 2.7, "loss": 9.9, "own_crash": 0.68, "opp_crash": 1.8, "attack": 17.0, "min_win": 78.2, "max_win": 91.6, "d_win": 6.9, "d_win_sd": 5.9, "d_win_min": -4.2, "d_win_max": 18.2, "improved": 15, "d_own_crash": -0.05, "p": 0.0004}, "ALL|hybrid_shield": {"k": 16, "win": 91.2, "draw": 3.4, "loss": 5.5, "own_crash": 0.42, "opp_crash": 1.88, "attack": 16.4, "min_win": 82.2, "max_win": 95.8, "d_win": 10.7, "d_win_sd": 6.9, "d_win_min": -2.4, "d_win_max": 22.2, "improved": 15, "d_own_crash": -0.31, "p": 0.0001}, "ALL|condopp": {"k": 16, "win": 50.5, "draw": 5.2, "loss": 44.3, "own_crash": 0.91, "opp_crash": 1.41, "attack": 56.0, "min_win": 38.4, "max_win": 69.4, "d_win": -30.0, "d_win_sd": 4.2, "d_win_min": -36.8, "d_win_max": -21.6, "improved": 0, "d_own_crash": 0.18, "p": 0.0}, "ALL|shield_fence": {"k": 16, "win": 92.2, "draw": 3.9, "loss": 3.9, "own_crash": 0.14, "opp_crash": 1.91, "attack": 53.2, "min_win": 84.4, "max_win": 96.6, "d_win": 11.7, "d_win_sd": 5.5, "d_win_min": 2.4, "d_win_max": 24.4, "improved": 16, "d_own_crash": -0.59, "p": 0.0}, "ALL|safe_shield_fence": {"k": 16, "win": 95.3, "draw": 1.7, "loss": 3.0, "own_crash": 0.1, "opp_crash": 1.94, "attack": 55.3, "min_win": 86.4, "max_win": 98.6, "d_win": 14.8, "d_win_sd": 6.8, "d_win_min": 4.2, "d_win_max": 26.4, "improved": 16, "d_own_crash": -0.63, "p": 0.0}, "ALL|condopp_shield": {"k": 16, "win": 68.8, "draw": 8.7, "loss": 22.5, "own_crash": 0.28, "opp_crash": 1.79, "attack": 54.5, "min_win": 49.4, "max_win": 75.8, "d_win": -11.7, "d_win_sd": 5.4, "d_win_min": -21.0, "d_win_max": -2.8, "improved": 0, "d_own_crash": -0.45, "p": 0.0}, "ALL|shield_geo": {"k": 16, "win": 93.0, "draw": 5.0, "loss": 2.0, "own_crash": 0.07, "opp_crash": 1.92, "attack": 53.1, "min_win": 84.2, "max_win": 96.6, "d_win": 12.5, "d_win_sd": 6.5, "d_win_min": 1.2, "d_win_max": 26.2, "improved": 16, "d_own_crash": -0.66, "p": 0.0}, "ALL|safe_shield_geo": {"k": 16, "win": 96.0, "draw": 2.1, "loss": 1.8, "own_crash": 0.05, "opp_crash": 1.95, "attack": 55.1, "min_win": 89.0, "max_win": 98.2, "d_win": 15.5, "d_win_sd": 7.1, "d_win_min": 4.2, "d_win_max": 29.0, "improved": 16, "d_own_crash": -0.68, "p": 0.0}, "S2|none": {"k": 3, "win": 72.2, "draw": 5.8, "loss": 22.0, "own_crash": 1.05, "opp_crash": 1.65, "attack": 56.4, "min_win": 71.6, "max_win": 72.8}, "S2|shield_own": {"k": 3, "win": 89.9, "draw": 5.5, "loss": 4.5, "own_crash": 0.16, "opp_crash": 1.93, "attack": 54.8, "min_win": 86.6, "max_win": 92.8, "d_win": 17.7, "d_win_sd": 2.5, "d_win_min": 15.0, "d_win_max": 20.0, "improved": 3, "d_own_crash": -0.88, "p": 0.25}, "S2|safe_shield": {"k": 3, "win": 94.7, "draw": 0.9, "loss": 4.3, "own_crash": 0.13, "opp_crash": 2.0, "attack": 56.8, "min_win": 92.2, "max_win": 98.4, "d_win": 22.5, "d_win_sd": 2.8, "d_win_min": 20.0, "d_win_max": 25.6, "improved": 3, "d_own_crash": -0.91, "p": 0.25}, "S2|condopp": {"k": 3, "win": 40.3, "draw": 5.7, "loss": 53.9, "own_crash": 1.3, "opp_crash": 1.26, "attack": 61.6, "min_win": 36.2, "max_win": 43.8, "d_win": -31.9, "d_win_sd": 4.2, "d_win_min": -36.6, "d_win_max": -28.4, "improved": 0, "d_own_crash": 0.25, "p": 0.25}, "S2|condopp_shield": {"k": 3, "win": 74.6, "draw": 8.1, "loss": 17.3, "own_crash": 0.2, "opp_crash": 1.93, "attack": 60.3, "min_win": 74.0, "max_win": 75.0, "d_win": 2.4, "d_win_sd": 1.1, "d_win_min": 1.2, "d_win_max": 3.2, "improved": 3, "d_own_crash": -0.85, "p": 0.25}}, "rule": {"3|2": {"win": 86.4, "draw": 2.8, "loss": 10.8, "own_crash": 0.79, "opp_crash": 1.93, "attack": 20.8, "episodes": 500}, "3|3": {"win": 83.0, "draw": 2.0, "loss": 15.0, "own_crash": 0.81, "opp_crash": 1.88, "attack": 19.3, "episodes": 500}, "3|5": {"win": 79.6, "draw": 3.0, "loss": 17.4, "own_crash": 0.82, "opp_crash": 1.76, "attack": 18.1, "episodes": 500}, "4|2": {"win": 86.0, "draw": 2.6, "loss": 11.4, "own_crash": 0.8, "opp_crash": 1.65, "attack": 30.2, "episodes": 500}, "4|3": {"win": 85.6, "draw": 2.8, "loss": 11.6, "own_crash": 0.78, "opp_crash": 1.62, "attack": 29.9, "episodes": 500}, "4|5": {"win": 81.4, "draw": 3.0, "loss": 15.6, "own_crash": 0.87, "opp_crash": 1.61, "attack": 26.3, "episodes": 500}, "5|3": {"win": 85.2, "draw": 3.0, "loss": 11.8, "own_crash": 0.88, "opp_crash": 1.53, "attack": 39.4, "episodes": 500}, "6|2": {"win": 75.4, "draw": 7.2, "loss": 17.4, "own_crash": 1.05, "opp_crash": 1.41, "attack": 50.9, "episodes": 500}, "6|3": {"win": 77.6, "draw": 7.0, "loss": 15.4, "own_crash": 1.03, "opp_crash": 1.42, "attack": 50.3, "episodes": 500}, "6|5": {"win": 76.6, "draw": 7.6, "loss": 15.8, "own_crash": 1.01, "opp_crash": 1.48, "attack": 48.2, "episodes": 500}, "8|2": {"win": 68.0, "draw": 13.0, "loss": 19.0, "own_crash": 1.1, "opp_crash": 1.38, "attack": 64.3, "episodes": 500}, "8|3": {"win": 69.2, "draw": 12.4, "loss": 18.4, "own_crash": 1.14, "opp_crash": 1.41, "attack": 63.9, "episodes": 500}, "8|5": {"win": 71.4, "draw": 13.4, "loss": 15.2, "own_crash": 1.02, "opp_crash": 1.43, "attack": 60.7, "episodes": 500}, "rule_own_shield": {"win": 95.8, "draw": 2.4, "loss": 1.8, "own_crash": 0.4, "opp_crash": 1.69, "attack": 39.0, "episodes": 500}, "rule_both": {"win": 49.0, "draw": 2.2, "loss": 48.8, "own_crash": 1.13, "opp_crash": 1.17, "attack": 31.7, "episodes": 500}, "rule_safe_shield": {"win": 96.6, "draw": 1.0, "loss": 2.4, "own_crash": 0.3, "opp_crash": 1.74, "attack": 37.8, "episodes": 500}}, "jsbsim": {"HH": {"k": 8, "none": 76.5, "shield": 90.0, "d_win": 13.5, "d_win_min": 4.4, "d_win_max": 21.0, "improved": 8, "p": 0.0078, "own_crash_none": 0.83, "own_crash_shield": 0.23}, "RL": {"k": 8, "none": 83.9, "shield": 93.3, "d_win": 9.3, "d_win_min": 1.6, "d_win_max": 17.3, "improved": 8, "p": 0.0078, "own_crash_none": 0.64, "own_crash_shield": 0.08}, "ALL": {"k": 16, "none": 80.2, "shield": 91.6, "d_win": 11.4, "d_win_min": 1.6, "d_win_max": 21.0, "improved": 16, "p": 0.0, "own_crash_none": 0.73, "own_crash_shield": 0.16}}, "jsbsim_cond": {"HH|shield": {"k": 8, "none": 76.5, "shield": 90.0, "d_win": 13.5, "d_win_min": 4.4, "d_win_max": 21.0, "improved": 8, "p": 0.0078, "own_crash_none": 0.83, "own_crash_shield": 0.23}, "HH|hybrid_shield": {"k": 8, "none": 76.5, "shield": 89.3, "d_win": 12.8, "d_win_min": 2.0, "d_win_max": 20.0, "improved": 8, "p": 0.0078, "own_crash_none": 0.83, "own_crash_shield": 0.41}, "HH|safe": {"k": 8, "none": 76.5, "shield": 89.3, "d_win": 12.8, "d_win_min": 5.7, "d_win_max": 19.6, "improved": 8, "p": 0.0078, "own_crash_none": 0.83, "own_crash_shield": 0.41}, "HH|safe_shield": {"k": 8, "none": 76.5, "shield": 93.3, "d_win": 16.8, "d_win_min": 7.7, "d_win_max": 28.7, "improved": 8, "p": 0.0078, "own_crash_none": 0.83, "own_crash_shield": 0.15}, "HH|shield_geo": {"k": 8, "none": 76.5, "shield": 92.7, "d_win": 16.2, "d_win_min": 6.7, "d_win_max": 27.7, "improved": 8, "p": 0.0078, "own_crash_none": 0.83, "own_crash_shield": 0.09}, "HH|safe_shield_geo": {"k": 8, "none": 76.5, "shield": 95.0, "d_win": 18.5, "d_win_min": 9.6, "d_win_max": 33.7, "improved": 8, "p": 0.0078, "own_crash_none": 0.83, "own_crash_shield": 0.07}, "RL|shield": {"k": 8, "none": 83.9, "shield": 93.3, "d_win": 9.3, "d_win_min": 1.6, "d_win_max": 17.3, "improved": 8, "p": 0.0078, "own_crash_none": 0.64, "own_crash_shield": 0.08}, "RL|hybrid_shield": {"k": 8, "none": 83.9, "shield": 92.2, "d_win": 8.3, "d_win_min": 0.6, "d_win_max": 13.3, "improved": 8, "p": 0.0078, "own_crash_none": 0.64, "own_crash_shield": 0.41}, "RL|safe": {"k": 8, "none": 83.9, "shield": 95.5, "d_win": 11.6, "d_win_min": 3.0, "d_win_max": 16.7, "improved": 8, "p": 0.0078, "own_crash_none": 0.64, "own_crash_shield": 0.29}, "RL|safe_shield": {"k": 8, "none": 83.9, "shield": 96.6, "d_win": 12.7, "d_win_min": 3.6, "d_win_max": 20.7, "improved": 8, "p": 0.0078, "own_crash_none": 0.64, "own_crash_shield": 0.07}, "RL|shield_geo": {"k": 8, "none": 83.9, "shield": 93.8, "d_win": 9.9, "d_win_min": 2.3, "d_win_max": 19.3, "improved": 8, "p": 0.0078, "own_crash_none": 0.64, "own_crash_shield": 0.04}, "RL|safe_shield_geo": {"k": 8, "none": 83.9, "shield": 97.2, "d_win": 13.2, "d_win_min": 3.6, "d_win_max": 24.7, "improved": 8, "p": 0.0078, "own_crash_none": 0.64, "own_crash_shield": 0.04}, "ALL|shield": {"k": 16, "none": 80.2, "shield": 91.6, "d_win": 11.4, "d_win_min": 1.6, "d_win_max": 21.0, "improved": 16, "p": 0.0, "own_crash_none": 0.73, "own_crash_shield": 0.16}, "ALL|hybrid_shield": {"k": 16, "none": 80.2, "shield": 90.7, "d_win": 10.5, "d_win_min": 0.6, "d_win_max": 20.0, "improved": 16, "p": 0.0, "own_crash_none": 0.73, "own_crash_shield": 0.41}, "ALL|safe": {"k": 16, "none": 80.2, "shield": 92.4, "d_win": 12.2, "d_win_min": 3.0, "d_win_max": 19.6, "improved": 16, "p": 0.0, "own_crash_none": 0.73, "own_crash_shield": 0.35}, "ALL|safe_shield": {"k": 16, "none": 80.2, "shield": 95.0, "d_win": 14.7, "d_win_min": 3.6, "d_win_max": 28.7, "improved": 16, "p": 0.0, "own_crash_none": 0.73, "own_crash_shield": 0.11}, "ALL|shield_geo": {"k": 16, "none": 80.2, "shield": 93.2, "d_win": 13.0, "d_win_min": 2.3, "d_win_max": 27.7, "improved": 16, "p": 0.0, "own_crash_none": 0.73, "own_crash_shield": 0.06}, "ALL|safe_shield_geo": {"k": 16, "none": 80.2, "shield": 96.1, "d_win": 15.9, "d_win_min": 3.6, "d_win_max": 33.7, "improved": 16, "p": 0.0, "own_crash_none": 0.73, "own_crash_shield": 0.05}}, "jsbsim_rule_shield": {"win": 94.0, "draw": 3.3, "loss": 2.7, "own_crash": 0.4, "episodes": 300, "shield_s_own": 5.457}, "geo": {"jax|HH|shield_geo": {"k": 8, "ref": "shield_own", "win_ref": 89.4, "win": 92.5, "d_win": 3.1, "d_win_min": -1.8, "d_win_max": 7.2, "improved": 7, "worse": 1, "p": 0.0234, "own_crash_ref": 0.23, "own_crash": 0.09, "loss_ref": 7.2, "loss": 2.5}, "jax|HH|safe_shield_geo": {"k": 8, "ref": "safe_shield", "win_ref": 93.4, "win": 95.0, "d_win": 1.7, "d_win_min": -1.0, "d_win_max": 3.8, "improved": 7, "worse": 1, "p": 0.0234, "own_crash_ref": 0.16, "own_crash": 0.07, "loss_ref": 5.1, "loss": 2.6}, "jsbsim|HH|shield_geo": {"k": 8, "ref": "shield", "win_ref": 90.0, "win": 92.7, "d_win": 2.7, "d_win_min": 0.7, "d_win_max": 6.7, "improved": 8, "worse": 0, "p": 0.0078, "own_crash_ref": 0.23, "own_crash": 0.09, "loss_ref": 7.1, "loss": 2.8}, "jsbsim|HH|safe_shield_geo": {"k": 8, "ref": "safe_shield", "win_ref": 93.3, "win": 95.0, "d_win": 1.7, "d_win_min": -0.4, "d_win_max": 5.0, "improved": 6, "worse": 1, "p": 0.0312, "own_crash_ref": 0.15, "own_crash": 0.07, "loss_ref": 5.4, "loss": 2.8}, "jax|RL|shield_geo": {"k": 8, "ref": "shield_own", "win_ref": 93.8, "win": 93.5, "d_win": -0.3, "d_win_min": -3.8, "d_win_max": 1.6, "improved": 4, "worse": 4, "p": 0.7422, "own_crash_ref": 0.08, "own_crash": 0.04, "loss_ref": 2.6, "loss": 1.6}, "jax|RL|safe_shield_geo": {"k": 8, "ref": "safe_shield", "win_ref": 96.5, "win": 97.0, "d_win": 0.5, "d_win_min": -1.0, "d_win_max": 4.8, "improved": 4, "worse": 3, "p": 0.7812, "own_crash_ref": 0.06, "own_crash": 0.03, "loss_ref": 2.1, "loss": 1.1}, "jsbsim|RL|shield_geo": {"k": 8, "ref": "shield", "win_ref": 93.3, "win": 93.8, "d_win": 0.5, "d_win_min": -0.3, "d_win_max": 2.0, "improved": 4, "worse": 3, "p": 0.2031, "own_crash_ref": 0.08, "own_crash": 0.04, "loss_ref": 2.8, "loss": 1.6}, "jsbsim|RL|safe_shield_geo": {"k": 8, "ref": "safe_shield", "win_ref": 96.6, "win": 97.2, "d_win": 0.5, "d_win_min": -0.4, "d_win_max": 4.0, "improved": 3, "worse": 1, "p": 0.5, "own_crash_ref": 0.07, "own_crash": 0.04, "loss_ref": 2.1, "loss": 1.2}, "jax|ALL|shield_geo": {"k": 16, "ref": "shield_own", "win_ref": 91.6, "win": 93.0, "d_win": 1.4, "d_win_min": -3.8, "d_win_max": 7.2, "improved": 11, "worse": 5, "p": 0.0689, "own_crash_ref": 0.16, "own_crash": 0.07, "loss_ref": 4.9, "loss": 2.0}, "jax|ALL|safe_shield_geo": {"k": 16, "ref": "safe_shield", "win_ref": 95.0, "win": 96.0, "d_win": 1.1, "d_win_min": -1.0, "d_win_max": 4.8, "improved": 11, "worse": 4, "p": 0.0222, "own_crash_ref": 0.11, "own_crash": 0.05, "loss_ref": 3.6, "loss": 1.8}, "jsbsim|ALL|shield_geo": {"k": 16, "ref": "shield", "win_ref": 91.6, "win": 93.2, "d_win": 1.6, "d_win_min": -0.3, "d_win_max": 6.7, "improved": 12, "worse": 3, "p": 0.0009, "own_crash_ref": 0.16, "own_crash": 0.06, "loss_ref": 4.9, "loss": 2.2}, "jsbsim|ALL|safe_shield_geo": {"k": 16, "ref": "safe_shield", "win_ref": 95.0, "win": 96.1, "d_win": 1.1, "d_win_min": -0.4, "d_win_max": 5.0, "improved": 9, "worse": 2, "p": 0.0117, "own_crash_ref": 0.11, "own_crash": 0.05, "loss_ref": 3.8, "loss": 2.0}}, "stage2": {"shield_rllib_s1": ["table1_shield", "noshield", "condopp_shield", "hybrid_shield"], "shield_rllib_s2": ["table1_shield", "noshield", "condopp_shield", "hybrid_shield"], "shield_rllib_s3": ["table1_shield", "noshield", "condopp_shield", "hybrid_shield"]}}, "plan": {"main": {"k": 16, "off": 81.5, "plan": 98.2, "up": 16, "p_sign": 3.0517578125e-05, "rllib_off": 86.4, "rllib_plan": 99.4, "public_off": 76.6, "public_plan": 97.0, "min_plan": [88.0, "public s7"], "kills_off": 2.7, "kills_plan": 3.0, "opp_crash_off": 1.7, "opp_crash_plan": 1.0, "changed": 3.9, "wall_h": 2.1}, "rule": {"k": 5, "off": 53.4, "plan": 89.4, "up": 5}, "rule_pending": [], "per": [{"c": "RLlib s1", "off": 88.0, "plan": 100.0, "joff": 84.0, "jplan": 98.0, "jp": 0.000518798828125}, {"c": "RLlib s2", "off": 89.0, "plan": 100.0, "joff": 86.0, "jplan": 100.0, "jp": 0.0001220703125}, {"c": "RLlib s3", "off": 79.0, "plan": 97.0, "joff": 66.0, "jplan": 97.0, "jp": 7.916241884231567e-09}, {"c": "RLlib s4", "off": 97.0, "plan": 100.0, "joff": 97.0, "jplan": 100.0, "jp": 0.25}, {"c": "RLlib s5", "off": 75.0, "plan": 100.0, "joff": 82.0, "jplan": 99.0, "jp": 7.62939453125e-05}, {"c": "RLlib s6", "off": 87.0, "plan": 100.0, "joff": 86.0, "jplan": 99.0, "jp": 0.0009765625}, {"c": "RLlib s7", "off": 93.0, "plan": 99.0, "joff": 88.0, "jplan": 100.0, "jp": 0.00048828125}, {"c": "RLlib s8", "off": 83.0, "plan": 99.0, "joff": 82.0, "jplan": 96.0, "jp": 0.001312255859375}, {"c": "public s1", "off": 69.0, "plan": 96.0, "joff": 70.0, "jplan": 96.0, "jp": 2.1606683731079102e-07}, {"c": "public s2", "off": 73.0, "plan": 100.0, "joff": 70.0, "jplan": 99.0, "jp": 2.9802322387695312e-08}, {"c": "public s3", "off": 86.0, "plan": 99.0, "joff": 85.0, "jplan": 97.0, "jp": 0.004180908203125}, {"c": "public s4", "off": 88.0, "plan": 99.0, "joff": 88.0, "jplan": 100.0, "jp": 0.00048828125}, {"c": "public s5", "off": 85.0, "plan": 96.0, "joff": 84.0, "jplan": 99.0, "jp": 0.000274658203125}, {"c": "public s6", "off": 74.0, "plan": 99.0, "joff": 72.0, "jplan": 98.0, "jp": 2.1606683731079102e-07}, {"c": "public s7", "off": 60.0, "plan": 88.0, "joff": 65.0, "jplan": 98.0, "jp": 2.0954757928848267e-09}, {"c": "public s8", "off": 78.0, "plan": 99.0, "joff": 79.0, "jplan": 99.0, "jp": 1.9073486328125e-06}], "checks": [{"check": "rule opponent", "what": "RLlib s1", "off": 68.0, "plan": 88.0}, {"check": "rule opponent", "what": "RLlib s3", "off": 51.0, "plan": 88.0}, {"check": "rule opponent", "what": "RLlib s8", "off": 46.0, "plan": 96.0}, {"check": "rule opponent", "what": "public s4", "off": 58.0, "plan": 92.0}, {"check": "rule opponent", "what": "public s7", "off": 44.0, "plan": 83.0}, {"check": "battle set 778", "what": "RLlib s3", "off": 69.0, "plan": 95.0}, {"check": "battle set 778", "what": "public s7", "off": 59.0, "plan": 94.0}, {"check": "wrong hit probability (0.5, true 0.8)", "what": "RLlib s3", "off": 79.0, "plan": 96.0}, {"check": "wrong opponent skills (JSBSim-trained)", "what": "RLlib s3", "off": 79.0, "plan": 91.0}, {"check": "unlimited ammo", "what": "RLlib s3", "off": 79.0, "plan": 93.0}, {"check": "safe skills + shield + geofence", "what": "RLlib s3", "off": 96.0, "plan": 98.0}, {"check": "MA-PPO commander", "what": "MA-PPO RLlib s4", "off": 67.0, "plan": 92.0}], "ensemble": {"prob|none": {"win": 85.8, "members_mean": 80.5, "members_max": 93.8, "kills": 2.78, "opp_crash": 1.51, "own_crash": 0.62}, "vote|none": {"win": 88.6, "members_mean": 80.5, "members_max": 93.8, "kills": 2.82, "opp_crash": 1.51, "own_crash": 0.58}, "prob|safe_shield_geo": {"win": 98.4, "members_mean": 96.0, "members_max": 98.2, "kills": 2.97, "opp_crash": 1.61, "own_crash": 0.02}, "vote|safe_shield_geo": {"win": 97.6, "members_mean": 96.0, "members_max": 98.2, "kills": 2.95, "opp_crash": 1.56, "own_crash": 0.03}, "prob|condopp": {"win": 56.0, "members_mean": 50.5, "members_max": 69.4, "kills": 2.23, "opp_crash": 1.27, "own_crash": 0.95}, "vote|condopp": {"win": 61.4, "members_mean": 50.5, "members_max": 69.4, "kills": 2.29, "opp_crash": 1.34, "own_crash": 0.87}, "prob|condopp_shield": {"win": 79.4, "members_mean": 68.8, "members_max": 75.8, "kills": 2.66, "opp_crash": 1.71, "own_crash": 0.16}, "vote|condopp_shield": {"win": 79.4, "members_mean": 68.8, "members_max": 75.8, "kills": 2.65, "opp_crash": 1.69, "own_crash": 0.13}, "prob|none|778": {"win": 88.6, "members_mean": 81.7, "members_below": 11, "members": 16}}, "jsb": {"main": {"k": 16, "k_total": 16, "off": 80.25, "plan": 98.44, "up": 16, "down": 0, "p_sign": 3.0517578125e-05, "p_sign_min": 3.1e-05, "mcnemar_p_max": 0.25, "fisher_p_max": 0.24623115577889448, "wins_gained": 304, "wins_lost": 13, "rllib_k": 8, "rllib_off": 83.88, "rllib_plan": 98.62, "public_k": 8, "public_off": 76.62, "public_plan": 98.25, "min_plan": [96.0, "RLlib s8"], "own_crash_off": 0.76, "own_crash_plan": 0.06, "own_shot_off": 0.44, "own_shot_plan": 0.16, "shot_off": 0.99, "shot_plan": 1.9, "opp_crash_off": 1.72, "opp_crash_plan": 1.08, "kills_off": 2.71, "kills_plan": 2.98, "len_off": 353.06, "len_plan": 228.12, "changed": 3.75, "wall_h": 1.75, "wall_h_off": 0.16, "identical": 1600, "identical_paired": 1600, "identical_k": 16, "all_identical": true, "jax_k": 16, "jax_off": 81.5, "jax_plan": 98.19, "off_runs": 16, "off_runs_identical": 1600, "off_runs_paired": 1600, "off_runs_identical_with_options": 1599, "off_runs_all_identical": true, "off_runs_waiting": []}, "pending": [], "capped": [{"c": "RLlib s4", "off": 97.0, "n": 3, "p": 0.25}], "rest_k": 15, "rest_p": 0.004180908203125, "rest_fisher": 0.005192222901416689}}, "retrain": {"pair": {"T1_3": {"k": 8, "d": 7.1, "up": 7, "p": 0.0234, "a": 83.4, "b": 90.5}, "T1_5": {"k": 8, "d": 6.9, "up": 8, "p": 0.0078, "a": 86.9, "b": 93.7}, "T1_10": {"k": 8, "d": 4.7, "up": 8, "p": 0.0078, "a": 93.0, "b": 97.6}, "JSB_3": {"k": 8, "d": 7.0, "up": 7, "p": 0.0156, "a": 82.7, "b": 89.8}, "IMP_none": {"k": 8, "d": 6.3, "up": 7, "p": 0.0156, "a": 83.9, "b": 90.2}, "IMP_shield_own": {"k": 8, "d": -0.7, "up": 4, "p": 0.625, "a": 93.2, "b": 92.5}, "IMP_safe_shield_geo": {"k": 8, "d": -2.0, "up": 1, "p": 0.0156, "a": 97.5, "b": 95.5}, "IMP_condopp": {"k": 8, "d": 5.7, "up": 7, "p": 0.0469, "a": 52.7, "b": 58.4}, "IMP_condopp_shield": {"k": 8, "d": -9.3, "up": 1, "p": 0.0156, "a": 73.0, "b": 63.8}, "XP_heldout": {"k": 8, "d": 7.2, "up": 7, "p": 0.0156, "a": 46.1, "b": 53.3}, "AMMO_3": {"k": 8, "d": -5.8, "up": 0, "p": 0.0078, "a": 92.3, "b": 86.6}}, "mech": {"own_crash": {"k": 8, "d": -0.31, "up": 0, "p": 0.0078, "a": 0.64, "b": 0.33}, "own_shot": {"k": 8, "d": 0.07, "up": 8, "p": 0.0078, "a": 0.43, "b": 0.5}, "shot": {"k": 8, "d": -0.23, "up": 0, "p": 0.0078, "a": 1.03, "b": 0.8}, "opp_crash": {"k": 8, "d": 0.35, "up": 8, "p": 0.0078, "a": 1.71, "b": 2.06}}, "pool": {"T1_3": {"k": 3, "d": -1.0, "up": 1, "p": 0.75}, "IMP_condopp": {"k": 3, "d": 5.5, "up": 3, "p": 0.25}, "XP_heldout": {"k": 3, "d": -0.6, "up": 2, "p": 1.0}}, "seeds": [{"seed": 1, "start": 89.2, "ctrl": 84.5, "long": 95.3, "jctrl": 84.0, "jlong": 93.66666666666667}, {"seed": 2, "start": 88.7, "ctrl": 90.7, "long": 89.5, "jctrl": 88.0, "jlong": 86.66666666666667}, {"seed": 3, "start": 74.5, "ctrl": 81.2, "long": 91.0, "jctrl": 77.0, "jlong": 90.0}, {"seed": 4, "start": 93.8, "ctrl": 89.2, "long": 93.60000000000001, "jctrl": 89.0, "jlong": 94.0}, {"seed": 5, "start": 80.4, "ctrl": 76.3, "long": 90.7, "jctrl": 78.66666666666666, "jlong": 93.0}, {"seed": 6, "start": 87.3, "ctrl": 82.8, "long": 93.7, "jctrl": 88.0, "jlong": 93.66666666666667}, {"seed": 7, "start": 90.10000000000001, "ctrl": 81.89999999999999, "long": 88.8, "jctrl": 82.33333333333334, "jlong": 88.33333333333333}, {"seed": 8, "start": 84.5, "ctrl": 80.7, "long": 81.2, "jctrl": 74.66666666666667, "jlong": 78.66666666666666}], "k_total": 8, "start": {"ftctrlh": {"k": 8, "d": 4.4, "up": 5, "down": 3, "p_sign": 0.7266, "p_sign_min": 0.0078, "p": 0.1094, "mean": 90.5, "mean_ref": 86.1}, "ftctrl": {"k": 8, "d": -2.7, "up": 2, "down": 6, "p_sign": 0.2891, "p_sign_min": 0.0078, "p": 0.1641, "mean": 83.4, "mean_ref": 86.1}}, "base": {"T1_3": {"k": 8, "win": 86.1, "min": 74.5, "max": 93.8, "own_crash": 0.63}, "T1_10": {"k": 8, "win": 92.5, "min": 79.8, "max": 99.3, "own_crash": 2.73}, "IMP_none": {"k": 8, "win": 84.9, "min": 72.4, "max": 93.8, "own_crash": 0.65}, "IMP_condopp": {"k": 8, "win": 54.9, "min": 47.4, "max": 69.4, "own_crash": 0.85}, "IMP_safe_shield_geo": {"k": 8, "win": 97.0, "min": 93.8, "max": 98.2, "own_crash": 0.03}, "XP_heldout": {"k": 8, "win": 49.3, "min": 40.0, "max": 60.8}, "JSB_3": {"k": 8, "win": 83.9, "min": 67.0, "max": 94.7}, "MIX_3": {"k": 8, "win": 90.3, "min": 81.9, "max": 97.2, "own_crash": 0.82}}, "obs": {"T1_3": {"k": 5, "win": 78.2, "min": 71.5, "max": 82.3, "d_vs_base": -7.8, "p": 0.0342, "k_base": 8, "own_crash": 0.79}, "T1_10": {"k": 5, "win": 83.8, "min": 71.5, "max": 90.6, "d_vs_base": -8.7, "p": 0.0396, "k_base": 8, "own_crash": 3.64}, "IMP_none": {"k": 5, "win": 77.4, "min": 69.6, "max": 83.6, "d_vs_base": -7.5, "p": 0.0528, "k_base": 8, "own_crash": 0.76}, "IMP_condopp": {"k": 5, "win": 45.4, "min": 37.0, "max": 51.4, "d_vs_base": -9.5, "p": 0.0326, "k_base": 8, "own_crash": 1.04}, "IMP_safe_shield_geo": {"k": 5, "win": 98.5, "min": 97.8, "max": 99.4, "d_vs_base": 1.5, "p": 0.042, "k_base": 8, "own_crash": 0.03}, "XP_heldout": {"k": 5, "win": 39.8, "min": 33.6, "max": 45.5, "d_vs_base": -9.6, "p": 0.0186, "k_base": 8}, "JSB_3": {"k": 5, "win": 78.6, "min": 68.7, "max": 86.0, "d_vs_base": -5.3, "p": 0.244, "k_base": 8}, "MIX_3": {"k": 5, "win": 87.3, "min": 75.3, "max": 93.0, "d_vs_base": -3.0, "p": 0.3862, "k_base": 8, "own_crash": 0.95}, "done": 5, "total": 5, "same": {"T1_3": {"k": 5, "d": -7.1, "up": 1, "down": 4, "p_sign": 0.375, "p_sign_min": 0.0625, "p": 0.125, "mean": 78.2, "mean_ref": 85.3}, "T1_10": {"k": 5, "d": -8.5, "up": 0, "down": 5, "p_sign": 0.0625, "p_sign_min": 0.0625, "p": 0.0625, "mean": 83.8, "mean_ref": 92.3}, "IMP_none": {"k": 5, "d": -7.6, "up": 1, "down": 4, "p_sign": 0.375, "p_sign_min": 0.0625, "p": 0.125, "mean": 77.4, "mean_ref": 85.0}, "IMP_condopp": {"k": 5, "d": -10.8, "up": 1, "down": 4, "p_sign": 0.375, "p_sign_min": 0.0625, "p": 0.125, "mean": 45.4, "mean_ref": 56.2}, "IMP_safe_shield_geo": {"k": 5, "d": 2.0, "up": 5, "down": 0, "p_sign": 0.0625, "p_sign_min": 0.0625, "p": 0.0625, "mean": 98.5, "mean_ref": 96.5}, "XP_heldout": {"k": 5, "d": -9.4, "up": 1, "down": 4, "p_sign": 0.375, "p_sign_min": 0.0625, "p": 0.125, "mean": 39.8, "mean_ref": 49.2}, "JSB_3": {"k": 5, "d": -4.6, "up": 2, "down": 3, "p_sign": 1.0, "p_sign_min": 0.0625, "p": 0.4375, "mean": 78.6, "mean_ref": 83.2}, "MIX_3": {"k": 5, "d": -3.3, "up": 2, "down": 3, "p_sign": 1.0, "p_sign_min": 0.0625, "p": 0.3125, "mean": 87.3, "mean_ref": 90.6}}}, "tgt": {"T1_3": {"k": 5, "win": 84.4, "min": 75.5, "max": 89.1, "d_vs_base": -1.7, "p": 0.6123, "k_base": 8, "own_crash": 0.73}, "T1_10": {"k": 5, "win": 90.5, "min": 86.2, "max": 92.8, "d_vs_base": -2.0, "p": 0.5167, "k_base": 8, "own_crash": 3.22}, "IMP_none": {"k": 5, "win": 83.8, "min": 71.8, "max": 88.4, "d_vs_base": -1.1, "p": 0.784, "k_base": 8, "own_crash": 0.72}, "IMP_condopp": {"k": 5, "win": 42.2, "min": 33.2, "max": 49.2, "d_vs_base": -12.7, "p": 0.0062, "k_base": 8, "own_crash": 1.03}, "IMP_safe_shield_geo": {"k": 5, "win": 97.8, "min": 97.2, "max": 98.2, "d_vs_base": 0.7, "p": 0.3675, "k_base": 8, "own_crash": 0.03}, "XP_heldout": {"k": 5, "win": 42.4, "min": 38.1, "max": 43.8, "d_vs_base": -7.0, "p": 0.0528, "k_base": 8}, "JSB_3": {"k": 5, "win": 83.7, "min": 79.3, "max": 89.0, "d_vs_base": -0.2, "p": 0.9627, "k_base": 8}, "MIX_3": {"k": 5, "win": 83.0, "min": 64.4, "max": 89.1, "d_vs_base": -7.3, "p": 0.0668, "k_base": 8, "own_crash": 1.12}, "done": 5, "total": 5, "same": {"T1_3": {"k": 5, "d": -1.0, "up": 1, "down": 4, "p_sign": 0.375, "p_sign_min": 0.0625, "p": 0.9375, "mean": 84.4, "mean_ref": 85.3}, "T1_10": {"k": 5, "d": -1.8, "up": 1, "down": 4, "p_sign": 0.375, "p_sign_min": 0.0625, "p": 0.625, "mean": 90.5, "mean_ref": 92.3}, "IMP_none": {"k": 5, "d": -1.2, "up": 1, "down": 4, "p_sign": 0.375, "p_sign_min": 0.0625, "p": 0.8125, "mean": 83.8, "mean_ref": 85.0}, "IMP_condopp": {"k": 5, "d": -14.0, "up": 1, "down": 4, "p_sign": 0.375, "p_sign_min": 0.0625, "p": 0.125, "mean": 42.2, "mean_ref": 56.2}, "IMP_safe_shield_geo": {"k": 5, "d": 1.2, "up": 3, "down": 1, "p_sign": 0.625, "p_sign_min": 0.0625, "p": 0.375, "mean": 97.8, "mean_ref": 96.5}, "XP_heldout": {"k": 5, "d": -6.8, "up": 1, "down": 4, "p_sign": 0.375, "p_sign_min": 0.0625, "p": 0.125, "mean": 42.4, "mean_ref": 49.2}, "JSB_3": {"k": 5, "d": 0.5, "up": 2, "down": 3, "p_sign": 1.0, "p_sign_min": 0.0625, "p": 0.9375, "mean": 83.7, "mean_ref": 83.2}, "MIX_3": {"k": 5, "d": -7.6, "up": 1, "down": 4, "p_sign": 0.375, "p_sign_min": 0.0625, "p": 0.25, "mean": 83.0, "mean_ref": 90.6}}}}, "spo_ppo": {"jax": {"HH|3": {"diff": 12.0, "ci95": [-0.1, 24.2], "p": 0.042, "n": [8, 5], "spo_mean": 77.4, "ppo_mean": 65.4, "spo_range": [61.7, 88.7], "ppo_range": [50.3, 74.0], "spo_sd": 8.5, "ppo_sd": 9.7}, "HH|5": {"diff": 14.5, "ci95": [0.2, 28.8], "p": 0.0155, "n": [8, 5], "spo_mean": 81.9, "ppo_mean": 67.4, "spo_range": [68.7, 92.0], "ppo_range": [52.0, 80.6], "spo_sd": 7.2, "ppo_sd": 11.7}, "HH|10": {"diff": 17.4, "ci95": [-1.2, 36.0], "p": 0.0023, "n": [8, 5], "spo_mean": 92.2, "ppo_mean": 74.7, "spo_range": [84.8, 97.9], "ppo_range": [50.1, 87.7], "spo_sd": 4.1, "ppo_sd": 15.1}, "RL|3": {"diff": 11.4, "ci95": [2.9, 20.0], "p": 0.0132, "n": [8, 5], "spo_mean": 86.1, "ppo_mean": 74.6, "spo_range": [74.5, 93.8], "ppo_range": [68.1, 81.8], "spo_sd": 6.1, "ppo_sd": 6.7}, "RL|5": {"diff": 9.6, "ci95": [-0.9, 20.1], "p": 0.0474, "n": [8, 5], "spo_mean": 86.9, "ppo_mean": 77.3, "spo_range": [73.8, 95.6], "ppo_range": [67.6, 87.1], "spo_sd": 6.7, "ppo_sd": 8.4}, "RL|10": {"diff": 6.7, "ci95": [-0.2, 13.6], "p": 0.0715, "n": [8, 5], "spo_mean": 92.5, "ppo_mean": 85.8, "spo_range": [79.8, 99.3], "ppo_range": [81.2, 92.6], "spo_sd": 6.1, "ppo_sd": 5.0}, "ALL|3": {"diff": 11.7, "ci95": [4.2, 19.3], "p": 0.0027, "n": [16, 10], "spo_mean": 81.7, "ppo_mean": 70.0, "spo_range": [61.7, 93.8], "ppo_range": [50.3, 81.8], "spo_sd": 8.4, "ppo_sd": 9.2}, "ALL|5": {"diff": 12.1, "ci95": [3.7, 20.5], "p": 0.002, "n": [16, 10], "spo_mean": 84.4, "ppo_mean": 72.3, "spo_range": [68.7, 95.6], "ppo_range": [52.0, 87.1], "spo_sd": 7.2, "ppo_sd": 11.0}, "ALL|10": {"diff": 12.1, "ci95": [3.2, 20.9], "p": 0.0002, "n": [16, 10], "spo_mean": 92.3, "ppo_mean": 80.3, "spo_range": [79.8, 99.3], "ppo_range": [50.1, 92.6], "spo_sd": 5.0, "ppo_sd": 12.1}}, "jsbsim": {"HH|3": {"diff": 11.8, "ci95": [0.4, 23.2], "p": 0.0505, "n": [8, 5], "spo_mean": 76.5, "ppo_mean": 64.7, "spo_range": [59.3, 87.7], "ppo_range": [54.7, 74.7], "spo_sd": 9.5, "ppo_sd": 8.5}, "HH|5": {"diff": 16.0, "ci95": [-1.4, 33.3], "p": 0.0078, "n": [8, 5], "spo_mean": 83.7, "ppo_mean": 67.7, "spo_range": [76.0, 91.0], "ppo_range": [46.5, 81.0], "spo_sd": 5.9, "ppo_sd": 14.2}, "HH|10": {"diff": 14.3, "ci95": [-6.1, 34.7], "p": 0.021, "n": [8, 5], "spo_mean": 91.9, "ppo_mean": 77.6, "spo_range": [87.0, 98.0], "ppo_range": [53.0, 93.0], "spo_sd": 3.6, "ppo_sd": 16.5}, "RL|3": {"diff": 9.5, "ci95": [-0.8, 19.9], "p": 0.0622, "n": [8, 5], "spo_mean": 83.9, "ppo_mean": 74.4, "spo_range": [67.0, 94.7], "ppo_range": [65.3, 82.7], "spo_sd": 7.8, "ppo_sd": 8.0}, "RL|5": {"diff": 8.5, "ci95": [-1.1, 18.1], "p": 0.0956, "n": [8, 5], "spo_mean": 87.6, "ppo_mean": 79.1, "spo_range": [69.0, 97.5], "ppo_range": [70.5, 88.0], "spo_sd": 8.4, "ppo_sd": 7.0}, "RL|10": {"diff": 7.1, "ci95": [-0.5, 14.7], "p": 0.0614, "n": [8, 5], "spo_mean": 92.9, "ppo_mean": 85.8, "spo_range": [82.0, 99.0], "ppo_range": [79.0, 93.0], "spo_sd": 5.6, "ppo_sd": 5.9}, "ALL|3": {"diff": 10.7, "ci95": [2.8, 18.5], "p": 0.0101, "n": [16, 10], "spo_mean": 80.2, "ppo_mean": 69.5, "spo_range": [59.3, 94.7], "ppo_range": [54.7, 82.7], "spo_sd": 9.2, "ppo_sd": 9.3}, "ALL|5": {"diff": 12.3, "ci95": [3.1, 21.4], "p": 0.0022, "n": [16, 10], "spo_mean": 85.7, "ppo_mean": 73.4, "spo_range": [69.0, 97.5], "ppo_range": [46.5, 88.0], "spo_sd": 7.3, "ppo_sd": 12.2}, "ALL|10": {"diff": 10.7, "ci95": [1.6, 19.8], "p": 0.0017, "n": [16, 10], "spo_mean": 92.4, "ppo_mean": 81.7, "spo_range": [82.0, 99.0], "ppo_range": [53.0, 93.0], "spo_sd": 4.6, "ppo_sd": 12.5}}}, "impl": {"n": [8, 8], "jax": {"3": {"diff": 8.7, "t": 2.35, "ci95": [0.7, 16.7], "p": 0.033, "n": [8, 8], "pooled_mean": 81.7, "pooled_min": 62, "pooled_max": 94, "pooled_sd": 8.4}, "5": {"diff": 5.0, "t": 1.45, "ci95": [-2.4, 12.5], "p": 0.17, "n": [8, 8], "pooled_mean": 84.4, "pooled_min": 69, "pooled_max": 96, "pooled_sd": 7.2}, "10": {"diff": 0.4, "t": 0.14, "ci95": [-5.3, 6.0], "p": 0.893, "n": [8, 8], "pooled_mean": 92.3, "pooled_min": 80, "pooled_max": 99, "pooled_sd": 5.0}}, "jsbsim": {"3": {"diff": 7.4, "t": 1.7, "ci95": [-2.0, 16.8], "p": 0.111, "n": [8, 8], "pooled_mean": 80.2, "pooled_min": 59, "pooled_max": 95, "pooled_sd": 9.2}, "5": {"diff": 3.9, "t": 1.09, "ci95": [-3.9, 11.8], "p": 0.304, "n": [8, 8], "pooled_mean": 85.7, "pooled_min": 69, "pooled_max": 98, "pooled_sd": 7.3}, "10": {"diff": 1.0, "t": 0.42, "ci95": [-4.2, 6.2], "p": 0.721, "n": [8, 8], "pooled_mean": 92.4, "pooled_min": 82, "pooled_max": 99, "pooled_sd": 4.6}}}, "battles": {"hh_good": {"result": {"episode": 1, "seed": 100145, "result": "win", "t": 259.9, "blue_lost": 0, "red_lost": 3}, "label": "MA-SPO 공개 코드식 · 시드 4 (잘 된 시드)", "mode": "hier", "policy": "hier_base_maspo_s4_30M", "seed": 100145, "steps": 174, "battle_s": 261.0, "speed": 9.0, "desc": "논문 방식으로 학습한 지휘관 중 잘 된 시드입니다. 아군 손실 없이 적 3대를 모두 없앴습니다.", "video": "battles/hh_good.mp4", "bytes": 9764329}, "hh_bad": {"result": {"episode": 1, "seed": 100224, "result": "loss", "t": 682.3, "blue_lost": 3, "red_lost": 2}, "label": "MA-SPO 공개 코드식 · 시드 7 (안 된 시드)", "mode": "hier", "policy": "hier_base_maspo_s7_30M", "seed": 100224, "steps": 457, "battle_s": 685.5, "speed": 18.0, "desc": "같은 설정으로 학습한 다른 시드입니다. 아군 3대가 적에게 격추되지 않고 고도 한계를 벗어나 스스로 추락해 졌습니다.", "video": "battles/hh_bad.mp4", "bytes": 14559378}, "rl_best": {"result": {"episode": 1, "seed": 100023, "result": "win", "t": 223.8, "blue_lost": 0, "red_lost": 3}, "label": "MA-SPO RLlib식 · 시드 4 (리그 1위)", "mode": "hier", "policy": "hier_base_maspo_rllib_s4_30M", "seed": 100023, "steps": 151, "battle_s": 226.5, "speed": 6.0, "desc": "교차 대전 리그에서 가장 강했던 지휘관입니다.", "video": "battles/rl_best.mp4", "bytes": 11889077}, "ppo": {"result": {"episode": 1, "seed": 100092, "result": "loss", "t": 614.7, "blue_lost": 3, "red_lost": 1}, "label": "MA-PPO · 시드 2", "mode": "hier", "policy": "hier_base_mappo_s2_30M", "seed": 100092, "steps": 412, "battle_s": 618.0, "speed": 18.0, "desc": "논문의 비교 모델(MA-PPO)입니다. 아군이 모두 스스로 추락해 졌습니다.", "video": "battles/ppo.mp4", "bytes": 11556657}, "d1b_gaming": {"result": {"episode": 1, "seed": 100012, "result": "win", "t": 634.8, "blue_lost": 0, "red_lost": 3}, "label": "D1b · 시드 1 (명세 게이밍)", "mode": "hier", "policy": "hier_d1b_scratch_s1_30M", "seed": 100012, "steps": 425, "battle_s": 637.5, "speed": 18.0, "desc": "상대 전략을 섞어 학습한 D1b입니다. 적 3대 중 2대가 스스로 추락할 때까지 버텨서 이겼습니다.", "video": "battles/d1b_gaming.mp4", "bytes": 14099105}, "always_attack": {"result": {"episode": 1, "seed": 100000, "result": "loss", "t": 215.7, "blue_lost": 3, "red_lost": 0}, "label": "'항상 공격' 규칙", "mode": "rule", "policy": "always_attack", "seed": 100000, "steps": null, "battle_s": 1500, "speed": 18.0, "desc": "지휘관 없이 모든 기체가 늘 공격 스킬만 쓰는 규칙입니다. 천장(10 km) 추락이 많습니다.", "video": "battles/always_attack.mp4", "bytes": 4932140}, "duel_f16": {"result": {"episode": 1, "seed": 100000, "result": "draw", "t": 100.0, "blue_lost": 0, "red_lost": 0}, "label": "1대1 결투 · F-16 L4 공격 스킬 대 L3", "mode": "duel", "policy": "f16", "seed": 100000, "steps": null, "battle_s": 100, "speed": 3.0, "desc": "논문 Ⅴ-B의 결투입니다. 파랑이 4단계, 빨강이 3단계 공격 스킬입니다.", "video": "battles/duel_f16.mp4", "bytes": 4680965}, "ammorand": {"result": {"episode": 1, "seed": 100002, "result": "win", "t": 462.2, "blue_lost": 0, "red_lost": 3}, "label": "탄약 규칙 무작위화 · 시드 1", "mode": "hier", "policy": "hier_d1b_ammorand_s1_30M", "seed": 100002, "steps": 309, "battle_s": 463.5, "speed": 12.0, "desc": "판마다 탄약 한도를 바꿔 학습한 지휘관입니다.", "video": "battles/ammorand.mp4", "bytes": 14365586}, "safe": {"result": {"episode": 1, "seed": 100015, "result": "win", "t": 363.8, "blue_lost": 0, "red_lost": 3}, "label": "안전 스킬로 재학습 · 시드 2", "mode": "hier", "policy": "hier_safe_maspo_s2_30M", "seed": 100015, "steps": 243, "battle_s": 364.5, "speed": 12.0, "desc": "추락을 줄인 공격 스킬로 다시 학습한 지휘관입니다. 양 팀이 같은 안전 스킬을 씁니다.", "video": "battles/safe.mp4", "bytes": 11115770}}}</script>
+<script>
+(function () {
+  "use strict";
+  var D = JSON.parse(document.getElementById("data").textContent);
+  var GROUPS = { paper: "논문 방식", base: "기준선", tune: "승률 개선 시도", ext: "확장 실험" };
+  var GCOL = { paper: "var(--s-paper)", base: "var(--s-base)", tune: "var(--s-tune)", ext: "var(--s-ext)" };
+  var SHORT = { HH: "MA-SPO 공개 코드식", RL: "MA-SPO RLlib식", PPO: "MA-PPO 공개 코드식", PPO_RL: "MA-PPO RLlib식", MARS: "MA-MARS", FC: "FC-SPO", C0: "C0", C1: "C1", C2: "C2",
+    X: "X", V1: "V1", D1a: "D1a", D1bFT: "D1b-FT", D1b: "D1b", AMMO: "탄약 무제한 학습", AMMORAND: "탄약 무작위화", SAFE: "안전 스킬 재학습" };
+  var state = { sim: "jax10", size: "3", rule: "10", impfam: "ALL" };
+  try { var saved = JSON.parse(localStorage.getItem("maspo-dash") || "null"); if (saved) { state = Object.assign(state, saved); } } catch (e) { /* storage unavailable */ }
+  var NS = "http://www.w3.org/2000/svg";
+  function el(tag, attrs, parent) {
+    var n = document.createElementNS(NS, tag);
+    for (var k in attrs) { n.setAttribute(k, attrs[k]); }
+    if (parent) { parent.appendChild(n); }
+    return n;
+  }
+  function txt(parent, x, y, s, cls, anchor) {
+    var t = el("text", { x: x, y: y, "text-anchor": anchor || "start", "dominant-baseline": "middle" }, parent);
+    if (cls) { t.setAttribute("class", cls); }
+    t.textContent = s;
+    return t;
+  }
+  function mean(v) { v = v.filter(function (x) { return x != null; }); return v.length ? v.reduce(function (a, b) { return a + b; }, 0) / v.length : null; }
+  function fmt(x) { return x == null ? "–" : Math.round(x).toString(); }
+  function result(c) {
+    var key = state.sim === "jsb10" ? (state.rule === "10" ? "jsb10" : null) : (state.rule === "10" ? "jax10" : "jaxinf");
+    return key ? c[key][state.size] : null;
+  }
+  var tip = document.getElementById("tip");
+  function showTip(evt, lines) {
+    tip.textContent = "";
+    lines.forEach(function (l, i) {
+      var d = document.createElement("div");
+      d.className = i === 0 ? "tv" : "tl";
+      d.textContent = l;
+      tip.appendChild(d);
+    });
+    tip.style.display = "block";
+    var r = evt.target.getBoundingClientRect ? evt.target.getBoundingClientRect() : { left: evt.clientX, top: evt.clientY, width: 0 };
+    var x = (evt.clientX || r.left + r.width / 2) + 14, y = (evt.clientY || r.top) + 14;
+    var w = tip.offsetWidth, h = tip.offsetHeight;
+    if (x + w > window.innerWidth - 8) { x = x - w - 28; }
+    if (y + h > window.innerHeight - 8) { y = y - h - 28; }
+    tip.style.left = x + "px"; tip.style.top = y + "px";
+  }
+  function hideTip() { tip.style.display = "none"; }
+  function hover(node, lines) {
+    node.setAttribute("tabindex", "0");
+    node.setAttribute("aria-label", lines.join(", "));
+    node.addEventListener("pointermove", function (e) { showTip(e, lines); });
+    node.addEventListener("pointerleave", hideTip);
+    node.addEventListener("focus", function (e) { var r = node.getBoundingClientRect(); showTip({ clientX: r.right, clientY: r.top, target: node }, lines); });
+    node.addEventListener("blur", hideTip);
+  }
+  function width(id) { return Math.max(300, document.getElementById(id).clientWidth); }
+
+  // ---------------------------------------------------------------- summary
+  function pooled(fams, size, key) {
+    var v = D.commanders.filter(function (c) { return fams.indexOf(c.fam) >= 0 && c[key][size]; }).map(function (c) { return c[key][size][0]; });
+    return { mean: mean(v), min: Math.min.apply(null, v), max: Math.max.apply(null, v), n: v.length };
+  }
+  function implText() {
+    var im = D.impl; if (!im) { return ""; }
+    var j = im.jax["3"], s = im.jsbsim["3"];
+    function sg(x) { return (x > 0 ? "+" : "") + x.toFixed(1); }
+    return "구현 방식(공개 코드식 대 RLlib식)의 차이는 시드 " + im.n[0] + "개씩 비교하면 3대3에서 RLlib식이 " + sg(j.diff) + "%p 높고" +
+      (j.ci95 ? "(95% 신뢰구간 " + Math.round(j.ci95[0]) + "~" + Math.round(j.ci95[1]) + "%p, p = " + j.p.toFixed(2) + "; JSBSim p = " + s.p.toFixed(2) + ")" : "") +
+      ", 5대5와 10대10에서는 차이가 없습니다(" + sg(im.jax["5"].diff) + ", " + sg(im.jax["10"].diff) + "%p).";
+  }
+  function renderSummary() {
+    var gi = document.getElementById("gimpl"); if (gi) { gi.textContent = "지휘관 업데이트를 공개 코드 방식과 Ray RLlib 방식으로 각각 구현한 것. " + implText(); }
+    var p = pooled(["HH", "RL"], "3", "jax10");
+    var tiles = [
+      { label: "논문 방식 MA-SPO, 3대3 승률 (시드 평균, JAX)", value: fmt(p.mean) + "%", note: "논문 90% · 시드 " + p.n + "개" },
+      { label: "같은 설정에서 시드에 따른 3대3 승률", value: fmt(p.min) + "~" + fmt(p.max) + "%", note: "학습 시드가 가장 큰 차이 요인" },
+      { label: "같은 정책의 승률 차이 (JSBSim − JAX)", value: (D.equiv.diff > 0 ? "+" : "−") + Math.abs(D.equiv.diff).toFixed(2) + "%p",
+        note: D.equiv.pairs + "쌍 · 동등성 범위 ±" + D.equiv.tost.toFixed(2) + "%p 안" },
+      { label: "학습한 지휘관 / 평가한 전투", value: D.scale.commander_runs + "개", note: D.scale.eval_episodes.toLocaleString("ko-KR") + "판 평가" }
+    ];
+    var box = document.getElementById("tiles"); box.textContent = "";
+    tiles.forEach(function (t) {
+      var c = document.createElement("div"); c.className = "card tile";
+      [["label", t.label], ["value", t.value], ["note", t.note]].forEach(function (x) { var d = document.createElement("div"); d.className = x[0]; d.textContent = x[1]; c.appendChild(d); });
+      box.appendChild(c);
+    });
+    var f = [
+      ["논문 수치는 시드 분포 안에 있다", "3대3 평균은 논문보다 낮지만 시드에 따라 논문 값에 닿고, 5대5는 같고 10대10은 더 높습니다."],
+      ["가장 큰 원인은 시드와 환경 규칙", "탄약 제한과 고도 추락은 영향이 큽니다. " + implText()],
+      ["높은 승률이 곧 강함은 아니다", "D1b는 상대의 자멸을 기다려 이겼습니다. 탄약 규칙을 무작위로 바꿔 학습한 지휘관은 이 허점에 기대지 않았습니다(시드 " +
+        D.commanders.filter(function (c) { return c.fam === "AMMORAND"; }).length + "개 결과)."],
+      ["순위는 학습된 상대에게도 유지된다", "지휘관 20개의 리그에서도 Table I 순위가 거의 그대로였습니다(순위 상관 0.89)."]
+    ];
+    var sp = (D.spo_ppo || {}).jax || {}, sp3 = sp["ALL|3"];
+    if (sp3) {
+      var ptx = function (v) { return v.p < 0.001 ? "p < 0.001" : "p = " + v.p.toFixed(3); };
+      f.splice(1, 0, ["MA-SPO가 MA-PPO보다 높다 (시드 " + sp3.n[0] + "개 대 " + sp3.n[1] + "개)",
+        "3대3·5대5·10대10에서 " + ["3", "5", "10"].map(function (n) { var v = sp["ALL|" + n]; return v ? (v.diff > 0 ? "+" : "−") + Math.abs(v.diff).toFixed(1) + "%p" : "–"; }).join(" · ")
+        + " (" + ptx(sp3) + ", 3대3 순열검정). 방향은 논문과 같고 크기는 논문(2~5%p)보다 큽니다. 차이가 시드 표준편차(약 " + sp3.spo_sd.toFixed(0) + "%p)와 비슷해 시드가 많아야 보입니다."]);
+    }
+    var fb = document.getElementById("findings"); fb.textContent = "";
+    f.forEach(function (x) { var d = document.createElement("div"); d.className = "finding"; var b = document.createElement("b"); b.textContent = x[0]; var s = document.createElement("span"); s.textContent = x[1]; d.appendChild(b); d.appendChild(s); fb.appendChild(d); });
+    document.getElementById("updated").textContent = "결과 기준 " + D.updated;
+  }
+
+  // ---------------------------------------------------------------- commander strip chart
+  function renderLegend() {
+    var g = document.getElementById("glegend"); g.textContent = "";
+    Object.keys(GROUPS).forEach(function (k) {
+      var s = document.createElement("span"); s.className = "key";
+      var w = document.createElement("span"); w.className = "swatch"; w.style.background = GCOL[k];
+      s.appendChild(w); s.appendChild(document.createTextNode(GROUPS[k])); g.appendChild(s);
+    });
+  }
+  function renderStrip() {
+    var W = width("strip"), narrow = W < 640;
+    var L = narrow ? 118 : 250, Rm = 52, top = 28, rowH = 26, gH = 26;
+    var x0 = L, x1 = W - Rm, xs = function (v) { return x0 + (x1 - x0) * v / 100; };
+    var rows = [];
+    var lastG = null;
+    D.fams.forEach(function (f) {
+      if (f.group !== lastG) { rows.push({ head: f.group }); lastG = f.group; }
+      rows.push({ fam: f });
+    });
+    var H = top + rows.reduce(function (a, r) { return a + (r.head ? gH : rowH); }, 0) + 24;
+    var host = document.getElementById("strip"); host.textContent = "";
+    var svg = el("svg", { width: W, height: H, viewBox: "0 0 " + W + " " + H, role: "img", "aria-label": "방법별, 시드별 승률" }, host);
+    [0, 20, 40, 60, 80, 100].forEach(function (t) {
+      el("line", { x1: xs(t), x2: xs(t), y1: top - 6, y2: H - 22, stroke: "var(--line)", "stroke-width": 1 }, svg);
+      txt(svg, xs(t), H - 10, t + "%", "tick", "middle");
+    });
+    var paper = D.paper["MA-SPO"][{ "3": 0, "5": 1, "10": 2 }[state.size]];
+    el("line", { x1: xs(paper), x2: xs(paper), y1: top - 10, y2: H - 22, stroke: "var(--ink-2)", "stroke-width": 1.5 }, svg);
+    txt(svg, xs(paper), top - 18, "논문 MA-SPO " + paper + "%", "val", "middle");
+    var y = top, tableRows = [];
+    rows.forEach(function (r) {
+      if (r.head) { txt(svg, 0, y + gH / 2 + 2, GROUPS[r.head], "glab"); y += gH; return; }
+      var f = r.fam, cy = y + rowH / 2;
+      el("line", { x1: x0, x2: x1, y1: cy, y2: cy, stroke: "var(--line)", "stroke-width": 1 }, svg);
+      txt(svg, 10, cy, narrow ? SHORT[f.id] : f.label);
+      var cs = D.commanders.filter(function (c) { return c.fam === f.id; });
+      var vals = [];
+      cs.forEach(function (c, i) {
+        var res = result(c);
+        tableRows.push({ fam: f, c: c });
+        if (!res) { return; }
+        vals.push(res[0]);
+        var cx = xs(res[0]), dy = cs.length > 1 ? ((i % 3) - 1) * 5 : 0;
+        var gnode = el("g", {}, svg);
+        var hit = el("circle", { cx: cx, cy: cy + dy, r: 11, "class": "hit" }, gnode);
+        el("circle", { cx: cx, cy: cy + dy, r: 5, fill: GCOL[f.group], stroke: "var(--surface)", "stroke-width": 2, "class": "mark" }, gnode);
+        var simName = state.sim === "jax10" ? "JAX" : "JSBSim";
+        hover(hit, [res[0].toFixed(1) + "% 승", f.label + " · 시드 " + c.seed, "승/무/패 " + res.map(function (x) { return x.toFixed(0); }).join(" / ") + " %",
+          simName + " · " + state.size + "대" + state.size + " · " + (state.rule === "10" ? "연사 10회" : "탄약 무제한"), c.tag]);
+      });
+      var m = mean(vals);
+      if (m != null) {
+        el("line", { x1: xs(m), x2: xs(m), y1: cy - 9, y2: cy + 9, stroke: "var(--ink)", "stroke-width": 2, "stroke-linecap": "round" }, svg);
+        txt(svg, W - 4, cy, fmt(m) + "%", "val", "end");
+      } else {
+        txt(svg, W - 4, cy, "없음", "tick", "end");
+      }
+      y += rowH;
+    });
+    renderTable(tableRows);
+  }
+  function renderTable(rows) {
+    var host = document.getElementById("table"); host.textContent = "";
+    var t = document.createElement("table");
+    var head = ["방법", "시드", "3대3 승/무/패", "5대5 승/무/패", "10대10 승/무/패", "실행 이름"];
+    var tr = document.createElement("tr");
+    head.forEach(function (h) { var th = document.createElement("th"); th.textContent = h; tr.appendChild(th); });
+    var thead = document.createElement("thead"); thead.appendChild(tr); t.appendChild(thead);
+    var tb = document.createElement("tbody");
+    var key = state.sim === "jsb10" ? (state.rule === "10" ? "jsb10" : null) : (state.rule === "10" ? "jax10" : "jaxinf");
+    rows.forEach(function (r) {
+      var row = document.createElement("tr");
+      var cells = [r.fam.label, String(r.c.seed)];
+      ["3", "5", "10"].forEach(function (n) { var v = key ? r.c[key][n] : null; cells.push(v ? v.map(function (x) { return x.toFixed(0); }).join(" / ") : "–"); });
+      cells.push(r.c.tag);
+      cells.forEach(function (s, i) { var td = document.createElement("td"); td.textContent = s; if (i === 5) { td.className = "tag"; } row.appendChild(td); });
+      tb.appendChild(row);
+    });
+    t.appendChild(tb); host.appendChild(t);
+  }
+
+  // ---------------------------------------------------------------- ammo dumbbell
+  function renderAmmo() {
+    var fams = ["HH", "RL", "X", "D1b", "AMMORAND", "AMMO"];
+    var W = width("ammo"), L = 130, Rm = 16, top = 10, rowH = 34;
+    var xs = function (v) { return L + (W - L - Rm) * (v - 40) / 60; };
+    var host = document.getElementById("ammo"); host.textContent = "";
+    var rows = fams.map(function (id) {
+      var f = D.fams.filter(function (x) { return x.id === id; })[0];
+      if (!f) { return null; }
+      var cs = D.commanders.filter(function (c) { return c.fam === id; });
+      var a = mean(cs.map(function (c) { return c.jax10[state.size] ? c.jax10[state.size][0] : null; }));
+      var b = mean(cs.map(function (c) { return c.jaxinf[state.size] ? c.jaxinf[state.size][0] : null; }));
+      return { f: f, a: a, b: b, n: cs.length };
+    }).filter(function (r) { return r && r.a != null && r.b != null; });
+    var H = top + rows.length * rowH + 26;
+    var svg = el("svg", { width: W, height: H, role: "img", "aria-label": "탄약 규칙별 승률" }, host);
+    [40, 60, 80, 100].forEach(function (t) {
+      el("line", { x1: xs(t), x2: xs(t), y1: top, y2: H - 22, stroke: "var(--line)", "stroke-width": 1 }, svg);
+      txt(svg, xs(t), H - 10, t + "%", "tick", "middle");
+    });
+    rows.forEach(function (r, i) {
+      var cy = top + i * rowH + rowH / 2, col = GCOL[r.f.group];
+      txt(svg, 0, cy, SHORT[r.f.id]);
+      el("line", { x1: xs(Math.min(r.a, r.b)), x2: xs(Math.max(r.a, r.b)), y1: cy, y2: cy, stroke: col, "stroke-width": 2 }, svg);
+      var g1 = el("g", {}, svg), g2 = el("g", {}, svg);
+      var h1 = el("circle", { cx: xs(r.a), cy: cy, r: 12, "class": "hit" }, g1);
+      el("circle", { cx: xs(r.a), cy: cy, r: 6, fill: col, stroke: "var(--surface)", "stroke-width": 2, "class": "mark" }, g1);
+      var h2 = el("circle", { cx: xs(r.b), cy: cy, r: 12, "class": "hit" }, g2);
+      el("circle", { cx: xs(r.b), cy: cy, r: 5, fill: "var(--surface)", stroke: col, "stroke-width": 2.5, "class": "mark" }, g2);
+      hover(h1, [r.a.toFixed(1) + "% 승", r.f.label, "연사 10회 · 시드 " + r.n + "개 평균"]);
+      hover(h2, [r.b.toFixed(1) + "% 승", r.f.label, "탄약 무제한 · 시드 " + r.n + "개 평균"]);
+      var lab = fmt(r.a) + " → " + fmt(r.b);
+      txt(svg, Math.max(xs(r.a), xs(r.b)) + 12 > W - 60 ? Math.min(xs(r.a), xs(r.b)) - 12 : Math.max(xs(r.a), xs(r.b)) + 12, cy, lab, "val",
+        Math.max(xs(r.a), xs(r.b)) + 12 > W - 60 ? "end" : "start");
+    });
+  }
+
+  // ---------------------------------------------------------------- loss causes (stacked)
+  function renderCrash() {
+    var segs = [["shot", "적에게 격추", "var(--s-grey)"], ["floor", "바닥 추락 (2.5 km)", "var(--s-base)"], ["ceiling", "천장 추락 (10 km)", "var(--s-ext)"], ["other", "맵 경계·과부하", "var(--axis)"]];
+    var lg = document.getElementById("crashlegend"); lg.textContent = "";
+    segs.forEach(function (s) { var k = document.createElement("span"); k.className = "key"; var w = document.createElement("span"); w.className = "swatch rect"; w.style.background = s[2]; k.appendChild(w); k.appendChild(document.createTextNode(s[1])); lg.appendChild(k); });
+    var W = width("crash"), L = 150, Rm = 44, top = 8, rowH = 40, maxV = 2;
+    var xs = function (v) { return L + (W - L - Rm) * v / maxV; };
+    var names = Object.keys(D.crash);
+    var H = top + names.length * rowH + 26;
+    var host = document.getElementById("crash"); host.textContent = "";
+    var svg = el("svg", { width: W, height: H, role: "img", "aria-label": "손실 원인" }, host);
+    [0, 0.5, 1, 1.5, 2].forEach(function (t) {
+      el("line", { x1: xs(t), x2: xs(t), y1: top, y2: H - 22, stroke: "var(--line)", "stroke-width": 1 }, svg);
+      txt(svg, xs(t), H - 10, t.toString(), "tick", "middle");
+    });
+    names.forEach(function (nm, i) {
+      var d = D.crash[nm], cy = top + i * rowH + rowH / 2, x = 0;
+      txt(svg, 0, cy, nm.length > 16 && W < 520 ? nm.slice(0, 15) + "…" : nm);
+      segs.forEach(function (s) {
+        var v = d[s[0]] || 0; if (v <= 0) { return; }
+        var gx = xs(x) + (x > 0 ? 1 : 0), gw = Math.max(0, xs(x + v) - xs(x) - (x > 0 ? 2 : 1));
+        var g = el("g", {}, svg);
+        var r = el("rect", { x: gx, y: cy - 11, width: gw, height: 22, rx: 3, fill: s[2], "class": "mark" }, g);
+        hover(r, [v.toFixed(2) + "대 / 판", s[1], nm]);
+        x += v;
+      });
+      var self = d.floor + d.ceiling + d.other;
+      txt(svg, xs(x) + 6, cy, d.total.toFixed(2) + "대", "val");
+      void self;
+    });
+  }
+
+  // ---------------------------------------------------------------- cross-play Elo
+  function renderXP() {
+    var fam = {}; Object.keys(D.crossplay.families).forEach(function (k) { D.crossplay.families[k].forEach(function (n) { fam[n] = k; }); });
+    var grp = { HH: "paper", RL: "paper", D1b: "tune", X: "tune", MARS: "base", PPO: "base", ATK: "script", SCR: "script" };
+    var col = function (n) { var g = grp[fam[n]]; return g === "script" ? "var(--s-grey)" : GCOL[g]; };
+    var lg = document.getElementById("xplegend"); lg.textContent = "";
+    [["paper", "논문 방식"], ["base", "기준선"], ["tune", "개선 시도 (D1b, X)"], ["script", "규칙 기반 (항상 공격, Table I 상대)"]].forEach(function (s) {
+      var k = document.createElement("span"); k.className = "key"; var w = document.createElement("span"); w.className = "swatch rect";
+      w.style.background = s[0] === "script" ? "var(--s-grey)" : GCOL[s[0]]; k.appendChild(w); k.appendChild(document.createTextNode(s[1])); lg.appendChild(k);
+    });
+    var names = Object.keys(D.crossplay.elo).sort(function (a, b) { return D.crossplay.elo[b] - D.crossplay.elo[a]; });
+    var W = width("xp"), L = 92, Rm = 40, top = 6, rowH = 20, lo = -300, hi = 160;
+    var xs = function (v) { return L + (W - L - Rm) * (v - lo) / (hi - lo); };
+    var H = top + names.length * rowH + 26;
+    var host = document.getElementById("xp"); host.textContent = "";
+    var svg = el("svg", { width: W, height: H, role: "img", "aria-label": "교차 대전 강도" }, host);
+    [-300, -200, -100, 0, 100].forEach(function (t) {
+      el("line", { x1: xs(t), x2: xs(t), y1: top, y2: H - 22, stroke: t === 0 ? "var(--axis)" : "var(--line)", "stroke-width": 1 }, svg);
+      txt(svg, xs(t), H - 10, (t > 0 ? "+" : "") + t, "tick", "middle");
+    });
+    var label = { ATK: "항상 공격", SCR: "Table I 상대" };
+    names.forEach(function (n, i) {
+      var v = D.crossplay.elo[n], cy = top + i * rowH + rowH / 2;
+      txt(svg, 0, cy, label[n] || n);
+      var xa = xs(Math.min(0, v)), xb = xs(Math.max(0, v));
+      var r = el("rect", { x: xa, y: cy - 7, width: Math.max(1, xb - xa), height: 14, rx: 3, fill: col(n), "class": "mark" }, svg);
+      hover(r, [(v > 0 ? "+" : "") + v.toFixed(0) + " Elo", label[n] || n]);
+      txt(svg, v >= 0 ? xb + 5 : xa - 5, cy, (v > 0 ? "+" : "") + v.toFixed(0), "tick", v >= 0 ? "start" : "end");
+    });
+  }
+
+  // ---------------------------------------------------------------- safe skills dumbbell
+  function renderSafe() {
+    var W = width("safe"), L = 84, Rm = 70, top = 8, rowH = 34;
+    var xs = function (v) { return L + (W - L - Rm) * v / 80; };
+    var H = top + D.safe.length * rowH + 26;
+    var host = document.getElementById("safe"); host.textContent = "";
+    var svg = el("svg", { width: W, height: H, role: "img", "aria-label": "안전 스킬 추락률" }, host);
+    [0, 20, 40, 60, 80].forEach(function (t) {
+      el("line", { x1: xs(t), x2: xs(t), y1: top, y2: H - 22, stroke: "var(--line)", "stroke-width": 1 }, svg);
+      txt(svg, xs(t), H - 10, t + "%", "tick", "middle");
+    });
+    D.safe.forEach(function (s, i) {
+      var cy = top + i * rowH + rowH / 2;
+      txt(svg, 0, cy, s.skill);
+      if (s.lf2alt != null) { el("line", { x1: xs(s.lf2alt), x2: xs(s.orig), y1: cy, y2: cy, stroke: "var(--s-ext)", "stroke-width": 2 }, svg); }
+      var g1 = el("g", {}, svg);
+      var h1 = el("circle", { cx: xs(s.orig), cy: cy, r: 12, "class": "hit" }, g1);
+      el("circle", { cx: xs(s.orig), cy: cy, r: 5, fill: "var(--surface)", stroke: "var(--ink-2)", "stroke-width": 2.5, "class": "mark" }, g1);
+      hover(h1, [s.orig.toFixed(1) + "% 추락", s.skill + " · 원래 스킬"]);
+      if (s.lf2alt != null) {
+        var g2 = el("g", {}, svg);
+        var h2 = el("circle", { cx: xs(s.lf2alt), cy: cy, r: 12, "class": "hit" }, g2);
+        el("circle", { cx: xs(s.lf2alt), cy: cy, r: 6, fill: "var(--s-ext)", stroke: "var(--surface)", "stroke-width": 2, "class": "mark" }, g2);
+        hover(h2, [s.lf2alt.toFixed(1) + "% 추락", s.skill + " · 안전 스킬"]);
+        txt(svg, Math.max(xs(s.orig), xs(s.lf2alt)) + 12, cy, fmt(s.orig) + " → " + fmt(s.lf2alt) + "%", "val");
+      } else {
+        txt(svg, xs(s.orig) + 12, cy, "학습 중", "tick");
+      }
+    });
+  }
+
+  // ---------------------------------------------------------------- progress
+  function renderProgress() {
+    var run = document.getElementById("running"); run.textContent = "";
+    D.running.forEach(function (j) {
+      var d = document.createElement("div"); d.className = "job";
+      var c = document.createElement("span"); c.className = "chip run"; c.textContent = "● 진행 중";
+      var n = document.createElement("span"); n.textContent = j.name;
+      var w = document.createElement("span"); w.className = "where"; w.textContent = j.where + " · " + j.since.slice(0, 11) + "부터";
+      d.appendChild(c); d.appendChild(n); d.appendChild(w); run.appendChild(d);
+    });
+    var q = document.getElementById("queued"); q.textContent = "";
+    D.queued.forEach(function (j) { var li = document.createElement("li"); li.textContent = j; q.appendChild(li); });
+    document.getElementById("foot").textContent = "결과 기준 " + D.updated + " · 시뮬레이터: JSBSim(CPU)과 JAX 이식판(GPU) · 실험이 끝날 때마다 갱신합니다.";
+  }
+
+  // ---------------------------------------------------------------- 3v3 improvement
+  var ICONDS = [["shield_own", "안전장치 (우리 편)"], ["safe_own", "안전 공격 기술 (우리 편)"], ["safe_shield", "안전 기술 + 안전장치"],
+    ["shield_fence", "안전장치 + 경계 규칙"], ["safe_shield_fence", "안전 기술 + 안전장치 + 경계"],
+    ["shield_geo", "안전장치 + 비행 경계 장치"], ["safe_shield_geo", "안전 기술 + 안전장치 + 비행 경계"],
+    ["hybrid", "혼합 지휘관"], ["hybrid_shield", "혼합 지휘관 + 안전장치"], ["condopp", "조건부 상대 (강건성)"],
+    ["condopp_shield", "조건부 상대 + 우리 안전장치"]];
+  var IFAM = { ALL: ["전체", 16], HH: ["공개 코드식", 8], RL: ["RLlib식", 8] };
+  function sg1(x) { return (x >= 0 ? "+" : "−") + Math.abs(x).toFixed(1); }
+  function ptxt(p) { return p == null ? "" : (p < 0.001 ? "p < 0.001" : "p = " + p.toFixed(3)); }
+  function renderImprove() {
+    var I = D.improve || { family: {}, rule: {}, jsbsim: {} }, fam = IFAM[state.impfam] ? state.impfam : "ALL";
+    var host = document.getElementById("imp"); host.textContent = "";
+    var rows = ICONDS.map(function (c) {
+      var e = I.family[fam + "|" + c[0]];
+      return e ? { id: c[0], lab: c[1], e: e, a: e.win - e.d_win, b: e.win } : { id: c[0], lab: c[1], e: null };
+    });
+    var W = width("imp"), L = 168, Rm = 16, top = 22, rowH = 36;
+    var xs = function (v) { return L + (W - L - Rm) * (v - 40) / 60; };
+    var H = top + rows.length * rowH + 26;
+    var svg = el("svg", { width: W, height: H, role: "img", "aria-label": "조건별 3대3 승률" }, host);
+    [40, 60, 80, 100].forEach(function (t) {
+      el("line", { x1: xs(t), x2: xs(t), y1: top, y2: H - 22, stroke: "var(--line)", "stroke-width": 1 }, svg);
+      txt(svg, xs(t), H - 10, t + "%", "tick", "middle");
+    });
+    el("line", { x1: xs(90), x2: xs(90), y1: top - 6, y2: H - 22, stroke: "var(--s-paper)", "stroke-width": 1.5, "stroke-dasharray": "4 4" }, svg);
+    txt(svg, xs(90), top - 10, "논문 90%", "tick", "middle");
+    rows.forEach(function (r, i) {
+      var cy = top + i * rowH + rowH / 2;
+      txt(svg, 0, cy, r.lab);
+      if (!r.e) { txt(svg, L, cy, "평가 중", "tick"); return; }
+      var col = r.id.indexOf("condopp") === 0 ? "var(--s-base)" : "var(--s-tune)";
+      el("line", { x1: xs(Math.min(r.a, r.b)), x2: xs(Math.max(r.a, r.b)), y1: cy, y2: cy, stroke: col, "stroke-width": 2 }, svg);
+      var g1 = el("g", {}, svg), g2 = el("g", {}, svg);
+      var h1 = el("circle", { cx: xs(r.a), cy: cy, r: 12, "class": "hit" }, g1);
+      el("circle", { cx: xs(r.a), cy: cy, r: 5, fill: "var(--surface)", stroke: "var(--ink-2)", "stroke-width": 2, "class": "mark" }, g1);
+      var h2 = el("circle", { cx: xs(r.b), cy: cy, r: 12, "class": "hit" }, g2);
+      el("circle", { cx: xs(r.b), cy: cy, r: 6, fill: col, stroke: "var(--surface)", "stroke-width": 2, "class": "mark" }, g2);
+      var part = r.e.k < IFAM[fam][1] ? " (" + r.e.k + "/" + IFAM[fam][1] + "개 완료)" : "";
+      hover(h1, [r.a.toFixed(1) + "% 승 · 바꾸지 않음", IFAM[fam][0] + " 지휘관 " + r.e.k + "개 평균" + part]);
+      hover(h2, [r.b.toFixed(1) + "% 승 · " + r.lab, "승/무/패 " + [r.e.win, r.e.draw, r.e.loss].map(function (x) { return x.toFixed(0); }).join(" / ") + " %",
+        "같은 지휘관 대비 " + sg1(r.e.d_win) + "%p · " + r.e.improved + "/" + r.e.k + "개 상승 " + (r.e.p != null ? "· " + ptxt(r.e.p) : ""),
+        "우리 편 추락 " + r.e.own_crash.toFixed(2) + "대/판 (" + (r.e.d_own_crash >= 0 ? "+" : "−") + Math.abs(r.e.d_own_crash).toFixed(2) + ")" + part]);
+      var right = Math.max(xs(r.a), xs(r.b)) + 12 > W - 70;
+      txt(svg, right ? Math.min(xs(r.a), xs(r.b)) - 12 : Math.max(xs(r.a), xs(r.b)) + 12, cy,
+        fmt(r.a) + " → " + fmt(r.b) + part, "val", right ? "end" : "start");
+    });
+    // table view
+    var tw = document.getElementById("imptable"); tw.textContent = "";
+    var t = document.createElement("table"), hr = document.createElement("tr");
+    ["바꾼 것", "승 / 무 / 패 (%)", "같은 지휘관 대비", "오른 지휘관", "우리 편 추락/판", "p"].forEach(function (h) { var th = document.createElement("th"); th.textContent = h; hr.appendChild(th); });
+    var th0 = document.createElement("thead"); th0.appendChild(hr); t.appendChild(th0);
+    var tb = document.createElement("tbody");
+    rows.forEach(function (r) {
+      var tr = document.createElement("tr");
+      var cells = r.e ? [r.lab, [r.e.win, r.e.draw, r.e.loss].map(function (x) { return x.toFixed(0); }).join(" / "), sg1(r.e.d_win) + "%p",
+        r.e.improved + " / " + r.e.k, r.e.own_crash.toFixed(2), r.e.p != null ? r.e.p.toFixed(3) : "–"] : [r.lab, "평가 중", "", "", "", ""];
+      cells.forEach(function (x) { var td = document.createElement("td"); td.textContent = x; tr.appendChild(td); });
+      tb.appendChild(tr);
+    });
+    t.appendChild(tb); tw.appendChild(t);
+    // rule commander grid
+    var rg = document.getElementById("rulegrid"); rg.textContent = "";
+    var R = I.rule || {}, rt = document.createElement("table"); rt.className = "heat";
+    var rh = document.createElement("tr");
+    ["공격 \\ 회피", "2 km", "3 km", "5 km"].forEach(function (x) { var th = document.createElement("th"); th.textContent = x; rh.appendChild(th); });
+    var rth = document.createElement("thead"); rth.appendChild(rh); rt.appendChild(rth);
+    var rb = document.createElement("tbody");
+    [3, 4, 5, 6, 8].forEach(function (att) {
+      var tr = document.createElement("tr"), td0 = document.createElement("td"); td0.textContent = att + " km"; tr.appendChild(td0);
+      [2, 3, 5].forEach(function (d) {
+        var c = R[att + "|" + d], td = document.createElement("td"); td.className = "h";
+        if (!c) { td.textContent = "–"; tr.appendChild(td); return; }
+        td.textContent = fmt(c.win); td.tabIndex = 0;
+        td.style.background = "rgba(var(--heat), " + (0.06 + 0.5 * Math.max(0, c.win - 40) / 60).toFixed(3) + ")";
+        hover(td, ["공격 " + att + " km · 회피 " + d + " km", "승 " + c.win + " · 무 " + c.draw + " · 패 " + c.loss + " (" + c.episodes + "판)", "우리 편 추락 " + c.own_crash.toFixed(2) + "대/판"]);
+        tr.appendChild(td);
+      });
+      rb.appendChild(tr);
+    });
+    rt.appendChild(rb); rg.appendChild(rt);
+    var extra = [["rule_own_shield", "규칙 (5 km / 3 km) + 안전장치"], ["rule_safe_shield", "규칙 + 안전 기술 + 안전장치"], ["rule_both", "양쪽 다 규칙 지휘관"]]
+      .filter(function (x) { return R[x[0]]; });
+    if (extra.length) {
+      var ul = document.createElement("p"); ul.className = "sub";
+      ul.textContent = extra.map(function (x) { return x[1] + " " + R[x[0]].win.toFixed(0) + "%"; }).join(" · ");
+      rg.appendChild(ul);
+    }
+    // findings
+    var fb = document.getElementById("impfind"); fb.textContent = "";
+    var A = I.family, f = [];
+    var doneC = ICONDS.filter(function (c) { return c[0].indexOf("condopp") !== 0 && A["ALL|" + c[0]]; });
+    var kmax = Math.max.apply(null, doneC.map(function (c) { return A["ALL|" + c[0]].k; }).concat([0]));
+    var best = doneC.filter(function (c) { return A["ALL|" + c[0]].k === kmax; })
+      .sort(function (a, b) { return A["ALL|" + b[0]].win - A["ALL|" + a[0]].win; })[0];
+    var sh = A["ALL|shield_own"];
+    if (sh) { f.push(["추락을 막으면 이깁니다", "안전장치만 켜도 지휘관 " + sh.k + "개의 3대3 승률이 평균 " + sg1(sh.d_win) + "%p 올랐고(" + sh.improved + "/" + sh.k + "개 상승" + (sh.p != null ? ", " + ptxt(sh.p) : "") + "), 우리 편 추락은 판당 " + sh.own_crash.toFixed(2) + "대로 줄었습니다."]); }
+    if (best) { var e = A["ALL|" + best[0]]; f.push(["지금까지 가장 높은 조합", best[1] + ": 지휘관 " + e.k + "개 평균 " + e.win.toFixed(1) + "% (바꾸지 않았을 때 " + (e.win - e.d_win).toFixed(1) + "%)."]); }
+    var JC = I.jsbsim_cond || {}, jl = [];
+    [["shield", "안전장치"], ["hybrid_shield", "혼합 + 안전장치"], ["safe", "안전 기술"], ["safe_shield", "안전 기술 + 안전장치"],
+     ["safe_shield_geo", "안전 기술 + 안전장치 + 비행 경계"], ["shield_geo", "안전장치 + 비행 경계"]].forEach(function (c) {
+      var J = JC["ALL|" + c[0]];
+      if (J) { jl.push(c[1] + " " + J.none.toFixed(1) + "% → " + J.shield.toFixed(1) + "% (" + sg1(J.d_win) + "%p, " + J.improved + "/" + J.k + "개 상승" + (J.k < 16 ? ", " + J.k + "/16개 완료" : "") + ")"); }
+    });
+    if (I.jsbsim_rule_shield) { jl.push("규칙 지휘관 + 안전장치 " + I.jsbsim_rule_shield.win.toFixed(1) + "%"); }
+    if (jl.length) { f.push(["JSBSim에서도 확인", "같은 300판을 JSBSim에서 바꾸기 전/후로 돌린 결과: " + jl.join(" · ") + "."]); }
+    var G = I.geo || {}, gj = G["jax|ALL|safe_shield_geo"], gs = G["jsbsim|ALL|safe_shield_geo"], gh = G["jax|HH|shield_geo"], gr = G["jax|RL|shield_geo"];
+    if (gj) { f.push(["비행 단계 경계 장치로 지도 이탈을 막습니다", "20초 뒤 위치가 지도 중심에서 37 km를 넘으면 기체별로 맞춘 선회로 중심 쪽으로 돌립니다. 안전 기술 + 안전장치에 더하면 " + gj.win_ref.toFixed(1) + "% → " + gj.win.toFixed(1) + "% (" + sg1(gj.d_win) + "%p, " + gj.improved + "개 상승 · " + gj.worse + "개 하락, " + ptxt(gj.p) + ")" + (gs ? ", JSBSim " + gs.win_ref.toFixed(1) + "% → " + gs.win.toFixed(1) + "% (" + ptxt(gs.p) + ")" : "") + ". 우리 편 추락은 판당 " + gj.own_crash_ref.toFixed(2) + " → " + gj.own_crash.toFixed(2) + "대" + (gh && gr ? ". 안전장치에 더할 때는 이탈이 많던 공개 코드식에서 " + sg1(gh.d_win) + "%p, 이탈이 적던 RLlib식에서 " + sg1(gr.d_win) + "%p입니다" : "") + "."]); }
+    var co = A["ALL|condopp"];
+    var cs = A["ALL|condopp_shield"];
+    if (co) { f.push(["상대가 바뀌면 약합니다", "상대 지휘관을 규칙(가까우면 공격, 뒤를 잡히면 회피)으로 바꾸면 " + sg1(co.d_win) + "%p입니다" + (cs ? "(우리 편 안전장치를 켜면 " + sg1(cs.d_win) + "%p)" : "") + ". 지금 지휘관들은 Table I 상대에 맞춰져 있습니다(강건성은 따로 다룸)."]); }
+    if (R["rule_own_shield"]) { f.push(["학습 안 한 규칙도 강합니다", "규칙 지휘관에 안전장치를 더하면 " + R["rule_own_shield"].win.toFixed(1) + "%입니다. 학습된 지휘관이 넘어야 할 기준선으로 씁니다."]); }
+    if (!f.length) { f.push(["평가 중", "결과가 나오는 대로 채워집니다."]); }
+    f.forEach(function (x) { var d = document.createElement("div"); d.className = "finding"; var b = document.createElement("b"); b.textContent = x[0]; var s2 = document.createElement("span"); s2.textContent = x[1]; d.appendChild(b); d.appendChild(s2); fb.appendChild(d); });
+  }
+
+  // ---------------------------------------------------------------- test-time planner + ensemble (11-16)
+  function simpleTable(id, head, rows) {
+    var w = document.getElementById(id); w.textContent = "";
+    if (!rows.length) { return; }
+    var t = document.createElement("table"), hr = document.createElement("tr"), th0 = document.createElement("thead"), tb = document.createElement("tbody");
+    head.forEach(function (h) { var th = document.createElement("th"); th.textContent = h; hr.appendChild(th); });
+    th0.appendChild(hr); t.appendChild(th0);
+    rows.forEach(function (r) { var tr = document.createElement("tr"); r.forEach(function (x) { var td = document.createElement("td"); td.textContent = x; tr.appendChild(td); }); tb.appendChild(tr); });
+    t.appendChild(tb); w.appendChild(t);
+  }
+  var CHK = { "rule opponent": "규칙 상대 (계획기는 모름)", "battle set 778": "새 전투 묶음", "wrong hit probability (0.5, true 0.8)": "명중률을 잘못 알 때 (0.5, 실제 0.8)",
+              "wrong opponent skills (JSBSim-trained)": "상대 조종을 잘못 알 때", "unlimited ammo": "탄약 무제한", "safe skills + shield + geofence": "안전 장치와 함께",
+              "MA-PPO commander": "MA-PPO 지휘관" };
+  function LAB(c) { return c.replace(/^MA-PPO RLlib s(\d+)/, "MA-PPO RLlib식 시드 $1").replace(/^RLlib s(\d+)/, "RLlib식 시드 $1").replace(/^public s(\d+)/, "공개 코드식 시드 $1"); }
+  // p of a test over seeds or commanders (11-22): 0.0078, 0.023, exact sixteenths as they are (0.0625, 0.375), 0.29
+  function pq(p) {
+    if (p == null) { return "–"; }
+    if (p < 0.001) { return p.toExponential(0); }
+    if (p < 0.01) { return String(Number(p.toPrecision(2))); }
+    if (Math.abs(p * 16 - Math.round(p * 16)) < 1e-9) { return String(p); }
+    return p < 0.1 ? p.toFixed(3) : p.toFixed(2);
+  }
+  function renderPlan() {
+    var P = D.plan || {}, M = P.main, fb = document.getElementById("planfind"), f = [];
+    if (!fb) { return; }
+    fb.textContent = "";
+    if (M) {
+      f.push(["미리 보기: 지휘관 " + M.k + "개 모두 올랐습니다", "Table I 3대3 평균 " + M.off.toFixed(1) + "% → " + M.plan.toFixed(1) + "% (" + M.up + "/" + M.k + "개 상승, 부호 검정 p = " + M.p_sign.toExponential(0) + "). RLlib식 " + M.rllib_off.toFixed(1) + " → " + M.rllib_plan.toFixed(1) + "%, 공개 코드식 " + M.public_off.toFixed(1) + " → " + M.public_plan.toFixed(1) + "%. 가장 낮은 지휘관도 " + M.min_plan[0].toFixed(0) + "%."]);
+      f.push(["상대 자멸이 아니라 격추로 이깁니다", "판당 격추(자멸 제외) " + (M.kills_off - M.opp_crash_off).toFixed(1) + " → " + (M.kills_plan - M.opp_crash_plan).toFixed(1) + "대, 상대 자멸 " + M.opp_crash_off.toFixed(1) + " → " + M.opp_crash_plan.toFixed(1) + "대. 결정은 " + M.changed.toFixed(1) + "%만 바뀝니다. 계산량은 1g GPU 조각에서 100판에 약 " + M.wall_h.toFixed(1) + "시간입니다."]);
+    }
+    var J = P.jsb, JM = J && J.main;          // 11-21 the planner in JSBSim battles (plan_summary.json jsbsim)
+    if (JM && JM.k) {
+      var pfx = function (p) { return p < 0.001 ? p.toExponential(0) : p.toPrecision(2); };
+      f.push(["JSBSim에서도 올랐습니다 (" + (JM.k < JM.k_total ? "지휘관 " + JM.k + "/" + JM.k_total + ", 잠정" : "지휘관 " + JM.k + "개 모두, 최종") + ")",
+        "결정마다 JSBSim의 모든 기체 상태를 JAX로 복사해 미리 보기를 계산하고, 고른 행동을 JSBSim에서 비행합니다. 지휘관마다 같은 100판(Table I 3대3): " +
+        JM.off.toFixed(1) + "% → " + JM.plan.toFixed(1) + "% (" + JM.up + "/" + JM.k + "개 상승, 같은 지휘관의 JAX " + JM.jax_off.toFixed(1) + " → " + JM.jax_plan.toFixed(1) + "%). " +
+        (J.rest_k ? "지휘관별 짝 비교(McNemar) p는 " + JM.k + "개 중 " + J.rest_k + "개가 " + pfx(J.rest_p) + " 이하입니다. " : (J.rest_k == null ? "지휘관별 짝 비교(McNemar) p는 모두 " + pfx(JM.mcnemar_p_max) + " 이하입니다. " : "")) +
+        (J.capped || []).map(function (c) { return LAB(c.c) + "의 경우 계획 없이도 " + c.off.toFixed(0) + "판을 이겨 바뀔 수 있는 판이 " + c.n + "판뿐이었고, 모두 이겼지만 p는 " + pq(c.p) + "보다 작아질 수 없습니다. "; }).join("") +
+        "판당 우리 추락 " + JM.own_crash_off.toFixed(2) + " → " + JM.own_crash_plan.toFixed(2) + "대, 격추 " + JM.shot_off.toFixed(2) + " → " + JM.shot_plan.toFixed(2) + "대, 바뀐 결정 " + JM.changed.toFixed(1) +
+        "%. " + (JM.off_runs ? (JM.k < JM.k_total ? "지금까지 " : "") + "계획 없는 실행 " + JM.off_runs + "개가 저장된 JSBSim 전투를 " + (JM.off_runs_all_identical ? "그대로 재현했습니다 (" : "") + JM.off_runs_identical + "/" + JM.off_runs_paired + "판" + (JM.off_runs_all_identical ? ")." : "이 같았습니다.") :
+          "계획 없는 실행은 저장된 JSBSim 전투를 그대로 재현했습니다 (" + JM.identical + "/" + JM.identical_paired + "판).") +
+        (JM.k < JM.k_total ? " 지휘관 단위 부호 검정: p = " + pq(JM.p_sign) + " (" + JM.up + "/" + JM.k + "개 상승; 지휘관 " + JM.k + "개로는 p가 " + pq(JM.p_sign_min) + "보다 작아질 수 없음). 최종 판정은 " + JM.k_total + "개가 끝난 뒤에 합니다." : " 지휘관 단위 부호 검정 p = " + pfx(JM.p_sign) + " (" + JM.up + "/" + JM.k + "개 상승" + (JM.up === JM.k || JM.down === JM.k ? "; 지휘관 " + JM.k + "개로는 이보다 작아질 수 없음)." : ")."))]);
+    }
+    var C = P.checks || [];
+    if (C.length) {
+      var ru = P.rule;
+      f.push(["모델이 틀리거나 상대가 바뀌어도 유지됩니다", (ru && ru.k ? "규칙 상대(계획기는 모름, 지휘관 " + ru.k + "개) " + ru.off.toFixed(0) + " → " + ru.plan.toFixed(0) + "% (" + ru.up + "/" + ru.k + "개 상승)" : "") +
+        C.filter(function (c) { return c.check !== "rule opponent"; }).map(function (c) {
+          var lab = CHK[c.check] || c.check;
+          return " · " + lab + "(" + LAB(c.what) + ") " + c.off.toFixed(0) + " → " + c.plan.toFixed(0) + "%";
+        }).join("") + (P.rule_pending && P.rule_pending.length ? " (규칙 상대 확인 남음: " + P.rule_pending.map(LAB).join(", ") + ")" : "") + "."]);
+    }
+    var E = P.ensemble || {}, en = E["prob|none"], e778 = E["prob|none|778"];
+    if (en) { f.push(["지휘관 16개 앙상블은 평균 지휘관보다 낫습니다", "선택 확률을 평균하면 " + en.win.toFixed(1) + "% (구성원 평균 " + en.members_mean.toFixed(1) + "%, 가장 좋은 구성원 " + en.members_max.toFixed(1) + "%)" + (e778 ? ", 새 전투 묶음에서 " + e778.win.toFixed(1) + "% (평균 " + e778.members_mean.toFixed(1) + "%, " + e778.members + "개 중 " + e778.members_below + "개보다 높음)" : "") + "."]); }
+    f.forEach(function (x) { var d = document.createElement("div"); d.className = "finding"; var b = document.createElement("b"); b.textContent = x[0]; var s2 = document.createElement("span"); s2.textContent = x[1]; d.appendChild(b); d.appendChild(s2); fb.appendChild(d); });
+    var lab = LAB;
+    var hasJ = (P.per || []).some(function (r) { return r.joff != null; });
+    simpleTable("planper", ["지휘관", "계획 없음 (%)", "미리 보기 (%)", "차이 (%p)"].concat(hasJ ? ["JSBSim 같은 100판 (%)", "JSBSim 짝 비교 p"] : []), (P.per || []).map(function (r) {
+      return [lab(r.c), r.off.toFixed(0), r.plan.toFixed(0), sg1(r.plan - r.off)].concat(!hasJ ? [] : r.joff != null ?
+        [r.joff.toFixed(0) + " → " + r.jplan.toFixed(0) + " (" + sg1(r.jplan - r.joff) + ")", r.jp < 0.001 ? r.jp.toExponential(0) : r.jp.toPrecision(2)] : ["대기", "–"]);
+    }));
+    simpleTable("planchk", ["확인", "지휘관", "계획 없음 (%)", "미리 보기 (%)"], C.map(function (c) { return [CHK[c.check] || c.check, lab(c.what), c.off.toFixed(0), c.plan.toFixed(0)]; }));
+    var EL = [["none", "장치 없음"], ["safe_shield_geo", "안전 기술 + 안전장치 + 비행 경계"], ["condopp", "규칙 상대"], ["condopp_shield", "규칙 상대 + 안전장치"]];
+    simpleTable("enstable", ["앙상블 조건 (500판)", "확률 평균 (%)", "다수결 (%)", "구성원 평균 (%)", "가장 좋은 구성원 (%)"], EL.filter(function (c) { return E["prob|" + c[0]]; }).map(function (c) {
+      var a = E["prob|" + c[0]], b = E["vote|" + c[0]]; return [c[1], a.win.toFixed(1), b ? b.win.toFixed(1) : "–", a.members_mean != null ? a.members_mean.toFixed(1) : "–", a.members_max != null ? a.members_max.toFixed(1) : "–"];
+    }));
+  }
+
+  // ---------------------------------------------------------------- retrained commanders (11-20, report_v4/ext_summary.json)
+  var RLAB = { T1_3: "Table I 3대3 (JAX, 1,000판)", T1_5: "Table I 5대5", T1_10: "Table I 10대10", JSB_3: "JSBSim Table I 3대3 (300판)",
+    IMP_none: "같은 500판, 장치 없음", IMP_shield_own: "안전장치", IMP_safe_shield_geo: "안전 기술 + 안전장치 + 비행 경계",
+    IMP_condopp: "규칙 상대", IMP_condopp_shield: "규칙 상대 + 안전장치", XP_heldout: "교차 대전 (시험용 학습 지휘관)", AMMO_3: "탄약 무제한 3대3" };
+  var MLAB = { own_crash: "우리 자멸(추락)", own_shot: "우리가 격추당함", shot: "우리가 격추한 적", opp_crash: "적 자멸" };
+  function renderRetrain() {
+    var R = D.retrain || {}, fb = document.getElementById("retrainfind");
+    if (!fb) { return; }
+    fb.textContent = "";
+    var P = R.pair || {}, M = R.mech || {}, B = R.base || {}, f = [];
+    var t3 = P.T1_3;
+    if (t3) {
+      var up = t3.d > 0 && 2 * t3.up > t3.k;
+      var kt = R.k_total || 8, S0 = (R.start || {}).ftctrlh, C0 = (R.start || {}).ftctrl;
+      f.push(["긴 전투 학습: 장치 없이 " + (up ? "오릅니다" : "오르지 않습니다") + " (시드 " + t3.k + "/" + kt + "개, " + (t3.k < kt ? "잠정" : "최종") + ")",
+        "150초 대조군과 짝 비교. Table I 3대3 " + t3.a.toFixed(1) + " → " + t3.b.toFixed(1) + "% (" + sg1(t3.d) + "%p, " + t3.up + "/" + t3.k + "개 상승, p = " + pq(t3.p) + ")" +
+        (P.T1_5 && P.T1_10 ? ", 5대5 " + sg1(P.T1_5.d) + "%p (" + P.T1_5.up + "/" + P.T1_5.k + "개), 10대10 " + sg1(P.T1_10.d) + "%p (" + P.T1_10.up + "/" + P.T1_10.k + "개)" : "") +
+        (P.JSB_3 ? ", JSBSim 3대3 " + sg1(P.JSB_3.d) + "%p (" + P.JSB_3.up + "/" + P.JSB_3.k + "개)" : "") + "." +
+        (S0 && C0 ? " 같은 시드의 시작점(30M)과 비교하면 " + sg1(S0.d) + "%p (" + S0.up + "/" + S0.k + "개 상승)이고, 150초 대조군은 시작점보다 " + sg1(C0.d) + "%p입니다." : "") +
+        " 시드 " + t3.k + "개로는 p가 " + pq(2 / Math.pow(2, t3.k)) + "보다 작아질 수 없습니다."]);
+    }
+    if (M.own_crash && M.shot && M.opp_crash) {
+      var dv = P.IMP_safe_shield_geo, am = P.AMMO_3;
+      f.push([M.own_crash.d < 0 && M.shot.d <= 0 ? "이득은 덜 추락해서 생깁니다" : "이기는 방식",
+        "판당(3대3) 우리 추락 " + M.own_crash.a.toFixed(2) + " → " + M.own_crash.b.toFixed(2) + "대, 우리가 격추한 적 " + M.shot.a.toFixed(2) + " → " + M.shot.b.toFixed(2) + "대, 적 자멸 " + M.opp_crash.a.toFixed(2) + " → " + M.opp_crash.b.toFixed(2) + "대." +
+        (dv ? " 장치와 함께: 안전 기술 + 안전장치 + 비행 경계 " + sg1(dv.d) + "%p (" + dv.up + "/" + dv.k + "개 상승, p = " + pq(dv.p) + ")" : "") +
+        (am ? ", 탄약 무제한 " + sg1(am.d) + "%p (" + am.up + "/" + am.k + "개 상승, p = " + pq(am.p) + ")" : "") + "."]);
+    }
+    function cmp(arm, key) {     // against the mean of all 8 baselines (exact permutation test)
+      var e = (R[arm] || {})[key], b = B[key];
+      if (!e || !b) { return "–"; }
+      return e.win.toFixed(1) + "% (기준 " + b.win.toFixed(1) + "%" + (b.k < 8 ? ", 기준 " + b.k + "개만 측정" : "") + (e.p != null ? ", p = " + pq(e.p) : "") + ")";
+    }
+    function same(arm, key) {    // against the baseline of the same seed number (exact sign test over seeds)
+      var e = ((R[arm] || {}).same || {})[key];
+      if (!e) { return "–"; }
+      return sg1(e.d) + "%p (" + e.k + "개 중 " + e.up + "개 높음" + (e.p_sign != null ? ", p = " + pq(e.p_sign) : "") + ")";
+    }
+    function gist(arm) {
+      var e = ((R[arm] || {}).same || {}).T1_3; if (!e) { return "평가 중"; }
+      return e.d > 0 && 2 * e.up > e.k ? "같은 시드 기준보다 높습니다" : "이득이 없습니다";
+    }
+    function xpr(arm) {          // cross-play range against the baselines measured
+      var e = (R[arm] || {}).XP_heldout, b = B.XP_heldout;
+      if (!e || !b) { return ""; }
+      return " 교차 대전 " + e.min.toFixed(1) + "~" + e.max.toFixed(1) + "%" + (e.max < b.min ? ", 측정된 기준 " + b.k + "개(" + b.min.toFixed(1) + "~" + b.max.toFixed(1) + "%)보다 모두 낮습니다." : ", 측정된 기준 " + b.k + "개는 " + b.min.toFixed(1) + "~" + b.max.toFixed(1) + "%입니다.");
+    }
+    function head(arm, lab) {
+      var A = R[arm] || {}, n = A.done, t = A.total || 5;
+      return lab + ": Table I에서 " + gist(arm) + " (시드 " + n + "/" + t + "개, " + (n < t ? "잠정" : "최종") + ")";
+    }
+    var kmin = (((R.obs || {}).same || {}).T1_3 || {}).k;
+    var tail = kmin ? " 처음부터 따로 학습했으므로 같은 시드끼리의 비교입니다(짝지은 대조군이 아님). 시드 " + kmin + "개로는 부호 검정 p가 " + pq(2 / Math.pow(2, kmin)) + "보다 작아질 수 없습니다." : "";
+    if (R.obs && R.obs.T1_3) {
+      f.push([head("obs", "관측 보강(B2)"),
+        "같은 시드 기준과 비교: Table I 3대3 " + same("obs", "T1_3") + ", 10대10 " + same("obs", "T1_10") + ", JSBSim 3대3 " + same("obs", "JSB_3") + ", 규칙 상대 " + same("obs", "IMP_condopp") +
+        ", 안전 기술 + 안전장치 + 비행 경계 " + same("obs", "IMP_safe_shield_geo") + "." + xpr("obs") + " 기준 8개 전체 평균과 비교(순열검정): Table I 3대3 " + cmp("obs", "T1_3") + "." + tail]);
+    }
+    if (R.tgt && R.tgt.T1_3) {
+      f.push([head("tgt", "목표 선택(B4)"),
+        "같은 시드 기준과 비교: Table I 3대3 " + same("tgt", "T1_3") + ", JSBSim 3대3 " + same("tgt", "JSB_3") + ", 규칙 상대 " + same("tgt", "IMP_condopp") + ", 학습 상대 조합(40/40/20) " + same("tgt", "MIX_3") + "." +
+        xpr("tgt") + " 기준 8개 전체 평균과 비교(순열검정): Table I 3대3 " + cmp("tgt", "T1_3") + "." + tail]);
+    }
+    if (!f.length) { f.push(["평가 중", "결과가 나오는 대로 채워집니다."]); }
+    f.forEach(function (x) { var d = document.createElement("div"); d.className = "finding"; var b = document.createElement("b"); b.textContent = x[0]; var s2 = document.createElement("span"); s2.textContent = x[1]; d.appendChild(b); d.appendChild(s2); fb.appendChild(d); });
+    simpleTable("retrainpair", ["평가 (긴 전투 − 150초 대조군)", "150초 대조군", "긴 전투", "차이", "오른 시드", "p"],
+      Object.keys(RLAB).filter(function (k) { return P[k]; }).map(function (k) { var e = P[k]; return [RLAB[k], e.a.toFixed(1) + "%", e.b.toFixed(1) + "%", sg1(e.d) + "%p", e.up + " / " + e.k, pq(e.p)]; })
+        .concat(Object.keys(MLAB).filter(function (k) { return M[k]; }).map(function (k) { var e = M[k]; return [MLAB[k] + " (판당, Table I 3대3)", e.a.toFixed(2) + "대", e.b.toFixed(2) + "대", (e.d >= 0 ? "+" : "−") + Math.abs(e.d).toFixed(2), e.up + " / " + e.k, pq(e.p)]; })));
+    simpleTable("retrainseed", ["시드", "시작점 3대3 (%)", "150초 대조군 (%)", "긴 전투 (%)", "JSBSim 150초 (%)", "JSBSim 긴 전투 (%)"],
+      (R.seeds || []).map(function (s) { var g = function (v) { return v == null ? "–" : v.toFixed(1); }; return [String(s.seed), g(s.start), g(s.ctrl), g(s.long), g(s.jctrl), g(s.jlong)]; }));
+    var BL = [["T1_3", "Table I 3대3"], ["T1_10", "Table I 10대10"], ["IMP_none", "같은 500판, 장치 없음"], ["IMP_condopp", "규칙 상대"], ["MIX_3", "학습 상대 조합(40/40/20) 3대3"],
+      ["IMP_safe_shield_geo", "안전 기술 + 안전장치 + 비행 경계"], ["XP_heldout", "교차 대전 (시험용 학습 지휘관)"], ["JSB_3", "JSBSim Table I 3대3"]];
+    function scell(arm, key) {   // arm mean, difference from the same-seed baselines, seeds higher, sign-test p
+      var o = (R[arm] || {})[key], e = ((R[arm] || {}).same || {})[key];
+      if (!o) { return "–"; }
+      return o.win.toFixed(1) + "%" + (e ? " (" + sg1(e.d) + "%p, " + e.up + "/" + e.k + " 높음, p = " + pq(e.p_sign) + ")" : "");
+    }
+    simpleTable("retrainb24", ["평가", "B2 관측 보강 (같은 시드 기준 대비)", "B4 목표 선택 (같은 시드 기준 대비)", "같은 시드 기준 평균", "기준 8개 평균 (범위)"],
+      BL.filter(function (c) { return B[c[0]]; }).map(function (c) {
+        var b = B[c[0]], so = ((R.obs || {}).same || {})[c[0]], st = ((R.tgt || {}).same || {})[c[0]];
+        var ref = so && st && so.mean_ref !== st.mean_ref ? so.mean_ref.toFixed(1) + "% / " + st.mean_ref.toFixed(1) + "%" : (so || st) ? (so || st).mean_ref.toFixed(1) + "% (" + (so || st).k + "개)" : "–";
+        return [c[1], scell("obs", c[0]), scell("tgt", c[0]), ref, b.win.toFixed(1) + "% (" + b.min.toFixed(1) + "~" + b.max.toFixed(1) + (b.k < 8 ? ", " + b.k + "개" : "") + ")"];
+      }));
+  }
+
+  // ---------------------------------------------------------------- filters
+  function syncButtons() {
+    document.querySelectorAll(".seg").forEach(function (seg) {
+      var key = seg.getAttribute("data-key");
+      seg.querySelectorAll("button").forEach(function (b) {
+        b.setAttribute("aria-pressed", String(b.getAttribute("data-v") === state[key]));
+        b.disabled = key === "rule" && state.sim === "jsb10" && b.getAttribute("data-v") === "inf";
+      });
+    });
+  }
+  document.querySelectorAll(".seg").forEach(function (seg) {
+    seg.addEventListener("click", function (e) {
+      var b = e.target.closest("button"); if (!b || b.disabled) { return; }
+      state[seg.getAttribute("data-key")] = b.getAttribute("data-v");
+      if (state.sim === "jsb10") { state.rule = "10"; }
+      try { localStorage.setItem("maspo-dash", JSON.stringify(state)); } catch (err) { /* storage unavailable */ }
+      syncButtons(); renderStrip(); renderAmmo(); renderImprove();
+    });
+  });
+  // ---------------------------------------------------------------- battle replays
+  var BGROUPS = [["논문 방식", ["hh_good", "hh_bad", "rl_best"]], ["비교 모델", ["ppo"]],
+    ["승률 개선과 확장 실험", ["d1b_gaming", "ammorand", "safe"]], ["기준", ["always_attack", "duel_f16"]]];
+  var RES = { win: ["승리", "win"], loss: ["패배", "loss"], draw: ["무승부", "res"], mutual: ["동시 격추", "res"] };
+  var curBattle = null;
+  function mmss(s) { s = Math.round(s); return Math.floor(s / 60) + ":" + String(s % 60).padStart(2, "0"); }
+  function showBattle(key) {
+    var b = D.battles[key]; if (!b) { return; }
+    curBattle = key;
+    document.querySelectorAll("#blist button").forEach(function (x) { x.setAttribute("aria-pressed", String(x.getAttribute("data-k") === key)); });
+    var v = document.getElementById("bvideo");
+    v.src = b.video; v.setAttribute("aria-label", b.label);
+    var ch = document.getElementById("bchips"); ch.textContent = "";
+    function chip(t, cls) { var c = document.createElement("span"); c.className = "chip " + cls; c.textContent = t; ch.appendChild(c); }
+    var r = b.result;
+    if (r) {
+      var rr = RES[r.result] || [r.result, "res"];
+      chip(rr[0], rr[1]);
+      chip("아군 손실 " + r.blue_lost + "/" + (b.mode === "duel" ? 1 : 3), "res");
+      chip("상대 손실 " + r.red_lost + "/" + (b.mode === "duel" ? 1 : 3), "res");
+      chip("전투 시간 " + mmss(r.t), "res");
+    }
+    chip("재생 속도 x" + b.speed, "res");
+    chip("시드 " + b.seed, "res");
+    document.getElementById("bdesc").textContent = b.desc;
+    try { localStorage.setItem("maspo-dash-battle", key); } catch (e) { /* storage unavailable */ }
+  }
+  function renderBattles() {
+    var box = document.getElementById("blist"); box.textContent = "";
+    var keys = Object.keys(D.battles || {});
+    if (!keys.length) { var p = document.createElement("p"); p.className = "sub"; p.textContent = "전투 영상을 만드는 중입니다."; box.appendChild(p); return; }
+    BGROUPS.forEach(function (g) {
+      var ks = g[1].filter(function (k) { return D.battles[k] && D.battles[k].bytes; });
+      if (!ks.length) { return; }
+      var h = document.createElement("h3"); h.textContent = g[0]; box.appendChild(h);
+      ks.forEach(function (k) {
+        var b = document.createElement("button"); b.type = "button"; b.setAttribute("data-k", k); b.textContent = D.battles[k].label;
+        b.addEventListener("click", function () { showBattle(k); });
+        box.appendChild(b);
+      });
+    });
+    var first = null;
+    try { first = localStorage.getItem("maspo-dash-battle"); } catch (e) { first = null; }
+    if (!first || !D.battles[first] || !D.battles[first].bytes) { first = box.querySelector("button") ? box.querySelector("button").getAttribute("data-k") : null; }
+    if (first) { showBattle(first); }
+  }
+  // ---------------------------------------------------------------- asymmetric battles
+  function renderAsym() {
+    var grid = document.getElementById("asymgrid"), find = document.getElementById("asymfind");
+    grid.textContent = ""; find.textContent = "";
+    var A = D.asym || [];
+    if (!A.length) { var p = document.createElement("p"); p.className = "sub"; p.textContent = "평가가 끝나면 표시됩니다."; grid.appendChild(p); return; }
+    A.forEach(function (a) {
+      var card = document.createElement("div"); card.className = "card";
+      var h = document.createElement("h3"); h.textContent = a.label; card.appendChild(h);
+      var wrap = document.createElement("div"); wrap.className = "tablewrap";
+      var t = document.createElement("table"); t.className = "heat";
+      var hr = document.createElement("tr");
+      ["우리 \\ 상대", "1대", "2대", "3대", "4대", "5대"].forEach(function (x) { var th = document.createElement("th"); th.textContent = x; hr.appendChild(th); });
+      var th0 = document.createElement("thead"); th0.appendChild(hr); t.appendChild(th0);
+      var tb = document.createElement("tbody");
+      [1, 2, 3].forEach(function (nb) {
+        var tr = document.createElement("tr");
+        var td0 = document.createElement("td"); td0.textContent = "우리 " + nb + "대"; tr.appendChild(td0);
+        [1, 2, 3, 4, 5].forEach(function (nr) {
+          var c = a.cells[nb + "v" + nr], td = document.createElement("td"); td.className = "h";
+          if (!c) { td.textContent = "–"; tr.appendChild(td); return; }
+          td.textContent = fmt(c.wdl[0]);
+          td.style.background = "rgba(var(--heat), " + (0.06 + 0.5 * c.wdl[0] / 100).toFixed(3) + ")";
+          hover(td, [nb + "대 대 " + nr + "대 · 승률 " + c.wdl[0] + "%", "승 " + c.wdl[0] + " · 무 " + c.wdl[1] + " · 패 " + c.wdl[2] + " (" + c.n + "판)",
+            "상대 손실 " + c.opp_lost.toFixed(2) + "대: 스스로 추락 " + c.opp_crash.toFixed(2) + " · 우리가 격추 " + (c.opp_lost - c.opp_crash).toFixed(2),
+            "우리 손실 " + c.own_lost.toFixed(2) + "대 (스스로 추락 " + c.own_crash.toFixed(2) + ")", "방어 선택 " + c.defend + "%"]);
+          tr.appendChild(td);
+        });
+        tb.appendChild(tr);
+      });
+      t.appendChild(tb); wrap.appendChild(t); card.appendChild(wrap); grid.appendChild(card);
+    });
+    var all = [], drops = [], def = [];
+    A.forEach(function (a) {
+      [1, 2, 3].forEach(function (nb) { [1, 2, 3, 4, 5].forEach(function (nr) {
+        var c = a.cells[nb + "v" + nr]; if (!c) { return; }
+        all.push(c); def.push(c.defend);
+        var n = a.cells[nb + "v" + (nr + 1)]; if (n && c.wdl[0] < 100) { drops.push(c.wdl[0] - n.wdl[0]); }
+      }); });
+    });
+    function cell(a, k) { return a.cells[k]; }
+    function pct(x) { return Math.round(100 * x); }
+    var f = [];
+    if (drops.length) { f.push(["수가 승부를 가릅니다", "상대가 1대 늘 때마다 승률이 " + fmt(Math.min.apply(null, drops)) + "~" + fmt(Math.max.apply(null, drops)) + "%p 떨어집니다. 이미 100%에 가까운 칸에서 가장 적게 떨어집니다."]); }
+    var k35 = A.map(function (a) { return cell(a, "3v5"); }).filter(Boolean);
+    if (k35.length) { f.push(["수가 적어도 꽤 이깁니다", "3대5에서도 " + k35.map(function (c) { return fmt(c.wdl[0]) + "%"; }).join("·") + "를 이깁니다."]); }
+    var k15 = A.map(function (a) { return cell(a, "1v5"); }).filter(Boolean);
+    if (k15.length) { f.push(["상대 손실의 대부분은 상대의 자체 추락", "1대5에서 상대가 잃는 " + k15.map(function (c) { return c.opp_lost.toFixed(1); }).join("·") + "대 중 " + k15.map(function (c) { return pct(c.opp_crash / c.opp_lost) + "%"; }).join("·") + "가 스스로 추락한 것입니다."]); }
+    if (def.length) { f.push(["지휘관은 수에 따라 전술을 바꾸지 않습니다", "상대 수와 상관없이 방어 선택이 " + Math.min.apply(null, def) + "~" + Math.max.apply(null, def) + "%로 거의 같습니다. 지휘관 입력에 수 비율과 남은 탄약이 없습니다."]); }
+    f.forEach(function (x) {
+      var d = document.createElement("div"); d.className = "finding";
+      var b = document.createElement("b"); b.textContent = x[0]; var sp = document.createElement("span"); sp.textContent = x[1];
+      d.appendChild(b); d.appendChild(sp); find.appendChild(d);
+    });
+  }
+  function renderAll() { syncButtons(); renderSummary(); renderImprove(); renderPlan(); renderRetrain(); renderLegend(); renderStrip(); renderAmmo(); renderCrash(); renderXP(); renderSafe(); renderAsym(); renderBattles(); renderProgress(); }
+  var rt; window.addEventListener("resize", function () { clearTimeout(rt); rt = setTimeout(function () { renderStrip(); renderAmmo(); renderCrash(); renderXP(); renderSafe(); }, 120); });
+  renderAll();
+})();
+</script>
+</body>
+</html>

@@ -1,0 +1,11 @@
+__pycache__/
+*.pyc
+.venv/
+venv/
+sim2sim_jax/ref/
+*.tgz
+*.tar.gz
+*.out
+logs*/
+# the authors' code, fetched by hhmarl_patch/setup_hhmarl.sh (not redistributed)
+HHMARL_AirCombat/

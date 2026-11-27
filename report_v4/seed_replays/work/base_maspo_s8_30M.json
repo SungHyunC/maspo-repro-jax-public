@@ -1,0 +1,52 @@
+{
+ "tag": "base_maspo_s8_30M",
+ "status": "done",
+ "battle_seed": 100203,
+ "label": "MA-SPO 공개 코드식 · 시드 8",
+ "policy_dir": "/home/moiq/sunghyun/GoogleDrive_MASPO_repro/sim2sim_jax/hh_runs_v4/hier_base_maspo_s8_30M",
+ "runs_dir": "/home/moiq/sunghyun/GoogleDrive_MASPO_repro/sim2sim_jax/hh_runs_v4",
+ "started": "2026-11-20 15:39:07",
+ "steps_from": "table1",
+ "render_s": 54.4,
+ "encode": {
+  "mode": "two-pass",
+  "kbit_s": 269
+ },
+ "encode_s": 10.8,
+ "probe": {
+  "codec": "h264",
+  "width": 640,
+  "height": 360,
+  "fps": 30.0,
+  "duration_s": 37.47,
+  "decodes": true,
+  "decode_errors": ""
+ },
+ "result": {
+  "outcome": "loss",
+  "steps": 911,
+  "t": 1363.2,
+  "kills": 1,
+  "red_crashes": 1,
+  "blue_shot_down": 0,
+  "blue_crashes": 3,
+  "red_lost": 2,
+  "blue_lost": 3,
+  "time_up": false,
+  "opp_dead": 2,
+  "opp_shot": 1,
+  "own_dead": 3,
+  "own_shot": 0,
+  "n_opp": 3,
+  "n_own": 3,
+  "result": "loss",
+  "episode": 1,
+  "seed": 100203
+ },
+ "patches": [],
+ "frame_skip": 13,
+ "speed": 39.0,
+ "bytes": 1262563,
+ "duration_s": 37.47,
+ "wall_s": 65.9
+}

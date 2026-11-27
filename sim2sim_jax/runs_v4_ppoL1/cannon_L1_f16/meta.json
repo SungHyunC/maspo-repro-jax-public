@@ -1,0 +1,25 @@
+{
+ "step": 30000000,
+ "kl_coef": 0.22854647194188965,
+ "task": "cannon/L1",
+ "model": "f16",
+ "algorithm": "ppo",
+ "arch": {
+  "actor_hidden_dim": 200,
+  "actor_num_layers": 1,
+  "use_ReLU": false,
+  "normalize_input": false,
+  "init_orthogonal": true,
+  "rnn": false,
+  "rnn_num_layers": 1,
+  "attention": false,
+  "attention_heads": 2,
+  "shared_policies": true,
+  "net_arch": "paper",
+  "obs_segments": [
+   17,
+   13
+  ]
+ },
+ "continuous": true
+}

@@ -1,0 +1,53 @@
+{
+ "tag": "ext_ftctrl_s6_40M",
+ "status": "done",
+ "battle_seed": 100203,
+ "label": "B1 대조군 미세조정 · 시드 6",
+ "policy_dir": "/home/moiq/sunghyun/GoogleDrive_MASPO_repro/sim2sim_jax/hh_runs_v4/hier_ext_ftctrl_s6_40M",
+ "runs_dir": "/home/moiq/sunghyun/GoogleDrive_MASPO_repro/sim2sim_jax/hh_runs_v4",
+ "started": "2026-11-20 15:59:19",
+ "steps_from": "table1",
+ "render_s": 28.2,
+ "encode": {
+  "mode": "crf 31"
+ },
+ "encode_s": 4.1,
+ "probe": {
+  "codec": "h264",
+  "width": 640,
+  "height": 360,
+  "fps": 30.0,
+  "duration_s": 37.5,
+  "decodes": true,
+  "decode_errors": ""
+ },
+ "mode": "hier",
+ "conditions": "",
+ "result": {
+  "outcome": "win",
+  "steps": 212,
+  "t": 314.7,
+  "kills": 2,
+  "red_crashes": 1,
+  "blue_shot_down": 0,
+  "blue_crashes": 1,
+  "red_lost": 3,
+  "blue_lost": 1,
+  "time_up": false,
+  "opp_dead": 3,
+  "opp_shot": 2,
+  "own_dead": 1,
+  "own_shot": 0,
+  "n_opp": 3,
+  "n_own": 3,
+  "result": "win",
+  "episode": 1,
+  "seed": 100203
+ },
+ "patches": [],
+ "frame_skip": 3,
+ "speed": 9.0,
+ "bytes": 1253258,
+ "duration_s": 37.5,
+ "wall_s": 32.9
+}

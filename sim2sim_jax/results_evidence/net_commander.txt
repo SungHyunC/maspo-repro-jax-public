@@ -1,0 +1,6 @@
+$ .venv/bin/python tests/parity_commander_net.py
+started 2026-10-20 11:29:21
+actor_0 max logit diff 3.8146973e-06
+actor_1 max logit diff 5.722046e-06
+critic max diff 3.6135316e-07
+exit 0  (2026-10-20 11:29:25)

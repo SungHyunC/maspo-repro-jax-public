@@ -1,0 +1,459 @@
+{
+ "config": {
+  "skills": "runs_v4",
+  "n": 3,
+  "strategy": "aggressive",
+  "horizon": 1000,
+  "episodes": 500,
+  "seed": 777,
+  "num_missiles": 10,
+  "sim": "jax",
+  "participants": {
+   "NEW": "runs_hier_v4x/ext_tgt_s3_30M",
+   "HH1": "runs_hier_v4/maspo",
+   "HH2": "runs_hier_v4x/base_maspo_s2_30M",
+   "HH3": "runs_hier_v4x/base_maspo_s3_30M",
+   "HH4": "runs_hier_v4x/base_maspo_s4_30M",
+   "HH5": "runs_hier_v4x/base_maspo_s5_30M",
+   "HH6": "runs_hier_v4x/base_maspo_s6_30M",
+   "HH7": "runs_hier_v4x/base_maspo_s7_30M",
+   "HH8": "runs_hier_v4x/base_maspo_s8_30M",
+   "RL1": "runs_hier_v4x/base_maspo_rllib_s1_30M",
+   "RL2": "runs_hier_v4x/base_maspo_rllib_s2_30M",
+   "RL3": "runs_hier_v4x/base_maspo_rllib_s3_30M",
+   "RL4": "runs_hier_v4x/base_maspo_rllib_s4_30M",
+   "RL5": "runs_hier_v4x/base_maspo_rllib_s5_30M",
+   "RL6": "runs_hier_v4x/base_maspo_rllib_s6_30M",
+   "RL7": "runs_hier_v4x/base_maspo_rllib_s7_30M",
+   "RL8": "runs_hier_v4x/base_maspo_rllib_s8_30M",
+   "SCR": "script"
+  }
+ },
+ "pairs": {
+  "NEW|HH1": {
+   "win": 0.546,
+   "draw": 0.09399999999999997,
+   "loss": 0.36,
+   "mutual_destruction": 0.0,
+   "red_dead_per_ep": 2.168,
+   "blue_dead_per_ep": 1.962,
+   "red_shot_per_ep": 1.008,
+   "blue_shot_per_ep": 0.848,
+   "red_crash_per_ep": 1.16,
+   "blue_crash_per_ep": 1.114,
+   "mean_len": 418.214,
+   "unfinished": 0,
+   "blue_option_freq": {
+    "attack": 0.7155,
+    "engage": 0.1952,
+    "defend": 0.0893
+   },
+   "red_option_freq": {
+    "attack": 0.4909,
+    "engage": 0.3391,
+    "defend": 0.1699
+   },
+   "wall_s": 372.59733057022095
+  },
+  "NEW|HH2": {
+   "win": 0.46,
+   "draw": 0.08200000000000002,
+   "loss": 0.458,
+   "mutual_destruction": 0.002,
+   "red_dead_per_ep": 2.034,
+   "blue_dead_per_ep": 2.066,
+   "red_shot_per_ep": 0.988,
+   "blue_shot_per_ep": 0.762,
+   "red_crash_per_ep": 1.046,
+   "blue_crash_per_ep": 1.304,
+   "mean_len": 444.85,
+   "unfinished": 0,
+   "blue_option_freq": {
+    "attack": 0.7033,
+    "engage": 0.2035,
+    "defend": 0.0932
+   },
+   "red_option_freq": {
+    "attack": 0.4637,
+    "engage": 0.2762,
+    "defend": 0.2601
+   },
+   "wall_s": 283.9715838432312
+  },
+  "NEW|HH3": {
+   "win": 0.388,
+   "draw": 0.14399999999999996,
+   "loss": 0.468,
+   "mutual_destruction": 0.0,
+   "red_dead_per_ep": 1.906,
+   "blue_dead_per_ep": 2.148,
+   "red_shot_per_ep": 1.054,
+   "blue_shot_per_ep": 0.888,
+   "red_crash_per_ep": 0.852,
+   "blue_crash_per_ep": 1.26,
+   "mean_len": 464.208,
+   "unfinished": 0,
+   "blue_option_freq": {
+    "attack": 0.7155,
+    "engage": 0.1949,
+    "defend": 0.0896
+   },
+   "red_option_freq": {
+    "attack": 0.4436,
+    "engage": 0.334,
+    "defend": 0.2225
+   },
+   "wall_s": 283.5285074710846
+  },
+  "NEW|HH4": {
+   "win": 0.376,
+   "draw": 0.09399999999999997,
+   "loss": 0.53,
+   "mutual_destruction": 0.0,
+   "red_dead_per_ep": 1.896,
+   "blue_dead_per_ep": 2.226,
+   "red_shot_per_ep": 1.07,
+   "blue_shot_per_ep": 0.904,
+   "red_crash_per_ep": 0.826,
+   "blue_crash_per_ep": 1.322,
+   "mean_len": 439.812,
+   "unfinished": 0,
+   "blue_option_freq": {
+    "attack": 0.7027,
+    "engage": 0.2019,
+    "defend": 0.0953
+   },
+   "red_option_freq": {
+    "attack": 0.4682,
+    "engage": 0.3364,
+    "defend": 0.1954
+   },
+   "wall_s": 283.5754609107971
+  },
+  "NEW|HH5": {
+   "win": 0.388,
+   "draw": 0.07799999999999996,
+   "loss": 0.534,
+   "mutual_destruction": 0.0,
+   "red_dead_per_ep": 1.904,
+   "blue_dead_per_ep": 2.188,
+   "red_shot_per_ep": 1.01,
+   "blue_shot_per_ep": 0.886,
+   "red_crash_per_ep": 0.894,
+   "blue_crash_per_ep": 1.302,
+   "mean_len": 476.132,
+   "unfinished": 0,
+   "blue_option_freq": {
+    "attack": 0.7185,
+    "engage": 0.1918,
+    "defend": 0.0897
+   },
+   "red_option_freq": {
+    "attack": 0.4219,
+    "engage": 0.3646,
+    "defend": 0.2135
+   },
+   "wall_s": 284.1833665370941
+  },
+  "NEW|HH6": {
+   "win": 0.464,
+   "draw": 0.132,
+   "loss": 0.404,
+   "mutual_destruction": 0.0,
+   "red_dead_per_ep": 2.026,
+   "blue_dead_per_ep": 2.056,
+   "red_shot_per_ep": 0.914,
+   "blue_shot_per_ep": 0.82,
+   "red_crash_per_ep": 1.112,
+   "blue_crash_per_ep": 1.236,
+   "mean_len": 478.01,
+   "unfinished": 0,
+   "blue_option_freq": {
+    "attack": 0.7074,
+    "engage": 0.1969,
+    "defend": 0.0957
+   },
+   "red_option_freq": {
+    "attack": 0.4538,
+    "engage": 0.2819,
+    "defend": 0.2643
+   },
+   "wall_s": 283.5166049003601
+  },
+  "NEW|HH7": {
+   "win": 0.538,
+   "draw": 0.14199999999999996,
+   "loss": 0.32,
+   "mutual_destruction": 0.0,
+   "red_dead_per_ep": 2.24,
+   "blue_dead_per_ep": 1.938,
+   "red_shot_per_ep": 1.018,
+   "blue_shot_per_ep": 0.808,
+   "red_crash_per_ep": 1.222,
+   "blue_crash_per_ep": 1.13,
+   "mean_len": 488.684,
+   "unfinished": 0,
+   "blue_option_freq": {
+    "attack": 0.6904,
+    "engage": 0.2136,
+    "defend": 0.0959
+   },
+   "red_option_freq": {
+    "attack": 0.3886,
+    "engage": 0.2672,
+    "defend": 0.3442
+   },
+   "wall_s": 282.3699722290039
+  },
+  "NEW|HH8": {
+   "win": 0.428,
+   "draw": 0.14200000000000007,
+   "loss": 0.43,
+   "mutual_destruction": 0.0,
+   "red_dead_per_ep": 1.946,
+   "blue_dead_per_ep": 2.096,
+   "red_shot_per_ep": 0.89,
+   "blue_shot_per_ep": 0.93,
+   "red_crash_per_ep": 1.056,
+   "blue_crash_per_ep": 1.166,
+   "mean_len": 461.664,
+   "unfinished": 0,
+   "blue_option_freq": {
+    "attack": 0.714,
+    "engage": 0.1995,
+    "defend": 0.0865
+   },
+   "red_option_freq": {
+    "attack": 0.513,
+    "engage": 0.2944,
+    "defend": 0.1925
+   },
+   "wall_s": 283.5285346508026
+  },
+  "NEW|RL1": {
+   "win": 0.392,
+   "draw": 0.11399999999999999,
+   "loss": 0.494,
+   "mutual_destruction": 0.0,
+   "red_dead_per_ep": 1.846,
+   "blue_dead_per_ep": 2.15,
+   "red_shot_per_ep": 1.098,
+   "blue_shot_per_ep": 0.79,
+   "red_crash_per_ep": 0.748,
+   "blue_crash_per_ep": 1.36,
+   "mean_len": 437.232,
+   "unfinished": 0,
+   "blue_option_freq": {
+    "attack": 0.7184,
+    "engage": 0.195,
+    "defend": 0.0867
+   },
+   "red_option_freq": {
+    "attack": 0.5545,
+    "engage": 0.304,
+    "defend": 0.1414
+   },
+   "wall_s": 240.62991499900818
+  },
+  "NEW|RL2": {
+   "win": 0.392,
+   "draw": 0.15399999999999997,
+   "loss": 0.454,
+   "mutual_destruction": 0.0,
+   "red_dead_per_ep": 1.908,
+   "blue_dead_per_ep": 2.042,
+   "red_shot_per_ep": 1.048,
+   "blue_shot_per_ep": 0.8,
+   "red_crash_per_ep": 0.86,
+   "blue_crash_per_ep": 1.242,
+   "mean_len": 447.874,
+   "unfinished": 0,
+   "blue_option_freq": {
+    "attack": 0.7405,
+    "engage": 0.1778,
+    "defend": 0.0817
+   },
+   "red_option_freq": {
+    "attack": 0.5274,
+    "engage": 0.3212,
+    "defend": 0.1514
+   },
+   "wall_s": 185.3421595096588
+  },
+  "NEW|RL3": {
+   "win": 0.444,
+   "draw": 0.20000000000000007,
+   "loss": 0.356,
+   "mutual_destruction": 0.0,
+   "red_dead_per_ep": 2.056,
+   "blue_dead_per_ep": 1.942,
+   "red_shot_per_ep": 0.97,
+   "blue_shot_per_ep": 0.792,
+   "red_crash_per_ep": 1.086,
+   "blue_crash_per_ep": 1.15,
+   "mean_len": 478.126,
+   "unfinished": 0,
+   "blue_option_freq": {
+    "attack": 0.7317,
+    "engage": 0.1883,
+    "defend": 0.0799
+   },
+   "red_option_freq": {
+    "attack": 0.5159,
+    "engage": 0.1615,
+    "defend": 0.3226
+   },
+   "wall_s": 190.1288104057312
+  },
+  "NEW|RL4": {
+   "win": 0.246,
+   "draw": 0.14400000000000002,
+   "loss": 0.61,
+   "mutual_destruction": 0.0,
+   "red_dead_per_ep": 1.534,
+   "blue_dead_per_ep": 2.318,
+   "red_shot_per_ep": 1.022,
+   "blue_shot_per_ep": 0.95,
+   "red_crash_per_ep": 0.512,
+   "blue_crash_per_ep": 1.368,
+   "mean_len": 465.29,
+   "unfinished": 0,
+   "blue_option_freq": {
+    "attack": 0.7233,
+    "engage": 0.1913,
+    "defend": 0.0854
+   },
+   "red_option_freq": {
+    "attack": 0.542,
+    "engage": 0.2995,
+    "defend": 0.1586
+   },
+   "wall_s": 179.12954473495483
+  },
+  "NEW|RL5": {
+   "win": 0.444,
+   "draw": 0.16200000000000003,
+   "loss": 0.394,
+   "mutual_destruction": 0.0,
+   "red_dead_per_ep": 2.116,
+   "blue_dead_per_ep": 1.926,
+   "red_shot_per_ep": 0.946,
+   "blue_shot_per_ep": 0.774,
+   "red_crash_per_ep": 1.17,
+   "blue_crash_per_ep": 1.152,
+   "mean_len": 468.712,
+   "unfinished": 0,
+   "blue_option_freq": {
+    "attack": 0.7249,
+    "engage": 0.1907,
+    "defend": 0.0845
+   },
+   "red_option_freq": {
+    "attack": 0.6295,
+    "engage": 0.1982,
+    "defend": 0.1723
+   },
+   "wall_s": 190.4352204799652
+  },
+  "NEW|RL6": {
+   "win": 0.456,
+   "draw": 0.11800000000000005,
+   "loss": 0.426,
+   "mutual_destruction": 0.0,
+   "red_dead_per_ep": 2.024,
+   "blue_dead_per_ep": 2.008,
+   "red_shot_per_ep": 1.016,
+   "blue_shot_per_ep": 0.84,
+   "red_crash_per_ep": 1.008,
+   "blue_crash_per_ep": 1.168,
+   "mean_len": 438.77,
+   "unfinished": 0,
+   "blue_option_freq": {
+    "attack": 0.7249,
+    "engage": 0.1878,
+    "defend": 0.0873
+   },
+   "red_option_freq": {
+    "attack": 0.6412,
+    "engage": 0.2639,
+    "defend": 0.0949
+   },
+   "wall_s": 190.7657344341278
+  },
+  "NEW|RL7": {
+   "win": 0.378,
+   "draw": 0.124,
+   "loss": 0.498,
+   "mutual_destruction": 0.0,
+   "red_dead_per_ep": 1.81,
+   "blue_dead_per_ep": 2.074,
+   "red_shot_per_ep": 0.97,
+   "blue_shot_per_ep": 0.852,
+   "red_crash_per_ep": 0.84,
+   "blue_crash_per_ep": 1.222,
+   "mean_len": 417.19,
+   "unfinished": 0,
+   "blue_option_freq": {
+    "attack": 0.7211,
+    "engage": 0.1908,
+    "defend": 0.0881
+   },
+   "red_option_freq": {
+    "attack": 0.6509,
+    "engage": 0.214,
+    "defend": 0.1351
+   },
+   "wall_s": 218.20583152770996
+  },
+  "NEW|RL8": {
+   "win": 0.364,
+   "draw": 0.236,
+   "loss": 0.4,
+   "mutual_destruction": 0.0,
+   "red_dead_per_ep": 1.988,
+   "blue_dead_per_ep": 2.01,
+   "red_shot_per_ep": 0.972,
+   "blue_shot_per_ep": 0.82,
+   "red_crash_per_ep": 1.016,
+   "blue_crash_per_ep": 1.19,
+   "mean_len": 509.778,
+   "unfinished": 0,
+   "blue_option_freq": {
+    "attack": 0.7311,
+    "engage": 0.1865,
+    "defend": 0.0824
+   },
+   "red_option_freq": {
+    "attack": 0.6454,
+    "engage": 0.2238,
+    "defend": 0.1308
+   },
+   "wall_s": 192.4645972251892
+  },
+  "NEW|SCR": {
+   "win": 0.884,
+   "draw": 0.039999999999999994,
+   "loss": 0.076,
+   "mutual_destruction": 0.0,
+   "red_dead_per_ep": 2.822,
+   "blue_dead_per_ep": 1.082,
+   "red_shot_per_ep": 1.03,
+   "blue_shot_per_ep": 0.384,
+   "red_crash_per_ep": 1.792,
+   "blue_crash_per_ep": 0.698,
+   "mean_len": 347.598,
+   "unfinished": 0,
+   "blue_option_freq": {
+    "attack": 0.7299,
+    "engage": 0.1837,
+    "defend": 0.0865
+   },
+   "red_option_freq": {
+    "attack": 0.7005,
+    "engage": 0.1988,
+    "defend": 0.1007
+   },
+   "wall_s": 218.49297046661377
+  }
+ }
+}

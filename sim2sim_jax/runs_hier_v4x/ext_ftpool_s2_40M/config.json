@@ -1,0 +1,88 @@
+{
+ "skills": "runs_v4",
+ "algo": "spo",
+ "num_envs": 40,
+ "rollout": 75,
+ "epochs": 30,
+ "total_steps": 40000000,
+ "gamma": 0.995,
+ "lam": 1.0,
+ "eps": 0.25,
+ "vf_coef": 0.9,
+ "vf_clip": 10.0,
+ "kl_coef": 0.2,
+ "kl_target": 0.05,
+ "lr0": 0.0001,
+ "lr1": 1e-05,
+ "lr_steps": 15000000,
+ "ent0": 0.05,
+ "ent1": 0.0,
+ "ent_steps": 3000000,
+ "seed": 2,
+ "log_episodes": 100,
+ "save_every": 100000,
+ "resume": true,
+ "skill_sampling": false,
+ "opp_weights": null,
+ "horizon": null,
+ "win_reward": 0.0,
+ "draw_penalty": 0.0,
+ "opp_mix_alpha": [
+  1.0,
+  1.0,
+  1.0
+ ],
+ "opp_mix_max_attack": null,
+ "throttle_max": null,
+ "num_missiles": null,
+ "ammo_choices": null,
+ "critic": "per_policy",
+ "minibatch_mode": "per_policy",
+ "minibatch": 85,
+ "shield": null,
+ "shield_t": 6.0,
+ "shield_margin": 300.0,
+ "threat_defend": false,
+ "gate_km": null,
+ "opp_skills": null,
+ "obs_aug": false,
+ "opp_pool": [
+  1.0,
+  1.0,
+  1.0
+ ],
+ "opp_mix_exclude": [
+  0.7,
+  0.2,
+  0.1,
+  0.3
+ ],
+ "rule_att_range": [
+  2.0,
+  8.0
+ ],
+ "rule_def_range": [
+  1.0,
+  5.0
+ ],
+ "rule_exclude": [
+  5.0,
+  3.0,
+  1.0,
+  0.75
+ ],
+ "league": [
+  "runs_hier_v4/maspo",
+  "runs_hier_v4x/base_maspo_s2_30M",
+  "runs_hier_v4x/base_maspo_s3_30M",
+  "runs_hier_v4x/base_maspo_s4_30M",
+  "runs_hier_v4x/base_maspo_rllib_s1_30M",
+  "runs_hier_v4x/base_maspo_rllib_s2_30M",
+  "runs_hier_v4x/base_maspo_rllib_s3_30M",
+  "runs_hier_v4x/base_maspo_rllib_s4_30M"
+ ],
+ "target_select": false,
+ "out": "runs_hier_v4x/ext_ftpool_s2",
+ "trainer": "rllib_style",
+ "minibatch_per_policy": 256
+}

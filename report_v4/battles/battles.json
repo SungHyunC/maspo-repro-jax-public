@@ -1,0 +1,182 @@
+{
+ "hh_good": {
+  "result": {
+   "episode": 1,
+   "seed": 100145,
+   "result": "win",
+   "t": 259.9,
+   "blue_lost": 0,
+   "red_lost": 3
+  },
+  "label": "MA-SPO 공개 코드식 · 시드 4 (잘 된 시드)",
+  "mode": "hier",
+  "policy": "hier_base_maspo_s4_30M",
+  "seed": 100145,
+  "steps": 174,
+  "battle_s": 261.0,
+  "speed": 9.0,
+  "desc": "논문 방식으로 학습한 지휘관 중 잘 된 시드입니다. 아군 손실 없이 적 3대를 모두 없앴습니다.",
+  "video": "battles/hh_good.mp4",
+  "bytes": 9764329
+ },
+ "hh_bad": {
+  "result": {
+   "episode": 1,
+   "seed": 100224,
+   "result": "loss",
+   "t": 682.3,
+   "blue_lost": 3,
+   "red_lost": 2
+  },
+  "label": "MA-SPO 공개 코드식 · 시드 7 (안 된 시드)",
+  "mode": "hier",
+  "policy": "hier_base_maspo_s7_30M",
+  "seed": 100224,
+  "steps": 457,
+  "battle_s": 685.5,
+  "speed": 18.0,
+  "desc": "같은 설정으로 학습한 다른 시드입니다. 아군 3대가 적에게 격추되지 않고 고도 한계를 벗어나 스스로 추락해 졌습니다.",
+  "video": "battles/hh_bad.mp4",
+  "bytes": 14559378
+ },
+ "rl_best": {
+  "result": {
+   "episode": 1,
+   "seed": 100023,
+   "result": "win",
+   "t": 223.8,
+   "blue_lost": 0,
+   "red_lost": 3
+  },
+  "label": "MA-SPO RLlib식 · 시드 4 (리그 1위)",
+  "mode": "hier",
+  "policy": "hier_base_maspo_rllib_s4_30M",
+  "seed": 100023,
+  "steps": 151,
+  "battle_s": 226.5,
+  "speed": 6.0,
+  "desc": "교차 대전 리그에서 가장 강했던 지휘관입니다.",
+  "video": "battles/rl_best.mp4",
+  "bytes": 11889077
+ },
+ "ppo": {
+  "result": {
+   "episode": 1,
+   "seed": 100092,
+   "result": "loss",
+   "t": 614.7,
+   "blue_lost": 3,
+   "red_lost": 1
+  },
+  "label": "MA-PPO · 시드 2",
+  "mode": "hier",
+  "policy": "hier_base_mappo_s2_30M",
+  "seed": 100092,
+  "steps": 412,
+  "battle_s": 618.0,
+  "speed": 18.0,
+  "desc": "논문의 비교 모델(MA-PPO)입니다. 아군이 모두 스스로 추락해 졌습니다.",
+  "video": "battles/ppo.mp4",
+  "bytes": 11556657
+ },
+ "d1b_gaming": {
+  "result": {
+   "episode": 1,
+   "seed": 100012,
+   "result": "win",
+   "t": 634.8,
+   "blue_lost": 0,
+   "red_lost": 3
+  },
+  "label": "D1b · 시드 1 (명세 게이밍)",
+  "mode": "hier",
+  "policy": "hier_d1b_scratch_s1_30M",
+  "seed": 100012,
+  "steps": 425,
+  "battle_s": 637.5,
+  "speed": 18.0,
+  "desc": "상대 전략을 섞어 학습한 D1b입니다. 적 3대 중 2대가 스스로 추락할 때까지 버텨서 이겼습니다.",
+  "video": "battles/d1b_gaming.mp4",
+  "bytes": 14099105
+ },
+ "always_attack": {
+  "result": {
+   "episode": 1,
+   "seed": 100000,
+   "result": "loss",
+   "t": 215.7,
+   "blue_lost": 3,
+   "red_lost": 0
+  },
+  "label": "'항상 공격' 규칙",
+  "mode": "rule",
+  "policy": "always_attack",
+  "seed": 100000,
+  "steps": null,
+  "battle_s": 1500,
+  "speed": 18.0,
+  "desc": "지휘관 없이 모든 기체가 늘 공격 스킬만 쓰는 규칙입니다. 천장(10 km) 추락이 많습니다.",
+  "video": "battles/always_attack.mp4",
+  "bytes": 4932140
+ },
+ "duel_f16": {
+  "result": {
+   "episode": 1,
+   "seed": 100000,
+   "result": "draw",
+   "t": 100.0,
+   "blue_lost": 0,
+   "red_lost": 0
+  },
+  "label": "1대1 결투 · F-16 L4 공격 스킬 대 L3",
+  "mode": "duel",
+  "policy": "f16",
+  "seed": 100000,
+  "steps": null,
+  "battle_s": 100,
+  "speed": 3.0,
+  "desc": "논문 Ⅴ-B의 결투입니다. 파랑이 4단계, 빨강이 3단계 공격 스킬입니다.",
+  "video": "battles/duel_f16.mp4",
+  "bytes": 4680965
+ },
+ "ammorand": {
+  "result": {
+   "episode": 1,
+   "seed": 100002,
+   "result": "win",
+   "t": 462.2,
+   "blue_lost": 0,
+   "red_lost": 3
+  },
+  "label": "탄약 규칙 무작위화 · 시드 1",
+  "mode": "hier",
+  "policy": "hier_d1b_ammorand_s1_30M",
+  "seed": 100002,
+  "steps": 309,
+  "battle_s": 463.5,
+  "speed": 12.0,
+  "desc": "판마다 탄약 한도를 바꿔 학습한 지휘관입니다.",
+  "video": "battles/ammorand.mp4",
+  "bytes": 14365586
+ },
+ "safe": {
+  "result": {
+   "episode": 1,
+   "seed": 100015,
+   "result": "win",
+   "t": 363.8,
+   "blue_lost": 0,
+   "red_lost": 3
+  },
+  "label": "안전 스킬로 재학습 · 시드 2",
+  "mode": "hier",
+  "policy": "hier_safe_maspo_s2_30M",
+  "seed": 100015,
+  "steps": 243,
+  "battle_s": 364.5,
+  "speed": 12.0,
+  "desc": "추락을 줄인 공격 스킬로 다시 학습한 지휘관입니다. 양 팀이 같은 안전 스킬을 씁니다.",
+  "video": "battles/safe.mp4",
+  "bytes": 11115770
+ }
+}

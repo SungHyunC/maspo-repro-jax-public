@@ -1,0 +1,10 @@
+# JAX simulator / trainers (tested: Python 3.12.3, CUDA 12 on A100 MIG slices). For CPU only: use jax==0.11.2 without the CUDA extra.
+jax[cuda12]==0.11.2
+optax==0.2.8
+numpy==2.5.3
+scipy==1.18.1
+matplotlib==3.11.2
+jsbsim==1.3.0
+# torch is only needed to read / write HHMARL checkpoints (s2s/export.py, parity tests, JSBSim evaluation)
+--extra-index-url https://download.pytorch.org/whl/cpu
+torch==2.14.1

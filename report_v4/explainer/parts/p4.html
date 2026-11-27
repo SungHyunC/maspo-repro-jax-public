@@ -1,0 +1,149 @@
+<section id="s-skill">
+<h2><small>11. 스킬 학습 결과</small>스킬은 단계마다 개선되었고 SPO가 PPO보다 높았지만, 1대1 결투 수치는 재현되지 않았다</h2>
+<div class="scroll"><table>
+<caption>스킬 커리큘럼 단계별 학습 통계 (각 단계 마지막 2M 스텝 평균, %). 학습 중 값이라 확률적 행동과 단계마다 다른 상대에 대한 값이다</caption>
+<thead><tr><th>스킬·단계</th><th class="n">F-16 격추</th><th class="n">피격</th><th class="n">추락</th><th class="n">A-4 격추</th><th class="n">피격</th><th class="n">추락</th></tr></thead>
+<tbody>
+<tr><td>공격 L1</td><td class="n">71.4</td><td class="n">0.1</td><td class="n">1.5</td><td class="n">87.3</td><td class="n">0.0</td><td class="n">0.0</td></tr>
+<tr><td>공격 L2</td><td class="n">21.4</td><td class="n">36.3</td><td class="n">5.5</td><td class="n">23.0</td><td class="n">27.7</td><td class="n">2.4</td></tr>
+<tr><td>공격 L3</td><td class="n">30.4</td><td class="n">9.8</td><td class="n">1.4</td><td class="n">3.1</td><td class="n">10.8</td><td class="n">6.8</td></tr>
+<tr><td>공격 L4</td><td class="n">29.7</td><td class="n">8.2</td><td class="n">1.0</td><td class="n">24.6</td><td class="n">7.7</td><td class="n">1.1</td></tr>
+<tr><td>추적 L1</td><td class="n">2.1</td><td class="n">0.1</td><td class="n">0.4</td><td class="n">1.3</td><td class="n">0.0</td><td class="n">0.2</td></tr>
+<tr><td>추적 L2</td><td class="n">0.6</td><td class="n">25.4</td><td class="n">25.6</td><td class="n">0.1</td><td class="n">19.0</td><td class="n">13.9</td></tr>
+<tr><td>추적 L3</td><td class="n">0.8</td><td class="n">0.3</td><td class="n">8.2</td><td class="n">0.1</td><td class="n">0.0</td><td class="n">6.9</td></tr>
+<tr><td>추적 L4</td><td class="n">0.3</td><td class="n">4.8</td><td class="n">5.9</td><td class="n">0.4</td><td class="n">8.0</td><td class="n">7.3</td></tr>
+<tr><td>회피 L1</td><td class="n">0.0</td><td class="n">0.0</td><td class="n">2.2</td><td class="n">0.0</td><td class="n">0.0</td><td class="n">1.8</td></tr>
+<tr><td>회피 L2</td><td class="n">0.0</td><td class="n">20.6</td><td class="n">21.3</td><td class="n">0.3</td><td class="n">20.1</td><td class="n">14.3</td></tr>
+<tr><td>회피 L3</td><td class="n">0.0</td><td class="n">0.0</td><td class="n">11.5</td><td class="n">0.0</td><td class="n">0.0</td><td class="n">12.6</td></tr>
+<tr><td>회피 L4</td><td class="n">0.0</td><td class="n">2.2</td><td class="n">9.0</td><td class="n">0.0</td><td class="n">5.4</td><td class="n">10.2</td></tr>
+</tbody>
+</table></div>
+<p>공격 스킬은 L1에서 규칙 상대를 F-16 71%, A-4 87% 격추했다. 상대가 쏘기 시작하는 L2에서 격추율이 21~23%로 떨어지고 피격이 늘었다. 과제가 어려워졌기 때문이다. 추적·회피 스킬은 반격하는 L2에서 피격과 추락이 늘었다가 L3·L4에서 다시 줄었다. 단, A-4 공격 L3의 격추율(3%)처럼 셀프플레이 단계에서 공격성이 줄어드는 경우도 있었다.</p>
+<div class="easy" data-k="practice"><b>쉽게 말하면</b><p>표의 숫자는 시험 점수가 아니라 연습 중 기록이다. L2에서 격추가 줄고 피격이 느는 것은 실력이 떨어져서가 아니라, 상대가 반격하기 시작해서(문제가 어려워져서)다.</p></div>
+<h3>SPO 대 PPO (논문 Fig. 4)</h3>
+{{FIG:tfig_fig4.png|L1 스킬 학습 곡선. 파랑 SPO, 갈색 PPO. 30M 스텝에서 SPO가 앞선 스킬이 6개 중 5개였다. 공격 A-4 18.98 대 10.32, 공격 F-16 9.87 대 5.75. 회피 F-16만 PPO가 조금 높았다(0.18 대 0.11).}}
+<p>방향은 논문과 같다. 다만 공격 스킬의 차이는 논문이 말한 "조금"보다 컸다. PPO는 처음 5~10M 스텝에 더 빨리 오르다가 멈췄고, SPO는 늦게 오르는 대신 더 높은 곳에서 멈췄다. 알고리즘마다 시드 1개씩 비교한 것이라 크기보다는 방향으로 읽어야 한다.</p>
+<h3>1대1 결투 (논문 Ⅴ-B): 재현되지 않았다</h3>
+<p>논문은 L4 공격 스킬이 자신의 L3 버전과 싸우면 F-16 64/21/15, A-4 56/25/19(승/무/패)라고 했다. 공개 코드의 평가 스크립트로 JSBSim에서 잰 우리 결과는 F-16 28/48/24, A-4 8/56/36이다. 원인을 찾다가 HHMARL 결투가 <b>대칭이 아니라는 것</b>을 발견했다. 우리 쪽 기체(B1)는 추락 규칙(고도 2.5~10 km, 맵 경계, 9 g)을 적용받지만 상대 기체(R2)는 받지 않는다. 이 비대칭과 전투 길이의 영향을 JAX에서 다시 쟀다.</p>
+<div class="scroll"><table>
+<caption>결투 재측정 (JAX, 조건마다 2,000판, 지평 10배는 1,000판, %)</caption>
+<thead><tr><th>기종</th><th>조건</th><th class="n">L4 승/무/패</th><th class="n">L4 추락</th><th class="n">L4 피격</th><th class="n">L3 추락</th><th class="n">L3 피격</th></tr></thead>
+<tbody>
+<tr><td>F-16</td><td>기본</td><td class="n">28 / 48 / 24</td><td class="n">4</td><td class="n">23</td><td class="n">0</td><td class="n">28</td></tr>
+<tr><td>F-16</td><td>양쪽 추락 규칙</td><td class="n">33 / 44 / 23</td><td class="n">3</td><td class="n">23</td><td class="n">5</td><td class="n">27</td></tr>
+<tr><td>F-16</td><td>진영 교체</td><td class="n">37 / 43 / 20</td><td class="n">0</td><td class="n">23</td><td class="n">7</td><td class="n">30</td></tr>
+<tr><td>F-16</td><td>기본, 지평 10배</td><td class="n">32 / 0 / 68</td><td class="n">42</td><td class="n">28</td><td class="n">0</td><td class="n">32</td></tr>
+<tr><td>A-4</td><td>기본</td><td class="n">7 / 55 / 38</td><td class="n">36</td><td class="n">2</td><td class="n">0</td><td class="n">7</td></tr>
+<tr><td>A-4</td><td>양쪽 추락 규칙</td><td class="n">8 / 55 / 37</td><td class="n">35</td><td class="n">2</td><td class="n">0</td><td class="n">7</td></tr>
+<tr><td>A-4</td><td>진영 교체</td><td class="n">28 / 70 / 3</td><td class="n">0</td><td class="n">3</td><td class="n">20</td><td class="n">8</td></tr>
+<tr><td>A-4</td><td>기본, 지평 10배</td><td class="n">6 / 0 / 94</td><td class="n">91</td><td class="n">3</td><td class="n">0</td><td class="n">6</td></tr>
+</tbody>
+</table></div>
+<div class="easy" data-k="duel"><b>쉽게 말하면</b><p>결투는 '새 버전 조종사 대 옛 버전 조종사'의 1대1 시합이다. 논문에서는 새 버전이 크게 이겼는데 우리 쪽은 비등하거나 졌다. 알고 보니 우리 쪽만 고도·경계 규칙에 걸리는 불공평한 시합이었다. 공평하게 바꿔도 A-4 새 버전이 스스로 고도를 잃고 떨어지는 문제가 남았다.</p></div>
+<div class="why"><b>왜 결투가 재현되지 않았나</b>
+<p>A-4 결투의 패배는 비대칭 규칙보다 L4 스킬 자체가 고도를 지키지 못하는 데서 나왔다. 상대에게도 추락 규칙을 적용해도 결과가 그대로였고(8/55/37), L4는 100초 안에 35%가 고도 한계로 추락했다. 전투를 10배 길게 하면 L4가 F-16 42%, A-4 91% 추락했다. 이는 14절의 장시간 비행 고도 이탈과 같은 현상이다. F-16은 어느 설정에서도 L4가 L3를 조금 앞서는 정도였다. 논문의 스킬이 고도를 더 잘 지켰거나, 결투 환경이 공개 코드와 달랐을 가능성이 있다.</p>
+</div>
+</section>
+
+<section id="s-table1">
+<h2><small>12. Table I 재현</small>지휘관 16개의 평균은 논문보다 3대3에서 10%p 낮지만, 논문 값은 시드 분포 안에 있다</h2>
+<p>처음에는 시드 1개로 비교했다. 결과가 시드마다 크게 다르다는 것을 알고, 업데이트 방식 두 가지로 8개씩 모두 16개를 학습했다.</p>
+{{FIG:fr_seeds.png|Table I 승률 (JAX, 1,000판). 점 하나가 지휘관(시드) 하나다. 파랑은 공개 코드식, 주황은 RLlib식 업데이트, 가로선은 각 평균, 검은 마름모는 논문 값.}}
+<div class="scroll"><table>
+<caption>논문 방식 MA-SPO 지휘관 16개의 Table I 승률 (%)</caption>
+<thead><tr><th>방식</th><th>시드</th><th class="n">JAX 3대3</th><th class="n">5대5</th><th class="n">10대10</th><th class="n">JSBSim 3대3</th><th class="n">5대5</th><th class="n">10대10</th></tr></thead>
+<tbody>
+<tr><td>공개 코드식</td><td>1</td><td class="n">72</td><td class="n">79</td><td class="n">92</td><td class="n">70</td><td class="n">78</td><td class="n">93</td></tr>
+<tr><td></td><td>2</td><td class="n">76</td><td class="n">81</td><td class="n">92</td><td class="n">77</td><td class="n">84</td><td class="n">93</td></tr>
+<tr><td></td><td>3</td><td class="n">80</td><td class="n">90</td><td class="n">97</td><td class="n">82</td><td class="n">91</td><td class="n">94</td></tr>
+<tr><td></td><td>4</td><td class="n">89</td><td class="n">92</td><td class="n">98</td><td class="n">88</td><td class="n">91</td><td class="n">98</td></tr>
+<tr><td></td><td>5</td><td class="n">87</td><td class="n">84</td><td class="n">94</td><td class="n">87</td><td class="n">88</td><td class="n">93</td></tr>
+<tr><td></td><td>6</td><td class="n">78</td><td class="n">82</td><td class="n">90</td><td class="n">72</td><td class="n">79</td><td class="n">89</td></tr>
+<tr><td></td><td>7</td><td class="n">62</td><td class="n">69</td><td class="n">85</td><td class="n">59</td><td class="n">76</td><td class="n">87</td></tr>
+<tr><td></td><td>8</td><td class="n">76</td><td class="n">79</td><td class="n">90</td><td class="n">77</td><td class="n">82</td><td class="n">88</td></tr>
+<tr><td>RLlib식</td><td>1</td><td class="n">89</td><td class="n">90</td><td class="n">96</td><td class="n">85</td><td class="n">92</td><td class="n">97</td></tr>
+<tr><td></td><td>2</td><td class="n">89</td><td class="n">91</td><td class="n">96</td><td class="n">87</td><td class="n">92</td><td class="n">96</td></tr>
+<tr><td></td><td>3</td><td class="n">74</td><td class="n">74</td><td class="n">80</td><td class="n">67</td><td class="n">69</td><td class="n">82</td></tr>
+<tr><td></td><td>4</td><td class="n">94</td><td class="n">96</td><td class="n">99</td><td class="n">95</td><td class="n">98</td><td class="n">99</td></tr>
+<tr><td></td><td>5</td><td class="n">80</td><td class="n">82</td><td class="n">91</td><td class="n">82</td><td class="n">87</td><td class="n">94</td></tr>
+<tr><td></td><td>6</td><td class="n">87</td><td class="n">86</td><td class="n">94</td><td class="n">85</td><td class="n">86</td><td class="n">93</td></tr>
+<tr><td></td><td>7</td><td class="n">90</td><td class="n">91</td><td class="n">96</td><td class="n">87</td><td class="n">89</td><td class="n">95</td></tr>
+<tr><td></td><td>8</td><td class="n">84</td><td class="n">85</td><td class="n">89</td><td class="n">83</td><td class="n">88</td><td class="n">87</td></tr>
+<tr class="hl"><td>전체 평균</td><td></td><td class="n">82</td><td class="n">84</td><td class="n">92</td><td class="n">80</td><td class="n">86</td><td class="n">92</td></tr>
+<tr><td>범위</td><td></td><td class="n">62–94</td><td class="n">69–96</td><td class="n">80–99</td><td class="n">59–95</td><td class="n">69–98</td><td class="n">82–99</td></tr>
+<tr class="pp"><td>논문 MA-SPO</td><td></td><td class="n">90</td><td class="n">87</td><td class="n">83</td><td class="n">90</td><td class="n">87</td><td class="n">83</td></tr>
+</tbody>
+</table></div>
+<div class="easy" data-k="spread"><b>쉽게 말하면</b><p>같은 방법으로 16명을 가르쳐 같은 시험을 보게 했더니 점수가 59~95점으로 퍼졌다. 논문의 90점은 이 가운데 잘한 한 명의 점수일 수 있다. 그래서 '우리 평균 80점'과 '논문 90점'은 서로 모순이 아니다.</p></div>
+<h3>논문과 어떻게 다른가</h3>
+<ul>
+<li><b>3대3</b>: 평균은 논문보다 10%p 낮다(80 대 90). 그러나 논문 값은 우리 범위(59~95%) 안에 있고, 시드 몇 개는 논문 수준이다(RLlib식 4번 95%, 공개 코드식 4번 88%). 논문의 90%는 우리 분포의 상위 10~20%에 해당한다. 논문이 좋은 실행 하나를 보고했다면 충분히 나올 수 있는 값이다.</li>
+<li><b>5대5</b>: 논문과 같다(86 대 87).</li>
+<li><b>10대10</b>: 오히려 9%p 높다(92 대 83).</li>
+<li><b>편대 크기에 따른 방향이 반대다.</b> 논문은 편대가 커질수록 떨어지고(90→87→83) 우리는 올라간다(80→86→92). 16개 모두 10대10이 3대3보다 높았으므로(JSBSim +4~+28%p) 시드 운으로는 설명되지 않는다.</li>
+</ul>
+<div class="why"><b>왜 편대가 커질수록 승률이 오르나</b>
+<p>양 팀 손실 가운데 상대 손실의 비율이 우리 지휘관에서 0.70→0.67→0.66으로 0.5보다 크다. 이 비율이 0.5보다 크면, 편대가 클수록 손실을 더 많이 주고받으며 우세가 쌓여 우세한 쪽이 이길 확률이 올라간다. 한쪽이 전멸할 때까지 손실을 주고받는 소모 모형으로 계산하면 우리 비율은 84→86→92%를 예측한다. 논문의 90→87→83%가 나오려면 이 비율이 0.75에서 0.61로 크게 떨어져야 한다. 이는 전투 규칙(탄약, 추락)이 저자의 환경과 다르다는 신호로 해석한다.</p>
+</div>
+<div class="easy" data-k="attrition"><b>쉽게 말하면</b><p>작은 우세도 판이 커지면 쌓인다. 기체를 한 대씩 맞바꿀 때마다 상대 쪽이 잃을 확률이 66~70%라면, 3대3에서는 운이 끼어들 여지가 크지만 10대10에서는 맞교환이 많아 실력 차이가 더 확실히 드러난다.</p></div>
+{{FIG:fr_teamsize.png|편대 크기별 승률 (JAX). 회색 선 하나가 지휘관 하나, 파랑은 16개 평균, 검정 점선은 논문. 논문은 편대가 커질수록 내려가고, 우리 지휘관은 16개 모두 10대10이 3대3보다 높다.}}
+
+<h3>기준선과의 비교</h3>
+<table class="stack">
+<thead><tr><th>모델</th><th>논문</th><th>JAX</th><th>JSBSim</th><th>판정</th></tr></thead>
+<tbody>
+<tr class="hl"><td>MA-SPO (논문 방식, 시드 16개 평균)</td><td>90 / 87 / 83</td><td>82 / 84 / 92</td><td>80 / 86 / 92</td><td><span class="tag y">대체로 재현</span></td></tr>
+<tr><td>MA-PPO 공개 코드식 (시드 8개 평균)</td><td>88 / 82 / 80</td><td>65 / 68 / 76</td><td>66 / 67 / 78</td><td><span class="tag n">낮음</span></td></tr>
+<tr><td>MA-PPO RLlib식 (시드 8개 평균)</td><td>–</td><td>72 / 74 / 83</td><td>72 / 75 / 84</td><td><span class="tag n">낮음</span></td></tr>
+<tr><td>MA-MARS (시드 1, 논문 밖)</td><td>–</td><td>68 / 77 / 90</td><td>66 / 80 / 95</td><td>–</td></tr>
+<tr><td>FC-SPO (평면형)</td><td>0 / 0 / 0</td><td>4 / 2 / 2</td><td>5 / 1 / 4</td><td><span class="tag y">재현</span></td></tr>
+</tbody>
+</table>
+<p class="small">승률 % (3대3 / 5대5 / 10대10).</p>
+<ul>
+<li><b>계층형이 평면형보다 압도적이다</b>: 재현. FC-SPO는 학습 중에도 평가에서도 거의 이기지 못했고, 패배의 대부분이 추락이었다.</li>
+<li><b>MA-SPO가 MA-PPO보다 높다</b>: 방향은 재현, 차이는 더 크다. MA-SPO 16개 대 MA-PPO 16개(방식마다 8개씩, 11-24 기준)에서 JAX +13.2 / +13.2 / +13.2%p(순열 검정 p 0.0003 / 0.0007 / 0.0005), JSBSim +11.6 / +14.6 / +11.9%p(p 0.002 / 0.0006 / 0.002). 같은 업데이트 방식끼리도 방향이 같다(JAX 공개 코드식 +12.0 / +14.0 / +16.6, RLlib식 +14.4 / +12.5 / +9.8%p). 논문의 차이(2~5%p)보다 크다. 시드에 따른 흔들림(3대3 표준편차 MA-SPO 8.4%p, MA-PPO 9.0%p)과 비슷한 크기지만, 시드가 많아 통계적으로 확실히 구별된다.</li>
+<li>MA-PPO는 학습이 불안정해, 공개 코드식 시드 일부는 정책 엔트로피가 0으로 떨어지며 붕괴했다. 탄약 무제한 평가에서는 MA-PPO 일부 시드가 3대3 12~22%까지 무너졌다(공개 코드식 시드 5·6). MA-SPO 16개는 같은 평가에서 가장 낮은 것이 77%였다. PPO 성능이 구현 세부와 하이퍼파라미터에 민감하다는 기존 보고와 맞는다.</li>
+</ul>
+<div class="easy" data-k="baseline"><b>쉽게 말하면</b><p>계층형(지휘관 + 스킬)은 대부분 이기고, 계층 없이 조종부터 승패까지 한 번에 배우려던 평면형은 거의 이기지 못한다. SPO로 배운 지휘관이 PPO로 배운 지휘관보다 평균 12~15점 높다. 16명씩 가르쳐 비교했으므로 우연으로 보기 어렵다.</p></div>
+{{FIG:spo_ppo16.png|MA-SPO 16개(파랑) 대 MA-PPO 16개(초록), 왼쪽 JAX 1,000판, 오른쪽 JSBSim 300·200·100판. 동그라미는 공개 코드식, 세모는 RLlib식 업데이트, 가로선과 막대는 평균과 95% 신뢰구간. 위의 숫자는 평균 차이와 순열 검정 p. 시드 편차가 크지만 시드가 많아 두 집단이 확실히 구별된다.}}
+<h3>지휘관 학습 곡선 (논문 Fig. 5)</h3>
+{{FIG:tfig_fig5.png|지휘관 학습 곡선 (시드 수는 범례). (a) 평균 에피소드 보상, (b) 판당 격추에서 손실을 뺀 값. 실선은 시드 평균, 음영은 최소~최대. 30M에서 평균 보상은 MA-SPO 공개 코드식 0.59, RLlib식 0.79, MA-PPO 0.15, FC-SPO −0.73. 순서는 논문과 같다.}}
+<p>보상의 절대값은 논문(−20~10 범위)과 다르다. 우리는 보상을 기체당 평균으로 집계했는데, 논문은 집계 방식을 밝히지 않았다.</p>
+</section>
+
+<section id="s-impl">
+<h2><small>13. 구현 방식과 옵션 선택</small>시드 1개로 본 +17%p 효과는 시드 8개씩에서 3대3에만 +8.7%p로 남았고, 지휘관은 논문보다 공격을 덜 골랐다</h2>
+<table>
+<caption>업데이트 방식에 따른 3대3 승률 차이 (RLlib식 − 공개 코드식, %p)</caption>
+<thead><tr><th>비교한 시드 수</th><th class="n">JAX</th><th class="n">JSBSim</th><th>해석</th></tr></thead>
+<tbody>
+<tr><td>1개 (시드 1끼리)</td><td class="n">89 − 72 = +17</td><td class="n">–</td><td>구현 차이가 원인처럼 보임</td></tr>
+<tr><td>3개씩</td><td class="n">+7.9 (t 1.48)</td><td class="n">–</td><td>약해짐, 유의하지 않음</td></tr>
+<tr><td>5개씩</td><td class="n">+4.5 (p 0.32)</td><td class="n">+2.4 (p 0.70)</td><td>유의하지 않음</td></tr>
+<tr class="hl"><td>8개 대 8개 (최종)</td><td class="n">+8.7 (p 0.03)</td><td class="n">+7.4 (p 0.11)</td><td>3대3에서만, 크기는 불확실</td></tr>
+</tbody>
+</table>
+<p>시드 8개씩에서 3대3 차이는 JAX +8.7%p(95% 신뢰구간 1~17%p, 순열 검정 p = 0.03), JSBSim +7.4%p(p = 0.11)였다. 세 전투 크기를 따로 검정했으므로 다중 비교를 보정하면(×3) JAX도 p = 0.10이다. 5대5와 10대10에서는 차이가 없었다(+5.0%p, p = 0.17; +0.4%p, p = 0.89). 두 요소를 하나씩 바꾼 요소 분리 실험(미니배치만 바꾸면 84 / 90 / 97%, critic만 바꾸면 65 / 70 / 78%)은 각 1회 실행이고, 같은 방식 안의 시드 범위가 이 차이를 모두 덮으므로 결론을 낼 수 없다.</p>
+{{FIG:ffig_ablation.png|요소 분리 실험(각 1회). 회색 띠는 같은 방식에서 시드만 바꾼 3대3 승률의 범위다. 실행 1회짜리 차이는 이 범위 안에 있다.}}
+<div class="easy" data-k="coin"><b>쉽게 말하면</b><p>동전을 한 번씩 던져 보고 '앞면이 나온 동전이 더 좋다'고 말하는 것과 같은 실수를 할 뻔했다. 처음 1개씩 비교했을 때는 17점 차이가 났지만, 8개씩 비교하니 3대3에서만 약 9점 차이가 남았다.</p></div>
+<div class="why warn"><b>이 연구의 가장 중요한 교훈: 시드 1개 비교는 위험하다</b>
+<p>시드 1개로 본 +17%p는 크고, "논문은 RLlib을 썼다"는 그럴듯한 설명까지 갖춘 효과였다. 시드 5개씩에서는 없는 것처럼 보였고, 8개씩에서는 3대3에서만 +8.7%p였다. 적은 시드는 효과를 부풀리기도 하고 놓치기도 한다. 효과를 주장하려면 먼저 그것이 시드 편차보다 큰지, 그 편차에 맞는 시드 수로 확인해야 한다.</p>
+</div>
+<h3>지휘관이 어떤 스킬을 고르나</h3>
+{{FIG:tfig_option_size.png|편대 크기별 스킬 선택 비율. 빗금은 논문 Table I 값, 나머지는 우리 지휘관(시드 평균).}}
+<p>논문의 MA-SPO는 공격을 72~77% 골랐다. 우리 지휘관은 공개 코드식 47~52%, RLlib식 60~63%만 골랐고, 회피(공개 코드식 20~24%, RLlib식 14~16%)를 논문(4~7%)보다 훨씬 많이 골랐다. 편대 크기에 따른 추세도 반대로, 커질수록 공격이 약간 늘었다.</p>
+<div class="why"><b>왜 공격을 덜 고르나</b>
+<p>우리 공격 스킬은 오래 쓰면 고도 한계로 자주 추락한다(14절). 공격을 고르면 추락 위험이 커지므로, 지휘관이 공격을 덜 고르도록 배웠다는 해석이다. 논문의 스킬이 고도를 더 잘 지켰다면 공격 비율이 높았던 것도 설명된다.</p>
+</div>
+<div class="easy" data-k="options"><b>쉽게 말하면</b><p>우리 지휘관은 논문의 지휘관보다 '공격'을 덜 시키고 '피해라'를 더 시킨다. 공격 스킬을 오래 쓰면 기체가 스스로 떨어지는 일이 많아서, 지휘관이 그걸 배운 것으로 보인다.</p></div>
+<h3>상황별로 보면 지휘관은 전술 원칙을 배웠다</h3>
+<p>Table I 조건 500판에서 지휘관의 모든 결정(지휘관당 약 39만 9천 개)을 그 순간의 상황과 함께 기록했다. 논문은 이 분석을 범위 밖으로 두었다.</p>
+{{FIG:tfig_optcond.png|상황별 스킬 선택 비율 (3대3, 지휘관 결정 단위). 위부터 공개 코드식 MA-SPO(시드 5), RLlib식(시드 5), D1b(시드 3). 가로축은 결정 시점의 상황 변수 구간이다.}}
+<ul>
+<li><b>거리</b>: 적이 사거리(3.5 km) 부근일 때 공격을 가장 많이 골랐고, 멀어질수록 추적·회피가 늘었다(공개 코드식 2~4 km 56% → 25 km 이상 26%).</li>
+<li><b>내 기수 방향</b>: 내 기수가 적을 향할 때(ATA 0~15°) 공격이 가장 많았고(공개 코드식 69%), 적이 내 뒤쪽일 때(135° 이상) 가장 적었다(28%).</li>
+<li><b>위협</b>: 적의 기수가 나를 향할 때는(위협 각 0~15°) 공격을 피하고(31%, RLlib식 26%) 추적이나 회피를 골랐다. 적이 등을 보일 때는 공격했다(60%, 74%). 승패 보상만으로 <b>"유리할 때 공격하고 불리할 때 빠진다"</b>를 배운 것이다.</li>
+<li><b>고도</b>: 방식마다 달랐다. 공개 코드식은 낮은 고도(2.5~4 km)에서 공격을 28%로 줄이고 높은 고도(8.5 km 이상)에서 59%까지 늘렸다. D1b는 반대로 고도가 높을수록 줄였다(44% → 36%). RLlib식은 고도와 거의 무관했다(55~61%). 높은 고도에서 공격을 피한 D1b는 천장 추락이 판당 0.06대로, 공격을 늘린 공개 코드식(0.35대)보다 크게 적었다.</li>
+</ul>
+</section>

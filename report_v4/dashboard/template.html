@@ -1,0 +1,1026 @@
+<!DOCTYPE html>
+<html lang="ko">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>MA-SPO 재현 대시보드</title>
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=IBM+Plex+Mono:wght@400;500&family=IBM+Plex+Sans+KR:wght@400;500;600;700&display=swap" rel="stylesheet">
+<style>
+/* layout: summary first (tiles + findings), then one section per question; filters scope the commander charts */
+:root {
+  color-scheme: light;
+  --bg: #f4f6f8;
+  --surface: #fcfcfb;
+  --ink: #0f1a2b;
+  --ink-2: #4a5466;
+  --muted: #858b95;
+  --line: #e2e5e9;
+  --axis: #c3c7cd;
+  --accent: #1f4e8c;
+  --accent-wash: rgba(31, 78, 140, 0.08);
+  --s-paper: #2a78d6;
+  --s-base: #eb6834;
+  --s-tune: #1baf7a;
+  --s-ext: #6250d6;
+  --s-grey: #9aa0a8;
+  --good: #0ca30c;
+  --heat: 42, 120, 214;
+  --font-body: "IBM Plex Sans KR", system-ui, -apple-system, "Segoe UI", "Malgun Gothic", sans-serif;
+  --font-mono: "IBM Plex Mono", ui-monospace, "SFMono-Regular", Menlo, monospace;
+}
+@media (prefers-color-scheme: dark) {
+  :root:not([data-theme="light"]) {
+    color-scheme: dark;
+    --bg: #0e1116; --surface: #171a20; --ink: #eef0f3; --ink-2: #b9bfc9; --muted: #8a909a; --line: #2a2f37;
+    --axis: #3a4049; --accent: #8fb4ea; --accent-wash: rgba(143, 180, 234, 0.12);
+    --s-paper: #3987e5; --s-base: #d95926; --s-tune: #199e70; --s-ext: #9085e9; --s-grey: #6f7680;
+    --heat: 57, 135, 229;
+  }
+}
+:root[data-theme="dark"] {
+  color-scheme: dark;
+  --bg: #0e1116; --surface: #171a20; --ink: #eef0f3; --ink-2: #b9bfc9; --muted: #8a909a; --line: #2a2f37;
+  --axis: #3a4049; --accent: #8fb4ea; --accent-wash: rgba(143, 180, 234, 0.12);
+  --s-paper: #3987e5; --s-base: #d95926; --s-tune: #199e70; --s-ext: #9085e9; --s-grey: #6f7680;
+  --heat: 57, 135, 229;
+}
+* { box-sizing: border-box; }
+html, body { margin: 0; }
+body { background: var(--bg); color: var(--ink); font-family: var(--font-body); font-size: 15px; line-height: 1.55; }
+.wrap { max-width: 1180px; margin: 0 auto; padding: 0 20px 64px; }
+header.top { padding: 28px 0 18px; display: grid; gap: 8px; }
+.eyebrow { display: flex; gap: 8px; align-items: center; flex-wrap: wrap; font-size: 13px; color: var(--ink-2); }
+.pill { display: inline-flex; align-items: center; gap: 6px; padding: 2px 10px; border-radius: 999px; font-size: 12px;
+  border: 1px solid var(--line); background: var(--surface); color: var(--ink-2); }
+.pill.draft { border-color: var(--accent); color: var(--accent); background: var(--accent-wash); font-weight: 600; }
+h1 { font-size: 30px; line-height: 1.2; margin: 0; font-weight: 700; letter-spacing: -0.01em; text-wrap: balance; }
+.lede { margin: 0; max-width: 72ch; color: var(--ink-2); }
+nav.toc { position: sticky; top: 0; z-index: 5; background: var(--bg); border-bottom: 1px solid var(--line);
+  display: flex; gap: 4px; overflow-x: auto; padding: 8px 0; }
+nav.toc a { color: var(--ink-2); text-decoration: none; padding: 6px 12px; border-radius: 8px; white-space: nowrap; font-size: 14px; }
+nav.toc a:hover, nav.toc a:focus-visible { background: var(--accent-wash); color: var(--accent); outline: none; }
+section { padding-top: 30px; display: grid; gap: 14px; scroll-margin-top: 56px; }
+h2 { font-size: 21px; margin: 0; font-weight: 700; text-wrap: balance; }
+h3 { font-size: 16px; margin: 0; font-weight: 600; }
+.sub { margin: 0; color: var(--ink-2); max-width: 78ch; font-size: 14px; }
+.card { background: var(--surface); border: 1px solid var(--line); border-radius: 12px; padding: 18px 20px; display: grid; gap: 10px; min-width: 0; }
+.tiles { display: grid; grid-template-columns: repeat(auto-fit, minmax(230px, 1fr)); gap: 12px; }
+.tile .label { font-size: 13px; color: var(--ink-2); }
+.tile .value { font-size: 34px; font-weight: 700; line-height: 1.1; }
+.tile .note { font-size: 13px; color: var(--muted); }
+.findings { display: grid; grid-template-columns: repeat(auto-fit, minmax(260px, 1fr)); gap: 12px; }
+.finding { border-left: 3px solid var(--accent); padding: 4px 0 4px 12px; display: grid; gap: 4px; }
+.finding b { font-weight: 600; }
+.finding span { color: var(--ink-2); font-size: 14px; }
+.filters { display: flex; flex-wrap: wrap; gap: 14px 22px; align-items: center; }
+.seg { display: inline-flex; border: 1px solid var(--line); border-radius: 9px; overflow: hidden; background: var(--surface); }
+.seg button { font: inherit; font-size: 13.5px; border: 0; background: transparent; color: var(--ink-2); padding: 6px 12px; cursor: pointer; }
+.seg button + button { border-left: 1px solid var(--line); }
+.seg button[aria-pressed="true"] { background: var(--accent); color: var(--surface); font-weight: 600; }
+.seg button:focus-visible { outline: 2px solid var(--accent); outline-offset: -2px; }
+.flabel { font-size: 13px; color: var(--muted); margin-right: 6px; }
+.legend { display: flex; flex-wrap: wrap; gap: 6px 16px; font-size: 13px; color: var(--ink-2); }
+.key { display: inline-flex; align-items: center; gap: 6px; }
+.swatch { width: 10px; height: 10px; border-radius: 50%; display: inline-block; }
+.swatch.rect { border-radius: 3px; }
+.swatch.ring { background: transparent !important; border: 2px solid currentColor; }
+.chart { width: 100%; overflow-x: auto; }
+.chart svg { display: block; }
+svg text { font-family: var(--font-body); fill: var(--ink-2); font-size: 12px; }
+svg .tick { fill: var(--muted); font-size: 11px; font-variant-numeric: tabular-nums; }
+svg .glab { fill: var(--ink); font-weight: 600; font-size: 12.5px; }
+svg .val { fill: var(--ink); font-size: 12px; font-variant-numeric: tabular-nums; }
+.two { display: grid; grid-template-columns: repeat(auto-fit, minmax(340px, 1fr)); gap: 12px; }
+details summary { cursor: pointer; color: var(--accent); font-size: 14px; }
+table { border-collapse: collapse; width: 100%; font-size: 13px; }
+.tablewrap { overflow-x: auto; }
+th, td { padding: 6px 8px; border-bottom: 1px solid var(--line); text-align: right; white-space: nowrap; font-variant-numeric: tabular-nums; }
+th:first-child, td:first-child, th:nth-child(2), td:nth-child(2) { text-align: left; }
+th { color: var(--ink-2); font-weight: 600; }
+td.tag { font-family: var(--font-mono); font-size: 12px; color: var(--ink-2); }
+.status { display: grid; gap: 8px; }
+.job { display: grid; grid-template-columns: auto 1fr auto; gap: 10px; align-items: center; padding: 8px 10px; border: 1px solid var(--line); border-radius: 10px; background: var(--surface); }
+.chip { font-size: 12px; padding: 2px 8px; border-radius: 999px; white-space: nowrap; }
+.chip.run { background: var(--accent-wash); color: var(--accent); font-weight: 600; }
+.chip.wait { border: 1px solid var(--line); color: var(--muted); }
+.job .where { font-size: 12.5px; color: var(--muted); text-align: right; }
+ol.queue { margin: 0; padding-left: 22px; display: grid; gap: 4px; align-content: start; color: var(--ink-2); font-size: 14px; }
+dl.gloss { display: grid; grid-template-columns: max-content 1fr; gap: 6px 16px; margin: 0; font-size: 14px; }
+dl.gloss dt { font-weight: 600; }
+dl.gloss dd { margin: 0; color: var(--ink-2); }
+#tip { position: fixed; pointer-events: none; z-index: 20; background: var(--surface); border: 1px solid var(--line); border-radius: 8px;
+  padding: 8px 10px; font-size: 12.5px; box-shadow: 0 6px 18px rgba(0, 0, 0, 0.12); display: none; max-width: 280px; }
+#tip .tv { font-size: 15px; font-weight: 700; color: var(--ink); }
+#tip .tl { color: var(--ink-2); }
+.hit { fill: transparent; cursor: pointer; }
+.hit:focus { outline: none; }
+.hit:focus-visible + .mark, .hit:hover + .mark { stroke: var(--ink); }
+.replay { display: grid; grid-template-columns: minmax(220px, 300px) 1fr; gap: 16px; align-items: start; }
+.blist { display: grid; gap: 6px; }
+.blist h3 { font-size: 13px; color: var(--muted); font-weight: 600; margin: 8px 0 0; }
+.blist button { font: inherit; font-size: 14px; text-align: left; border: 1px solid var(--line); background: var(--surface);
+  color: var(--ink); border-radius: 9px; padding: 8px 10px; cursor: pointer; }
+.blist button[aria-pressed="true"] { border-color: var(--accent); background: var(--accent-wash); color: var(--accent); font-weight: 600; }
+.blist button:focus-visible { outline: 2px solid var(--accent); outline-offset: 1px; }
+.player { display: grid; gap: 10px; min-width: 0; }
+.player video { width: 100%; aspect-ratio: 16 / 9; background: #0e1116; border-radius: 10px; }
+.chips { display: flex; flex-wrap: wrap; gap: 6px; }
+.chip.res { border: 1px solid var(--line); color: var(--ink-2); }
+.chip.win { background: rgba(12, 163, 12, 0.12); color: var(--good); font-weight: 600; }
+.chip.loss { background: rgba(208, 59, 59, 0.12); color: #d03b3b; font-weight: 600; }
+@media (max-width: 760px) { .replay { grid-template-columns: 1fr; } }
+table.heat td.h { text-align: center; font-weight: 600; color: var(--ink); cursor: default; border: 2px solid var(--surface); }
+table.heat td.h:focus-visible { outline: 2px solid var(--accent); outline-offset: -2px; }
+table.heat th { text-align: center; }
+footer { margin-top: 36px; color: var(--muted); font-size: 12.5px; }
+@media (max-width: 640px) { h1 { font-size: 24px; } .tile .value { font-size: 28px; } dl.gloss { grid-template-columns: 1fr; } }
+@media (prefers-reduced-motion: reduce) { * { scroll-behavior: auto !important; } }
+</style>
+</head>
+<body>
+<div class="wrap">
+<header class="top">
+  <div class="eyebrow"><span>고려대학교 세종캠퍼스 졸업 연구</span><span>·</span><span id="updated"></span></div>
+  <h1>계층형 다중 에이전트 강화학습 공중전 재현 연구</h1>
+  <p class="lede">Selmonaj 외(2025)의 MA-SPO 지휘관이 보고한 Table I 승률이 재현되는지, 차이가 왜 생기는지, 승률을 정당하게 높일 수 있는지를 실험했습니다. 모든 수치는 결과 파일에서 자동으로 읽었습니다.</p>
+</header>
+<nav class="toc" aria-label="섹션">
+  <a href="#summary">요약</a><a href="#improve">3대3 올리기</a><a href="#commanders">지휘관 비교</a><a href="#causes">차이의 원인</a><a href="#ext">확장 실험</a><a href="#asym">수가 다른 전투</a><a href="#battles">전투 재생</a><a href="#progress">진행 상황</a><a href="#glossary">용어</a>
+</nav>
+
+<section id="summary">
+  <h2>요약</h2>
+  <div class="tiles" id="tiles"></div>
+  <div class="card"><div class="findings" id="findings"></div></div>
+</section>
+
+<section id="improve">
+  <h2>3대3 승률 올리기</h2>
+  <p class="sub">평가 조건(Table I 상대, 기체당 연사 10회, 같은 500판)은 그대로 두고 우리 편만 바꿨습니다. 지휘관은 다시 학습하지 않았습니다.
+    빈 고리는 같은 지휘관들을 바꾸지 않았을 때, 채운 점은 바꾼 뒤의 평균입니다. 점선은 논문의 3대3 값(90%)입니다. 점에 마우스를 올리면 자세한 값이 보입니다.</p>
+  <div class="filters" role="group" aria-label="지휘관 묶음">
+    <div><span class="flabel">지휘관</span><span class="seg" data-key="impfam"><button data-v="ALL">전체 16개</button><button data-v="HH">공개 코드식 8개</button><button data-v="RL">RLlib식 8개</button></span></div>
+  </div>
+  <div class="two">
+    <div class="card">
+      <h3>바꾼 것별 3대3 승률 (JAX, 지휘관 평균)</h3>
+      <div class="legend"><span class="key" style="color: var(--ink-2)"><span class="swatch ring"></span>바꾸지 않음 (같은 지휘관)</span><span class="key"><span class="swatch" style="background: var(--s-tune)"></span>바꾼 뒤</span></div>
+      <div class="chart" id="imp"></div>
+      <details><summary>표로 보기</summary><div class="tablewrap" id="imptable"></div></details>
+    </div>
+    <div class="card">
+      <h3>규칙 지휘관 (학습 없음, 비교 기준)</h3>
+      <p class="sub">공격 거리 안에 적이 있으면 공격, 회피 거리 안에서 적이 우리 뒤를 겨누면 회피, 아니면 접근합니다. 칸은 3대3 승률(%, 500판)입니다.</p>
+      <div class="tablewrap" id="rulegrid"></div>
+    </div>
+  </div>
+  <div class="card"><div class="findings" id="impfind"></div></div>
+  <div class="card" id="plancard">
+    <h3>시험 시점 계획(미리 보기)과 지휘관 앙상블 (JAX, 3대3)</h3>
+    <p class="sub">미리 보기: 결정할 때마다 기체 한 대씩, 행동 세 가지를 같은 난수로 8번씩 15초 앞까지 시뮬레이션해 보고, 개선이 표준오차보다 클 때만 지휘관의 선택을 바꿉니다.
+      상대 지휘관의 성향은 모른다고 두고(학습 때의 무작위 조합으로 가정), 지휘관은 다시 학습하지 않았습니다. 논문의 학습법과는 별개인 시스템 개선입니다.</p>
+    <div class="findings" id="planfind"></div>
+    <details><summary>지휘관별로 보기 (100판씩)</summary><div class="tablewrap" id="planper"></div></details>
+    <details><summary>강건성 확인과 앙상블 표</summary><div class="tablewrap" id="planchk"></div><div class="tablewrap" id="enstable"></div></details>
+  </div>
+</section>
+
+<section id="commanders">
+  <h2>지휘관별·시드별 승률</h2>
+  <p class="sub">점 하나가 학습한 지휘관 하나(시드 하나)입니다. 세로 막대는 같은 방법의 평균, 세로 선은 논문의 MA-SPO 값입니다. 점에 마우스를 올리면 승/무/패가 보입니다.</p>
+  <div class="filters" role="group" aria-label="보기 조건">
+    <div><span class="flabel">시뮬레이터</span><span class="seg" data-key="sim"><button data-v="jax10">JAX</button><button data-v="jsb10">JSBSim</button></span></div>
+    <div><span class="flabel">전투 크기</span><span class="seg" data-key="size"><button data-v="3">3대3</button><button data-v="5">5대5</button><button data-v="10">10대10</button></span></div>
+    <div><span class="flabel">탄약 규칙</span><span class="seg" data-key="rule"><button data-v="10">연사 10회 (공개 코드)</button><button data-v="inf">무제한</button></span></div>
+  </div>
+  <div class="card">
+    <div class="legend" id="glegend"></div>
+    <div class="chart" id="strip"></div>
+    <details><summary>표로 보기</summary><div class="tablewrap" id="table"></div></details>
+  </div>
+</section>
+
+<section id="causes">
+  <h2>차이의 원인</h2>
+  <div class="two">
+    <div class="card">
+      <h3>탄약 규칙에 따른 승률 (JAX, 위에서 고른 전투 크기)</h3>
+      <p class="sub">논문에 없는 "기체당 연사 10회" 규칙을 없애면 승률이 어떻게 바뀌는지 방법별 평균으로 봅니다.</p>
+      <div class="legend"><span class="key"><span class="swatch" style="background: var(--ink-2)"></span>연사 10회</span><span class="key" style="color: var(--ink-2)"><span class="swatch ring"></span>탄약 무제한</span></div>
+      <div class="chart" id="ammo"></div>
+    </div>
+    <div class="card">
+      <h3>우리 기체가 사라진 이유 (JSBSim, 3대3 300판, 판당 대수)</h3>
+      <p class="sub">손실의 대부분은 적에게 격추된 것이 아니라 고도 한계(바닥 2.5 km, 천장 10 km)를 벗어난 추락입니다.</p>
+      <div class="legend" id="crashlegend"></div>
+      <div class="chart" id="crash"></div>
+    </div>
+  </div>
+</section>
+
+<section id="ext">
+  <h2>확장 실험</h2>
+  <div class="two">
+    <div class="card">
+      <h3>학습된 지휘관끼리의 리그 (교차 대전 강도)</h3>
+      <p class="sub">지휘관 20개가 서로 500판씩 싸운 결과로 매긴 강도(Bradley–Terry Elo)입니다. 스크립트 상대 기준의 Table I 순위와 거의 같았습니다(순위 상관 0.89).</p>
+      <div class="legend" id="xplegend"></div>
+      <div class="chart" id="xp"></div>
+    </div>
+    <div class="card">
+      <h3>안전 스킬: 300초 비행 중 추락률</h3>
+      <p class="sub">스킬을 300초 비행과 고도 유지 보상으로 한 단계 더 학습한 결과입니다(1대1, 1,000판).</p>
+      <div class="legend"><span class="key" style="color: var(--ink-2)"><span class="swatch ring"></span>원래 스킬</span><span class="key"><span class="swatch" style="background: var(--s-ext)"></span>안전 스킬 (LF2-alt)</span></div>
+      <div class="chart" id="safe"></div>
+    </div>
+  </div>
+  <div class="card" id="retraincard">
+    <h3>다시 학습한 지휘관: 긴 전투 학습, 관측 보강(B2), 목표 선택(B4) (3대3)</h3>
+    <p class="sub">긴 전투 학습: RLlib식 기준 지휘관(30M)을 10M 스텝 더 학습하면서 학습 전투를 150초에서 Table I와 같은 1,000 지휘 스텝으로 늘리고, 승패 보상과 판마다 바뀌는 탄약 한도(5~1,000회)를 썼습니다.
+      같은 양을 논문 설정으로 더 학습한 대조군과 시드별로 짝지어 비교합니다(p: 짝 차이의 부호 뒤집기 검정). B2·B4는 처음부터 30M 스텝 학습했고 같은 시드 번호의 RLlib식 기준 지휘관과 비교합니다(짝지은 대조군이 아닙니다; p: 시드에 대한 부호 검정). 기준 8개 전체 평균과의 순열검정도 함께 적습니다. 시드가 다 끝나지 않은 결과는 잠정입니다.</p>
+    <div class="findings" id="retrainfind"></div>
+    <details><summary>짝 비교 표 (긴 전투 − 150초 대조군)</summary><div class="tablewrap" id="retrainpair"></div><div class="tablewrap" id="retrainseed"></div></details>
+    <details><summary>B2 · B4 표 (같은 시드 기준 지휘관과 비교)</summary><div class="tablewrap" id="retrainb24"></div></details>
+  </div>
+</section>
+
+<section id="asym">
+  <h2>수가 다른 전투</h2>
+  <p class="sub">3대3에서만 학습한 지휘관을 그대로 써서 우리 1~3대와 상대 1~5대를 싸우게 했습니다(JAX, Table I 상대, 조합마다 500판).
+    칸의 숫자는 우리 승률(%)이고 색이 진할수록 높습니다. 칸에 마우스를 올리면 승·무·패와 손실 내역이 보입니다.</p>
+  <div class="two" id="asymgrid"></div>
+  <div class="card"><div class="findings" id="asymfind"></div></div>
+</section>
+
+<section id="battles">
+  <h2>전투 재생</h2>
+  <p class="sub">원 논문 코드의 3D 렌더러로 JSBSim 전투를 그대로 녹화했습니다. 각 실험에서 대표적인 3대3 전투(Table I 조건) 하나씩입니다.
+    파랑은 우리 팀, 빨강은 스크립트 상대, 기체 앞 원뿔은 기관포 사격, 회색 원뿔은 기체를 잃은 곳입니다.</p>
+  <div class="card replay">
+    <div class="blist" id="blist" role="group" aria-label="재생할 전투"></div>
+    <div class="player">
+      <video id="bvideo" controls muted playsinline preload="metadata"></video>
+      <div class="chips" id="bchips"></div>
+      <p class="sub" id="bdesc"></p>
+    </div>
+  </div>
+</section>
+
+<section id="progress">
+  <h2>진행 상황</h2>
+  <div class="two">
+    <div class="card"><h3>지금 학습 중</h3><div class="status" id="running"></div></div>
+    <div class="card"><h3>대기 중 (순서대로)</h3><ol class="queue" id="queued"></ol></div>
+  </div>
+</section>
+
+<section id="glossary">
+  <h2>용어</h2>
+  <div class="card">
+    <dl class="gloss">
+      <dt>Table I</dt><dd>논문의 주 평가. 공격적인 스크립트 상대(공격·교전·방어 70/20/10%)와 3대3·5대5·10대10으로 1,000 지휘 스텝 동안 싸운 승률.</dd>
+      <dt>지휘관 / 스킬</dt><dd>지휘관은 1.5초마다 각 기체에 공격·교전·방어 중 하나를 고르고, 스킬은 0.1초마다 조종면과 기관포를 직접 조작합니다.</dd>
+      <dt>JAX / JSBSim</dt><dd>JSBSim은 논문이 쓴 비행 시뮬레이터(CPU), JAX는 같은 물리를 GPU로 옮긴 우리 구현. 두 곳에서 같은 정책의 승률이 통계적으로 같음을 확인했습니다.</dd>
+      <dt>공개 코드식 / RLlib식</dt><dd id="gimpl">지휘관 업데이트를 공개 코드 방식과 Ray RLlib 방식으로 각각 구현한 것.</dd>
+      <dt>시드</dt><dd>같은 설정에서 난수만 바꾼 독립 학습. 시드 사이의 차이가 재현 차이의 가장 큰 요인이었습니다.</dd>
+      <dt>C0 · C1 · C2 · X · V1</dt><dd>논문 방식 지휘관(시드 1, A)에서 설정을 하나씩 바꿔 5M 스텝 더 학습한 공정 대조 실험.</dd>
+      <dt>D1a · D1b</dt><dd>판마다 상대 전략 비율을 무작위로 바꿔 학습한 지휘관. D1b는 공격 비율 50% 이하만 쓰고 처음부터 학습한 것.</dd>
+      <dt>명세 게이밍</dt><dd>규칙의 허점을 이용한 승리. D1b는 상대의 탄약 고갈과 자멸을 기다려 이겼고, 탄약이 무제한이면 무너졌습니다.</dd>
+      <dt>탄약 규칙 무작위화</dt><dd>판마다 연사 한도를 5·10·20·50·1000 중 하나로 바꿔 학습한 지휘관. 어떤 규칙에서도 통하는지 보는 실험.</dd>
+      <dt>안전 스킬 (LF2-alt)</dt><dd>300초 비행과 고도 유지 보상(4~8.5 km 밖에서 감점)으로 한 단계 더 학습한 스킬.</dd>
+    </dl>
+  </div>
+</section>
+<footer id="foot"></footer>
+</div>
+<div id="tip" role="tooltip"></div>
+<script id="data" type="application/json">/*__DATA__*/</script>
+<script>
+(function () {
+  "use strict";
+  var D = JSON.parse(document.getElementById("data").textContent);
+  var GROUPS = { paper: "논문 방식", base: "기준선", tune: "승률 개선 시도", ext: "확장 실험" };
+  var GCOL = { paper: "var(--s-paper)", base: "var(--s-base)", tune: "var(--s-tune)", ext: "var(--s-ext)" };
+  var SHORT = { HH: "MA-SPO 공개 코드식", RL: "MA-SPO RLlib식", PPO: "MA-PPO 공개 코드식", PPO_RL: "MA-PPO RLlib식", MARS: "MA-MARS", FC: "FC-SPO", C0: "C0", C1: "C1", C2: "C2",
+    X: "X", V1: "V1", D1a: "D1a", D1bFT: "D1b-FT", D1b: "D1b", AMMO: "탄약 무제한 학습", AMMORAND: "탄약 무작위화", SAFE: "안전 스킬 재학습" };
+  var state = { sim: "jax10", size: "3", rule: "10", impfam: "ALL" };
+  try { var saved = JSON.parse(localStorage.getItem("maspo-dash") || "null"); if (saved) { state = Object.assign(state, saved); } } catch (e) { /* storage unavailable */ }
+  var NS = "http://www.w3.org/2000/svg";
+  function el(tag, attrs, parent) {
+    var n = document.createElementNS(NS, tag);
+    for (var k in attrs) { n.setAttribute(k, attrs[k]); }
+    if (parent) { parent.appendChild(n); }
+    return n;
+  }
+  function txt(parent, x, y, s, cls, anchor) {
+    var t = el("text", { x: x, y: y, "text-anchor": anchor || "start", "dominant-baseline": "middle" }, parent);
+    if (cls) { t.setAttribute("class", cls); }
+    t.textContent = s;
+    return t;
+  }
+  function mean(v) { v = v.filter(function (x) { return x != null; }); return v.length ? v.reduce(function (a, b) { return a + b; }, 0) / v.length : null; }
+  function fmt(x) { return x == null ? "–" : Math.round(x).toString(); }
+  function result(c) {
+    var key = state.sim === "jsb10" ? (state.rule === "10" ? "jsb10" : null) : (state.rule === "10" ? "jax10" : "jaxinf");
+    return key ? c[key][state.size] : null;
+  }
+  var tip = document.getElementById("tip");
+  function showTip(evt, lines) {
+    tip.textContent = "";
+    lines.forEach(function (l, i) {
+      var d = document.createElement("div");
+      d.className = i === 0 ? "tv" : "tl";
+      d.textContent = l;
+      tip.appendChild(d);
+    });
+    tip.style.display = "block";
+    var r = evt.target.getBoundingClientRect ? evt.target.getBoundingClientRect() : { left: evt.clientX, top: evt.clientY, width: 0 };
+    var x = (evt.clientX || r.left + r.width / 2) + 14, y = (evt.clientY || r.top) + 14;
+    var w = tip.offsetWidth, h = tip.offsetHeight;
+    if (x + w > window.innerWidth - 8) { x = x - w - 28; }
+    if (y + h > window.innerHeight - 8) { y = y - h - 28; }
+    tip.style.left = x + "px"; tip.style.top = y + "px";
+  }
+  function hideTip() { tip.style.display = "none"; }
+  function hover(node, lines) {
+    node.setAttribute("tabindex", "0");
+    node.setAttribute("aria-label", lines.join(", "));
+    node.addEventListener("pointermove", function (e) { showTip(e, lines); });
+    node.addEventListener("pointerleave", hideTip);
+    node.addEventListener("focus", function (e) { var r = node.getBoundingClientRect(); showTip({ clientX: r.right, clientY: r.top, target: node }, lines); });
+    node.addEventListener("blur", hideTip);
+  }
+  function width(id) { return Math.max(300, document.getElementById(id).clientWidth); }
+
+  // ---------------------------------------------------------------- summary
+  function pooled(fams, size, key) {
+    var v = D.commanders.filter(function (c) { return fams.indexOf(c.fam) >= 0 && c[key][size]; }).map(function (c) { return c[key][size][0]; });
+    return { mean: mean(v), min: Math.min.apply(null, v), max: Math.max.apply(null, v), n: v.length };
+  }
+  function implText() {
+    var im = D.impl; if (!im) { return ""; }
+    var j = im.jax["3"], s = im.jsbsim["3"];
+    function sg(x) { return (x > 0 ? "+" : "") + x.toFixed(1); }
+    return "구현 방식(공개 코드식 대 RLlib식)의 차이는 시드 " + im.n[0] + "개씩 비교하면 3대3에서 RLlib식이 " + sg(j.diff) + "%p 높고" +
+      (j.ci95 ? "(95% 신뢰구간 " + Math.round(j.ci95[0]) + "~" + Math.round(j.ci95[1]) + "%p, p = " + j.p.toFixed(2) + "; JSBSim p = " + s.p.toFixed(2) + ")" : "") +
+      ", 5대5와 10대10에서는 차이가 없습니다(" + sg(im.jax["5"].diff) + ", " + sg(im.jax["10"].diff) + "%p).";
+  }
+  function renderSummary() {
+    var gi = document.getElementById("gimpl"); if (gi) { gi.textContent = "지휘관 업데이트를 공개 코드 방식과 Ray RLlib 방식으로 각각 구현한 것. " + implText(); }
+    var p = pooled(["HH", "RL"], "3", "jax10");
+    var tiles = [
+      { label: "논문 방식 MA-SPO, 3대3 승률 (시드 평균, JAX)", value: fmt(p.mean) + "%", note: "논문 90% · 시드 " + p.n + "개" },
+      { label: "같은 설정에서 시드에 따른 3대3 승률", value: fmt(p.min) + "~" + fmt(p.max) + "%", note: "학습 시드가 가장 큰 차이 요인" },
+      { label: "같은 정책의 승률 차이 (JSBSim − JAX)", value: (D.equiv.diff > 0 ? "+" : "−") + Math.abs(D.equiv.diff).toFixed(2) + "%p",
+        note: D.equiv.pairs + "쌍 · 동등성 범위 ±" + D.equiv.tost.toFixed(2) + "%p 안" },
+      { label: "학습한 지휘관 / 평가한 전투", value: D.scale.commander_runs + "개", note: D.scale.eval_episodes.toLocaleString("ko-KR") + "판 평가" }
+    ];
+    var box = document.getElementById("tiles"); box.textContent = "";
+    tiles.forEach(function (t) {
+      var c = document.createElement("div"); c.className = "card tile";
+      [["label", t.label], ["value", t.value], ["note", t.note]].forEach(function (x) { var d = document.createElement("div"); d.className = x[0]; d.textContent = x[1]; c.appendChild(d); });
+      box.appendChild(c);
+    });
+    var f = [
+      ["논문 수치는 시드 분포 안에 있다", "3대3 평균은 논문보다 낮지만 시드에 따라 논문 값에 닿고, 5대5는 같고 10대10은 더 높습니다."],
+      ["가장 큰 원인은 시드와 환경 규칙", "탄약 제한과 고도 추락은 영향이 큽니다. " + implText()],
+      ["높은 승률이 곧 강함은 아니다", "D1b는 상대의 자멸을 기다려 이겼습니다. 탄약 규칙을 무작위로 바꿔 학습한 지휘관은 이 허점에 기대지 않았습니다(시드 " +
+        D.commanders.filter(function (c) { return c.fam === "AMMORAND"; }).length + "개 결과)."],
+      ["순위는 학습된 상대에게도 유지된다", "지휘관 20개의 리그에서도 Table I 순위가 거의 그대로였습니다(순위 상관 0.89)."]
+    ];
+    var sp = (D.spo_ppo || {}).jax || {}, sp3 = sp["ALL|3"];
+    if (sp3) {
+      var ptx = function (v) { return v.p < 0.001 ? "p < 0.001" : "p = " + v.p.toFixed(3); };
+      f.splice(1, 0, ["MA-SPO가 MA-PPO보다 높다 (시드 " + sp3.n[0] + "개 대 " + sp3.n[1] + "개)",
+        "3대3·5대5·10대10에서 " + ["3", "5", "10"].map(function (n) { var v = sp["ALL|" + n]; return v ? (v.diff > 0 ? "+" : "−") + Math.abs(v.diff).toFixed(1) + "%p" : "–"; }).join(" · ")
+        + " (" + ptx(sp3) + ", 3대3 순열검정). 방향은 논문과 같고 크기는 논문(2~5%p)보다 큽니다. 차이가 시드 표준편차(약 " + sp3.spo_sd.toFixed(0) + "%p)와 비슷해 시드가 많아야 보입니다."]);
+    }
+    var fb = document.getElementById("findings"); fb.textContent = "";
+    f.forEach(function (x) { var d = document.createElement("div"); d.className = "finding"; var b = document.createElement("b"); b.textContent = x[0]; var s = document.createElement("span"); s.textContent = x[1]; d.appendChild(b); d.appendChild(s); fb.appendChild(d); });
+    document.getElementById("updated").textContent = "결과 기준 " + D.updated;
+  }
+
+  // ---------------------------------------------------------------- commander strip chart
+  function renderLegend() {
+    var g = document.getElementById("glegend"); g.textContent = "";
+    Object.keys(GROUPS).forEach(function (k) {
+      var s = document.createElement("span"); s.className = "key";
+      var w = document.createElement("span"); w.className = "swatch"; w.style.background = GCOL[k];
+      s.appendChild(w); s.appendChild(document.createTextNode(GROUPS[k])); g.appendChild(s);
+    });
+  }
+  function renderStrip() {
+    var W = width("strip"), narrow = W < 640;
+    var L = narrow ? 118 : 250, Rm = 52, top = 28, rowH = 26, gH = 26;
+    var x0 = L, x1 = W - Rm, xs = function (v) { return x0 + (x1 - x0) * v / 100; };
+    var rows = [];
+    var lastG = null;
+    D.fams.forEach(function (f) {
+      if (f.group !== lastG) { rows.push({ head: f.group }); lastG = f.group; }
+      rows.push({ fam: f });
+    });
+    var H = top + rows.reduce(function (a, r) { return a + (r.head ? gH : rowH); }, 0) + 24;
+    var host = document.getElementById("strip"); host.textContent = "";
+    var svg = el("svg", { width: W, height: H, viewBox: "0 0 " + W + " " + H, role: "img", "aria-label": "방법별, 시드별 승률" }, host);
+    [0, 20, 40, 60, 80, 100].forEach(function (t) {
+      el("line", { x1: xs(t), x2: xs(t), y1: top - 6, y2: H - 22, stroke: "var(--line)", "stroke-width": 1 }, svg);
+      txt(svg, xs(t), H - 10, t + "%", "tick", "middle");
+    });
+    var paper = D.paper["MA-SPO"][{ "3": 0, "5": 1, "10": 2 }[state.size]];
+    el("line", { x1: xs(paper), x2: xs(paper), y1: top - 10, y2: H - 22, stroke: "var(--ink-2)", "stroke-width": 1.5 }, svg);
+    txt(svg, xs(paper), top - 18, "논문 MA-SPO " + paper + "%", "val", "middle");
+    var y = top, tableRows = [];
+    rows.forEach(function (r) {
+      if (r.head) { txt(svg, 0, y + gH / 2 + 2, GROUPS[r.head], "glab"); y += gH; return; }
+      var f = r.fam, cy = y + rowH / 2;
+      el("line", { x1: x0, x2: x1, y1: cy, y2: cy, stroke: "var(--line)", "stroke-width": 1 }, svg);
+      txt(svg, 10, cy, narrow ? SHORT[f.id] : f.label);
+      var cs = D.commanders.filter(function (c) { return c.fam === f.id; });
+      var vals = [];
+      cs.forEach(function (c, i) {
+        var res = result(c);
+        tableRows.push({ fam: f, c: c });
+        if (!res) { return; }
+        vals.push(res[0]);
+        var cx = xs(res[0]), dy = cs.length > 1 ? ((i % 3) - 1) * 5 : 0;
+        var gnode = el("g", {}, svg);
+        var hit = el("circle", { cx: cx, cy: cy + dy, r: 11, "class": "hit" }, gnode);
+        el("circle", { cx: cx, cy: cy + dy, r: 5, fill: GCOL[f.group], stroke: "var(--surface)", "stroke-width": 2, "class": "mark" }, gnode);
+        var simName = state.sim === "jax10" ? "JAX" : "JSBSim";
+        hover(hit, [res[0].toFixed(1) + "% 승", f.label + " · 시드 " + c.seed, "승/무/패 " + res.map(function (x) { return x.toFixed(0); }).join(" / ") + " %",
+          simName + " · " + state.size + "대" + state.size + " · " + (state.rule === "10" ? "연사 10회" : "탄약 무제한"), c.tag]);
+      });
+      var m = mean(vals);
+      if (m != null) {
+        el("line", { x1: xs(m), x2: xs(m), y1: cy - 9, y2: cy + 9, stroke: "var(--ink)", "stroke-width": 2, "stroke-linecap": "round" }, svg);
+        txt(svg, W - 4, cy, fmt(m) + "%", "val", "end");
+      } else {
+        txt(svg, W - 4, cy, "없음", "tick", "end");
+      }
+      y += rowH;
+    });
+    renderTable(tableRows);
+  }
+  function renderTable(rows) {
+    var host = document.getElementById("table"); host.textContent = "";
+    var t = document.createElement("table");
+    var head = ["방법", "시드", "3대3 승/무/패", "5대5 승/무/패", "10대10 승/무/패", "실행 이름"];
+    var tr = document.createElement("tr");
+    head.forEach(function (h) { var th = document.createElement("th"); th.textContent = h; tr.appendChild(th); });
+    var thead = document.createElement("thead"); thead.appendChild(tr); t.appendChild(thead);
+    var tb = document.createElement("tbody");
+    var key = state.sim === "jsb10" ? (state.rule === "10" ? "jsb10" : null) : (state.rule === "10" ? "jax10" : "jaxinf");
+    rows.forEach(function (r) {
+      var row = document.createElement("tr");
+      var cells = [r.fam.label, String(r.c.seed)];
+      ["3", "5", "10"].forEach(function (n) { var v = key ? r.c[key][n] : null; cells.push(v ? v.map(function (x) { return x.toFixed(0); }).join(" / ") : "–"); });
+      cells.push(r.c.tag);
+      cells.forEach(function (s, i) { var td = document.createElement("td"); td.textContent = s; if (i === 5) { td.className = "tag"; } row.appendChild(td); });
+      tb.appendChild(row);
+    });
+    t.appendChild(tb); host.appendChild(t);
+  }
+
+  // ---------------------------------------------------------------- ammo dumbbell
+  function renderAmmo() {
+    var fams = ["HH", "RL", "X", "D1b", "AMMORAND", "AMMO"];
+    var W = width("ammo"), L = 130, Rm = 16, top = 10, rowH = 34;
+    var xs = function (v) { return L + (W - L - Rm) * (v - 40) / 60; };
+    var host = document.getElementById("ammo"); host.textContent = "";
+    var rows = fams.map(function (id) {
+      var f = D.fams.filter(function (x) { return x.id === id; })[0];
+      if (!f) { return null; }
+      var cs = D.commanders.filter(function (c) { return c.fam === id; });
+      var a = mean(cs.map(function (c) { return c.jax10[state.size] ? c.jax10[state.size][0] : null; }));
+      var b = mean(cs.map(function (c) { return c.jaxinf[state.size] ? c.jaxinf[state.size][0] : null; }));
+      return { f: f, a: a, b: b, n: cs.length };
+    }).filter(function (r) { return r && r.a != null && r.b != null; });
+    var H = top + rows.length * rowH + 26;
+    var svg = el("svg", { width: W, height: H, role: "img", "aria-label": "탄약 규칙별 승률" }, host);
+    [40, 60, 80, 100].forEach(function (t) {
+      el("line", { x1: xs(t), x2: xs(t), y1: top, y2: H - 22, stroke: "var(--line)", "stroke-width": 1 }, svg);
+      txt(svg, xs(t), H - 10, t + "%", "tick", "middle");
+    });
+    rows.forEach(function (r, i) {
+      var cy = top + i * rowH + rowH / 2, col = GCOL[r.f.group];
+      txt(svg, 0, cy, SHORT[r.f.id]);
+      el("line", { x1: xs(Math.min(r.a, r.b)), x2: xs(Math.max(r.a, r.b)), y1: cy, y2: cy, stroke: col, "stroke-width": 2 }, svg);
+      var g1 = el("g", {}, svg), g2 = el("g", {}, svg);
+      var h1 = el("circle", { cx: xs(r.a), cy: cy, r: 12, "class": "hit" }, g1);
+      el("circle", { cx: xs(r.a), cy: cy, r: 6, fill: col, stroke: "var(--surface)", "stroke-width": 2, "class": "mark" }, g1);
+      var h2 = el("circle", { cx: xs(r.b), cy: cy, r: 12, "class": "hit" }, g2);
+      el("circle", { cx: xs(r.b), cy: cy, r: 5, fill: "var(--surface)", stroke: col, "stroke-width": 2.5, "class": "mark" }, g2);
+      hover(h1, [r.a.toFixed(1) + "% 승", r.f.label, "연사 10회 · 시드 " + r.n + "개 평균"]);
+      hover(h2, [r.b.toFixed(1) + "% 승", r.f.label, "탄약 무제한 · 시드 " + r.n + "개 평균"]);
+      var lab = fmt(r.a) + " → " + fmt(r.b);
+      txt(svg, Math.max(xs(r.a), xs(r.b)) + 12 > W - 60 ? Math.min(xs(r.a), xs(r.b)) - 12 : Math.max(xs(r.a), xs(r.b)) + 12, cy, lab, "val",
+        Math.max(xs(r.a), xs(r.b)) + 12 > W - 60 ? "end" : "start");
+    });
+  }
+
+  // ---------------------------------------------------------------- loss causes (stacked)
+  function renderCrash() {
+    var segs = [["shot", "적에게 격추", "var(--s-grey)"], ["floor", "바닥 추락 (2.5 km)", "var(--s-base)"], ["ceiling", "천장 추락 (10 km)", "var(--s-ext)"], ["other", "맵 경계·과부하", "var(--axis)"]];
+    var lg = document.getElementById("crashlegend"); lg.textContent = "";
+    segs.forEach(function (s) { var k = document.createElement("span"); k.className = "key"; var w = document.createElement("span"); w.className = "swatch rect"; w.style.background = s[2]; k.appendChild(w); k.appendChild(document.createTextNode(s[1])); lg.appendChild(k); });
+    var W = width("crash"), L = 150, Rm = 44, top = 8, rowH = 40, maxV = 2;
+    var xs = function (v) { return L + (W - L - Rm) * v / maxV; };
+    var names = Object.keys(D.crash);
+    var H = top + names.length * rowH + 26;
+    var host = document.getElementById("crash"); host.textContent = "";
+    var svg = el("svg", { width: W, height: H, role: "img", "aria-label": "손실 원인" }, host);
+    [0, 0.5, 1, 1.5, 2].forEach(function (t) {
+      el("line", { x1: xs(t), x2: xs(t), y1: top, y2: H - 22, stroke: "var(--line)", "stroke-width": 1 }, svg);
+      txt(svg, xs(t), H - 10, t.toString(), "tick", "middle");
+    });
+    names.forEach(function (nm, i) {
+      var d = D.crash[nm], cy = top + i * rowH + rowH / 2, x = 0;
+      txt(svg, 0, cy, nm.length > 16 && W < 520 ? nm.slice(0, 15) + "…" : nm);
+      segs.forEach(function (s) {
+        var v = d[s[0]] || 0; if (v <= 0) { return; }
+        var gx = xs(x) + (x > 0 ? 1 : 0), gw = Math.max(0, xs(x + v) - xs(x) - (x > 0 ? 2 : 1));
+        var g = el("g", {}, svg);
+        var r = el("rect", { x: gx, y: cy - 11, width: gw, height: 22, rx: 3, fill: s[2], "class": "mark" }, g);
+        hover(r, [v.toFixed(2) + "대 / 판", s[1], nm]);
+        x += v;
+      });
+      var self = d.floor + d.ceiling + d.other;
+      txt(svg, xs(x) + 6, cy, d.total.toFixed(2) + "대", "val");
+      void self;
+    });
+  }
+
+  // ---------------------------------------------------------------- cross-play Elo
+  function renderXP() {
+    var fam = {}; Object.keys(D.crossplay.families).forEach(function (k) { D.crossplay.families[k].forEach(function (n) { fam[n] = k; }); });
+    var grp = { HH: "paper", RL: "paper", D1b: "tune", X: "tune", MARS: "base", PPO: "base", ATK: "script", SCR: "script" };
+    var col = function (n) { var g = grp[fam[n]]; return g === "script" ? "var(--s-grey)" : GCOL[g]; };
+    var lg = document.getElementById("xplegend"); lg.textContent = "";
+    [["paper", "논문 방식"], ["base", "기준선"], ["tune", "개선 시도 (D1b, X)"], ["script", "규칙 기반 (항상 공격, Table I 상대)"]].forEach(function (s) {
+      var k = document.createElement("span"); k.className = "key"; var w = document.createElement("span"); w.className = "swatch rect";
+      w.style.background = s[0] === "script" ? "var(--s-grey)" : GCOL[s[0]]; k.appendChild(w); k.appendChild(document.createTextNode(s[1])); lg.appendChild(k);
+    });
+    var names = Object.keys(D.crossplay.elo).sort(function (a, b) { return D.crossplay.elo[b] - D.crossplay.elo[a]; });
+    var W = width("xp"), L = 92, Rm = 40, top = 6, rowH = 20, lo = -300, hi = 160;
+    var xs = function (v) { return L + (W - L - Rm) * (v - lo) / (hi - lo); };
+    var H = top + names.length * rowH + 26;
+    var host = document.getElementById("xp"); host.textContent = "";
+    var svg = el("svg", { width: W, height: H, role: "img", "aria-label": "교차 대전 강도" }, host);
+    [-300, -200, -100, 0, 100].forEach(function (t) {
+      el("line", { x1: xs(t), x2: xs(t), y1: top, y2: H - 22, stroke: t === 0 ? "var(--axis)" : "var(--line)", "stroke-width": 1 }, svg);
+      txt(svg, xs(t), H - 10, (t > 0 ? "+" : "") + t, "tick", "middle");
+    });
+    var label = { ATK: "항상 공격", SCR: "Table I 상대" };
+    names.forEach(function (n, i) {
+      var v = D.crossplay.elo[n], cy = top + i * rowH + rowH / 2;
+      txt(svg, 0, cy, label[n] || n);
+      var xa = xs(Math.min(0, v)), xb = xs(Math.max(0, v));
+      var r = el("rect", { x: xa, y: cy - 7, width: Math.max(1, xb - xa), height: 14, rx: 3, fill: col(n), "class": "mark" }, svg);
+      hover(r, [(v > 0 ? "+" : "") + v.toFixed(0) + " Elo", label[n] || n]);
+      txt(svg, v >= 0 ? xb + 5 : xa - 5, cy, (v > 0 ? "+" : "") + v.toFixed(0), "tick", v >= 0 ? "start" : "end");
+    });
+  }
+
+  // ---------------------------------------------------------------- safe skills dumbbell
+  function renderSafe() {
+    var W = width("safe"), L = 84, Rm = 70, top = 8, rowH = 34;
+    var xs = function (v) { return L + (W - L - Rm) * v / 80; };
+    var H = top + D.safe.length * rowH + 26;
+    var host = document.getElementById("safe"); host.textContent = "";
+    var svg = el("svg", { width: W, height: H, role: "img", "aria-label": "안전 스킬 추락률" }, host);
+    [0, 20, 40, 60, 80].forEach(function (t) {
+      el("line", { x1: xs(t), x2: xs(t), y1: top, y2: H - 22, stroke: "var(--line)", "stroke-width": 1 }, svg);
+      txt(svg, xs(t), H - 10, t + "%", "tick", "middle");
+    });
+    D.safe.forEach(function (s, i) {
+      var cy = top + i * rowH + rowH / 2;
+      txt(svg, 0, cy, s.skill);
+      if (s.lf2alt != null) { el("line", { x1: xs(s.lf2alt), x2: xs(s.orig), y1: cy, y2: cy, stroke: "var(--s-ext)", "stroke-width": 2 }, svg); }
+      var g1 = el("g", {}, svg);
+      var h1 = el("circle", { cx: xs(s.orig), cy: cy, r: 12, "class": "hit" }, g1);
+      el("circle", { cx: xs(s.orig), cy: cy, r: 5, fill: "var(--surface)", stroke: "var(--ink-2)", "stroke-width": 2.5, "class": "mark" }, g1);
+      hover(h1, [s.orig.toFixed(1) + "% 추락", s.skill + " · 원래 스킬"]);
+      if (s.lf2alt != null) {
+        var g2 = el("g", {}, svg);
+        var h2 = el("circle", { cx: xs(s.lf2alt), cy: cy, r: 12, "class": "hit" }, g2);
+        el("circle", { cx: xs(s.lf2alt), cy: cy, r: 6, fill: "var(--s-ext)", stroke: "var(--surface)", "stroke-width": 2, "class": "mark" }, g2);
+        hover(h2, [s.lf2alt.toFixed(1) + "% 추락", s.skill + " · 안전 스킬"]);
+        txt(svg, Math.max(xs(s.orig), xs(s.lf2alt)) + 12, cy, fmt(s.orig) + " → " + fmt(s.lf2alt) + "%", "val");
+      } else {
+        txt(svg, xs(s.orig) + 12, cy, "학습 중", "tick");
+      }
+    });
+  }
+
+  // ---------------------------------------------------------------- progress
+  function renderProgress() {
+    var run = document.getElementById("running"); run.textContent = "";
+    D.running.forEach(function (j) {
+      var d = document.createElement("div"); d.className = "job";
+      var c = document.createElement("span"); c.className = "chip run"; c.textContent = "● 진행 중";
+      var n = document.createElement("span"); n.textContent = j.name;
+      var w = document.createElement("span"); w.className = "where"; w.textContent = j.where + " · " + j.since.slice(0, 11) + "부터";
+      d.appendChild(c); d.appendChild(n); d.appendChild(w); run.appendChild(d);
+    });
+    var q = document.getElementById("queued"); q.textContent = "";
+    D.queued.forEach(function (j) { var li = document.createElement("li"); li.textContent = j; q.appendChild(li); });
+    document.getElementById("foot").textContent = "결과 기준 " + D.updated + " · 시뮬레이터: JSBSim(CPU)과 JAX 이식판(GPU) · 실험이 끝날 때마다 갱신합니다.";
+  }
+
+  // ---------------------------------------------------------------- 3v3 improvement
+  var ICONDS = [["shield_own", "안전장치 (우리 편)"], ["safe_own", "안전 공격 기술 (우리 편)"], ["safe_shield", "안전 기술 + 안전장치"],
+    ["shield_fence", "안전장치 + 경계 규칙"], ["safe_shield_fence", "안전 기술 + 안전장치 + 경계"],
+    ["shield_geo", "안전장치 + 비행 경계 장치"], ["safe_shield_geo", "안전 기술 + 안전장치 + 비행 경계"],
+    ["hybrid", "혼합 지휘관"], ["hybrid_shield", "혼합 지휘관 + 안전장치"], ["condopp", "조건부 상대 (강건성)"],
+    ["condopp_shield", "조건부 상대 + 우리 안전장치"]];
+  var IFAM = { ALL: ["전체", 16], HH: ["공개 코드식", 8], RL: ["RLlib식", 8] };
+  function sg1(x) { return (x >= 0 ? "+" : "−") + Math.abs(x).toFixed(1); }
+  function ptxt(p) { return p == null ? "" : (p < 0.001 ? "p < 0.001" : "p = " + p.toFixed(3)); }
+  function renderImprove() {
+    var I = D.improve || { family: {}, rule: {}, jsbsim: {} }, fam = IFAM[state.impfam] ? state.impfam : "ALL";
+    var host = document.getElementById("imp"); host.textContent = "";
+    var rows = ICONDS.map(function (c) {
+      var e = I.family[fam + "|" + c[0]];
+      return e ? { id: c[0], lab: c[1], e: e, a: e.win - e.d_win, b: e.win } : { id: c[0], lab: c[1], e: null };
+    });
+    var W = width("imp"), L = 168, Rm = 16, top = 22, rowH = 36;
+    var xs = function (v) { return L + (W - L - Rm) * (v - 40) / 60; };
+    var H = top + rows.length * rowH + 26;
+    var svg = el("svg", { width: W, height: H, role: "img", "aria-label": "조건별 3대3 승률" }, host);
+    [40, 60, 80, 100].forEach(function (t) {
+      el("line", { x1: xs(t), x2: xs(t), y1: top, y2: H - 22, stroke: "var(--line)", "stroke-width": 1 }, svg);
+      txt(svg, xs(t), H - 10, t + "%", "tick", "middle");
+    });
+    el("line", { x1: xs(90), x2: xs(90), y1: top - 6, y2: H - 22, stroke: "var(--s-paper)", "stroke-width": 1.5, "stroke-dasharray": "4 4" }, svg);
+    txt(svg, xs(90), top - 10, "논문 90%", "tick", "middle");
+    rows.forEach(function (r, i) {
+      var cy = top + i * rowH + rowH / 2;
+      txt(svg, 0, cy, r.lab);
+      if (!r.e) { txt(svg, L, cy, "평가 중", "tick"); return; }
+      var col = r.id.indexOf("condopp") === 0 ? "var(--s-base)" : "var(--s-tune)";
+      el("line", { x1: xs(Math.min(r.a, r.b)), x2: xs(Math.max(r.a, r.b)), y1: cy, y2: cy, stroke: col, "stroke-width": 2 }, svg);
+      var g1 = el("g", {}, svg), g2 = el("g", {}, svg);
+      var h1 = el("circle", { cx: xs(r.a), cy: cy, r: 12, "class": "hit" }, g1);
+      el("circle", { cx: xs(r.a), cy: cy, r: 5, fill: "var(--surface)", stroke: "var(--ink-2)", "stroke-width": 2, "class": "mark" }, g1);
+      var h2 = el("circle", { cx: xs(r.b), cy: cy, r: 12, "class": "hit" }, g2);
+      el("circle", { cx: xs(r.b), cy: cy, r: 6, fill: col, stroke: "var(--surface)", "stroke-width": 2, "class": "mark" }, g2);
+      var part = r.e.k < IFAM[fam][1] ? " (" + r.e.k + "/" + IFAM[fam][1] + "개 완료)" : "";
+      hover(h1, [r.a.toFixed(1) + "% 승 · 바꾸지 않음", IFAM[fam][0] + " 지휘관 " + r.e.k + "개 평균" + part]);
+      hover(h2, [r.b.toFixed(1) + "% 승 · " + r.lab, "승/무/패 " + [r.e.win, r.e.draw, r.e.loss].map(function (x) { return x.toFixed(0); }).join(" / ") + " %",
+        "같은 지휘관 대비 " + sg1(r.e.d_win) + "%p · " + r.e.improved + "/" + r.e.k + "개 상승 " + (r.e.p != null ? "· " + ptxt(r.e.p) : ""),
+        "우리 편 추락 " + r.e.own_crash.toFixed(2) + "대/판 (" + (r.e.d_own_crash >= 0 ? "+" : "−") + Math.abs(r.e.d_own_crash).toFixed(2) + ")" + part]);
+      var right = Math.max(xs(r.a), xs(r.b)) + 12 > W - 70;
+      txt(svg, right ? Math.min(xs(r.a), xs(r.b)) - 12 : Math.max(xs(r.a), xs(r.b)) + 12, cy,
+        fmt(r.a) + " → " + fmt(r.b) + part, "val", right ? "end" : "start");
+    });
+    // table view
+    var tw = document.getElementById("imptable"); tw.textContent = "";
+    var t = document.createElement("table"), hr = document.createElement("tr");
+    ["바꾼 것", "승 / 무 / 패 (%)", "같은 지휘관 대비", "오른 지휘관", "우리 편 추락/판", "p"].forEach(function (h) { var th = document.createElement("th"); th.textContent = h; hr.appendChild(th); });
+    var th0 = document.createElement("thead"); th0.appendChild(hr); t.appendChild(th0);
+    var tb = document.createElement("tbody");
+    rows.forEach(function (r) {
+      var tr = document.createElement("tr");
+      var cells = r.e ? [r.lab, [r.e.win, r.e.draw, r.e.loss].map(function (x) { return x.toFixed(0); }).join(" / "), sg1(r.e.d_win) + "%p",
+        r.e.improved + " / " + r.e.k, r.e.own_crash.toFixed(2), r.e.p != null ? r.e.p.toFixed(3) : "–"] : [r.lab, "평가 중", "", "", "", ""];
+      cells.forEach(function (x) { var td = document.createElement("td"); td.textContent = x; tr.appendChild(td); });
+      tb.appendChild(tr);
+    });
+    t.appendChild(tb); tw.appendChild(t);
+    // rule commander grid
+    var rg = document.getElementById("rulegrid"); rg.textContent = "";
+    var R = I.rule || {}, rt = document.createElement("table"); rt.className = "heat";
+    var rh = document.createElement("tr");
+    ["공격 \\ 회피", "2 km", "3 km", "5 km"].forEach(function (x) { var th = document.createElement("th"); th.textContent = x; rh.appendChild(th); });
+    var rth = document.createElement("thead"); rth.appendChild(rh); rt.appendChild(rth);
+    var rb = document.createElement("tbody");
+    [3, 4, 5, 6, 8].forEach(function (att) {
+      var tr = document.createElement("tr"), td0 = document.createElement("td"); td0.textContent = att + " km"; tr.appendChild(td0);
+      [2, 3, 5].forEach(function (d) {
+        var c = R[att + "|" + d], td = document.createElement("td"); td.className = "h";
+        if (!c) { td.textContent = "–"; tr.appendChild(td); return; }
+        td.textContent = fmt(c.win); td.tabIndex = 0;
+        td.style.background = "rgba(var(--heat), " + (0.06 + 0.5 * Math.max(0, c.win - 40) / 60).toFixed(3) + ")";
+        hover(td, ["공격 " + att + " km · 회피 " + d + " km", "승 " + c.win + " · 무 " + c.draw + " · 패 " + c.loss + " (" + c.episodes + "판)", "우리 편 추락 " + c.own_crash.toFixed(2) + "대/판"]);
+        tr.appendChild(td);
+      });
+      rb.appendChild(tr);
+    });
+    rt.appendChild(rb); rg.appendChild(rt);
+    var extra = [["rule_own_shield", "규칙 (5 km / 3 km) + 안전장치"], ["rule_safe_shield", "규칙 + 안전 기술 + 안전장치"], ["rule_both", "양쪽 다 규칙 지휘관"]]
+      .filter(function (x) { return R[x[0]]; });
+    if (extra.length) {
+      var ul = document.createElement("p"); ul.className = "sub";
+      ul.textContent = extra.map(function (x) { return x[1] + " " + R[x[0]].win.toFixed(0) + "%"; }).join(" · ");
+      rg.appendChild(ul);
+    }
+    // findings
+    var fb = document.getElementById("impfind"); fb.textContent = "";
+    var A = I.family, f = [];
+    var doneC = ICONDS.filter(function (c) { return c[0].indexOf("condopp") !== 0 && A["ALL|" + c[0]]; });
+    var kmax = Math.max.apply(null, doneC.map(function (c) { return A["ALL|" + c[0]].k; }).concat([0]));
+    var best = doneC.filter(function (c) { return A["ALL|" + c[0]].k === kmax; })
+      .sort(function (a, b) { return A["ALL|" + b[0]].win - A["ALL|" + a[0]].win; })[0];
+    var sh = A["ALL|shield_own"];
+    if (sh) { f.push(["추락을 막으면 이깁니다", "안전장치만 켜도 지휘관 " + sh.k + "개의 3대3 승률이 평균 " + sg1(sh.d_win) + "%p 올랐고(" + sh.improved + "/" + sh.k + "개 상승" + (sh.p != null ? ", " + ptxt(sh.p) : "") + "), 우리 편 추락은 판당 " + sh.own_crash.toFixed(2) + "대로 줄었습니다."]); }
+    if (best) { var e = A["ALL|" + best[0]]; f.push(["지금까지 가장 높은 조합", best[1] + ": 지휘관 " + e.k + "개 평균 " + e.win.toFixed(1) + "% (바꾸지 않았을 때 " + (e.win - e.d_win).toFixed(1) + "%)."]); }
+    var JC = I.jsbsim_cond || {}, jl = [];
+    [["shield", "안전장치"], ["hybrid_shield", "혼합 + 안전장치"], ["safe", "안전 기술"], ["safe_shield", "안전 기술 + 안전장치"],
+     ["safe_shield_geo", "안전 기술 + 안전장치 + 비행 경계"], ["shield_geo", "안전장치 + 비행 경계"]].forEach(function (c) {
+      var J = JC["ALL|" + c[0]];
+      if (J) { jl.push(c[1] + " " + J.none.toFixed(1) + "% → " + J.shield.toFixed(1) + "% (" + sg1(J.d_win) + "%p, " + J.improved + "/" + J.k + "개 상승" + (J.k < 16 ? ", " + J.k + "/16개 완료" : "") + ")"); }
+    });
+    if (I.jsbsim_rule_shield) { jl.push("규칙 지휘관 + 안전장치 " + I.jsbsim_rule_shield.win.toFixed(1) + "%"); }
+    if (jl.length) { f.push(["JSBSim에서도 확인", "같은 300판을 JSBSim에서 바꾸기 전/후로 돌린 결과: " + jl.join(" · ") + "."]); }
+    var G = I.geo || {}, gj = G["jax|ALL|safe_shield_geo"], gs = G["jsbsim|ALL|safe_shield_geo"], gh = G["jax|HH|shield_geo"], gr = G["jax|RL|shield_geo"];
+    if (gj) { f.push(["비행 단계 경계 장치로 지도 이탈을 막습니다", "20초 뒤 위치가 지도 중심에서 37 km를 넘으면 기체별로 맞춘 선회로 중심 쪽으로 돌립니다. 안전 기술 + 안전장치에 더하면 " + gj.win_ref.toFixed(1) + "% → " + gj.win.toFixed(1) + "% (" + sg1(gj.d_win) + "%p, " + gj.improved + "개 상승 · " + gj.worse + "개 하락, " + ptxt(gj.p) + ")" + (gs ? ", JSBSim " + gs.win_ref.toFixed(1) + "% → " + gs.win.toFixed(1) + "% (" + ptxt(gs.p) + ")" : "") + ". 우리 편 추락은 판당 " + gj.own_crash_ref.toFixed(2) + " → " + gj.own_crash.toFixed(2) + "대" + (gh && gr ? ". 안전장치에 더할 때는 이탈이 많던 공개 코드식에서 " + sg1(gh.d_win) + "%p, 이탈이 적던 RLlib식에서 " + sg1(gr.d_win) + "%p입니다" : "") + "."]); }
+    var co = A["ALL|condopp"];
+    var cs = A["ALL|condopp_shield"];
+    if (co) { f.push(["상대가 바뀌면 약합니다", "상대 지휘관을 규칙(가까우면 공격, 뒤를 잡히면 회피)으로 바꾸면 " + sg1(co.d_win) + "%p입니다" + (cs ? "(우리 편 안전장치를 켜면 " + sg1(cs.d_win) + "%p)" : "") + ". 지금 지휘관들은 Table I 상대에 맞춰져 있습니다(강건성은 따로 다룸)."]); }
+    if (R["rule_own_shield"]) { f.push(["학습 안 한 규칙도 강합니다", "규칙 지휘관에 안전장치를 더하면 " + R["rule_own_shield"].win.toFixed(1) + "%입니다. 학습된 지휘관이 넘어야 할 기준선으로 씁니다."]); }
+    if (!f.length) { f.push(["평가 중", "결과가 나오는 대로 채워집니다."]); }
+    f.forEach(function (x) { var d = document.createElement("div"); d.className = "finding"; var b = document.createElement("b"); b.textContent = x[0]; var s2 = document.createElement("span"); s2.textContent = x[1]; d.appendChild(b); d.appendChild(s2); fb.appendChild(d); });
+  }
+
+  // ---------------------------------------------------------------- test-time planner + ensemble (11-16)
+  function simpleTable(id, head, rows) {
+    var w = document.getElementById(id); w.textContent = "";
+    if (!rows.length) { return; }
+    var t = document.createElement("table"), hr = document.createElement("tr"), th0 = document.createElement("thead"), tb = document.createElement("tbody");
+    head.forEach(function (h) { var th = document.createElement("th"); th.textContent = h; hr.appendChild(th); });
+    th0.appendChild(hr); t.appendChild(th0);
+    rows.forEach(function (r) { var tr = document.createElement("tr"); r.forEach(function (x) { var td = document.createElement("td"); td.textContent = x; tr.appendChild(td); }); tb.appendChild(tr); });
+    t.appendChild(tb); w.appendChild(t);
+  }
+  var CHK = { "rule opponent": "규칙 상대 (계획기는 모름)", "battle set 778": "새 전투 묶음", "wrong hit probability (0.5, true 0.8)": "명중률을 잘못 알 때 (0.5, 실제 0.8)",
+              "wrong opponent skills (JSBSim-trained)": "상대 조종을 잘못 알 때", "unlimited ammo": "탄약 무제한", "safe skills + shield + geofence": "안전 장치와 함께",
+              "MA-PPO commander": "MA-PPO 지휘관" };
+  function LAB(c) { return c.replace(/^MA-PPO RLlib s(\d+)/, "MA-PPO RLlib식 시드 $1").replace(/^RLlib s(\d+)/, "RLlib식 시드 $1").replace(/^public s(\d+)/, "공개 코드식 시드 $1"); }
+  // p of a test over seeds or commanders (11-22): 0.0078, 0.023, exact sixteenths as they are (0.0625, 0.375), 0.29
+  function pq(p) {
+    if (p == null) { return "–"; }
+    if (p < 0.001) { return p.toExponential(0); }
+    if (p < 0.01) { return String(Number(p.toPrecision(2))); }
+    if (Math.abs(p * 16 - Math.round(p * 16)) < 1e-9) { return String(p); }
+    return p < 0.1 ? p.toFixed(3) : p.toFixed(2);
+  }
+  function renderPlan() {
+    var P = D.plan || {}, M = P.main, fb = document.getElementById("planfind"), f = [];
+    if (!fb) { return; }
+    fb.textContent = "";
+    if (M) {
+      f.push(["미리 보기: 지휘관 " + M.k + "개 모두 올랐습니다", "Table I 3대3 평균 " + M.off.toFixed(1) + "% → " + M.plan.toFixed(1) + "% (" + M.up + "/" + M.k + "개 상승, 부호 검정 p = " + M.p_sign.toExponential(0) + "). RLlib식 " + M.rllib_off.toFixed(1) + " → " + M.rllib_plan.toFixed(1) + "%, 공개 코드식 " + M.public_off.toFixed(1) + " → " + M.public_plan.toFixed(1) + "%. 가장 낮은 지휘관도 " + M.min_plan[0].toFixed(0) + "%."]);
+      f.push(["상대 자멸이 아니라 격추로 이깁니다", "판당 격추(자멸 제외) " + (M.kills_off - M.opp_crash_off).toFixed(1) + " → " + (M.kills_plan - M.opp_crash_plan).toFixed(1) + "대, 상대 자멸 " + M.opp_crash_off.toFixed(1) + " → " + M.opp_crash_plan.toFixed(1) + "대. 결정은 " + M.changed.toFixed(1) + "%만 바뀝니다. 계산량은 1g GPU 조각에서 100판에 약 " + M.wall_h.toFixed(1) + "시간입니다."]);
+    }
+    var J = P.jsb, JM = J && J.main;          // 11-21 the planner in JSBSim battles (plan_summary.json jsbsim)
+    if (JM && JM.k) {
+      var pfx = function (p) { return p < 0.001 ? p.toExponential(0) : p.toPrecision(2); };
+      f.push(["JSBSim에서도 올랐습니다 (" + (JM.k < JM.k_total ? "지휘관 " + JM.k + "/" + JM.k_total + ", 잠정" : "지휘관 " + JM.k + "개 모두, 최종") + ")",
+        "결정마다 JSBSim의 모든 기체 상태를 JAX로 복사해 미리 보기를 계산하고, 고른 행동을 JSBSim에서 비행합니다. 지휘관마다 같은 100판(Table I 3대3): " +
+        JM.off.toFixed(1) + "% → " + JM.plan.toFixed(1) + "% (" + JM.up + "/" + JM.k + "개 상승, 같은 지휘관의 JAX " + JM.jax_off.toFixed(1) + " → " + JM.jax_plan.toFixed(1) + "%). " +
+        (J.rest_k ? "지휘관별 짝 비교(McNemar) p는 " + JM.k + "개 중 " + J.rest_k + "개가 " + pfx(J.rest_p) + " 이하입니다. " : (J.rest_k == null ? "지휘관별 짝 비교(McNemar) p는 모두 " + pfx(JM.mcnemar_p_max) + " 이하입니다. " : "")) +
+        (J.capped || []).map(function (c) { return LAB(c.c) + "의 경우 계획 없이도 " + c.off.toFixed(0) + "판을 이겨 바뀔 수 있는 판이 " + c.n + "판뿐이었고, 모두 이겼지만 p는 " + pq(c.p) + "보다 작아질 수 없습니다. "; }).join("") +
+        "판당 우리 추락 " + JM.own_crash_off.toFixed(2) + " → " + JM.own_crash_plan.toFixed(2) + "대, 격추 " + JM.shot_off.toFixed(2) + " → " + JM.shot_plan.toFixed(2) + "대, 바뀐 결정 " + JM.changed.toFixed(1) +
+        "%. " + (JM.off_runs ? (JM.k < JM.k_total ? "지금까지 " : "") + "계획 없는 실행 " + JM.off_runs + "개가 저장된 JSBSim 전투를 " + (JM.off_runs_all_identical ? "그대로 재현했습니다 (" : "") + JM.off_runs_identical + "/" + JM.off_runs_paired + "판" + (JM.off_runs_all_identical ? ")." : "이 같았습니다.") :
+          "계획 없는 실행은 저장된 JSBSim 전투를 그대로 재현했습니다 (" + JM.identical + "/" + JM.identical_paired + "판).") +
+        (JM.k < JM.k_total ? " 지휘관 단위 부호 검정: p = " + pq(JM.p_sign) + " (" + JM.up + "/" + JM.k + "개 상승; 지휘관 " + JM.k + "개로는 p가 " + pq(JM.p_sign_min) + "보다 작아질 수 없음). 최종 판정은 " + JM.k_total + "개가 끝난 뒤에 합니다." : " 지휘관 단위 부호 검정 p = " + pfx(JM.p_sign) + " (" + JM.up + "/" + JM.k + "개 상승" + (JM.up === JM.k || JM.down === JM.k ? "; 지휘관 " + JM.k + "개로는 이보다 작아질 수 없음)." : ")."))]);
+    }
+    var C = P.checks || [];
+    if (C.length) {
+      var ru = P.rule;
+      f.push(["모델이 틀리거나 상대가 바뀌어도 유지됩니다", (ru && ru.k ? "규칙 상대(계획기는 모름, 지휘관 " + ru.k + "개) " + ru.off.toFixed(0) + " → " + ru.plan.toFixed(0) + "% (" + ru.up + "/" + ru.k + "개 상승)" : "") +
+        C.filter(function (c) { return c.check !== "rule opponent"; }).map(function (c) {
+          var lab = CHK[c.check] || c.check;
+          return " · " + lab + "(" + LAB(c.what) + ") " + c.off.toFixed(0) + " → " + c.plan.toFixed(0) + "%";
+        }).join("") + (P.rule_pending && P.rule_pending.length ? " (규칙 상대 확인 남음: " + P.rule_pending.map(LAB).join(", ") + ")" : "") + "."]);
+    }
+    var E = P.ensemble || {}, en = E["prob|none"], e778 = E["prob|none|778"];
+    if (en) { f.push(["지휘관 16개 앙상블은 평균 지휘관보다 낫습니다", "선택 확률을 평균하면 " + en.win.toFixed(1) + "% (구성원 평균 " + en.members_mean.toFixed(1) + "%, 가장 좋은 구성원 " + en.members_max.toFixed(1) + "%)" + (e778 ? ", 새 전투 묶음에서 " + e778.win.toFixed(1) + "% (평균 " + e778.members_mean.toFixed(1) + "%, " + e778.members + "개 중 " + e778.members_below + "개보다 높음)" : "") + "."]); }
+    f.forEach(function (x) { var d = document.createElement("div"); d.className = "finding"; var b = document.createElement("b"); b.textContent = x[0]; var s2 = document.createElement("span"); s2.textContent = x[1]; d.appendChild(b); d.appendChild(s2); fb.appendChild(d); });
+    var lab = LAB;
+    var hasJ = (P.per || []).some(function (r) { return r.joff != null; });
+    simpleTable("planper", ["지휘관", "계획 없음 (%)", "미리 보기 (%)", "차이 (%p)"].concat(hasJ ? ["JSBSim 같은 100판 (%)", "JSBSim 짝 비교 p"] : []), (P.per || []).map(function (r) {
+      return [lab(r.c), r.off.toFixed(0), r.plan.toFixed(0), sg1(r.plan - r.off)].concat(!hasJ ? [] : r.joff != null ?
+        [r.joff.toFixed(0) + " → " + r.jplan.toFixed(0) + " (" + sg1(r.jplan - r.joff) + ")", r.jp < 0.001 ? r.jp.toExponential(0) : r.jp.toPrecision(2)] : ["대기", "–"]);
+    }));
+    simpleTable("planchk", ["확인", "지휘관", "계획 없음 (%)", "미리 보기 (%)"], C.map(function (c) { return [CHK[c.check] || c.check, lab(c.what), c.off.toFixed(0), c.plan.toFixed(0)]; }));
+    var EL = [["none", "장치 없음"], ["safe_shield_geo", "안전 기술 + 안전장치 + 비행 경계"], ["condopp", "규칙 상대"], ["condopp_shield", "규칙 상대 + 안전장치"]];
+    simpleTable("enstable", ["앙상블 조건 (500판)", "확률 평균 (%)", "다수결 (%)", "구성원 평균 (%)", "가장 좋은 구성원 (%)"], EL.filter(function (c) { return E["prob|" + c[0]]; }).map(function (c) {
+      var a = E["prob|" + c[0]], b = E["vote|" + c[0]]; return [c[1], a.win.toFixed(1), b ? b.win.toFixed(1) : "–", a.members_mean != null ? a.members_mean.toFixed(1) : "–", a.members_max != null ? a.members_max.toFixed(1) : "–"];
+    }));
+  }
+
+  // ---------------------------------------------------------------- retrained commanders (11-20, report_v4/ext_summary.json)
+  var RLAB = { T1_3: "Table I 3대3 (JAX, 1,000판)", T1_5: "Table I 5대5", T1_10: "Table I 10대10", JSB_3: "JSBSim Table I 3대3 (300판)",
+    IMP_none: "같은 500판, 장치 없음", IMP_shield_own: "안전장치", IMP_safe_shield_geo: "안전 기술 + 안전장치 + 비행 경계",
+    IMP_condopp: "규칙 상대", IMP_condopp_shield: "규칙 상대 + 안전장치", XP_heldout: "교차 대전 (시험용 학습 지휘관)", AMMO_3: "탄약 무제한 3대3" };
+  var MLAB = { own_crash: "우리 자멸(추락)", own_shot: "우리가 격추당함", shot: "우리가 격추한 적", opp_crash: "적 자멸" };
+  function renderRetrain() {
+    var R = D.retrain || {}, fb = document.getElementById("retrainfind");
+    if (!fb) { return; }
+    fb.textContent = "";
+    var P = R.pair || {}, M = R.mech || {}, B = R.base || {}, f = [];
+    var t3 = P.T1_3;
+    if (t3) {
+      var up = t3.d > 0 && 2 * t3.up > t3.k;
+      var kt = R.k_total || 8, S0 = (R.start || {}).ftctrlh, C0 = (R.start || {}).ftctrl;
+      f.push(["긴 전투 학습: 장치 없이 " + (up ? "오릅니다" : "오르지 않습니다") + " (시드 " + t3.k + "/" + kt + "개, " + (t3.k < kt ? "잠정" : "최종") + ")",
+        "150초 대조군과 짝 비교. Table I 3대3 " + t3.a.toFixed(1) + " → " + t3.b.toFixed(1) + "% (" + sg1(t3.d) + "%p, " + t3.up + "/" + t3.k + "개 상승, p = " + pq(t3.p) + ")" +
+        (P.T1_5 && P.T1_10 ? ", 5대5 " + sg1(P.T1_5.d) + "%p (" + P.T1_5.up + "/" + P.T1_5.k + "개), 10대10 " + sg1(P.T1_10.d) + "%p (" + P.T1_10.up + "/" + P.T1_10.k + "개)" : "") +
+        (P.JSB_3 ? ", JSBSim 3대3 " + sg1(P.JSB_3.d) + "%p (" + P.JSB_3.up + "/" + P.JSB_3.k + "개)" : "") + "." +
+        (S0 && C0 ? " 같은 시드의 시작점(30M)과 비교하면 " + sg1(S0.d) + "%p (" + S0.up + "/" + S0.k + "개 상승)이고, 150초 대조군은 시작점보다 " + sg1(C0.d) + "%p입니다." : "") +
+        " 시드 " + t3.k + "개로는 p가 " + pq(2 / Math.pow(2, t3.k)) + "보다 작아질 수 없습니다."]);
+    }
+    if (M.own_crash && M.shot && M.opp_crash) {
+      var dv = P.IMP_safe_shield_geo, am = P.AMMO_3;
+      f.push([M.own_crash.d < 0 && M.shot.d <= 0 ? "이득은 덜 추락해서 생깁니다" : "이기는 방식",
+        "판당(3대3) 우리 추락 " + M.own_crash.a.toFixed(2) + " → " + M.own_crash.b.toFixed(2) + "대, 우리가 격추한 적 " + M.shot.a.toFixed(2) + " → " + M.shot.b.toFixed(2) + "대, 적 자멸 " + M.opp_crash.a.toFixed(2) + " → " + M.opp_crash.b.toFixed(2) + "대." +
+        (dv ? " 장치와 함께: 안전 기술 + 안전장치 + 비행 경계 " + sg1(dv.d) + "%p (" + dv.up + "/" + dv.k + "개 상승, p = " + pq(dv.p) + ")" : "") +
+        (am ? ", 탄약 무제한 " + sg1(am.d) + "%p (" + am.up + "/" + am.k + "개 상승, p = " + pq(am.p) + ")" : "") + "."]);
+    }
+    function cmp(arm, key) {     // against the mean of all 8 baselines (exact permutation test)
+      var e = (R[arm] || {})[key], b = B[key];
+      if (!e || !b) { return "–"; }
+      return e.win.toFixed(1) + "% (기준 " + b.win.toFixed(1) + "%" + (b.k < 8 ? ", 기준 " + b.k + "개만 측정" : "") + (e.p != null ? ", p = " + pq(e.p) : "") + ")";
+    }
+    function same(arm, key) {    // against the baseline of the same seed number (exact sign test over seeds)
+      var e = ((R[arm] || {}).same || {})[key];
+      if (!e) { return "–"; }
+      return sg1(e.d) + "%p (" + e.k + "개 중 " + e.up + "개 높음" + (e.p_sign != null ? ", p = " + pq(e.p_sign) : "") + ")";
+    }
+    function gist(arm) {
+      var e = ((R[arm] || {}).same || {}).T1_3; if (!e) { return "평가 중"; }
+      return e.d > 0 && 2 * e.up > e.k ? "같은 시드 기준보다 높습니다" : "이득이 없습니다";
+    }
+    function xpr(arm) {          // cross-play range against the baselines measured
+      var e = (R[arm] || {}).XP_heldout, b = B.XP_heldout;
+      if (!e || !b) { return ""; }
+      return " 교차 대전 " + e.min.toFixed(1) + "~" + e.max.toFixed(1) + "%" + (e.max < b.min ? ", 측정된 기준 " + b.k + "개(" + b.min.toFixed(1) + "~" + b.max.toFixed(1) + "%)보다 모두 낮습니다." : ", 측정된 기준 " + b.k + "개는 " + b.min.toFixed(1) + "~" + b.max.toFixed(1) + "%입니다.");
+    }
+    function head(arm, lab) {
+      var A = R[arm] || {}, n = A.done, t = A.total || 5;
+      return lab + ": Table I에서 " + gist(arm) + " (시드 " + n + "/" + t + "개, " + (n < t ? "잠정" : "최종") + ")";
+    }
+    var kmin = (((R.obs || {}).same || {}).T1_3 || {}).k;
+    var tail = kmin ? " 처음부터 따로 학습했으므로 같은 시드끼리의 비교입니다(짝지은 대조군이 아님). 시드 " + kmin + "개로는 부호 검정 p가 " + pq(2 / Math.pow(2, kmin)) + "보다 작아질 수 없습니다." : "";
+    if (R.obs && R.obs.T1_3) {
+      f.push([head("obs", "관측 보강(B2)"),
+        "같은 시드 기준과 비교: Table I 3대3 " + same("obs", "T1_3") + ", 10대10 " + same("obs", "T1_10") + ", JSBSim 3대3 " + same("obs", "JSB_3") + ", 규칙 상대 " + same("obs", "IMP_condopp") +
+        ", 안전 기술 + 안전장치 + 비행 경계 " + same("obs", "IMP_safe_shield_geo") + "." + xpr("obs") + " 기준 8개 전체 평균과 비교(순열검정): Table I 3대3 " + cmp("obs", "T1_3") + "." + tail]);
+    }
+    if (R.tgt && R.tgt.T1_3) {
+      f.push([head("tgt", "목표 선택(B4)"),
+        "같은 시드 기준과 비교: Table I 3대3 " + same("tgt", "T1_3") + ", JSBSim 3대3 " + same("tgt", "JSB_3") + ", 규칙 상대 " + same("tgt", "IMP_condopp") + ", 학습 상대 조합(40/40/20) " + same("tgt", "MIX_3") + "." +
+        xpr("tgt") + " 기준 8개 전체 평균과 비교(순열검정): Table I 3대3 " + cmp("tgt", "T1_3") + "." + tail]);
+    }
+    if (!f.length) { f.push(["평가 중", "결과가 나오는 대로 채워집니다."]); }
+    f.forEach(function (x) { var d = document.createElement("div"); d.className = "finding"; var b = document.createElement("b"); b.textContent = x[0]; var s2 = document.createElement("span"); s2.textContent = x[1]; d.appendChild(b); d.appendChild(s2); fb.appendChild(d); });
+    simpleTable("retrainpair", ["평가 (긴 전투 − 150초 대조군)", "150초 대조군", "긴 전투", "차이", "오른 시드", "p"],
+      Object.keys(RLAB).filter(function (k) { return P[k]; }).map(function (k) { var e = P[k]; return [RLAB[k], e.a.toFixed(1) + "%", e.b.toFixed(1) + "%", sg1(e.d) + "%p", e.up + " / " + e.k, pq(e.p)]; })
+        .concat(Object.keys(MLAB).filter(function (k) { return M[k]; }).map(function (k) { var e = M[k]; return [MLAB[k] + " (판당, Table I 3대3)", e.a.toFixed(2) + "대", e.b.toFixed(2) + "대", (e.d >= 0 ? "+" : "−") + Math.abs(e.d).toFixed(2), e.up + " / " + e.k, pq(e.p)]; })));
+    simpleTable("retrainseed", ["시드", "시작점 3대3 (%)", "150초 대조군 (%)", "긴 전투 (%)", "JSBSim 150초 (%)", "JSBSim 긴 전투 (%)"],
+      (R.seeds || []).map(function (s) { var g = function (v) { return v == null ? "–" : v.toFixed(1); }; return [String(s.seed), g(s.start), g(s.ctrl), g(s.long), g(s.jctrl), g(s.jlong)]; }));
+    var BL = [["T1_3", "Table I 3대3"], ["T1_10", "Table I 10대10"], ["IMP_none", "같은 500판, 장치 없음"], ["IMP_condopp", "규칙 상대"], ["MIX_3", "학습 상대 조합(40/40/20) 3대3"],
+      ["IMP_safe_shield_geo", "안전 기술 + 안전장치 + 비행 경계"], ["XP_heldout", "교차 대전 (시험용 학습 지휘관)"], ["JSB_3", "JSBSim Table I 3대3"]];
+    function scell(arm, key) {   // arm mean, difference from the same-seed baselines, seeds higher, sign-test p
+      var o = (R[arm] || {})[key], e = ((R[arm] || {}).same || {})[key];
+      if (!o) { return "–"; }
+      return o.win.toFixed(1) + "%" + (e ? " (" + sg1(e.d) + "%p, " + e.up + "/" + e.k + " 높음, p = " + pq(e.p_sign) + ")" : "");
+    }
+    simpleTable("retrainb24", ["평가", "B2 관측 보강 (같은 시드 기준 대비)", "B4 목표 선택 (같은 시드 기준 대비)", "같은 시드 기준 평균", "기준 8개 평균 (범위)"],
+      BL.filter(function (c) { return B[c[0]]; }).map(function (c) {
+        var b = B[c[0]], so = ((R.obs || {}).same || {})[c[0]], st = ((R.tgt || {}).same || {})[c[0]];
+        var ref = so && st && so.mean_ref !== st.mean_ref ? so.mean_ref.toFixed(1) + "% / " + st.mean_ref.toFixed(1) + "%" : (so || st) ? (so || st).mean_ref.toFixed(1) + "% (" + (so || st).k + "개)" : "–";
+        return [c[1], scell("obs", c[0]), scell("tgt", c[0]), ref, b.win.toFixed(1) + "% (" + b.min.toFixed(1) + "~" + b.max.toFixed(1) + (b.k < 8 ? ", " + b.k + "개" : "") + ")"];
+      }));
+  }
+
+  // ---------------------------------------------------------------- filters
+  function syncButtons() {
+    document.querySelectorAll(".seg").forEach(function (seg) {
+      var key = seg.getAttribute("data-key");
+      seg.querySelectorAll("button").forEach(function (b) {
+        b.setAttribute("aria-pressed", String(b.getAttribute("data-v") === state[key]));
+        b.disabled = key === "rule" && state.sim === "jsb10" && b.getAttribute("data-v") === "inf";
+      });
+    });
+  }
+  document.querySelectorAll(".seg").forEach(function (seg) {
+    seg.addEventListener("click", function (e) {
+      var b = e.target.closest("button"); if (!b || b.disabled) { return; }
+      state[seg.getAttribute("data-key")] = b.getAttribute("data-v");
+      if (state.sim === "jsb10") { state.rule = "10"; }
+      try { localStorage.setItem("maspo-dash", JSON.stringify(state)); } catch (err) { /* storage unavailable */ }
+      syncButtons(); renderStrip(); renderAmmo(); renderImprove();
+    });
+  });
+  // ---------------------------------------------------------------- battle replays
+  var BGROUPS = [["논문 방식", ["hh_good", "hh_bad", "rl_best"]], ["비교 모델", ["ppo"]],
+    ["승률 개선과 확장 실험", ["d1b_gaming", "ammorand", "safe"]], ["기준", ["always_attack", "duel_f16"]]];
+  var RES = { win: ["승리", "win"], loss: ["패배", "loss"], draw: ["무승부", "res"], mutual: ["동시 격추", "res"] };
+  var curBattle = null;
+  function mmss(s) { s = Math.round(s); return Math.floor(s / 60) + ":" + String(s % 60).padStart(2, "0"); }
+  function showBattle(key) {
+    var b = D.battles[key]; if (!b) { return; }
+    curBattle = key;
+    document.querySelectorAll("#blist button").forEach(function (x) { x.setAttribute("aria-pressed", String(x.getAttribute("data-k") === key)); });
+    var v = document.getElementById("bvideo");
+    v.src = b.video; v.setAttribute("aria-label", b.label);
+    var ch = document.getElementById("bchips"); ch.textContent = "";
+    function chip(t, cls) { var c = document.createElement("span"); c.className = "chip " + cls; c.textContent = t; ch.appendChild(c); }
+    var r = b.result;
+    if (r) {
+      var rr = RES[r.result] || [r.result, "res"];
+      chip(rr[0], rr[1]);
+      chip("아군 손실 " + r.blue_lost + "/" + (b.mode === "duel" ? 1 : 3), "res");
+      chip("상대 손실 " + r.red_lost + "/" + (b.mode === "duel" ? 1 : 3), "res");
+      chip("전투 시간 " + mmss(r.t), "res");
+    }
+    chip("재생 속도 x" + b.speed, "res");
+    chip("시드 " + b.seed, "res");
+    document.getElementById("bdesc").textContent = b.desc;
+    try { localStorage.setItem("maspo-dash-battle", key); } catch (e) { /* storage unavailable */ }
+  }
+  function renderBattles() {
+    var box = document.getElementById("blist"); box.textContent = "";
+    var keys = Object.keys(D.battles || {});
+    if (!keys.length) { var p = document.createElement("p"); p.className = "sub"; p.textContent = "전투 영상을 만드는 중입니다."; box.appendChild(p); return; }
+    BGROUPS.forEach(function (g) {
+      var ks = g[1].filter(function (k) { return D.battles[k] && D.battles[k].bytes; });
+      if (!ks.length) { return; }
+      var h = document.createElement("h3"); h.textContent = g[0]; box.appendChild(h);
+      ks.forEach(function (k) {
+        var b = document.createElement("button"); b.type = "button"; b.setAttribute("data-k", k); b.textContent = D.battles[k].label;
+        b.addEventListener("click", function () { showBattle(k); });
+        box.appendChild(b);
+      });
+    });
+    var first = null;
+    try { first = localStorage.getItem("maspo-dash-battle"); } catch (e) { first = null; }
+    if (!first || !D.battles[first] || !D.battles[first].bytes) { first = box.querySelector("button") ? box.querySelector("button").getAttribute("data-k") : null; }
+    if (first) { showBattle(first); }
+  }
+  // ---------------------------------------------------------------- asymmetric battles
+  function renderAsym() {
+    var grid = document.getElementById("asymgrid"), find = document.getElementById("asymfind");
+    grid.textContent = ""; find.textContent = "";
+    var A = D.asym || [];
+    if (!A.length) { var p = document.createElement("p"); p.className = "sub"; p.textContent = "평가가 끝나면 표시됩니다."; grid.appendChild(p); return; }
+    A.forEach(function (a) {
+      var card = document.createElement("div"); card.className = "card";
+      var h = document.createElement("h3"); h.textContent = a.label; card.appendChild(h);
+      var wrap = document.createElement("div"); wrap.className = "tablewrap";
+      var t = document.createElement("table"); t.className = "heat";
+      var hr = document.createElement("tr");
+      ["우리 \\ 상대", "1대", "2대", "3대", "4대", "5대"].forEach(function (x) { var th = document.createElement("th"); th.textContent = x; hr.appendChild(th); });
+      var th0 = document.createElement("thead"); th0.appendChild(hr); t.appendChild(th0);
+      var tb = document.createElement("tbody");
+      [1, 2, 3].forEach(function (nb) {
+        var tr = document.createElement("tr");
+        var td0 = document.createElement("td"); td0.textContent = "우리 " + nb + "대"; tr.appendChild(td0);
+        [1, 2, 3, 4, 5].forEach(function (nr) {
+          var c = a.cells[nb + "v" + nr], td = document.createElement("td"); td.className = "h";
+          if (!c) { td.textContent = "–"; tr.appendChild(td); return; }
+          td.textContent = fmt(c.wdl[0]);
+          td.style.background = "rgba(var(--heat), " + (0.06 + 0.5 * c.wdl[0] / 100).toFixed(3) + ")";
+          hover(td, [nb + "대 대 " + nr + "대 · 승률 " + c.wdl[0] + "%", "승 " + c.wdl[0] + " · 무 " + c.wdl[1] + " · 패 " + c.wdl[2] + " (" + c.n + "판)",
+            "상대 손실 " + c.opp_lost.toFixed(2) + "대: 스스로 추락 " + c.opp_crash.toFixed(2) + " · 우리가 격추 " + (c.opp_lost - c.opp_crash).toFixed(2),
+            "우리 손실 " + c.own_lost.toFixed(2) + "대 (스스로 추락 " + c.own_crash.toFixed(2) + ")", "방어 선택 " + c.defend + "%"]);
+          tr.appendChild(td);
+        });
+        tb.appendChild(tr);
+      });
+      t.appendChild(tb); wrap.appendChild(t); card.appendChild(wrap); grid.appendChild(card);
+    });
+    var all = [], drops = [], def = [];
+    A.forEach(function (a) {
+      [1, 2, 3].forEach(function (nb) { [1, 2, 3, 4, 5].forEach(function (nr) {
+        var c = a.cells[nb + "v" + nr]; if (!c) { return; }
+        all.push(c); def.push(c.defend);
+        var n = a.cells[nb + "v" + (nr + 1)]; if (n && c.wdl[0] < 100) { drops.push(c.wdl[0] - n.wdl[0]); }
+      }); });
+    });
+    function cell(a, k) { return a.cells[k]; }
+    function pct(x) { return Math.round(100 * x); }
+    var f = [];
+    if (drops.length) { f.push(["수가 승부를 가릅니다", "상대가 1대 늘 때마다 승률이 " + fmt(Math.min.apply(null, drops)) + "~" + fmt(Math.max.apply(null, drops)) + "%p 떨어집니다. 이미 100%에 가까운 칸에서 가장 적게 떨어집니다."]); }
+    var k35 = A.map(function (a) { return cell(a, "3v5"); }).filter(Boolean);
+    if (k35.length) { f.push(["수가 적어도 꽤 이깁니다", "3대5에서도 " + k35.map(function (c) { return fmt(c.wdl[0]) + "%"; }).join("·") + "를 이깁니다."]); }
+    var k15 = A.map(function (a) { return cell(a, "1v5"); }).filter(Boolean);
+    if (k15.length) { f.push(["상대 손실의 대부분은 상대의 자체 추락", "1대5에서 상대가 잃는 " + k15.map(function (c) { return c.opp_lost.toFixed(1); }).join("·") + "대 중 " + k15.map(function (c) { return pct(c.opp_crash / c.opp_lost) + "%"; }).join("·") + "가 스스로 추락한 것입니다."]); }
+    if (def.length) { f.push(["지휘관은 수에 따라 전술을 바꾸지 않습니다", "상대 수와 상관없이 방어 선택이 " + Math.min.apply(null, def) + "~" + Math.max.apply(null, def) + "%로 거의 같습니다. 지휘관 입력에 수 비율과 남은 탄약이 없습니다."]); }
+    f.forEach(function (x) {
+      var d = document.createElement("div"); d.className = "finding";
+      var b = document.createElement("b"); b.textContent = x[0]; var sp = document.createElement("span"); sp.textContent = x[1];
+      d.appendChild(b); d.appendChild(sp); find.appendChild(d);
+    });
+  }
+  function renderAll() { syncButtons(); renderSummary(); renderImprove(); renderPlan(); renderRetrain(); renderLegend(); renderStrip(); renderAmmo(); renderCrash(); renderXP(); renderSafe(); renderAsym(); renderBattles(); renderProgress(); }
+  var rt; window.addEventListener("resize", function () { clearTimeout(rt); rt = setTimeout(function () { renderStrip(); renderAmmo(); renderCrash(); renderXP(); renderSafe(); }, 120); });
+  renderAll();
+})();
+</script>
+</body>
+</html>

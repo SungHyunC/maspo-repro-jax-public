@@ -1,0 +1,52 @@
+{
+ "tag": "base_maspo_s2_30M",
+ "status": "done",
+ "battle_seed": 100203,
+ "label": "MA-SPO 공개 코드식 · 시드 2",
+ "policy_dir": "/home/moiq/sunghyun/GoogleDrive_MASPO_repro/sim2sim_jax/hh_runs_v4/hier_base_maspo_s2_30M",
+ "runs_dir": "/home/moiq/sunghyun/GoogleDrive_MASPO_repro/sim2sim_jax/hh_runs_v4",
+ "started": "2026-11-20 15:33:16",
+ "steps_from": "table1",
+ "render_s": 57.3,
+ "encode": {
+  "mode": "two-pass",
+  "kbit_s": 265
+ },
+ "encode_s": 10.6,
+ "probe": {
+  "codec": "h264",
+  "width": 640,
+  "height": 360,
+  "fps": 30.0,
+  "duration_s": 38.13,
+  "decodes": true,
+  "decode_errors": ""
+ },
+ "result": {
+  "outcome": "draw",
+  "steps": 1000,
+  "t": 1495.8,
+  "kills": 1,
+  "red_crashes": 1,
+  "blue_shot_down": 0,
+  "blue_crashes": 2,
+  "red_lost": 2,
+  "blue_lost": 2,
+  "time_up": true,
+  "opp_dead": 2,
+  "opp_shot": 1,
+  "own_dead": 2,
+  "own_shot": 0,
+  "n_opp": 3,
+  "n_own": 3,
+  "result": "draw",
+  "episode": 1,
+  "seed": 100203
+ },
+ "patches": [],
+ "frame_skip": 14,
+ "speed": 42.0,
+ "bytes": 1263519,
+ "duration_s": 38.13,
+ "wall_s": 68.5
+}

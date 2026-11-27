@@ -1,0 +1,15 @@
+$ .venv/bin/python tests/parity_env.py f16 3 0 1.0 random 4 escape
+started 2026-10-20 11:24:59
+episode 0: IC B1={'ic_long_gc_deg': 0.03561003870357812, 'ic_lat_geod_deg': -0.05985545442139373, 'ic_h_sl_ft': 23846, 'ic_psi_true_deg': 14, 'ic_u_fps': 537} R2={'ic_long_gc_deg': 0.08145026219207083, 'ic_lat_geod_deg': 0.10731645009220764, 'ic_h_sl_ft': 22099, 'ic_psi_true_deg': 176, 'ic_u_fps': 803} reset obs diff 1.29e-19
+  step 449: obs diff 1.139e-04 at [29] (hh 0.544520 jax 0.544634), reward hh -0.00051 jax -0.00051, flags hh (False, False, False, False, False) jax (False, False, False, False, False), R2 altitude hh 32 m jax 32 m
+  step 450: obs diff 1.342e-04 at [29] (hh 0.528646 jax 0.528780), reward hh -0.00051 jax -0.00051, flags hh (False, False, False, False, False) jax (False, False, False, False, False), R2 altitude hh 36 m jax 36 m
+  step 451: obs diff 1.547e-04 at [29] (hh 0.509624 jax 0.509779), reward hh -0.00051 jax -0.00051, flags hh (False, False, False, False, False) jax (False, False, False, False, False), R2 altitude hh 40 m jax 40 m
+  step 452: obs diff 1.790e-04 at [29] (hh 0.496383 jax 0.496562), reward hh -0.00051 jax -0.00051, flags hh (False, False, False, False, False) jax (False, False, False, False, False), R2 altitude hh 44 m jax 44 m
+  step 453: obs diff 1.985e-04 at [29] (hh 0.486961 jax 0.487159), reward hh -0.00051 jax -0.00051, flags hh (False, False, False, False, False) jax (False, False, False, False, False), R2 altitude hh 49 m jax 49 m
+  ended at step 458: hh term/trunc/oppkill/killed/crashed=(True, False, False, False, True)  jax=(True, False, False, False, True)
+episode 1: IC B1={'ic_long_gc_deg': 0.0030736224220667407, 'ic_lat_geod_deg': 0.1171205610447432, 'ic_h_sl_ft': 22209, 'ic_psi_true_deg': 50, 'ic_u_fps': 911} R2={'ic_long_gc_deg': -0.04892382247727378, 'ic_lat_geod_deg': -0.01993512326713033, 'ic_h_sl_ft': 27691, 'ic_psi_true_deg': 95, 'ic_u_fps': 913} reset obs diff 6.45e-17
+  ended at step 408: hh term/trunc/oppkill/killed/crashed=(True, False, False, False, True)  jax=(True, False, False, False, True)
+episode 2: IC B1={'ic_long_gc_deg': -0.06198084509517773, 'ic_lat_geod_deg': -0.05239230271232795, 'ic_h_sl_ft': 24482, 'ic_psi_true_deg': 284, 'ic_u_fps': 725} R2={'ic_long_gc_deg': 0.026026136751070045, 'ic_lat_geod_deg': 0.059425736971066595, 'ic_h_sl_ft': 22551, 'ic_psi_true_deg': 347, 'ic_u_fps': 593} reset obs diff 3.31e-16
+  ended at step 290: hh term/trunc/oppkill/killed/crashed=(True, False, False, False, True)  jax=(True, False, False, False, True)
+paper4 escape L4 f16: 1156 steps, worst obs diff 1.665e-03, worst reward diff 8.882e-16, mismatched steps 12
+exit 0  (2026-10-20 11:25:20)

@@ -1,0 +1,6 @@
+$ .venv/bin/python tests/parity_policy_v4_tanh.py
+started 2026-10-20 11:29:18
+JAX vs PyTorch: mean 3.46e-06  log-prob (rel) 2.62e-06  entropy 2.38e-07 | |mean| max 1.000 (bounded), share saturated 0.40
+export round trip: marker detected True, max |action diff| 1.30e-06
+PASS (worst 3.46e-06)
+exit 0  (2026-10-20 11:29:21)

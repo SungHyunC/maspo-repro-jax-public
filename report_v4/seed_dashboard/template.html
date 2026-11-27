@@ -1,0 +1,830 @@
+<!DOCTYPE html>
+<html lang="ko">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>MA-SPO 지휘관 시드 보드</title>
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=IBM+Plex+Sans+KR:wght@400;500;600;700&display=swap" rel="stylesheet">
+<style>
+/* VOICE work: a status board of trained commanders for a student and their professor; calm and exact
+   IDEA the squadron flight-line board: one card per aircraft (here a commander) with its numbers and status
+   PICTURE per method, every seed on one win-rate scale (dots, or paired dumbbells); per seed, the replay and learning curve
+   COLOUR white ground, deep blue band (our team), blue for wins and "this", red for losses, warm grey for draws and comparisons
+   TYPE IBM Plex Sans KR 700 for titles and figures, 400/500 for text
+   LAYOUT laptop: blue band (title, tally, research tabs), methods left, board right; phone: one column, methods as a scroller */
+:root{color-scheme:light dark;
+--bg:light-dark(#ffffff,#0f1114);--card:light-dark(#ffffff,#16181c);--soft:light-dark(#f4f4f1,#1d1f24);
+--ink:light-dark(#0b0b0b,#f0efec);--ink2:light-dark(#4a4945,#c3c2b7);--muted:light-dark(#6c6a64,#9a988f);
+--line:light-dark(#e2e1da,#2b2d31);--axis:light-dark(#c3c2b7,#47484d);
+--band:light-dark(#184f95,#0e2a4d);--bandink:light-dark(#dbe6f5,#c4d3e8);
+--win:light-dark(#2a78d6,#3987e5);--loss:light-dark(#e34948,#e66767);--draw:light-dark(#cfcec7,#55544f);
+--cmp:light-dark(#a19f97,#7a7872);--wash:light-dark(rgba(42,120,214,.09),rgba(57,135,229,.16));
+--good:light-dark(#0b8a0b,#0ca30c);--warn:#fab219;
+--font:"IBM Plex Sans KR",system-ui,-apple-system,"Apple SD Gothic Neo","Malgun Gothic","Noto Sans KR",sans-serif}
+:root[data-theme=light]{color-scheme:light}
+:root[data-theme=dark]{color-scheme:dark}
+*{box-sizing:border-box;min-width:0}
+html{scroll-padding-top:12px}
+body{margin:0;background:var(--bg);color:var(--ink);font:16px/1.55 var(--font);overflow-x:clip;-webkit-text-size-adjust:100%}
+button{font:inherit;color:inherit}
+:focus-visible{outline:2px solid var(--win);outline-offset:2px}
+.wrap{max-width:1240px;margin:0 auto;padding-left:max(16px,4vw,env(safe-area-inset-left,0px));padding-right:max(16px,4vw,env(safe-area-inset-right,0px))}
+.band{background:var(--band);color:#fff;padding-top:clamp(20px,3vw,34px)}
+.top{display:grid;grid-template-columns:minmax(0,1fr) auto;gap:14px 36px;align-items:end}
+h1{font-size:clamp(28px,3.4vw,40px);line-height:1.06;letter-spacing:-.02em;margin:0;font-weight:700;text-wrap:balance}
+.lede{margin:8px 0 0;max-width:62ch;color:var(--bandink)}
+.tally{display:flex;flex-wrap:wrap;gap:4px 24px;margin:0}
+.tally div{display:flex;flex-direction:column}
+.tally dt{order:2;font-size:13px;color:var(--bandink)}
+.tally dd{margin:0;font-size:30px;font-weight:700;line-height:1.1}
+.tabs{display:flex;gap:2px;margin-top:20px;overflow-x:auto;scrollbar-width:none}
+.tab{flex:none;appearance:none;border:0;background:transparent;color:#eaf1fa;font-weight:600;padding:12px 16px;min-height:48px;border-radius:10px 10px 0 0;cursor:pointer;white-space:nowrap}
+.tab:hover{background:rgba(255,255,255,.1)}
+.tab[aria-selected=true]{background:var(--bg);color:var(--ink)}
+.tab small{font-weight:500;margin-left:6px;opacity:.7;font-size:14px}
+.main{display:grid;grid-template-columns:minmax(220px,290px) minmax(0,1fr);gap:28px;padding-top:22px;padding-bottom:36px;align-items:start}
+.rdesc{margin:0 0 12px;color:var(--ink2);font-size:15px}
+.mlist{display:grid;gap:6px}
+.mi{appearance:none;text-align:left;background:var(--card);border:1px solid var(--line);border-radius:10px;padding:9px 12px;cursor:pointer;display:grid;gap:1px}
+.mi:hover{border-color:var(--axis)}
+.mi[aria-current=true]{background:var(--wash);border-color:var(--win)}
+.mi b{font-weight:600;font-size:15px;line-height:1.35}
+.mi .d{font-size:13px;color:var(--ink2);line-height:1.45;display:-webkit-box;-webkit-line-clamp:2;-webkit-box-orient:vertical;overflow:hidden}
+.mi .s{font-size:13px;color:var(--muted)}
+.vh h2,.dh h2{font-size:clamp(24px,2.5vw,30px);line-height:1.1;letter-spacing:-.01em;margin:0}
+.vh>p{margin:6px 0 14px;color:var(--ink2);max-width:70ch}
+.kpis{display:grid;grid-template-columns:repeat(auto-fit,minmax(9em,1fr));gap:12px 18px;margin:0 0 18px}
+.kpi{border-top:1px solid var(--line);padding-top:6px}
+.kpi b{display:block;font-size:clamp(21px,2.2vw,27px);font-weight:700;line-height:1.15;white-space:nowrap}
+.kpi span{font-size:13px;color:var(--muted)}
+figure{margin:0}
+.fig{margin:0 0 22px}
+.fig figcaption,.cap{font-size:14px;color:var(--ink2);margin:0 0 6px}
+.key{display:inline-flex;align-items:center;gap:6px;margin-right:12px;white-space:nowrap}
+.key i{display:inline-block;width:16px;height:2px;background:var(--win)}
+.key i.a{background:var(--cmp)}.key i.p{background:var(--ink2);height:1px}.key i.dt{width:10px;height:10px;border-radius:50%}
+.rows{display:grid;gap:1px}
+.rows.wide .row,.rows.wide .ax{grid-template-columns:11em minmax(0,1fr) 6.6em}
+.row,.ax{display:grid;grid-template-columns:7.2em minmax(0,1fr) 6.6em;align-items:center;gap:10px;padding:1px 6px}
+.row{appearance:none;background:none;border:0;text-align:left;min-height:28px;border-radius:6px;cursor:pointer}
+.row.static{cursor:default}
+.row:not(.static):hover,.row:focus-visible{background:var(--soft)}
+.row.sep{min-height:24px;cursor:default;font-size:13px;color:var(--muted);font-weight:600;padding-top:8px}
+.lab{font-size:13px;color:var(--ink2);white-space:nowrap;overflow:hidden;text-overflow:ellipsis}
+.track{position:relative;height:22px}
+.track .g{position:absolute;top:0;bottom:0;width:1px;background:var(--line)}
+.track .seg{position:absolute;top:50%;height:2px;margin-top:-1px;background:var(--cmp)}
+.track .pp{position:absolute;top:2px;bottom:2px;width:2px;margin-left:-1px;background:var(--ink2)}
+.track .mx{position:absolute;top:5px;bottom:5px;width:2px;margin-left:-1px;background:var(--cmp)}
+.dot{position:absolute;top:50%;width:10px;height:10px;margin:-5px 0 0 -5px;border-radius:50%;box-shadow:0 0 0 2px var(--bg)}
+.dot.a{background:var(--cmp)}.dot.b{background:var(--win)}
+.dot.hit{cursor:pointer}.dot.hit::after{content:"";position:absolute;inset:-7px}
+.ax .tk{position:relative;height:18px}
+.ax .tk span{position:absolute;transform:translateX(-50%);font-size:13px;color:var(--muted);line-height:18px}
+.val{text-align:right;font-size:15px;font-variant-numeric:tabular-nums;white-space:nowrap}
+.val small{font-size:13px;color:var(--muted);margin-left:5px}
+.bh{font-size:16px;font-weight:600;margin:22px 0 10px}
+.board{display:grid;grid-template-columns:repeat(auto-fill,minmax(150px,1fr));gap:10px}
+.card{appearance:none;text-align:left;background:var(--card);border:1px solid var(--line);border-radius:12px;padding:11px 12px;display:grid;gap:7px;align-content:start;cursor:pointer}
+.card:hover{border-color:var(--axis)}
+.ct{display:flex;justify-content:space-between;align-items:center;gap:6px}
+.ct b{font-size:15px;font-weight:600;line-height:1.3}
+.figs{display:flex;gap:14px;flex-wrap:wrap}
+.figs>span{display:flex;flex-direction:column}
+.figs em{font-style:normal;font-size:22px;font-weight:700;line-height:1.15;white-space:nowrap}
+.figs .mut em{color:var(--muted);font-weight:600}
+.figs small{font-size:13px;color:var(--muted);line-height:1.3}
+.wdl{display:flex;gap:2px;height:8px;border-radius:4px;overflow:hidden}
+.wdl i{display:block;height:100%}
+.wdl .w{background:var(--win)}.wdl .d{background:var(--draw)}.wdl .l{background:var(--loss)}
+.cl{font-size:13px;color:var(--ink2);line-height:1.45}
+.cl b{color:var(--ink)}
+.rp{font-size:13px;color:var(--muted);display:flex;align-items:center;gap:5px}
+.rp.ok{color:var(--ink);font-weight:600}
+.ic{width:14px;height:14px;fill:currentColor;flex:none}
+.bd{display:inline-flex;align-items:center;gap:5px;font-size:13px;color:var(--ink2);white-space:nowrap}
+.bd i{width:8px;height:8px;border-radius:50%;background:var(--good)}
+.bd.eval i{background:var(--warn)}.bd.train i{background:var(--win)}.bd.queued i{background:var(--cmp)}
+.bd.stopped i{background:none;box-shadow:inset 0 0 0 2px var(--cmp)}
+.bd.train i{animation:pulse 1.6s ease-in-out infinite}
+@keyframes pulse{50%{opacity:.25}}
+@media(prefers-reduced-motion:reduce){.bd.train i{animation:none}}
+.prog{display:block;height:8px;border-radius:4px;background:var(--wash);overflow:hidden}
+.prog i{display:block;height:100%;background:var(--win)}
+.qrow{display:flex;flex-wrap:wrap;gap:6px;margin-top:14px;align-items:center}
+.ql{font-size:14px;font-weight:600;margin-right:4px}
+.chip{font-size:13px;border:1px solid var(--line);border-radius:999px;padding:3px 10px;color:var(--ink2);white-space:nowrap}
+.chip small{color:var(--muted)}
+button.chip{background:var(--card);cursor:pointer;min-height:32px}
+.back{appearance:none;border:1px solid var(--line);background:var(--card);border-radius:999px;padding:8px 16px;min-height:44px;cursor:pointer;font-size:15px}
+.back:hover{border-color:var(--axis)}
+.dh{display:flex;flex-wrap:wrap;gap:6px 14px;align-items:center;margin:16px 0 4px}
+.dmeta{margin:0 0 16px;color:var(--ink2);font-size:14px}
+code{font-family:ui-monospace,SFMono-Regular,Menlo,Consolas,monospace;font-size:13px;overflow-wrap:anywhere;color:var(--muted)}
+.dgrid{display:grid;grid-template-columns:minmax(0,1.2fr) minmax(0,1fr);gap:22px;align-items:start}
+.player{background:#000;border-radius:12px;overflow:hidden;aspect-ratio:16/9;display:grid}
+.player video{width:100%;height:100%;display:block;background:#000}
+.player.empty{background:var(--soft);border:1px solid var(--line);place-items:center;text-align:center;padding:16px;color:var(--ink2)}
+.player.empty b{display:block;font-size:17px;color:var(--ink)}
+.player.empty span{display:block;font-size:13px;margin-top:4px}
+.player.empty svg{width:72px;height:72px;margin:0 auto 6px;display:block}
+.pe1{fill:none;stroke:var(--axis);stroke-width:1.5}.pe2{fill:var(--win)}.pe3{fill:var(--loss)}
+.rcap{font-size:14px;color:var(--ink2);margin:8px 0 0}
+section.blk{margin-top:28px}
+section.blk h3,.blk>summary{font-size:18px;font-weight:600;margin:0 0 4px}
+.blk>summary{cursor:pointer;min-height:44px;display:flex;align-items:center}
+.scroll{overflow-x:auto}
+.tbl{width:100%;border-collapse:collapse;font-size:15px}
+.tbl caption{text-align:left;font-size:14px;color:var(--ink2);padding-bottom:6px}
+.tbl th,.tbl td{padding:7px 8px;border-bottom:1px solid var(--line);text-align:right;vertical-align:top}
+.tbl th:first-child,.tbl td:first-child{text-align:left}
+.tbl thead th{font-size:13px;color:var(--muted);font-weight:500;vertical-align:bottom}
+.tbl tbody th{font-weight:500;font-size:14px}
+.tbl td{font-variant-numeric:tabular-nums;white-space:nowrap}
+.tbl td:first-child{white-space:normal}
+.tbl .sub{display:block;font-size:13px;color:var(--muted)}
+.tbl tr.hl td,.tbl tr.hl th{background:var(--wash)}
+.tbl tr.pap td,.tbl tr.pap th{color:var(--muted)}
+.tbl button.lk{appearance:none;background:none;border:0;padding:0;cursor:pointer;text-decoration:underline;text-decoration-color:var(--axis);text-underline-offset:3px;text-align:inherit}
+.na{color:var(--muted)}
+.cfig{position:relative;height:270px;margin-top:6px}
+.cfig svg{position:absolute;inset:0;width:100%;height:100%;touch-action:pan-y}
+.cfig .gl{stroke:var(--line);stroke-width:1}
+.cfig .tk{fill:var(--muted);font-size:13px}
+.cfig .ln{fill:none;stroke-width:2;stroke-linejoin:round;stroke-linecap:round}
+.cfig .ln.b{stroke:var(--win)}.cfig .ln.a{stroke:var(--cmp)}
+.cfig .pt.b{fill:var(--win)}.cfig .pt.a{fill:var(--cmp)}
+.cfig .pt{stroke:var(--bg);stroke-width:2}
+.cfig .ref{stroke:var(--ink2);stroke-width:1}
+.cfig .fork{stroke:var(--axis);stroke-width:1}
+.cfig .xh{stroke:var(--ink2);stroke-width:1}
+.cfig text{paint-order:stroke;stroke:var(--bg);stroke-width:4px;stroke-linejoin:round}
+.cnote{font-size:13px;color:var(--muted);margin:6px 0 0}
+.tip{position:fixed;z-index:30;pointer-events:none;background:var(--card);color:var(--ink);border:1px solid var(--line);border-radius:8px;padding:7px 10px;font-size:13px;line-height:1.45;box-shadow:0 4px 14px rgba(0,0,0,.14);max-width:280px;white-space:pre-line}
+.foot{padding-top:8px;padding-bottom:40px;border-top:1px solid var(--line)}
+.foot h2{font-size:18px;margin:20px 0 8px}
+.runs{display:grid;grid-template-columns:repeat(auto-fit,minmax(15em,1fr));gap:10px 22px;margin:0 0 10px}
+.runs>div{display:grid;gap:4px;font-size:14px}
+.runs small{color:var(--muted);font-size:13px}
+.gloss{display:grid;grid-template-columns:minmax(7em,max-content) minmax(0,1fr);gap:6px 16px;margin:8px 0 0;font-size:15px}
+.gloss dt{font-weight:600}.gloss dd{margin:0;color:var(--ink2)}
+.small{font-size:13px;color:var(--muted)}
+.err{padding:20px;border:1px solid var(--loss);border-radius:10px}
+.pblock{display:grid;gap:8px;max-width:420px}
+@media(max-width:980px){.dgrid{grid-template-columns:minmax(0,1fr)}}
+@media(max-width:680px){
+.top{grid-template-columns:minmax(0,1fr)}
+.tally dd{font-size:24px}
+.main{grid-template-columns:minmax(0,1fr);gap:16px}
+.mlist{display:flex;overflow-x:auto;gap:8px;padding-bottom:6px;scroll-snap-type:x proximity}
+.mi{flex:0 0 auto;max-width:76vw;scroll-snap-align:start}
+.mi .d{display:none}
+.row,.ax{grid-template-columns:5.6em minmax(0,1fr) 5.6em;gap:8px;padding:1px 2px}
+.rows.wide .row,.rows.wide .ax{grid-template-columns:8.4em minmax(0,1fr) 5.6em}
+.board{grid-template-columns:repeat(auto-fill,minmax(140px,1fr))}
+.cfig{height:220px}
+.gloss{grid-template-columns:minmax(0,1fr)}.gloss dd{margin-bottom:6px}}
+@media(max-width:600px){
+.tbl{font-size:14px}.tbl th,.tbl td{padding:6px 4px}
+.stack thead{display:none}
+.stack tr{display:grid;padding:8px 0;border-bottom:1px solid var(--line)}
+.stack td{display:block;border:0;padding:2px 0;text-align:right;white-space:normal}
+.stack td::before{content:attr(data-l);float:left;margin-right:12px;color:var(--muted);font-size:13px;text-align:left}
+.stack td:first-child{text-align:left;font-weight:600}.stack td:first-child::before{content:none}
+.stack .sub{display:inline;margin-left:6px}}
+</style>
+</head>
+<body>
+<header class="band">
+  <div class="wrap top">
+    <div>
+      <h1>MA-SPO 지휘관 시드 보드</h1>
+      <p class="lede">학습한 지휘관을 연구 → 방법 → 시드 순서로 골라 Table I 승률, 학습 곡선, 같은 시드 비교, 전투 리플레이를 봅니다. <span id="stamp">__BUILD__ 기준</span></p>
+    </div>
+    <dl class="tally" id="tally" aria-label="한눈에"></dl>
+  </div>
+  <div class="wrap"><nav class="tabs" id="tabs" role="tablist" aria-label="연구"></nav></div>
+</header>
+<main class="wrap main">
+  <aside aria-label="방법">
+    <p class="rdesc" id="rdesc"></p>
+    <div class="mlist" id="mlist"></div>
+  </aside>
+  <section id="view" aria-live="polite"><p class="small">불러오는 중…</p></section>
+</main>
+<footer class="wrap foot">
+  <h2>진행 상황</h2>
+  <div class="runs" id="runs"></div>
+  <p class="small" id="queue"></p>
+  <h2>용어</h2>
+  <dl class="gloss">
+    <dt>Table I</dt><dd>논문의 주 평가. 공격형 스크립트 상대(공격·추적·회피 70/20/10%)와 3대3·5대5·10대10으로 1,000 지휘 스텝(1,500초) 동안 싸운 승률입니다.</dd>
+    <dt>JAX / JSBSim</dt><dd>JSBSim은 논문이 쓴 비행 시뮬레이터, JAX는 같은 물리를 GPU로 옮긴 우리 구현입니다. JAX는 1,000판, JSBSim은 300·200·100판(3대3·5대5·10대10)을 치렀습니다.</dd>
+    <dt>시드</dt><dd>같은 설정에서 난수만 바꾼 독립 학습. 시드 사이의 차이가 재현 차이의 가장 큰 요인이었습니다.</dd>
+    <dt>지휘관 / 스킬</dt><dd>지휘관은 1.5초마다 기체마다 공격·추적·회피 스킬 중 하나를 고르고, 스킬은 0.1초마다 조종면과 기관포를 다룹니다.</dd>
+    <dt>M 스텝</dt><dd>지휘관 결정 100만 번. 논문 분량은 30M입니다. 학습 곡선은 5M마다 Table I 3대3을 평가한 값입니다.</dd>
+    <dt>자체 추락</dt><dd>적에게 격추되지 않고 우리 기체가 스스로 떨어진 수(판당): 바닥, 천장, 지도 경계 이탈, 과부하.</dd>
+    <dt>공개 코드식 / RLlib식</dt><dd>지휘관 갱신 방식 두 가지. 미니배치와 가치 함수(critic) 구성이 다릅니다.</dd>
+    <dt>같은 500판</dt><dd>3대3 승률 올리기의 조건들은 같은 전투 시드의 500판을 다시 치러, 같은 지휘관끼리 짝지어 비교합니다.</dd>
+    <dt>교차 대전</dt><dd>학습된 지휘관끼리 붙인 평가(500판씩). 시험용 지휘관 8개는 다양한 상대 학습에 쓰지 않은 공개 코드식·RLlib식 시드 5~8, 리그 지휘관 8개는 시드 1~4입니다.</dd>
+  </dl>
+  <p class="small" id="foot">자료: sim2sim_jax/results_v4, runs_hier_v4x, logs_v4 · 빌더 report_v4/seed_dashboard/build.py</p>
+</footer>
+<div id="tip" class="tip" role="tooltip" hidden></div>
+<script>
+{
+"use strict";
+const $ = (s, el = document) => el.querySelector(s);
+const esc = s => String(s ?? "").replace(/[&<>"']/g, ch => ({ "&": "&amp;", "<": "&lt;", ">": "&gt;", '"': "&quot;", "'": "&#39;" }[ch]));
+const isn = v => typeof v === "number" && isFinite(v);
+const f1 = v => isn(v) ? v.toFixed(1) : "–";
+const f2 = v => isn(v) ? v.toFixed(2) : "–";
+const sg = v => !isn(v) ? "–" : (v >= 0.05 ? "+" : v <= -0.05 ? "−" : "±") + Math.abs(v).toFixed(1);
+const avg = a => { const b = a.filter(isn); return b.length ? b.reduce((x, y) => x + y, 0) / b.length : null; };
+const slug = s => String(s).replace(/_/g, "-");
+const plain = s => String(s || "").replace(/\s*\([^)]*\)\s*$/, "");
+const store = {
+  get(k) { try { return localStorage.getItem("seedboard:" + k); } catch (e) { return null; } },
+  set(k, v) { try { localStorage.setItem("seedboard:" + k, v); } catch (e) { /* storage blocked */ } }
+};
+const STL = { done: "완료", eval: "평가 중", train: "학습 중", queued: "대기", stopped: "중단" };
+const SZ = ["3", "5", "10"], SZL = { 3: "3대3", 5: "5대5", 10: "10대10" };
+const CONDS = ["none", "shield_own", "safe_own", "safe_shield", "shield_geo", "safe_shield_geo", "shield_fence",
+  "safe_shield_fence", "hybrid", "hybrid_shield", "condopp", "condopp_shield"];
+const PLAN_LAB = { none: "Table I 상대", condopp: "조건부 공격 상대 (계획기는 모름)", seed778: "새 전투 묶음 (778)",
+  ammo1000: "양 팀 탄약 무제한", safe_shield_geo: "세 장치와 함께", hit05: "명중률을 잘못 앎 (0.5, 실제 0.8)",
+  oppcpu: "상대 스킬을 잘못 앎 (JSBSim 학습 스킬로 가정)" };
+const FRESH_LAB = { aggr_4v4: "Table I 상대 · 4대4", aggr_7v7: "Table I 상대 · 7대7", attack90_3v3: "공격 90% 상대 · 3대3",
+  attack90_5v5: "공격 90% 상대 · 5대5", engage_3v3: "추적 위주 상대 · 3대3", engage_5v5: "추적 위주 상대 · 5대5",
+  aggr_3v3_h2000: "2배 긴 전투 (2,000 스텝) · 3대3" };
+const PLAY = '<svg class="ic" viewBox="0 0 16 16" aria-hidden="true"><path d="M4.5 2.8v10.4l8.6-5.2z"/></svg>';
+const C = {}, MSL = {}, CSL = {}, EG = {};
+const S = { r: null, m: null, c: null };
+let D = null, CL = {}, curveRO = null;
+const tabs = $("#tabs"), mlist = $("#mlist"), view = $("#view"), tip = $("#tip");
+
+/* ---------- small pieces */
+const w3 = (c, n = "3", k = "j") => c && c.t1 && c.t1[n] && c.t1[n][k] ? c.t1[n][k][0] : undefined;
+const famShort = c => (D.methods[c.fam] || {}).short || "";
+const title = c => c.variant || "시드 " + c.seed;
+const who = c => famShort(c) + " · " + title(c);
+const badge = c => STL[c.st] ? `<span class="bd ${c.st}"><i aria-hidden="true"></i>${STL[c.st]}</span>` : "";
+const unit = m => m.tags.some(t => C[t] && C[t].variant) ? "지휘관" : "시드";
+const kpi = (v, l) => `<div class="kpi"><b>${v}</b><span>${l}</span></div>`;
+const fig = (v, l, mut) => `<span${mut ? ' class="mut"' : ""}><em>${isn(v) ? f1(v) : esc(v ?? "–")}</em><small>${esc(l)}</small></span>`;
+function wdl(r) {
+  if (!r) return "";
+  const seg = [["w", r[0]], ["d", r[1]], ["l", r[2]]].filter(x => x[1] > 0);
+  return `<span class="wdl" role="img" aria-label="승 ${f1(r[0])}, 무 ${f1(r[1])}, 패 ${f1(r[2])}%">${seg.map(x => `<i class="${x[0]}" style="flex:${x[1]} 1 0"></i>`).join("")}</span>`;
+}
+function repLine(c) {
+  const r = c.rep;
+  if (r && r.st === "done") return `<span class="rp ok">${PLAY}리플레이</span>`;
+  if (c.st === "queued" || c.st === "train") return "";
+  return `<span class="rp">${r && r.st === "failed" ? "리플레이 실패" : "리플레이 준비 중"}</span>`;
+}
+function ownerOf(tag) { const c = C[tag]; return c ? c.fam : null; }
+function compsOf(m, c) { return (m.comps && m.comps[c.tag]) || []; }
+
+/* ---------- charts: HTML rows on one win-rate scale */
+function domain(vals) {
+  const a = vals.filter(isn);
+  if (!a.length) return [0, 100];
+  let lo = Math.max(0, Math.min(50, Math.floor((Math.min(...a) - 2) / 10) * 10));
+  if (100 - lo > 50) lo = Math.floor(lo / 20) * 20;          // wide ranges tick every 20: keep the ticks round
+  return [lo, 100];
+}
+const pct = (v, d) => ((v - d[0]) / (d[1] - d[0]) * 100).toFixed(2) + "%";
+const ticks = d => { const s = d[1] - d[0] > 50 ? 20 : 10, t = []; for (let v = d[0]; v <= d[1]; v += s) t.push(v); return t; };
+const grid = d => ticks(d).map(v => `<i class="g" style="left:${pct(v, d)}"></i>`).join("");
+const axis = (d, l, r) => `<div class="ax" aria-hidden="true"><span class="lab">${l || ""}</span><span class="tk">${ticks(d).map(v => `<span style="left:${pct(v, d)}">${v}</span>`).join("")}</span><span class="val"><small>${r || ""}</small></span></div>`;
+function dumb(rows, d, valHead, wide) {
+  return `<div class="rows${wide ? " wide" : ""}">${axis(d, "", valHead)}${rows.map(r => {
+    if (r.sep) return `<div class="row sep">${esc(r.sep)}</div>`;
+    const both = isn(r.a) && isn(r.b);
+    const lo = both ? Math.min(r.a, r.b) : 0, hi = both ? Math.max(r.a, r.b) : 0;
+    return `<button class="row" type="button" ${r.c ? `data-c="${esc(r.c)}"` : ""} data-tip="${esc(r.tip)}">` +
+      `<span class="lab">${esc(r.lab)}</span><span class="track">${grid(d)}` +
+      (both ? `<i class="seg" style="left:${pct(lo, d)};width:calc(${pct(hi, d)} - ${pct(lo, d)})"></i>` : "") +
+      (isn(r.max) ? `<i class="mx" style="left:${pct(r.max, d)}"></i>` : "") +
+      (isn(r.a) ? `<i class="dot a" style="left:${pct(r.a, d)}"></i>` : "") +
+      (isn(r.b) ? `<i class="dot b" style="left:${pct(r.b, d)}"></i>` : "") +
+      `</span><span class="val">${f1(r.b)}<small>${both ? sg(r.b - r.a) : ""}</small></span></button>`;
+  }).join("")}</div>`;
+}
+function strip(rows, d) {
+  return `<div class="rows">${axis(d, "", "평균")}${rows.map(r => `<div class="row static"><span class="lab">${esc(r.lab)}</span><span class="track">${grid(d)}` +
+    (isn(r.paper) ? `<i class="pp" style="left:${pct(r.paper, d)}" data-tip="논문 ${r.paper}%"></i>` : "") +
+    r.pts.map(p => `<i class="dot b hit" role="button" tabindex="0" style="left:${pct(p.v, d)}" data-c="${esc(p.c)}" data-tip="${esc(p.tip)}" aria-label="${esc(p.tip)}"></i>`).join("") +
+    `</span><span class="val">${f1(r.mean)}</span></div>`).join("")}</div>`;
+}
+
+/* ---------- top band, tabs, method list */
+function renderTally() {
+  const k = D.counts || {};
+  const items = [[k.total, "지휘관"], [k.done, "완료"], [(k.train || 0) + (k.eval || 0), "학습·평가 중"], [k.queued || 0, "대기"], [k.replay_done || 0, "리플레이"]];
+  $("#tally").innerHTML = items.map(x => `<div><dt>${x[1]}</dt><dd>${x[0] ?? 0}</dd></div>`).join("");
+}
+function researchCount(r) {
+  const s = new Set();
+  r.methods.forEach(id => D.methods[id].tags.forEach(t => s.add(t)));
+  return s.size;
+}
+function renderTabs() {
+  tabs.innerHTML = D.research.map(r => `<button class="tab" type="button" role="tab" id="tab-${r.id}" data-r="${r.id}" aria-selected="${r.id === S.r}" tabindex="${r.id === S.r ? 0 : -1}">${esc(r.label)}<small>${researchCount(r)}</small></button>`).join("");
+  const sel = $("#tab-" + S.r);
+  if (sel && tabs.scrollWidth > tabs.clientWidth) tabs.scrollLeft = Math.max(0, sel.offsetLeft - 16);
+}
+function mSummary(m) {
+  if (m.view === "ens") { const g = EG.ALL16; return g && g.cond.none ? `묶음 ${D.ens.length}개 · 16개 모두 ${f1(g.cond.none.e[0])}%` : ""; }
+  if (m.view === "addon") {
+    const a = avg(m.tags.map(t => C[t].imp && C[t].imp.none ? C[t].imp.none[0] : null)), b = avg(m.tags.map(t => C[t].imp && C[t].imp[m.cond] ? C[t].imp[m.cond][0] : null));
+    return `16개 평균 ${f1(a)} → ${f1(b)}%`;
+  }
+  if (m.view === "plan") {
+    const a = avg(m.tags.map(t => C[t].plan && C[t].plan.none ? C[t].plan.none.off[0] : null)), b = avg(m.tags.map(t => C[t].plan && C[t].plan.none ? C[t].plan.none.on[0] : null));
+    return `16개 평균 ${f1(a)} → ${f1(b)}%`;
+  }
+  const n = s => m.tags.filter(t => C[t].st === s).length;
+  const ws = m.tags.map(t => w3(C[t])).filter(isn);
+  const parts = [`${unit(m)} ${m.tags.length}개`];
+  if (ws.length && unit(m) === "시드") parts.push(`3대3 평균 ${f1(avg(ws))}%`);
+  if (n("train") + n("eval")) parts.push(`학습·평가 중 ${n("train") + n("eval")}`);
+  if (n("queued")) parts.push(`대기 ${n("queued")}`);
+  if (n("stopped") && m.stopped) parts.push("중단");
+  return parts.join(" · ");
+}
+function renderMethods() {
+  const r = D.research.find(x => x.id === S.r);
+  $("#rdesc").textContent = r.desc;
+  mlist.innerHTML = r.methods.map(id => {
+    const m = D.methods[id];
+    return `<button class="mi" type="button" data-m="${id}" aria-current="${id === S.m}"><b>${esc(m.label)}</b><span class="d">${esc(m.desc)}</span><span class="s">${esc(mSummary(m))}</span></button>`;
+  }).join("");
+  const cur = mlist.querySelector('[aria-current="true"]');
+  if (cur && mlist.scrollWidth > mlist.clientWidth) mlist.scrollLeft = cur.offsetLeft - 16;
+}
+
+/* ---------- method view: header, chart, board */
+function t1Header(m) {
+  const done = m.tags.filter(t => isn(w3(C[t])));
+  const pap = m.paper ? D.paper[m.paper] : null;
+  const ws = done.map(t => w3(C[t]));
+  const js = done.map(t => w3(C[t], "3", "s")).filter(isn);
+  let k = "", chart = "";
+  const jsK = js.length ? kpi(f1(avg(js)) + "%", `JSBSim 3대3 평균 (${js.length}개)`) : "";
+  const papK = pap ? kpi(pap[0] + "%", `논문 ${m.paper} 3대3`) : "";
+  if (m.view === "s2") {
+    const off = done.map(t => C[t].t1n && C[t].t1n["3"] ? C[t].t1n["3"][0] : null);
+    k = kpi(f1(avg(ws)) + "%", "방패 켜고 평가 (3대3 평균)") + kpi(f1(avg(off)) + "%", "같은 지휘관, 방패 끄고") + kpi(`${done.length}개`, "시드") + papK;
+    chart = `<figure class="fig"><figcaption>Table I 3대3 승률 (JAX, %) <span class="key"><i class="a"></i>방패 끔</span><span class="key"><i></i>방패 켬</span></figcaption>${dumb(done.map((t, i) => ({ lab: title(C[t]), a: off[i], b: ws[i], c: t, tip: `${title(C[t])}\n방패 끔 ${f1(off[i])}% → 켬 ${f1(ws[i])}%` })), domain(ws.concat(off)), "켬, 차이")}</figure>`;
+  } else if (m.comps && !m.curve_only && Object.keys(m.comps).length) {
+    const lab0 = plain((m.comps[done[0]] || m.comps[m.tags[0]] || [[null, "비교"]])[0][1]);
+    const rows = [], d = [];
+    done.forEach(t => {
+      const cp = m.comps[t];
+      const a = cp ? w3(C[cp[0][0]]) : null, b = w3(C[t]);
+      rows.push({ lab: title(C[t]), a, b, c: t, tip: `${title(C[t])}\n${lab0} ${f1(a)}% → ${m.short} ${f1(b)}%` });
+      if (isn(a)) d.push(b - a);
+    });
+    k = kpi(f1(avg(ws)) + "%", `3대3 평균 (JAX, ${ws.length}개)`) + kpi(sg(avg(d)) + "%p", `${lab0} 대비`) +
+      kpi(`${d.filter(x => x > 0).length} / ${d.length}`, "올라간 시드") + jsK;
+    chart = `<figure class="fig"><figcaption>같은 시드 짝 비교, Table I 3대3 (JAX, %) <span class="key"><i class="a"></i>${esc(lab0)}</span><span class="key"><i></i>${esc(m.short)}</span></figcaption>${dumb(rows, domain(rows.flatMap(r => [r.a, r.b])), "이 방법, 차이")}</figure>`;
+  } else {
+    k = kpi(f1(avg(ws)) + "%", `3대3 평균 (JAX, ${ws.length}개)`) +
+      (ws.length > 1 ? kpi(`${f1(Math.min(...ws))}~${f1(Math.max(...ws))}`, `${unit(m)} 사이 범위`) : "") + jsK + papK;
+    if (done.length) {
+      const rows = SZ.map((n, i) => ({ lab: `${SZL[n]}`, paper: pap ? pap[i] : null,
+        pts: done.filter(t => isn(w3(C[t], n))).map(t => ({ v: w3(C[t], n), c: t, tip: `${title(C[t])} · ${SZL[n]} ${f1(w3(C[t], n))}%` })),
+        mean: avg(done.map(t => w3(C[t], n))) }));
+      const kept = rows.filter(r => r.pts.length);
+      chart = `<figure class="fig"><figcaption>Table I 승률 (JAX, %) <span class="key"><i class="dt"></i>점 하나가 ${unit(m)} 하나</span>${pap ? '<span class="key"><i class="p" style="width:2px;height:12px"></i>논문 값</span>' : ""}</figcaption>${strip(kept, domain(kept.flatMap(r => r.pts.map(p => p.v)).concat(pap || [])))}</figure>`;
+    }
+  }
+  if (m.curve_note) chart += `<p class="cnote">학습 곡선은 ${esc(m.curve_note)}입니다.</p>`;
+  return `<div class="kpis">${k}</div>${chart}`;
+}
+function addonHeader(m) {
+  const cs = m.tags.map(t => C[t]);
+  const g = (c, k, i = 0) => c.imp && c.imp[k] ? c.imp[k][i] : null;
+  const pairs = cs.filter(c => isn(g(c, "none")) && isn(g(c, m.cond)));
+  const d = pairs.map(c => g(c, m.cond) - g(c, "none"));
+  const cond = m.id === "CONDOPP";
+  const la = cond ? "Table I 상대" : "장치 없음", lb = cond ? "조건부 공격 상대" : m.short;
+  let k = kpi(f1(avg(pairs.map(c => g(c, "none")))) + "%", `${la} 평균`) + kpi(f1(avg(pairs.map(c => g(c, m.cond)))) + "%", `${lb} 평균`) +
+    kpi(sg(avg(d)) + "%p", `${(cond ? d.filter(x => x < 0) : d.filter(x => x > 0)).length} / ${d.length}개 ${cond ? "떨어짐" : "상승"}`) +
+    kpi(`${f2(avg(pairs.map(c => g(c, "none", 3))))} → ${f2(avg(pairs.map(c => g(c, m.cond, 3))))}`, "자체 추락 (판당)");
+  const jp = cs.filter(c => c.imps && c.imps[m.cond] && isn(w3(c, "3", "s")));
+  if (jp.length) k += kpi(`${f1(avg(jp.map(c => w3(c, "3", "s"))))} → ${f1(avg(jp.map(c => c.imps[m.cond][0])))}`, `JSBSim 300판 (${jp.length}개)`);
+  if (m.inc) {
+    const ip = cs.filter(c => isn(g(c, m.inc)) && isn(g(c, m.cond)));
+    const di = ip.map(c => g(c, m.cond) - g(c, m.inc));
+    k += kpi(sg(avg(di)) + "%p", `${CL[m.inc]} 대비 (${di.filter(x => x > 0).length}/${di.length} 상승)`);
+  }
+  if (cond) k += kpi(f1(avg(cs.map(c => g(c, "condopp_shield")))) + "%", "같은 상대, 우리 방패를 켜면");
+  const rows = [];
+  [["HH", "공개 코드식"], ["RL", "RLlib식"]].forEach(([f, lab]) => {
+    rows.push({ sep: lab });
+    cs.filter(c => c.fam === f).forEach(c => rows.push({ lab: title(c), a: g(c, "none"), b: g(c, m.cond), c: c.tag,
+      tip: `${lab} ${title(c)}\n${la} ${f1(g(c, "none"))}% → ${lb} ${f1(g(c, m.cond))}%\n자체 추락 ${f2(g(c, "none", 3))} → ${f2(g(c, m.cond, 3))}` }));
+  });
+  return `<div class="kpis">${k}</div><figure class="fig"><figcaption>같은 500판, 3대3 승률 (JAX, %) <span class="key"><i class="a"></i>${la}</span><span class="key"><i></i>${esc(lb)}</span></figcaption>${dumb(rows, domain(rows.flatMap(r => [r.a, r.b])), "차이")}</figure>`;
+}
+function planHeader(m) {
+  const cs = m.tags.map(t => C[t]).filter(c => c.plan && c.plan.none);
+  const a = cs.map(c => c.plan.none.off[0]), b = cs.map(c => c.plan.none.on[0]), d = cs.map((c, i) => b[i] - a[i]);
+  const P = (D.plan || {}).main || {};
+  let k = kpi(f1(avg(a)) + "%", "계획 없음 평균") + kpi(f1(avg(b)) + "%", "미리 보기 평균") +
+    kpi(sg(avg(d)) + "%p", `${d.filter(x => x > 0).length} / ${d.length}개 상승`) + kpi(f1(avg(cs.map(c => c.plan.none.on[5]))) + "%", "바뀐 결정 비율");
+  if (isn(P.p_sign)) k += kpi("p = " + P.p_sign.toExponential(0).replace("e-", "×10⁻").replace(/⁻(\d+)/, (x, n) => "⁻" + [...n].map(ch => "⁰¹²³⁴⁵⁶⁷⁸⁹"[ch]).join("")), "지휘관 단위 부호 검정");
+  const J = (D.plan || {}).jsb, js = m.tags.map(t => C[t]).filter(c => c.planj);
+  if (J && J.k) k += kpi(`${f1(J.off)} → ${f1(J.plan)}%`, `JSBSim 같은 100판 (${J.k < J.k_total ? `지휘관 ${J.k}/${J.k_total}, 잠정` : `지휘관 ${J.k}개 모두`})`);
+  const jtbl = js.length ? `<section class="blk"><h3>JSBSim 확인</h3><div class="scroll"><table class="tbl stack"><caption>Table I 3대3. 지휘관마다 같은 100판을 계획 없이 한 번, 미리 보기로 한 번 돌렸습니다. 결정마다 JSBSim의 모든 기체 상태를 JAX로 복사해 미리 보기를 계산합니다.${J && J.k < J.k_total ? ` 지휘관 ${J.k}/${J.k_total}개라 잠정입니다 (지휘관 ${J.k}개로는 부호 검정 p가 ${pexp(J.p_sign_min)}보다 작아질 수 없음).` : J && J.k ? ` 지휘관 ${J.k}개가 모두 끝났습니다 (${J.up}/${J.k}개 상승, 지휘관 단위 부호 검정 p = ${pexp(J.p_sign)}).` : ""}</caption><thead><tr><th>지휘관</th><th>계획 없음</th><th>미리 보기</th><th>짝 비교 p</th><th>저장된 전투 재현</th></tr></thead><tbody>${js.map(c => {
+    const p = c.planj;
+    return `<tr><td data-l="지휘관"><button class="lk" type="button" data-open="${esc(c.fam)}|${esc(c.tag)}">${esc(who(c))}</button></td><td data-l="계획 없음">${f1(p.off[0])}<span class="sub">자체 추락 ${f2(p.off[3])}</span></td><td data-l="미리 보기"><b>${f1(p.on[0])}</b><span class="sub">${sg(p.on[0] - p.off[0])} · 자체 추락 ${f2(p.on[3])}</span></td><td data-l="짝 비교 p">${pexp(p.p)}</td><td data-l="저장된 전투 재현">${p.same ? p.same[0] + " / " + p.same[1] : "–"}</td></tr>`;
+  }).join("")}</tbody></table></div></section>` : "";
+  const rows = [];
+  [["HH", "공개 코드식"], ["RL", "RLlib식"]].forEach(([f, lab]) => {
+    rows.push({ sep: lab });
+    cs.filter(c => c.fam === f).forEach(c => rows.push({ lab: title(c), a: c.plan.none.off[0], b: c.plan.none.on[0], c: c.tag,
+      tip: `${lab} ${title(c)}\n계획 없음 ${f1(c.plan.none.off[0])}% → 미리 보기 ${f1(c.plan.none.on[0])}%\n바뀐 결정 ${f1(c.plan.none.on[5])}%` }));
+  });
+  const chk = [];
+  Object.values(C).forEach(c => {
+    if (!c.plan) return;
+    Object.keys(c.plan).forEach(k2 => { if (k2 !== "none" || !m.tags.includes(c.tag)) chk.push([k2, c]); });
+  });
+  const order = Object.keys(PLAN_LAB);
+  chk.sort((x, y) => order.indexOf(x[0]) - order.indexOf(y[0]));
+  const tbl = chk.length ? `<section class="blk"><h3>다른 조건에서 확인</h3><div class="scroll"><table class="tbl stack"><caption>Table I 3대3, 100판. 이름을 누르면 그 지휘관으로 갑니다.</caption><thead><tr><th>조건</th><th>지휘관</th><th>계획 없음</th><th>미리 보기</th></tr></thead><tbody>${chk.map(([k2, c]) => {
+    const p = c.plan[k2];
+    return `<tr><td>${esc(k2 === "none" ? "다른 학습법 (" + famShort(c) + ")" : PLAN_LAB[k2] || k2)}</td><td data-l="지휘관"><button class="lk" type="button" data-open="${esc(c.fam)}|${esc(c.tag)}">${esc(who(c))}</button></td><td data-l="계획 없음">${f1(p.off[0])}</td><td data-l="미리 보기"><b>${f1(p.on[0])}</b><span class="sub">${sg(p.on[0] - p.off[0])}</span></td></tr>`;
+  }).join("")}</tbody></table></div></section>` : "";
+  return `<div class="kpis">${k}</div><figure class="fig"><figcaption>Table I 3대3, 100판 (%) <span class="key"><i class="a"></i>계획 없음</span><span class="key"><i></i>미리 보기</span></figcaption>${dumb(rows, domain(a.concat(b)), "차이")}</figure>${jtbl}${tbl}`;
+}
+// p of a paired test: two digits, or a power of ten below 0.001 (as the sign-test KPI above)
+const pexp = p => !isn(p) ? "–" : p >= 0.001 ? p.toPrecision(2) : p.toExponential(0).replace(/e-(\d+)/, (x, n) => "×10⁻" + [...n].map(ch => "⁰¹²³⁴⁵⁶⁷⁸⁹"[ch]).join(""));
+const ENS_ROWS = [["cond", "none", "장치 없음 (500판)"], ["cond", "safe_shield_geo", "세 장치 모두 (500판)"], ["cond", "condopp", "조건부 공격 상대 (500판)"],
+  ["cond", "condopp_shield", "조건부 공격 상대 + 방패"], ["t1", "3", "Table I 3대3 (1,000판)"], ["t1", "5", "Table I 5대5"], ["t1", "10", "Table I 10대10"], ["s778", null, "새 전투 묶음 (778)"]];
+const ensVal = (g, r) => r[0] === "s778" ? g.s778 : (g[r[0]] || {})[r[1]];
+function ensHeader() {
+  const g = EG.ALL16;
+  if (!g) return "<p>앙상블 결과가 없습니다.</p>";
+  const rows = ENS_ROWS.filter(r => ensVal(g, r)).map(r => { const v = ensVal(g, r);
+    return { lab: r[2].replace(/ \(.*\)$/, ""), a: v.mean, b: v.e[0], max: v.max, tip: `${r[2]}\n구성원 평균 ${f1(v.mean)}%, 최고 ${f1(v.max)}%\n앙상블 ${f1(v.e[0])}% (구성원 ${v.k}개 중 ${v.beat}개보다 높음)` }; });
+  const n0 = g.cond.none, s0 = g.cond.safe_shield_geo, c0 = g.cond.condopp_shield;
+  let k = kpi(`${f1(n0.mean)} → ${f1(n0.e[0])}`, "장치 없음: 구성원 평균 → 앙상블") + kpi(`${n0.beat} / ${n0.k}`, "앙상블보다 낮은 구성원 (장치 없음)");
+  if (s0) k += kpi(`${f1(s0.e[0])}%`, `세 장치와 함께 (구성원 최고 ${f1(s0.max)})`);
+  if (c0) k += kpi(`${f1(c0.e[0])}%`, `조건부 공격 상대 + 방패 (최고 ${f1(c0.max)})`);
+  return `<div class="kpis">${k}</div><figure class="fig"><figcaption>16개 모두 (확률 평균), 승률 % <span class="key"><i class="a"></i>구성원 평균</span><span class="key"><i class="p" style="width:2px;height:10px;background:var(--cmp)"></i>구성원 최고</span><span class="key"><i></i>앙상블</span></figcaption>${dumb(rows, domain(rows.flatMap(r => [r.a, r.b])), "앙상블, 차이", true)}</figure>`;
+}
+function progress(c) {
+  const st0 = c.start || 0, tg = c.target || c.final || 30, stp = isn(c.step) ? c.step : st0;
+  const p = Math.max(0, Math.min(1, (stp - st0) / Math.max(1e-9, tg - st0)));
+  const last = (c.curve || []).slice(-1)[0];
+  return `<span class="figs">${fig(stp.toFixed(1) + "M", `/ ${tg}M 스텝`)}</span><span class="prog" role="progressbar" aria-label="학습 진행" aria-valuenow="${Math.round(p * 100)}" aria-valuemin="0" aria-valuemax="100"><i style="width:${(p * 100).toFixed(1)}%"></i></span>` +
+    (last ? `<span class="cl">${last[0]}M 시점 3대3 <b>${f1(last[1])}%</b></span>` : "") +
+    (c.since ? `<span class="cl">${esc(c.since.slice(0, 11))}부터 · ${esc(c.where || "")}</span>` : "");
+}
+function t1Card(m, c) {
+  const head = `<span class="ct"><b>${esc(title(c))}</b>${badge(c)}</span>`;
+  if (!isn(w3(c))) return `<button class="card" type="button" data-c="${c.tag}">${head}${progress(c)}</button>`;
+  const j = c.t1["3"].j, s = c.t1["3"].s;
+  let figs;
+  if (m.view === "s2") figs = fig(j[0], "방패 켬") + fig(c.t1n && c.t1n["3"] ? c.t1n["3"][0] : null, "방패 끔", true);
+  else figs = fig(j[0], c.a10 ? "JAX · 연사 10회" : "JAX 3대3") + (s ? fig(s[0], "JSBSim") : "");
+  let extra = "";
+  const cp = compsOf(m, c);
+  if (cp.length && !m.curve_only) {
+    const a = w3(C[cp[0][0]]);
+    if (isn(a)) extra = `<span class="cl">${esc(plain(cp[0][1]))} 대비 <b>${sg(j[0] - a)}</b></span>`;
+  }
+  return `<button class="card" type="button" data-c="${c.tag}">${head}<span class="figs">${figs}</span>${wdl(j)}<span class="cl">무 ${f1(j[1])} · 패 ${f1(j[2])}<br>판당 자체 추락 ${f2(j[3])}</span>${extra}${repLine(c)}</button>`;
+}
+function addonCard(m, c) {
+  const a = c.imp && c.imp.none, b = c.imp && c.imp[m.cond];
+  const cond = m.id === "CONDOPP";
+  const ja = w3(c, "3", "s"), jb = c.imps && c.imps[m.cond];
+  return `<button class="card" type="button" data-c="${c.tag}"><span class="ct"><b>${esc(title(c))}</b></span><span class="figs">${fig(b && b[0], cond ? "조건부 상대" : m.short)}${fig(a && a[0], cond ? "Table I 상대" : "장치 없음", true)}</span>` +
+    `<span class="cl"><b>${a && b ? sg(b[0] - a[0]) + "%p" : "–"}</b> · 자체 추락 ${f2(a && a[3])} → ${f2(b && b[3])}</span>` +
+    (jb && isn(ja) ? `<span class="cl">JSBSim ${f1(ja)} → ${f1(jb[0])}</span>` : "") + repLine(c) + `</button>`;
+}
+function planCard(m, c) {
+  const p = c.plan && c.plan.none;
+  if (!p) return "";
+  return `<button class="card" type="button" data-c="${c.tag}"><span class="ct"><b>${esc(title(c))}</b></span><span class="figs">${fig(p.on[0], "미리 보기")}${fig(p.off[0], "계획 없음", true)}</span>` +
+    `<span class="cl"><b>${sg(p.on[0] - p.off[0])}%p</b> · 바뀐 결정 ${f1(p.on[5])}%</span><span class="cl">자체 추락 ${f2(p.off[3])} → ${f2(p.on[3])}</span>` +
+    (c.planj ? `<span class="cl">JSBSim ${f1(c.planj.off[0])} → ${f1(c.planj.on[0])}</span>` : "") + `${repLine(c)}</button>`;
+}
+function ensCard(g) {
+  const n = g.cond.none, s = g.cond.safe_shield_geo;
+  return `<button class="card" type="button" data-c="${g.id}"><span class="ct"><b>${esc(g.label)}</b></span>` +
+    (n ? `<span class="figs">${fig(n.e[0], "앙상블")}${fig(n.mean, "구성원 평균", true)}</span><span class="cl">장치 없음, 구성원 최고 ${f1(n.max)} · ${n.k}개 중 ${n.beat}개보다 높음</span>` : "") +
+    (s ? `<span class="cl">세 장치와 함께 <b>${f1(s.e[0])}%</b></span>` : "") + `</button>`;
+}
+function board(m) {
+  if (m.view === "ens") return `<h3 class="bh">앙상블 묶음 ${D.ens.length}개</h3><div class="board">${D.ens.map(ensCard).join("")}</div>`;
+  if (m.view === "addon" || m.view === "plan") {
+    return [["HH", "공개 코드식 MA-SPO"], ["RL", "RLlib식 MA-SPO"]].map(([f, lab]) => `<h3 class="bh">${lab}</h3><div class="board">${m.tags.filter(t => C[t].fam === f).map(t => m.view === "plan" ? planCard(m, C[t]) : addonCard(m, C[t])).join("")}</div>`).join("");
+  }
+  const live = m.tags.filter(t => C[t].st !== "queued"), q = m.tags.filter(t => C[t].st === "queued");
+  return `<h3 class="bh">${live.length === 1 && !q.length ? "지휘관" : `${unit(m)} ${m.tags.length}개`}</h3><div class="board">${live.map(t => t1Card(m, C[t])).join("")}</div>` +
+    (q.length ? `<div class="qrow"><span class="ql">대기 ${q.length}개</span>${q.map(t => `<span class="chip">${esc(title(C[t]))}${C[t].qpos ? ` <small>· ${C[t].qpos}번째</small>` : ""}</span>`).join("")}</div>` : "");
+}
+function renderMethod() {
+  const m = D.methods[S.m];
+  let h = `<div class="vh"><h2>${esc(m.label)}</h2><p>${esc(m.desc)}</p></div>`;
+  h += m.view === "addon" ? addonHeader(m) : m.view === "plan" ? planHeader(m) : m.view === "ens" ? ensHeader() : t1Header(m);
+  view.innerHTML = h + board(m);
+}
+
+/* ---------- detail */
+function replayBlock(c) {
+  const r = c.rep;
+  if (r && r.st === "done" && r.v) {
+    const res = r.r || {};
+    const out = { win: "승리", loss: "패배", draw: "무승부", mutual: "함께 전멸" }[res.o] || res.o;
+    const bits = [];
+    if (out) bits.push(`이 판: <b>${esc(out)}</b>${isn(res.t) ? `, ${Math.round(res.t)}초 비행` : ""}${res.tu ? " (시간 종료)" : ""}`);
+    if (isn(res.k) || isn(res.rc)) bits.push(`적 손실: 격추 ${res.k ?? "–"}, 자체 추락 ${res.rc ?? "–"}`);
+    if (isn(res.bs) || isn(res.bc)) bits.push(`우리 손실: 피격 ${res.bs ?? "–"}, 자체 추락 ${res.bc ?? "–"}`);
+    const seed = isn(r.seed) ? r.seed : isn(res.seed) ? res.seed : (D.replay || {}).battle_seed;
+    return `<figure><div class="player"><video controls preload="none" playsinline src="${esc(r.v)}" aria-label="${esc(who(c))} 전투 리플레이"></video></div>` +
+      `<figcaption class="rcap">${bits.join(" · ")}<br>모든 지휘관이 같은 판(Table I 3대3, JSBSim${isn(seed) ? `, 전투 시드 ${seed}` : ""})을 치른 장면입니다. 파랑이 이 지휘관, 빨강이 Table I 상대${isn(r.sp) ? `, ${r.sp}배속` : ""}.${r.m === true ? " Table I 평가의 같은 판과 결과가 같습니다." : ""}</figcaption></figure>`;
+  }
+  const why = c.st === "queued" || c.st === "train" ? "아직 학습 중이라 리플레이가 없습니다" : r && r.st === "failed" ? "리플레이를 만들지 못했습니다" : "리플레이 준비 중";
+  return `<div class="player empty"><div><svg viewBox="0 0 72 72" aria-hidden="true"><circle class="pe1" cx="36" cy="36" r="30"/><circle class="pe1" cx="36" cy="36" r="17"/><path class="pe2" d="M18 46l9-3-2 9z"/><path class="pe3" d="M54 24l-9 3 2-9z"/></svg><b>${why}</b>${r && r.err ? `<span>${esc(r.err)}</span>` : ""}${r && r.big ? `<span>파일이 ${r.big} MB라 아직 올리지 않았습니다</span>` : ""}</div></div>`;
+}
+function stepText(c) {
+  if (c.st === "train") return `${f1(c.step)}M / ${c.target}M 스텝 학습 중${c.start ? ` (${c.start}M에서 출발)` : ""} · ${esc((c.since || "").slice(0, 11))}부터 · ${esc(c.where || "")}`;
+  if (c.st === "queued") return `대기 ${c.qpos ? c.qpos + "번째" : ""} (${c.target || c.final}M까지 학습 예정)`;
+  if (c.st === "stopped") return `${f1(c.step)}M에서 학습 중단`;
+  return c.final ? `${c.final}M 스텝 학습` : "";
+}
+function keyTable(c, m) {
+  const T = c.t1 || {};
+  if (!SZ.some(n => T[n])) return `<div class="pblock">${c.st === "train" || c.st === "stopped" ? progress(c) : ""}<p class="cap">아직 Table I 결과가 없습니다. ${c.st === "queued" ? "학습 대기 중입니다." : "학습이 끝나면 3대3·5대5·10대10을 평가합니다."}</p></div>`;
+  const pap = m.paper && D.paper[m.paper];
+  const cell = (r, l) => r ? `<td data-l="${l}"><b>${f1(r[0])}</b><span class="sub">${f1(r[1])} / ${f1(r[2])}</span></td>` : `<td class="na" data-l="${l}">–</td>`;
+  const ns = SZ.map(n => T[n] && T[n].s ? T[n].s[4] : null).filter(isn);
+  let h = `<div class="scroll"><table class="tbl"><caption>Table I 승률 %, 작은 숫자는 무 / 패 · JAX 1,000판${ns.length ? `, JSBSim ${ns.join("·")}판` : ""}</caption><thead><tr><th scope="col"><span class="sub">평가</span></th>${SZ.map(n => `<th scope="col">${SZL[n]}</th>`).join("")}</tr></thead><tbody>`;
+  h += `<tr><th scope="row">${m.view === "s2" ? "JAX · 방패 켬" : c.a10 ? "JAX · 연사 10회" : "JAX"}</th>${SZ.map(n => cell(T[n] && T[n].j, SZL[n])).join("")}</tr>`;
+  if (c.t1n) h += `<tr><th scope="row">JAX · 방패 끔</th>${SZ.map(n => cell(c.t1n[n], SZL[n])).join("")}</tr>`;
+  if (SZ.some(n => T[n] && T[n].s)) h += `<tr><th scope="row">JSBSim</th>${SZ.map(n => cell(T[n] && T[n].s, SZL[n])).join("")}</tr>`;
+  h += `<tr><th scope="row">자체 추락 <span class="sub">판당</span></th>${SZ.map(n => `<td>${f2(T[n] && T[n].j ? T[n].j[3] : null)}${T[n] && T[n].s && isn(T[n].s[3]) ? `<span class="sub">JSBSim ${f2(T[n].s[3])}</span>` : ""}</td>`).join("")}</tr>`;
+  if (pap) h += `<tr class="pap"><th scope="row">논문</th>${pap.map(v => `<td>${v}</td>`).join("")}</tr>`;
+  return h + `</tbody></table></div>`;
+}
+const CMP_ROWS = [["Table I 3대3 (JAX)", c => w3(c)], ["Table I 5대5 (JAX)", c => w3(c, "5")], ["Table I 10대10 (JAX)", c => w3(c, "10")],
+  ["Table I 3대3 (JSBSim)", c => w3(c, "3", "s")], ["자체 추락, 3대3 (판당)", c => c.t1 && c.t1["3"] && c.t1["3"].j ? c.t1["3"].j[3] : null, 2],
+  ["장치 없음 (같은 500판)", c => c.imp && c.imp.none ? c.imp.none[0] : null], ["조건부 공격 상대 (500판)", c => c.imp && c.imp.condopp ? c.imp.condopp[0] : null],
+  ["세 장치 모두 (500판)", c => c.imp && c.imp.safe_shield_geo ? c.imp.safe_shield_geo[0] : null],
+  ["교차 대전: 시험용 지휘관 8", c => c.xp ? c.xp.heldout : null], ["교차 대전: 리그 지휘관 8", c => c.xp ? c.xp.league : null],
+  ["탄약 무제한, 3대3", c => c.inf && c.inf["3"] ? c.inf["3"][0] : null], ["공격 90% 상대, 3대3", c => c.fr && c.fr.attack90_3v3 ? c.fr.attack90_3v3[0] : null]];
+function compareBlock(c, m) {
+  if (m.curve_only) return "";
+  const cp = compsOf(m, c).filter(x => C[x[0]]).map(x => ({ tag: x[0], lab: x[1], o: C[x[0]] }));
+  if (!cp.length) return "";
+  const rows = CMP_ROWS.filter(r => [c].concat(cp.map(x => x.o)).some(o => isn(r[1](o))));
+  if (!rows.some(r => isn(r[1](c)))) return "";      // nothing measured yet: the learning curve carries the comparison
+  const fmt = (v, dg) => dg === 2 ? f2(v) : f1(v);
+  const dif = (v, u, dg) => dg === 2 ? (v - u >= 0 ? "+" : "−") + Math.abs(v - u).toFixed(2) : sg(v - u);
+  return `<section class="blk"><h3>같은 시드 비교</h3><div class="scroll"><table class="tbl stack"><caption>작은 숫자는 이 지휘관과의 차이 (이 지휘관 − 비교). 이름을 누르면 그 지휘관으로 갑니다.</caption><thead><tr><th scope="col">지표</th><th scope="col">이 지휘관</th>${cp.map(x => `<th scope="col"><button class="lk" type="button" data-open="${esc(ownerOf(x.tag))}|${esc(x.tag)}">${esc(x.lab)}</button>${x.o.st !== "done" && STL[x.o.st] ? `<span class="sub">${STL[x.o.st]}</span>` : ""}</th>`).join("")}</tr></thead><tbody>${rows.map(r => {
+    const v = r[1](c);
+    return `<tr><td>${r[0]}</td><td data-l="이 지휘관"><b>${fmt(v, r[2])}</b></td>${cp.map(x => { const u = r[1](x.o); return `<td data-l="${esc(plain(x.lab))}">${fmt(u, r[2])}${isn(u) && isn(v) ? `<span class="sub">${dif(v, u, r[2])}</span>` : ""}</td>`; }).join("")}</tr>`;
+  }).join("")}</tbody></table></div></section>`;
+}
+function seriesOf(c, m) {
+  if (!c) return [];
+  const from = c.from && C[c.from];
+  const start = m && m.start ? m.start : 30;
+  let pts = [];
+  if (from && from.curve) pts = from.curve.filter(p => p[0] <= start);
+  return pts.concat((c.curve || []).filter(p => !(from && p[0] <= start)));
+}
+function curveBlock(c, m) {
+  const mine = seriesOf(c, m);
+  const cp = compsOf(m, c);
+  const oc = cp.length ? C[cp[0][0]] : null;
+  const om = oc ? D.methods[oc.fam] : null;
+  const other = oc ? seriesOf(oc, om) : [];
+  const pap = m.paper && !m.curve_note ? D.paper[m.paper][0] : null;
+  if (mine.length < 2 && other.length < 2) {
+    const one = mine[0] || (w3(c) != null && c.final ? [c.final, w3(c)] : null);
+    return `<section class="blk"><h3>학습 곡선</h3><p class="cap">${one ? `학습 중 Table I 3대3을 한 시점(${one[0]}M, ${f1(one[1])}%)만 평가했습니다.` : "아직 평가한 시점이 없습니다."}${c.st === "train" ? " 학습이 진행되면 5M마다 점이 늘어납니다." : ""}</p></section>`;
+  }
+  const S2 = [];
+  if (other.length) S2.push({ k: "a", name: plain(cp[0][1]), pts: other });
+  if (mine.length) S2.push({ k: "b", name: "이 지휘관", pts: mine });
+  const fork = c.from && m.start ? m.start : null;
+  const cap = `Table I 3대3 승률 (JAX, %)${m.curve_note ? ", " + esc(m.curve_note) : ""} <span class="key"><i></i>이 지휘관</span>${other.length ? `<span class="key"><i class="a"></i>${esc(plain(cp[0][1]))}</span>` : ""}${isn(pap) ? `<span class="key"><i class="p"></i>논문 ${pap}%</span>` : ""}`;
+  const txt = mine.map(p => `${p[0]}M ${f1(p[1])}`).join(" · ");
+  return `<section class="blk"><h3>학습 곡선</h3><figure><figcaption class="cap">${cap}</figcaption><div class="cfig" id="cfig" data-series='${esc(JSON.stringify(S2))}' data-ref="${isn(pap) ? pap : ""}" data-fork="${fork || ""}"><svg role="img" aria-label="학습 곡선: ${esc(txt)}"></svg></div></figure><p class="cnote">${esc(txt)}${fork ? ` · ${fork}M까지는 출발점 지휘관의 곡선` : ""}</p></section>`;
+}
+function drawCurve(box) {
+  const svg = box.querySelector("svg");
+  const series = JSON.parse(box.dataset.series || "[]");
+  const ref = box.dataset.ref === "" ? null : +box.dataset.ref;
+  const fork = box.dataset.fork === "" ? null : +box.dataset.fork;
+  const xs = [...new Set(series.flatMap(s => s.pts.map(p => p[0])))].sort((a, b) => a - b);
+  const ys = series.flatMap(s => s.pts.map(p => p[1])).concat(isn(ref) ? [ref] : []);
+  let geo = null;
+  const draw = () => {
+    const W = box.clientWidth, H = box.clientHeight;
+    if (!W || !H) return;
+    const ml = 38, mr = 14, mt = 12, mb = 28;
+    const lo = Math.max(0, Math.floor((Math.min(...ys) - 3) / 10) * 10), hi = 100, x1 = Math.max(...xs, 5);
+    const X = v => ml + v / x1 * (W - ml - mr), Y = v => mt + (hi - v) / (hi - lo) * (H - mt - mb);
+    const ystep = hi - lo > 60 ? 20 : 10, xstep = W < 520 ? 10 : 5;
+    let g = "";
+    for (let v = lo; v <= hi; v += ystep) g += `<line class="gl" x1="${ml}" x2="${W - mr}" y1="${Y(v)}" y2="${Y(v)}"/><text class="tk" x="${ml - 6}" y="${Y(v) + 4}" text-anchor="end">${v}</text>`;
+    for (let v = 0; v <= x1; v += xstep) g += `<text class="tk" x="${X(v)}" y="${H - 8}" text-anchor="middle">${v}M</text>`;
+    if (isn(fork)) g += `<line class="fork" x1="${X(fork)}" x2="${X(fork)}" y1="${mt}" y2="${H - mb}"/>`;
+    if (isn(ref)) g += `<line class="ref" x1="${ml}" x2="${W - mr}" y1="${Y(ref)}" y2="${Y(ref)}"/><text class="tk" x="${ml + 6}" y="${Y(ref) - 6}">논문 ${ref}%</text>`;
+    series.forEach(s => {
+      g += `<path class="ln ${s.k}" d="${s.pts.map((p, i) => (i ? "L" : "M") + X(p[0]).toFixed(1) + " " + Y(p[1]).toFixed(1)).join("")}"/>`;
+      g += s.pts.map(p => `<circle class="pt ${s.k}" cx="${X(p[0]).toFixed(1)}" cy="${Y(p[1]).toFixed(1)}" r="4"/>`).join("");
+    });
+    g += `<line class="xh" id="xh" y1="${mt}" y2="${H - mb}" visibility="hidden"/>`;
+    svg.innerHTML = g;
+    geo = { X, ml, mr, W };
+  };
+  const near = clientX => {
+    if (!geo) return null;
+    const r = svg.getBoundingClientRect(), x = clientX - r.left;
+    let best = xs[0];
+    xs.forEach(v => { if (Math.abs(geo.X(v) - x) < Math.abs(geo.X(best) - x)) best = v; });
+    return best;
+  };
+  const show = (v, cx, cy) => {
+    const xh = svg.querySelector("#xh");
+    if (!xh || v == null) return;
+    xh.setAttribute("x1", geo.X(v)); xh.setAttribute("x2", geo.X(v)); xh.setAttribute("visibility", "visible");
+    const lines = [`${v}M 스텝`].concat(series.map(s => { const p = s.pts.find(q => q[0] === v); return p ? `${s.name} ${f1(p[1])}%` : null; }).filter(Boolean));
+    tip.textContent = lines.join("\n"); tip.hidden = false; place(cx, cy);
+  };
+  const hide = () => { const xh = svg.querySelector("#xh"); if (xh) xh.setAttribute("visibility", "hidden"); tip.hidden = true; };
+  svg.addEventListener("pointermove", e => show(near(e.clientX), e.clientX, e.clientY));
+  svg.addEventListener("pointerleave", hide);
+  svg.setAttribute("tabindex", "0");
+  let ki = xs.length - 1;
+  svg.addEventListener("keydown", e => {
+    if (e.key !== "ArrowLeft" && e.key !== "ArrowRight") return;
+    e.preventDefault(); ki = Math.max(0, Math.min(xs.length - 1, ki + (e.key === "ArrowRight" ? 1 : -1)));
+    const r = svg.getBoundingClientRect(); show(xs[ki], r.left + geo.X(xs[ki]), r.top + 20);
+  });
+  svg.addEventListener("blur", hide);
+  if (curveRO) curveRO.disconnect();
+  curveRO = new ResizeObserver(draw);
+  curveRO.observe(box);
+  draw();
+}
+function condBlock(c, m) {
+  if (!c.imp) return "";
+  const none = c.imp.none;
+  const jn = w3(c, "3", "s");
+  const rows = CONDS.filter(k => c.imp[k]);
+  const hasJ = rows.some(k => k === "none" ? isn(jn) : c.imps && c.imps[k]);
+  return `<section class="blk"><h3>3대3 장치 조건</h3><div class="scroll"><table class="tbl stack"><caption>같은 500판 (JAX). 작은 숫자는 장치 없음 대비${hasJ ? ", JSBSim은 300판" : ""}.</caption><thead><tr><th scope="col">조건</th><th scope="col">승률</th><th scope="col">무 / 패</th><th scope="col">자체 추락</th>${hasJ ? '<th scope="col">JSBSim 승률</th>' : ""}</tr></thead><tbody>${rows.map(k => {
+    const r = c.imp[k], j = k === "none" ? (isn(jn) ? [jn] : null) : c.imps && c.imps[k];
+    return `<tr${m.cond === k ? ' class="hl"' : ""}><td>${esc(CL[k] || k)}</td><td data-l="승률"><b>${f1(r[0])}</b>${k !== "none" && none ? `<span class="sub">${sg(r[0] - none[0])}</span>` : ""}</td><td data-l="무 / 패">${f1(r[1])} / ${f1(r[2])}</td><td data-l="자체 추락">${f2(r[3])}</td>${hasJ ? `<td data-l="JSBSim 승률">${j ? f1(j[0]) : "–"}</td>` : ""}</tr>`;
+  }).join("")}</tbody></table></div></section>`;
+}
+function planBlock(c) {
+  if (!c.plan && !c.planj) return "";
+  const keys = Object.keys(PLAN_LAB).filter(k => c.plan && c.plan[k]);
+  let h = `<section class="blk"><h3>미리 보기 (시험 시점 계획)</h3><div class="scroll"><table class="tbl stack"><caption>Table I 3대3, 100판. 결정마다 15초 앞을 8번씩 시뮬레이션합니다.${c.planj ? " JSBSim 줄은 결정마다 JSBSim 상태를 JAX로 복사해 미리 보기를 계산하고, 같은 100판을 계획 없이도 돌려 짝지어 비교합니다." : ""}</caption><thead><tr><th scope="col">조건</th><th scope="col">계획 없음</th><th scope="col">미리 보기</th><th scope="col">바뀐 결정</th></tr></thead><tbody>`;
+  h += keys.map(k => { const p = c.plan[k]; return `<tr><td>${esc(PLAN_LAB[k])}</td><td data-l="계획 없음">${f1(p.off[0])}<span class="sub">자체 추락 ${f2(p.off[3])}</span></td><td data-l="미리 보기"><b>${f1(p.on[0])}</b><span class="sub">${sg(p.on[0] - p.off[0])} · 자체 추락 ${f2(p.on[3])}</span></td><td data-l="바뀐 결정">${f1(p.on[5])}%</td></tr>`; }).join("");
+  if (c.planj) { const p = c.planj; h += `<tr><td>JSBSim · ${esc(PLAN_LAB.none)} (같은 100판${isn(p.p) ? ", 짝 비교 p = " + pexp(p.p) : ""})</td><td data-l="계획 없음">${f1(p.off[0])}<span class="sub">자체 추락 ${f2(p.off[3])}</span></td><td data-l="미리 보기"><b>${f1(p.on[0])}</b><span class="sub">${sg(p.on[0] - p.off[0])} · 자체 추락 ${f2(p.on[3])}</span></td><td data-l="바뀐 결정">${f1(p.on[5])}%</td></tr>`; }
+  return h + `</tbody></table></div></section>`;
+}
+function otherBlock(c) {
+  const sizeRows = [];
+  const add = (lab, get) => { const v = SZ.map(get); if (v.some(Boolean)) sizeRows.push([lab, v]); };
+  add("탄약 무제한 (연사 1,000회)", n => c.inf && c.inf[n]);
+  add("균등 상대 (1/3씩)", n => c.ho && c.ho["uniform_" + n]);
+  add("방어형 상대 (10/30/60)", n => c.ho && c.ho["defensive_" + n]);
+  add("학습 상대 (40/40/20)", n => c.ho && c.ho["mixed_" + n]);
+  const fr = c.fr ? Object.keys(FRESH_LAB).filter(k => c.fr[k]) : [];
+  const xp = c.xp, elo = c.elo;
+  if (!sizeRows.length && !fr.length && !xp && !elo) return "";
+  const cell = (r, l) => r ? `<td data-l="${l}"><b>${f1(r[0])}</b><span class="sub">${f1(r[1])} / ${f1(r[2])}</span></td>` : `<td class="na" data-l="${l}">–</td>`;
+  let h = `<details class="blk"><summary>다른 평가 모두 보기</summary>`;
+  if (sizeRows.length) h += `<div class="scroll"><table class="tbl stack"><caption>상대나 규칙을 바꾼 평가 (JAX, 1,000판). 큰 숫자는 승률, 작은 숫자는 무 / 패 %</caption><thead><tr><th scope="col">평가</th>${SZ.map(n => `<th scope="col">${SZL[n]}</th>`).join("")}</tr></thead><tbody>${sizeRows.map(([l, v]) => `<tr><td>${l}</td>${v.map((r, i) => cell(r, SZL[SZ[i]])).join("")}</tr>`).join("")}</tbody></table></div>`;
+  if (fr.length) h += `<div class="scroll" style="margin-top:14px"><table class="tbl stack"><caption>개발 중 보지 않은 조건 (JAX, 1,000판)</caption><thead><tr><th scope="col">조건</th><th scope="col">승</th><th scope="col">무</th><th scope="col">패</th></tr></thead><tbody>${fr.map(k => { const r = c.fr[k]; return `<tr><td>${FRESH_LAB[k]}</td><td data-l="승"><b>${f1(r[0])}</b></td><td data-l="무">${f1(r[1])}</td><td data-l="패">${f1(r[2])}</td></tr>`; }).join("")}</tbody></table></div>`;
+  if (xp || elo) {
+    h += `<div class="scroll" style="margin-top:14px"><table class="tbl stack"><caption>교차 대전 (학습된 지휘관끼리, 500판씩)</caption><thead><tr><th scope="col">상대</th><th scope="col">값</th></tr></thead><tbody>`;
+    if (xp) h += [["시험용 지휘관 8 (시드 5~8) 상대 승률", xp.heldout], ["리그 지휘관 8 (시드 1~4) 상대 승률", xp.league], ["Table I 스크립트 상대 승률", xp.script]].filter(x => isn(x[1])).map(x => `<tr><td>${x[0]}</td><td data-l="승률"><b>${f1(x[1])}%</b></td></tr>`).join("");
+    if (elo) h += `<tr><td>10월 리그 (${elo.n}개 참가, 이름 ${esc(elo.id)})</td><td data-l="Elo, 평균 점수"><b>Elo ${elo.elo > 0 ? "+" : ""}${f1(elo.elo)}</b><span class="sub">평균 점수 ${f1(elo.score)}%</span></td></tr>`;
+    h += `</tbody></table></div>`;
+  }
+  return h + `</details>`;
+}
+function renderDetail() {
+  const m0 = D.methods[S.m], c = C[S.c];
+  const mixed = m0.view === "addon" || m0.view === "plan";
+  const m = mixed ? Object.assign({}, D.methods[c.fam] || {}, { cond: m0.cond, short: m0.short, label: m0.label, view: m0.view }) : m0;
+  const name = mixed ? `${famShort(c)} · ${title(c)}` : `${m.short} · ${title(c)}`;
+  const miss = c.miss && c.miss.length ? ` · 남은 평가: ${c.miss.join(", ")}` : "";
+  let h = `<button class="back" type="button" data-back>← ${esc(m.short)} 목록</button>`;
+  h += `<div class="dh"><h2>${esc(name)}</h2>${badge(c)}</div><p class="dmeta"><code>${esc(c.tag)}</code> · ${esc(stepText(c))}${esc(miss)}${mixed ? ` · 지금 보는 방법: ${esc(m0.label)}` : ""}</p>`;
+  h += `<div class="dgrid"><div>${replayBlock(c)}</div><div>${keyTable(c, m)}</div></div>`;
+  h += compareBlock(c, m) + curveBlock(c, m) + condBlock(c, m) + planBlock(c) + otherBlock(c);
+  view.innerHTML = h;
+  const box = $("#cfig", view);
+  if (box) drawCurve(box);
+}
+function renderEnsDetail() {
+  const g = EG[S.c];
+  let h = `<button class="back" type="button" data-back>← 앙상블 목록</button><div class="dh"><h2>앙상블 · ${esc(g.label)}</h2></div><p class="dmeta">구성원 ${g.members.length}개의 선택 확률을 ${g.id.endsWith("vote") ? "다수결로" : "평균해"} 고릅니다. 앙상블은 리플레이가 없습니다.</p>`;
+  h += `<div class="scroll"><table class="tbl stack"><caption>같은 판에서 앙상블과 구성원 각각의 승률 (%)</caption><thead><tr><th scope="col">평가</th><th scope="col">앙상블</th><th scope="col">구성원 평균</th><th scope="col">구성원 최고</th><th scope="col">앙상블보다 낮은 구성원</th></tr></thead><tbody>${ENS_ROWS.filter(r => ensVal(g, r)).map(r => { const v = ensVal(g, r);
+    return `<tr><td>${r[2]}</td><td data-l="앙상블"><b>${f1(v.e[0])}</b><span class="sub">자체 추락 ${f2(v.e[3])}</span></td><td data-l="구성원 평균">${f1(v.mean)}</td><td data-l="구성원 최고">${f1(v.max)}</td><td data-l="낮은 구성원">${v.beat} / ${v.k}</td></tr>`; }).join("")}</tbody></table></div>`;
+  h += `<section class="blk"><h3>구성원</h3><div class="qrow">${g.members.map(t => C[t] ? `<button class="chip" type="button" data-open="${esc(C[t].fam)}|${esc(t)}">${esc(who(C[t]))}</button>` : "").join("")}</div></section>`;
+  view.innerHTML = h;
+}
+
+/* ---------- routing and events */
+function route() {
+  const h = decodeURIComponent(location.hash.slice(1));
+  let r = null, m = null, c = null;
+  if (h.startsWith("m-")) {
+    const i = h.indexOf("-c-");
+    m = MSL[i < 0 ? h.slice(2) : h.slice(2, i)] || null;
+    if (m && i >= 0) { const cs = h.slice(i + 3); c = D.methods[m].view === "ens" ? (EG[cs] ? cs : null) : CSL[cs] || null; }
+  } else if (h.startsWith("r-")) r = (D.research.find(x => x.id === h.slice(2)) || {}).id || null;
+  if (m) r = D.methods[m].research;
+  if (!r) r = D.research.some(x => x.id === store.get("r")) ? store.get("r") : D.research[0].id;
+  if (!m) { const sm = store.get("m:" + r); m = sm && D.methods[sm] && D.methods[sm].research === r ? sm : D.research.find(x => x.id === r).methods[0]; }
+  const changed = S.c !== c || S.m !== m;
+  S.r = r; S.m = m; S.c = c;
+  store.set("r", r); store.set("m:" + r, m);
+  tip.hidden = true;
+  if (curveRO && !c) { curveRO.disconnect(); curveRO = null; }
+  renderTabs(); renderMethods();
+  if (c) (D.methods[m].view === "ens" ? renderEnsDetail : renderDetail)();
+  else renderMethod();
+  if (changed && view.getBoundingClientRect().top < 0) view.scrollIntoView({ block: "start" });
+}
+function go(h) { if (location.hash.slice(1) === h) route(); else location.hash = h; }
+function place(x, y) {
+  const r = tip.getBoundingClientRect(), pad = 8;
+  let left = x + 14, top = y - r.height - 12;
+  if (left + r.width > innerWidth - pad) left = x - r.width - 14;
+  if (top < pad) top = y + 18;
+  tip.style.left = Math.max(pad, left) + "px"; tip.style.top = Math.max(pad, top) + "px";
+}
+document.addEventListener("click", e => {
+  const t = e.target.closest("[data-r],[data-m],[data-open],[data-back],[data-c]");
+  if (!t) return;
+  if (t.dataset.r) go("r-" + t.dataset.r);
+  else if (t.dataset.m) go("m-" + slug(t.dataset.m));
+  else if (t.dataset.open) { const p = t.dataset.open.split("|"); if (p[0] && D.methods[p[0]]) go("m-" + slug(p[0]) + "-c-" + slug(p[1])); }
+  else if (t.dataset.back !== undefined) go("m-" + slug(S.m));
+  else if (t.dataset.c) go("m-" + slug(S.m) + "-c-" + slug(t.dataset.c));
+});
+document.addEventListener("keydown", e => {
+  const t = e.target;
+  if ((e.key === "Enter" || e.key === " ") && t.matches && t.matches('[role="button"][data-c]')) { e.preventDefault(); t.click(); }
+  if (t.classList && t.classList.contains("tab") && (e.key === "ArrowRight" || e.key === "ArrowLeft")) {
+    const ids = D.research.map(x => x.id), i = ids.indexOf(t.dataset.r);
+    const n = ids[(i + (e.key === "ArrowRight" ? 1 : ids.length - 1)) % ids.length];
+    go("r-" + n);
+    requestAnimationFrame(() => { const b = $("#tab-" + n); if (b) b.focus(); });
+  }
+});
+const tipOn = el => { tip.textContent = el.dataset.tip; tip.hidden = false; const r = el.getBoundingClientRect(); place(r.left + Math.min(r.width / 2, 160), r.top); };
+document.addEventListener("pointerover", e => { const el = e.target.closest && e.target.closest("[data-tip]"); if (el && el.dataset.tip) tipOn(el); });
+document.addEventListener("pointerout", e => { if (e.target.closest && e.target.closest("[data-tip]")) tip.hidden = true; });
+document.addEventListener("focusin", e => { const el = e.target.closest && e.target.closest("[data-tip]"); if (el && el.dataset.tip) tipOn(el); });
+document.addEventListener("focusout", () => { tip.hidden = true; });
+window.addEventListener("scroll", () => { tip.hidden = true; }, { passive: true });
+
+function renderFoot() {
+  const nm = n => { const c = Object.values(C).find(x => x.name === n); return c ? who(c) : n; };
+  $("#runs").innerHTML = (D.running || []).map(r => {
+    if (!r.name) return `<div><span>${esc(r.job || "평가 작업")}</span><small>${esc(r.since)}부터 · ${esc(r.where)}</small></div>`;
+    const st0 = r.start || 0, p = isn(r.step) ? Math.max(0, Math.min(1, (r.step - st0) / (r.target - st0))) : 0;
+    return `<div><span>${esc(nm(r.name))}</span><span class="prog"><i style="width:${(p * 100).toFixed(1)}%"></i></span><small>${isn(r.step) ? f1(r.step) : "–"}M / ${r.target}M · ${esc(r.since.slice(0, 11))}부터 · ${esc(r.where)}</small></div>`;
+  }).join("") || `<p class="small">지금 학습 중인 지휘관이 없습니다.</p>`;
+  const q = D.queue || [];
+  $("#queue").textContent = q.length ? `대기 ${q.length}개 (순서대로): ` + q.slice(0, 10).map(x => x.name ? nm(x.name) : x.job).join(", ") + (q.length > 10 ? ` 외 ${q.length - 10}개` : "") : "대기 중인 작업이 없습니다.";
+}
+function init(rows) {
+  D = rows[0];
+  CL = D.cond_label || {};
+  rows.slice(1).forEach(r => { C[r.tag] = r; CSL[slug(r.tag)] = r.tag; });
+  Object.keys(D.methods).forEach(id => { MSL[slug(id)] = id; });
+  (D.ens || []).forEach(g => { EG[g.id] = g; });
+  $("#stamp").textContent = D.updated + " 기준";
+  renderTally(); renderFoot(); route();
+  window.addEventListener("hashchange", route);
+}
+fetch("data.json").then(r => { if (!r.ok) throw new Error("HTTP " + r.status); return r.json(); }).then(init).catch(err => {
+  view.innerHTML = `<p class="err">자료(data.json)를 불러오지 못했습니다: ${esc(err.message)}</p>`;
+});
+}
+</script>
+</body>
+</html>

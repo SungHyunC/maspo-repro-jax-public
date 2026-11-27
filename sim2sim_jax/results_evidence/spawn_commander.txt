@@ -1,0 +1,17 @@
+$ .venv/bin/python tests/spawn_hier_stats.py 2000
+started 2026-10-20 11:30:29
+2000 resets per env, 93 non-constant features (3 aircraft x 42); KS critical value 0.043
+features beyond the critical value: 1 (about 5 expected by chance)
+  aircraft 1 feature  2: KS 0.046  mean HHMARL +0.684 JAX +0.679  std 0.072 / 0.071
+  aircraft 2 feature 26: KS 0.043  mean HHMARL +0.497 JAX +0.511  std 0.286 / 0.291
+  aircraft 2 feature 22: KS 0.043  mean HHMARL +0.003 JAX -0.001  std 0.140 / 0.139
+  aircraft 1 feature 10: KS 0.043  mean HHMARL -0.046 JAX +0.010  std 0.691 / 0.697
+  aircraft 0 feature 33: KS 0.042  mean HHMARL +0.002 JAX -0.002  std 0.051 / 0.052
+  aircraft 0 feature 26: KS 0.042  mean HHMARL +0.499 JAX +0.517  std 0.290 / 0.295
+  aircraft 1 feature  3: KS 0.041  mean HHMARL -0.014 JAX +0.003  std 0.239 / 0.243
+  aircraft 2 feature 33: KS 0.041  mean HHMARL -0.003 JAX +0.001  std 0.051 / 0.050
+  aircraft 1 feature 33: KS 0.036  mean HHMARL +0.001 JAX -0.001  std 0.050 / 0.051
+  aircraft 0 feature  0: KS 0.035  mean HHMARL -0.003 JAX +0.002  std 0.208 / 0.205
+  aircraft 0 feature 40: KS 0.035  mean HHMARL -0.060 JAX -0.021  std 0.694 / 0.701
+  aircraft 2 feature 41: KS 0.034  mean HHMARL +0.013 JAX +0.037  std 0.718 / 0.706
+exit 0  (2026-10-20 11:31:44)

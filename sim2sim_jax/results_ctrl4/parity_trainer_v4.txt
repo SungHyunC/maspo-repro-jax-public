@@ -1,0 +1,24 @@
+
+== one step on the whole batch: 1 gradient steps; largest weight change by the update: actor 1.00e-04, critic 1.00e-04
+  GAE advantages (standardized)      max |diff| 7.15e-07
+  GAE returns (rel)                  max |diff| 8.49e-07
+  actor loss per minibatch (rel)     max |diff| 3.36e-07
+  critic loss per minibatch (rel)    max |diff| 9.86e-08
+  KL per minibatch                   max |diff| 0.00e+00
+  actor weights                      max |diff| 1.86e-07
+  critic weights                     max |diff| 1.49e-08
+  updated policy mean action         max |diff| 6.03e-07
+
+== full paper update (30 epochs x 24 minibatches): 720 gradient steps; largest weight change by the update: actor 2.46e-02, critic 3.47e-02
+  GAE advantages (standardized)      max |diff| 7.15e-07
+  GAE returns (rel)                  max |diff| 8.49e-07
+  actor loss per minibatch (rel)     max |diff| 1.04e-06
+  critic loss per minibatch (rel)    max |diff| 3.34e-07
+  KL per minibatch                   max |diff| 8.03e-09
+  actor weights                      max |diff| 2.38e-07
+  critic weights                     max |diff| 1.19e-07
+  updated policy mean action         max |diff| 2.98e-07
+  mean KL of the update              max |diff| 6.64e-10
+  new KL coefficient                 max |diff| 0.00e+00
+
+PASS (weights: one step within 1% of the step size, full update within 0.1% of the total change)

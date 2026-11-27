@@ -1,0 +1,259 @@
+<!doctype html><html lang="ko"><head><meta charset="utf-8"><title>JAX-JSBSim 전이 근거</title>
+<style>
+@page { size: A4; margin: 17mm 16mm 16mm 16mm;
+  @bottom-center { content: counter(page) " / " counter(pages); font-family: "Noto Sans CJK KR"; font-size: 8pt; color: #777; }
+  @top-right { content: "JAX ↔ JSBSim 전이 근거 자료"; font-family: "Noto Sans CJK KR"; font-size: 7.5pt; color: #999; } }
+@page :first { @top-right { content: none; } }
+body { font-family: "Noto Serif CJK KR"; font-size: 9.6pt; line-height: 1.62; color: #111; }
+h1 { font-family: "Noto Sans CJK KR"; font-size: 17pt; margin: 0 0 2mm 0; line-height: 1.3; }
+h2 { font-family: "Noto Sans CJK KR"; font-size: 12.5pt; margin: 7mm 0 2mm 0; padding-bottom: 1mm;
+     border-bottom: 1.2pt solid #1f5fa0; color: #123; break-after: avoid; }
+h3 { font-family: "Noto Sans CJK KR"; font-size: 10.4pt; margin: 4.5mm 0 1.5mm 0; color: #1f3f66; break-after: avoid; }
+p { margin: 1.2mm 0 1.8mm 0; }
+ul, ol { margin: 1mm 0 2mm 0; padding-left: 5.5mm; }
+li { margin: 0.6mm 0; }
+.sub { font-family: "Noto Sans CJK KR"; font-size: 9pt; color: #444; line-height: 1.5; }
+.meta { font-family: "Noto Sans CJK KR"; font-size: 8.6pt; color: #666; margin-top: 2mm; }
+.box { border: 0.8pt solid #1f5fa0; background: #f3f7fc; padding: 2.5mm 4mm; margin: 3mm 0; border-radius: 1.5mm; }
+.warn { border: 0.8pt solid #c0392b; background: #fdf3f2; padding: 2.5mm 4mm; margin: 3mm 0; border-radius: 1.5mm; }
+.box h3, .warn h3 { margin-top: 0.5mm; }
+table { border-collapse: collapse; width: 100%; margin: 2mm 0 1mm 0; font-family: "Noto Sans CJK KR"; font-size: 8pt;
+        line-height: 1.38; break-inside: avoid; }
+th { background: #e8eef6; font-weight: bold; padding: 1.1mm 1.4mm; border-top: 0.9pt solid #555; border-bottom: 0.6pt solid #555;
+     text-align: center; }
+td { padding: 0.9mm 1.4mm; border-bottom: 0.3pt solid #c8c8c8; text-align: center; vertical-align: middle; }
+td.l, th.l { text-align: left; }
+tr.sep td { border-top: 0.8pt solid #888; }
+tr.hl td { background: #fff7d9; }
+tr.bad td { background: #fdeceb; }
+tr.good td { background: #eaf6ea; }
+.cap { font-family: "Noto Sans CJK KR"; font-size: 8pt; color: #444; margin: 0.5mm 0 3mm 0; line-height: 1.45; }
+.fig { break-inside: avoid; margin: 3mm 0 1mm 0; }
+figure { margin: 0; }
+figure img { width: 100%; }
+code { font-family: "Noto Sans Mono CJK KR"; font-size: 7.8pt; background: #f2f2f2; padding: 0 0.6mm; }
+.pend { color: #b06000; font-style: italic; }
+table.tight { font-size: 7.4pt; }
+table.tight td { padding: 0.8mm 0.9mm; }
+.small { font-size: 8.3pt; }
+.k { font-family: "Noto Sans CJK KR"; font-weight: bold; }
+.pb { break-before: page; }
+
+.fig { break-inside: avoid; margin: 3mm 0 1mm 0; } figure { margin: 0; } figure img { width: 100%; }
+table.tight { font-size: 7.4pt; } table.tight td { padding: 0.7mm 0.9mm; }
+</style></head><body>
+
+<h1>JAX 재구현 ↔ JSBSim 시뮬레이터 간 전이(sim-to-sim)<br>근거 자료</h1>
+<div class="sub">대상: 직접 구현한 JAX 공중전 시뮬레이터(sim2sim_jax)와 원래 시뮬레이터(JSBSim 1.3.0 + HHMARL 공개 코드, v4 설정 paper4)</div>
+<div class="meta">작성 2026년 10월 20일 · 테스트 재실행 2026-10-20 11:18:56 · jax 0.11.2 | jsbsim 1.3.0 | torch 2.14.1+cpu</div>
+
+<div class="box">
+<h3>요약: 무엇이 증명되었나</h3>
+<table>
+<tr><th class="l">주장</th><th class="l">근거</th><th class="l">결과</th></tr>
+<tr><td class="l">① 비행역학이 같다</td><td class="l">같은 초기조건·조종입력으로 프레임별 비교 (F-16·A-4, 10가지 초기조건)</td>
+<td class="l">상태 29개 변수 최대 차이 고도 8e-09 ft 수준</td></tr>
+<tr><td class="l">② 장시간 차이는 혼돈 때문이다</td><td class="l">JSBSim 자신에 1e-9 ft/s 교란을 준 경우와 차이 증가를 비교</td>
+<td class="l">두 차이가 같은 크기로 같은 시점에 커짐</td></tr>
+<tr><td class="l">③ 환경 규칙이 같다</td><td class="l">스킬 환경 24종(3스킬×4레벨×2기종), 지휘관 환경을 단계별 동시 실행</td>
+<td class="l">72개 에피소드 모두 같은 단계에서 같은 결과로 끝남, 보상 차이 ≤ 1e-15</td></tr>
+<tr><td class="l">④ 신경망·학습 코드가 같다</td><td class="l">같은 가중치·같은 데이터로 출력과 학습 업데이트 비교</td>
+<td class="l">정책 출력 ≤ 6e-6, 업데이트 후 가중치 차이 ≤ 2e-07</td></tr>
+<tr><td class="l">⑤ 에피소드 시작 분포가 같다</td><td class="l">지휘관 환경을 각각 2000번 리셋, 초기 관측 분포 비교</td>
+<td class="l">KS 검정에서 차이 없음 (1개/93개, 우연 기대 5개)</td></tr>
+<tr><td class="l"><b>⑥ 같은 정책은 두 시뮬레이터에서 같은 성능을 낸다</b></td><td class="l">지휘관 126쌍·스킬 58쌍을 양쪽에서 평가</td>
+<td class="l"><b>승률 평균 차이 -0.56%p, 동등성 범위 ±1.05%p</b>, 차이 분포가 표본 잡음과 같음</td></tr>
+<tr><td class="l"><b>⑦ JAX로 학습해도 JSBSim으로 학습한 것과 같다</b></td><td class="l">같은 설정으로 양쪽에서 학습 (스킬 시드 3 대 3, 지휘관 3 대 8)</td>
+<td class="l"><b>모든 비교에서 유의한 차이 없음</b> (p = 0.27–0.80)</td></tr>
+</table>
+<p class="small">주장하지 않는 것: (가) 수십 초 이상의 궤적이 끝까지 똑같다는 것. 비행이 혼돈적이라 JSBSim 자신도 불가능합니다.
+(나) 학습 결과에 수 %p 이하의 작은 차이도 없다는 것. 학습 동등성 검정은 시드 수가 적어 큰 차이(지휘관 약 10–18%p)만 배제합니다(6장).</p>
+</div>
+
+<h2>1. 무엇을 보여야 하나</h2>
+<p>JAX에서 학습하고 JSBSim에서 검증하는 연구가 성립하려면 세 단계가 필요합니다.</p>
+<ol>
+<li><b>시뮬레이터가 같다</b>: 같은 상태·입력에서 같은 다음 상태와 보상을 낸다 (2–3장).</li>
+<li><b>정책 성능이 옮겨진다</b>: 어느 시뮬레이터에서 학습한 정책이든 두 시뮬레이터에서 평가한 성능이 같다 (5장).</li>
+<li><b>학습 결과가 같다</b>: 같은 설정으로 학습하면 두 시뮬레이터에서 같은 성능 분포의 정책이 나온다 (4·6장).</li>
+</ol>
+<p>3번은 논리적으로도 따라 나옵니다. 동역학·환경 규칙·초기 분포·학습 코드가 모두 같으면, 두 학습은 난수와 반올림만 다른 같은 확률 과정입니다.
+6장의 시드 실험은 이를 실제로 확인한 것입니다.</p>
+
+<h2>2. 비행역학(FDM) 일치</h2>
+<h3>2.1 프레임 단위 비교</h3>
+<p>JSBSim 1.3.0과 JAX FDM을 HHMARL의 리셋 방식으로 같은 초기조건(무작위 위치, 고도 22,000–28,000 ft, 속도 500–1,000 ft/s)에서 시작했습니다.
+같은 무작위 조종 입력(0.1초마다 변경)을 300 프레임(100 Hz, 3초) 동안 넣고 매 프레임 29개 상태 변수를 비교했습니다.
+기종별 초기조건 5개, 그중 최대 차이입니다.</p>
+<table>
+<tr><th class="l">변수</th><th>F-16 최대 |차이|</th><th>A-4 최대 |차이|</th></tr>
+<tr><td class='l'>고도 (ft)</td><td>8.3e-09</td><td>7.2e-09</td></tr>
+<tr><td class='l'>위도 (deg)</td><td>1.1e-16</td><td>9.7e-17</td></tr>
+<tr><td class='l'>전진 속도 u (ft/s)</td><td>2.2e-12</td><td>2.4e-12</td></tr>
+<tr><td class='l'>롤 각속도 p (rad/s)</td><td>9.6e-14</td><td>8.5e-14</td></tr>
+<tr><td class='l'>롤각 (rad)</td><td>5.4e-14</td><td>6.9e-14</td></tr>
+<tr><td class='l'>피치각 (rad)</td><td>2.1e-14</td><td>1.3e-14</td></tr>
+<tr><td class='l'>방위각 (rad)</td><td>2.8e-15</td><td>1.1e-14</td></tr>
+<tr><td class='l'>받음각 α (rad)</td><td>1.7e-14</td><td>7.5e-15</td></tr>
+<tr><td class='l'>동압 (psf)</td><td>1.4e-10</td><td>1.2e-10</td></tr>
+<tr><td class='l'>수직 하중계수 (g)</td><td>7.0e-13</td><td>1.0e-12</td></tr>
+<tr><td class='l'>추력 (lbf)</td><td>1.7e-09</td><td>2.7e-10</td></tr>
+<tr><td class='l'>승강타 위치 (rad)</td><td>8.0e-14</td><td>0.0e+00</td></tr>
+</table>
+<div class="cap">출처: results_evidence/fdm_&lt;기종&gt;_seed0–4.txt (tests/compare_jsbsim.py). 고도 수만 ft에 대해 1e-9 ft 수준은 배정밀도 반올림 크기입니다.</div>
+<h3>2.2 지면 충돌</h3>
+<table>
+<tr><th class="l">시나리오</th><th>첫 접지 프레임 (JSBSim / JAX)</th><th>접지 후 고도 차이 (ft)</th><th>속도 차이 (ft/s)</th><th>피치 차이 (deg)</th></tr>
+<tr><td class='l'>F-16 급강하 충돌</td><td>681 / 681</td><td>9.2e-09</td><td>9.5e-08</td><td>1.1e-08</td></tr>
+<tr><td class='l'>A-4 급강하 충돌</td><td>730 / 730</td><td>7.3e-09</td><td>1.7e-07</td><td>6.5e-08</td></tr>
+<tr><td class='l'>F-16 바퀴 내린 착지</td><td>707 / 707</td><td>3.5e-05</td><td>4.4e-04</td><td>4.0e-04</td></tr>
+<tr><td class='l'>A-4 바퀴 내린 착지</td><td>775 / 775</td><td>2.3e-08</td><td>2.6e-07</td><td>2.5e-07</td></tr>
+<tr><td class='l'>F-16 롤+강하</td><td>8초 안에 접지 없음</td><td colspan='3'>공중 비행 구간 일치</td></tr>
+<tr><td class='l'>A-4 롤+강하</td><td>8초 안에 접지 없음</td><td colspan='3'>공중 비행 구간 일치</td></tr>
+</table>
+<div class="cap">출처: results_evidence/ground_*.txt (tests/compare_ground.py). JSBSim의 접지 모델(FGLGear, 마찰)을 이식한 결과입니다.</div>
+<h3>2.3 장시간 비행에서 생기는 차이는 혼돈 때문이다</h3>
+<p>60초 이상 비교하면 두 궤적이 결국 갈라집니다. 이것이 모델 오류인지 확인하려고, JSBSim 자신에 초기 속도를 1e-9 ft/s만 바꾼 비행(JSB′)을 함께 돌렸습니다.
+오류라면 JAX와의 차이만 초반부터 커져야 하고, 혼돈이라면 두 차이가 같은 방식으로 커져야 합니다.</p>
+<div class="fig"><figure><img src="fig_ev_divergence.svg"></figure>
+<div class="cap">그림 1. 3차원 위치 차이(로그 축). 파란 실선: JAX 대 JSBSim, 빨간 점선: JSBSim(+1e-9 ft/s) 대 JSBSim. 무작위 조종이라 대부분 수십 초 뒤 지면에 닿습니다.</div></div>
+<table class="tight">
+<tr><th>초기조건</th><th>1초 뒤 차이 (ft) JAX / JSB′</th><th>10초 뒤 차이 (ft) JAX / JSB′</th><th>1 ft 넘는 시각 (s) JAX / JSB′</th><th>100 ft 넘는 시각 (s) JAX / JSB′</th></tr>
+<tr><td>F-16 #0</td><td>3e-09 / 1e-09</td><td>2e-09 / 9e-09</td><td>– / 55.7</td><td>– / –</td></tr>
+<tr><td>F-16 #1</td><td>3e-09 / 1e-09</td><td>7e-09 / 8e-09</td><td>– / –</td><td>– / –</td></tr>
+<tr><td>F-16 #2</td><td>1e-09 / 1e-09</td><td>3e-09 / 9e-09</td><td>49.4 / 48.9</td><td>54.6 / –</td></tr>
+<tr><td>F-16 #3</td><td>4e-09 / 1e-09</td><td>4e-09 / 9e-09</td><td>– / 51.9</td><td>– / –</td></tr>
+<tr><td>F-16 #4</td><td>3e-09 / 9e-10</td><td>6e-10 / 9e-09</td><td>– / –</td><td>– / –</td></tr>
+<tr><td>F-16 #5</td><td>1e-09 / 1e-09</td><td>1e-09 / 1e-08</td><td>41.1 / 41.0</td><td>47.5 / 48.5</td></tr>
+<tr><td>A-4 #0</td><td>2e-09 / 1e-09</td><td>4e-10 / 9e-09</td><td>– / –</td><td>– / –</td></tr>
+<tr><td>A-4 #1</td><td>3e-09 / 1e-09</td><td>1e-09 / 9e-09</td><td>– / –</td><td>– / –</td></tr>
+<tr><td>A-4 #2</td><td>2e-10 / 1e-09</td><td>3e-10 / 9e-09</td><td>– / –</td><td>– / –</td></tr>
+<tr><td>A-4 #3</td><td>5e-09 / 1e-09</td><td>5e-10 / 8e-09</td><td>– / –</td><td>– / –</td></tr>
+<tr><td>A-4 #4</td><td>5e-09 / 1e-09</td><td>2e-09 / 9e-09</td><td>– / –</td><td>– / –</td></tr>
+<tr><td>A-4 #5</td><td>3e-09 / 1e-09</td><td>1e-09 / 9e-09</td><td>– / –</td><td>– / –</td></tr>
+</table>
+<p>결과: 10초 뒤에도 두 차이 모두 1e-9–1e-8 ft 수준입니다. 차이가 커진 F-16 두 경우에도 JAX와 JSB′가 거의 같은 시각(41.1 / 41.0 s, 49.4 / 48.9 s)에 1 ft를 넘었습니다.
+F-16 #0·#3에서는 오히려 교란된 JSBSim만 1 ft를 넘었고 JAX는 JSBSim에 더 가깝게 남았습니다. 따라서 장시간 차이는 비행 자체가 반올림 크기의 차이를 증폭하는 혼돈 현상이며, 모델 오류가 아닙니다. 그래서 최종 검증은 궤적이 아니라 통계(5장)로 해야 합니다.</p>
+
+<h2>3. 환경 규칙 일치 (단계별 동시 실행)</h2>
+<p>HHMARL 환경(AircraftEnvSpec, paper4)과 JAX 환경에 같은 초기 상태와 같은 행동을 넣고 매 단계 관측·보상·종료 플래그를 비교했습니다.
+행동은 범위를 벗어난 값까지 포함한 무작위 연속 행동이고, 결정론적으로 만들려고 명중 확률은 1로 두었습니다. L3·L4의 상대 정책은 v4 체크포인트입니다.</p>
+<table class="tight">
+<tr><th class="l">스킬 환경</th><th>단계 수</th><th>최대 관측 차이</th><th>최대 보상 차이</th><th>불일치 단계 (&gt;1e-4)</th><th>같은 결과로 끝난 에피소드</th></tr>
+<tr><td class='l'>공격 L1 F-16</td><td>1353</td><td>2.3e-10</td><td>1e-17</td><td>0</td><td>3/3</td></tr>
+<tr><td class='l'>공격 L1 A-4</td><td>573</td><td>9.3e-10</td><td>1e-17</td><td>0</td><td>3/3</td></tr>
+<tr><td class='l'>공격 L2 F-16</td><td>1453</td><td>1.5e-11</td><td>2e-18</td><td>0</td><td>3/3</td></tr>
+<tr><td class='l'>공격 L2 A-4</td><td>884</td><td>7.5e-09</td><td>1e-17</td><td>0</td><td>3/3</td></tr>
+<tr><td class='l'>공격 L3 F-16</td><td>1156</td><td>9.7e-04</td><td>3e-18</td><td>21</td><td>3/3</td></tr>
+<tr><td class='l'>공격 L3 A-4</td><td>884</td><td>1.1e-06</td><td>1e-17</td><td>0</td><td>3/3</td></tr>
+<tr><td class='l'>공격 L4 F-16</td><td>1156</td><td>1.7e-03</td><td>2e-18</td><td>12</td><td>3/3</td></tr>
+<tr><td class='l'>공격 L4 A-4</td><td>884</td><td>3.9e-07</td><td>1e-17</td><td>0</td><td>3/3</td></tr>
+<tr><td class='l'>교전 L1 F-16</td><td>1353</td><td>5.8e-11</td><td>1e-17</td><td>0</td><td>3/3</td></tr>
+<tr><td class='l'>교전 L1 A-4</td><td>573</td><td>9.3e-10</td><td>1e-17</td><td>0</td><td>3/3</td></tr>
+<tr><td class='l'>교전 L2 F-16</td><td>1156</td><td>3.3e-16</td><td>0e+00</td><td>0</td><td>3/3</td></tr>
+<tr><td class='l'>교전 L2 A-4</td><td>884</td><td>7.5e-09</td><td>0e+00</td><td>0</td><td>3/3</td></tr>
+<tr><td class='l'>교전 L3 F-16</td><td>1156</td><td>2.0e-04</td><td>0e+00</td><td>9</td><td>3/3</td></tr>
+<tr><td class='l'>교전 L3 A-4</td><td>884</td><td>1.3e-06</td><td>0e+00</td><td>0</td><td>3/3</td></tr>
+<tr><td class='l'>교전 L4 F-16</td><td>1156</td><td>1.7e-03</td><td>0e+00</td><td>12</td><td>3/3</td></tr>
+<tr><td class='l'>교전 L4 A-4</td><td>884</td><td>3.9e-07</td><td>0e+00</td><td>0</td><td>3/3</td></tr>
+<tr><td class='l'>회피 L1 F-16</td><td>1353</td><td>1.5e-11</td><td>9e-16</td><td>0</td><td>3/3</td></tr>
+<tr><td class='l'>회피 L1 A-4</td><td>573</td><td>9.3e-10</td><td>9e-16</td><td>0</td><td>3/3</td></tr>
+<tr><td class='l'>회피 L2 F-16</td><td>1103</td><td>3.3e-16</td><td>1e-17</td><td>0</td><td>3/3</td></tr>
+<tr><td class='l'>회피 L2 A-4</td><td>884</td><td>7.5e-09</td><td>1e-17</td><td>0</td><td>3/3</td></tr>
+<tr><td class='l'>회피 L3 F-16</td><td>1156</td><td>9.5e-03</td><td>9e-16</td><td>15</td><td>3/3</td></tr>
+<tr><td class='l'>회피 L3 A-4</td><td>884</td><td>6.7e-05</td><td>9e-16</td><td>0</td><td>3/3</td></tr>
+<tr><td class='l'>회피 L4 F-16</td><td>1156</td><td>1.7e-03</td><td>9e-16</td><td>12</td><td>3/3</td></tr>
+<tr><td class='l'>회피 L4 A-4</td><td>884</td><td>3.9e-07</td><td>1e-17</td><td>0</td><td>3/3</td></tr>
+</table>
+<div class="cap">출처: results_evidence/env_*.txt (tests/parity_env.py, 기종·과제·레벨별 3 에피소드). 합계 24,382 단계, 72/72 에피소드 일치.</div>
+<ul>
+<li>불일치 단계(F-16 L3·L4의 9–21 단계)는 모두 <b>상대기가 지면에 부딪혀 튀는 구간</b>(고도 −10–50 m)입니다.
+접촉 동역학은 매우 민감하지만, 이 경우에도 에피소드는 같은 단계에서 같은 결과로 끝났습니다.</li>
+<li>지휘관 환경(HHMARL AircraftEnvHierSpec과 비교): 153개 지휘 단계에서 최대 관측 차이 5.6e-06, 불일치 0단계,
+6/6 에피소드에서 6대 모두의 생존 상태가 같은 결과로 끝났습니다.</li>
+<li>테스트 정정: L3 테스트가 모든 과제에서 상대를 cannon_L2로 고정하고 있었습니다. HHMARL과 JAX 학습은 같은 과제의 L2를 상대로 씁니다.
+테스트를 고친 뒤 위 결과를 얻었습니다. 학습 쪽은 처음부터 양쪽이 같았습니다.</li>
+</ul>
+
+<h2>4. 신경망·학습 코드·시작 분포 일치</h2>
+<table>
+<tr><th class="l">항목</th><th class="l">방법</th><th class="l">결과</th></tr>
+<tr><td class="l">스킬 정책망 (가우시안)</td><td class="l">같은 가중치에서 평균 행동·로그확률·엔트로피</td><td class="l">최대 차이 5.7e-06</td></tr>
+<tr><td class="l">스킬 정책망 (tanh 평균, v4 최종)</td><td class="l">같음 + 체크포인트 변환 왕복</td><td class="l">최대 차이 3.5e-06</td></tr>
+<tr><td class="l">지휘관 정책망·크리틱</td><td class="l">같은 가중치에서 출력</td><td class="l">로짓 5.7e-06, 크리틱 3.6e-07</td></tr>
+<tr><td class="l">스킬 학습 코드 (SPO)</td><td class="l">같은 가중치·배치로 논문 업데이트 1회(720 그래디언트 스텝)</td>
+<td class="l">어드밴티지 7e-07, 가중치 2.4e-07 (변화량 actor 2.46e-02, critic 3.47e-02), KL 계수 동일</td></tr>
+<tr><td class="l">지휘관 학습 코드 (MA-SPO)</td><td class="l">같음, 3대 편대·기종별 정책·격추 포함 (1080 스텝)</td>
+<td class="l">어드밴티지 1e-06, 가중치 2.4e-07 (변화량 F-16 4.38e-02, A-4 4.24e-02, critic 4.48e-02; active share 0.71), KL 계수 동일</td></tr>
+<tr><td class="l">지휘관 환경 시작 분포</td><td class="l">각각 2000번 리셋, 초기 관측 93개 특징 KS 검정</td>
+<td class="l">유의 차이 1개 (우연 기대 5개), 최대 KS 0.046 (임계 0.043)</td></tr>
+</table>
+<div class="cap">출처: results_evidence/net_*.txt, trainer_*.txt, spawn_commander.txt.</div>
+
+<h2>5. 같은 정책을 두 시뮬레이터에서 평가한 통계적 일치</h2>
+<p>지금까지 만든 모든 정책 중 양쪽에서 평가한 것을 전부 모았습니다. 지휘관은 Table I 126쌍(JAX 1,000판, JSBSim 300/200/100판)입니다.
+그중 3쌍은 JSBSim에서 학습한 지휘관을 JAX로 평가한 역방향입니다. 스킬은 58쌍(JAX 1,024판, JSBSim 256판)입니다.
+쌍마다 차이(JSBSim − JAX)와 표준오차로 z를 구했습니다. 희귀 사건(패배 0건 등)에서 표준오차가 0에 가까워지지 않도록 Agresti–Caffo 보정을 썼습니다.</p>
+<div class="fig"><figure><img src="fig_ev_agreement.svg"></figure>
+<div class="cap">그림 2. 왼쪽: 지휘관 승률(95% 구간 막대, ▲는 JSBSim에서 학습한 정책). 가운데: 차이 대 평균. 오른쪽: z 분포와 표준정규분포.
+차이가 표본 잡음뿐이라면 z는 N(0,1)을 따릅니다.</div></div>
+<table class="tight">
+<tr><th class="l">지표</th><th>쌍</th><th>평균 차이 (%p)</th><th>95% 신뢰구간</th><th>동등성 범위 (TOST)</th><th>평균 |차이|</th><th>z 표준편차</th><th>95% 밖 (관측/기대)</th><th>χ² p</th></tr>
+<tr><td class='l'>지휘관 승률 (전체)</td><td>126</td><td>-0.56</td><td>[-1.15, +0.02]</td><td>±1.05</td><td>2.60</td><td>1.02</td><td>5 / 6.3</td><td>0.33</td></tr>
+<tr><td class='l'>지휘관 승률 3대3</td><td>42</td><td>-0.78</td><td>[-1.68, +0.13]</td><td>±1.53</td><td>2.61</td><td>1.05</td><td>1 / 2.1</td><td>0.27</td></tr>
+<tr><td class='l'>지휘관 승률 5대5</td><td>42</td><td>-0.70</td><td>[-1.75, +0.34]</td><td>±1.58</td><td>2.66</td><td>1.09</td><td>3 / 2.1</td><td>0.19</td></tr>
+<tr><td class='l'>지휘관 승률 10대10</td><td>42</td><td>-0.20</td><td>[-1.30, +0.90]</td><td>±1.12</td><td>2.54</td><td>0.92</td><td>1 / 2.1</td><td>0.76</td></tr>
+<tr><td class='l'>지휘관 무승부율</td><td>126</td><td>-0.05</td><td>[-0.50, +0.40]</td><td>±0.43</td><td>1.89</td><td>1.01</td><td>9 / 6.3</td><td>0.42</td></tr>
+<tr><td class='l'>지휘관 패배율</td><td>126</td><td>+0.61</td><td>[+0.17, +1.05]</td><td>±0.98</td><td>1.91</td><td>0.97</td><td>3 / 6.3</td><td>0.64</td></tr>
+<tr><td class='l'>스킬 (격추율·생존율)</td><td>58</td><td>+0.44</td><td>[-0.20, +1.08]</td><td>±0.97</td><td>1.84</td><td>0.89</td><td>1 / 2.9</td><td>0.81</td></tr>
+</table>
+<ul>
+<li><b>승률</b>: 평균 차이 -0.56%p로 ±1.05%p 안에서 동등합니다(TOST, α = 0.05).
+z 표준편차 1.02이고 χ² p = 0.33이라, 쌍별 차이는 평가 판 수에서 오는 표본 잡음으로 설명됩니다. 팀 규모별로도 같습니다.</li>
+<li><b>스킬</b>: 평균 차이 +0.44%p, χ² p = 0.81입니다. 평균 보상 차이는 평균 0.18(최대 0.81)입니다.</li>
+<li><b>패배율</b>: JSBSim이 평균 +0.61%p 높고 95% 구간 [+0.17, +1.05]이 0을 포함하지 않습니다.
+1%p 미만이지만 통계적으로 검출되는 작은 차이이므로 논문에 함께 밝히는 것이 좋습니다(승률 차이와 거의 같은 크기이며 무승부율 차이는 없음).</li>
+</ul>
+
+<h2>6. 학습 결과 동등성</h2>
+<p>같은 설정으로 JSBSim(CPU, HHMARL 원 코드)과 JAX(GPU)에서 각각 학습한 뒤 모두 JSBSim에서 평가했습니다.
+스킬은 공격 L1(스로틀 0.9 제한까지 맞춤)이고, 지휘관은 같은 JSBSim 학습 스킬 위에서 논문 방식으로 2M 지휘 스텝 학습했습니다.</p>
+<div class="fig"><figure><img src="fig_ev_training.svg"></figure>
+<div class="cap">그림 3. 시드별 결과. p는 정확 순열검정(두 집단 평균 차이)입니다.</div></div>
+<table class="tight">
+<tr><th class="l">비교</th><th>JSBSim에서 학습 (시드별)</th><th>JAX에서 학습</th><th>차이</th><th>순열검정 p</th><th>80% 검정력 최소 검출 차이</th></tr>
+<tr><td class='l'>공격 L1 F-16 (격추율)</td><td>0.82 / 0.94 / 0.84</td><td>0.89 / 0.75 / 0.84</td><td>-3.8%p</td><td>0.50</td><td>–</td></tr>
+<tr><td class='l'>공격 L1 A-4 (격추율)</td><td>0.51 / 0.89 / 0.85</td><td>0.80 / 0.92 / 0.67</td><td>+4.6%p</td><td>0.80</td><td>–</td></tr>
+<tr><td class='l'>지휘관 2M 3대3 (승률 %)</td><td>66 / 66 / 59</td><td>8개 평균 61 (범위 50–72)</td><td>+3.3%p</td><td>0.53</td><td>10%p</td></tr>
+<tr><td class='l'>지휘관 2M 5대5 (승률 %)</td><td>78 / 73 / 60</td><td>8개 평균 66 (범위 52–82)</td><td>+3.9%p</td><td>0.61</td><td>18%p</td></tr>
+<tr><td class='l'>지휘관 2M 10대10 (승률 %)</td><td>76 / 76 / 86</td><td>8개 평균 71 (범위 51–87)</td><td>+8.3%p</td><td>0.27</td><td>15%p</td></tr>
+</table>
+<ul>
+<li>모든 비교에서 유의한 차이가 없습니다. 처음 시드 1개씩만 비교했을 때 A-4 격추율이 0.84 대 0.51로 크게 달라 보였습니다.
+그러나 JSBSim 시드 2·3은 0.89, 0.85였고, 그 차이는 시드 편차였습니다.</li>
+<li>검정력의 한계: 지휘관 승률은 시드 간 표준편차가 8–12%p라서, 이 시드 수로는 약 10–18%p 이상의 차이만 확실히 검출할 수 있습니다.
+더 작은 차이가 없음을 보이는 근거는 2–5장의 구성요소별 일치와 1장의 논리입니다.</li>
+</ul>
+
+<h2>7. 알려진 차이와 한계</h2>
+<ul>
+<li><b>혼돈</b>: 궤적은 수십 초 뒤 갈라질 수 있습니다(JSBSim끼리도 같음). 통계적 동등성만 주장합니다.</li>
+<li><b>지면 접촉</b>: 스킬 환경의 상대기가 지면에 닿는 동안 관측이 1e-4–1e-2 수준으로 달라질 수 있습니다(에피소드 결과는 같음).
+지휘관 환경은 고도 한계에서 추락 처리되어 지면 접촉이 없습니다.</li>
+<li><b>스로틀 0.9 제한</b>: HHMARL은 스로틀 명령을 0.9로 자릅니다. JAX에는 선택 옵션(--throttle_max)으로 넣었고, 학습 동등성 실험은 이 옵션을 켜고 했습니다.
+초기 JAX 스킬은 제한 없이 학습했지만, JSBSim 평가에서도 같은 성능이었습니다(5장 스킬 쌍에 포함).</li>
+<li><b>GPU 수치 재현성</b>: MIG 슬라이스가 다르면 XLA 자동 튜닝 때문에 연산 순서가 달라져 결과가 미세하게 달라집니다. 같은 슬라이스에서 자동 튜닝을 끄면 비트 단위로 같습니다.</li>
+<li><b>패배율</b>: JSBSim에서 평균 +0.6%p (5장).</li>
+<li><b>범위</b>: 이 자료는 v4 설정(paper4, 연속 행동)에 대한 것입니다.</li>
+</ul>
+
+<h2>부록. 재현 방법</h2>
+<table class="small">
+<tr><th class="l">내용</th><th class="l">명령 (sim2sim_jax 폴더, CPU)</th></tr>
+<tr><td class="l">전체 일치 테스트 (약 15분)</td><td class="l"><code>bash tests/run_evidence_suite.sh</code> → results_evidence/</td></tr>
+<tr><td class="l">혼돈 비교</td><td class="l"><code>.venv/bin/python tests/divergence_growth.py f16 6 60</code></td></tr>
+<tr><td class="l">통계·그림</td><td class="l"><code>.venv/bin/python ../report_v4/evidence_analysis.py</code> → report_v4/evidence.json</td></tr>
+<tr><td class="l">코드 버전 기록</td><td class="l">results_evidence/provenance.txt (테스트 실행 시점의 소스 파일 sha256)</td></tr>
+<tr><td class="l">평가 결과 원본</td><td class="l">results_v4/, results_v4cpu/, results_ctrl4/ (JSON, 승/무/패와 판 수)</td></tr>
+</table>
+</body></html>

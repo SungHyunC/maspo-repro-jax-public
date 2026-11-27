@@ -1,0 +1,53 @@
+{
+ "tag": "ext_tgt_s1_30M",
+ "status": "done",
+ "battle_seed": 100203,
+ "label": "B4 표적 선택 · 시드 1",
+ "policy_dir": "/home/moiq/sunghyun/GoogleDrive_MASPO_repro/sim2sim_jax/hh_runs_v4/hier_ext_tgt_s1_30M",
+ "runs_dir": "/home/moiq/sunghyun/GoogleDrive_MASPO_repro/sim2sim_jax/hh_runs_v4",
+ "started": "2026-11-20 15:24:27",
+ "steps_from": "table1",
+ "render_s": 28.5,
+ "encode": {
+  "mode": "crf 31"
+ },
+ "encode_s": 4.0,
+ "probe": {
+  "codec": "h264",
+  "width": 640,
+  "height": 360,
+  "fps": 30.0,
+  "duration_s": 35.27,
+  "decodes": true,
+  "decode_errors": ""
+ },
+ "result": {
+  "outcome": "win",
+  "steps": 264,
+  "t": 393.0,
+  "kills": 2,
+  "red_crashes": 1,
+  "blue_shot_down": 1,
+  "blue_crashes": 0,
+  "red_lost": 3,
+  "blue_lost": 1,
+  "time_up": false,
+  "opp_dead": 3,
+  "opp_shot": 2,
+  "own_dead": 1,
+  "own_shot": 1,
+  "n_opp": 3,
+  "n_own": 3,
+  "result": "win",
+  "episode": 1,
+  "seed": 100203
+ },
+ "patches": [
+  "target_select"
+ ],
+ "frame_skip": 4,
+ "speed": 12.0,
+ "bytes": 1280268,
+ "duration_s": 35.27,
+ "wall_s": 33.2
+}

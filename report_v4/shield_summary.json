@@ -1,0 +1,802 @@
+{
+ "commanders": {
+  "base_maspo_rllib_s3_30M|3": {
+   "none": {
+    "win": 72.4,
+    "draw": 7.4,
+    "loss": 20.2,
+    "own_crash": 0.96,
+    "opp_crash": 1.66,
+    "shield_s_own": null,
+    "attack": 51.2
+   },
+   "shield_own": {
+    "win": 88.0,
+    "draw": 7.0,
+    "loss": 5.0,
+    "own_crash": 0.27,
+    "opp_crash": 1.95,
+    "shield_s_own": 11.4206,
+    "attack": 51.7
+   },
+   "shield_both": {
+    "win": 35.0,
+    "draw": 50.0,
+    "loss": 15.0,
+    "own_crash": 0.85,
+    "opp_crash": 0.91,
+    "shield_s_own": 60.06526666666667,
+    "attack": 59.0
+   },
+   "gate4": {
+    "win": 73.8,
+    "draw": 12.2,
+    "loss": 14.0,
+    "own_crash": 1.0,
+    "opp_crash": 1.75,
+    "shield_s_own": null,
+    "attack": 14.6
+   },
+   "gate8": {
+    "win": 73.6,
+    "draw": 10.0,
+    "loss": 16.4,
+    "own_crash": 1.04,
+    "opp_crash": 1.62,
+    "shield_s_own": null,
+    "attack": 25.2
+   },
+   "condopp": {
+    "win": 49.0,
+    "draw": 6.8,
+    "loss": 44.2,
+    "own_crash": 1.06,
+    "opp_crash": 1.42,
+    "shield_s_own": null,
+    "attack": 64.3
+   },
+   "shield_own_gate4": {
+    "win": 75.4,
+    "draw": 16.8,
+    "loss": 7.8,
+    "own_crash": 0.73,
+    "opp_crash": 1.83,
+    "shield_s_own": 7.713066666666667,
+    "attack": 14.1
+   }
+  },
+  "base_maspo_rllib_s4_30M|3": {
+   "none": {
+    "win": 93.8,
+    "draw": 1.2,
+    "loss": 5.0,
+    "own_crash": 0.35,
+    "opp_crash": 1.72,
+    "shield_s_own": null,
+    "attack": 56.9
+   },
+   "shield_own": {
+    "win": 96.4,
+    "draw": 1.4,
+    "loss": 2.2,
+    "own_crash": 0.04,
+    "opp_crash": 1.78,
+    "shield_s_own": 5.722333333333333,
+    "attack": 56.9
+   },
+   "shield_both": {
+    "win": 49.2,
+    "draw": 45.0,
+    "loss": 5.8,
+    "own_crash": 0.38,
+    "opp_crash": 0.83,
+    "shield_s_own": 31.764400000000006,
+    "attack": 53.4
+   },
+   "gate4": {
+    "win": 92.8,
+    "draw": 2.0,
+    "loss": 5.2,
+    "own_crash": 0.56,
+    "opp_crash": 1.92,
+    "shield_s_own": null,
+    "attack": 17.9
+   },
+   "gate8": {
+    "win": 92.4,
+    "draw": 1.6,
+    "loss": 6.0,
+    "own_crash": 0.56,
+    "opp_crash": 1.78,
+    "shield_s_own": null,
+    "attack": 33.2
+   },
+   "condopp": {
+    "win": 69.4,
+    "draw": 3.8,
+    "loss": 26.8,
+    "own_crash": 0.5,
+    "opp_crash": 1.65,
+    "shield_s_own": null,
+    "attack": 57.6
+   },
+   "shield_own_gate4": {
+    "win": 94.0,
+    "draw": 2.0,
+    "loss": 4.0,
+    "own_crash": 0.35,
+    "opp_crash": 1.95,
+    "shield_s_own": 4.6822,
+    "attack": 17.5
+   }
+  },
+  "base_maspo_s4_30M|3": {
+   "none": {
+    "win": 85.8,
+    "draw": 1.0,
+    "loss": 13.2,
+    "own_crash": 0.59,
+    "opp_crash": 1.69,
+    "shield_s_own": null,
+    "attack": 48.5
+   },
+   "shield_own": {
+    "win": 94.2,
+    "draw": 1.6,
+    "loss": 4.2,
+    "own_crash": 0.09,
+    "opp_crash": 1.83,
+    "shield_s_own": 5.899,
+    "attack": 47.9
+   },
+   "shield_both": {
+    "win": 32.2,
+    "draw": 57.6,
+    "loss": 10.2,
+    "own_crash": 0.66,
+    "opp_crash": 0.79,
+    "shield_s_own": 35.337,
+    "attack": 46.8
+   },
+   "gate4": {
+    "win": 91.6,
+    "draw": 1.8,
+    "loss": 6.6,
+    "own_crash": 0.55,
+    "opp_crash": 1.81,
+    "shield_s_own": null,
+    "attack": 17.9
+   },
+   "gate8": {
+    "win": 92.0,
+    "draw": 1.6,
+    "loss": 6.4,
+    "own_crash": 0.53,
+    "opp_crash": 1.57,
+    "shield_s_own": null,
+    "attack": 30.3
+   },
+   "condopp": {
+    "win": 55.4,
+    "draw": 3.0,
+    "loss": 41.6,
+    "own_crash": 0.7,
+    "opp_crash": 1.5,
+    "shield_s_own": null,
+    "attack": 47.5
+   },
+   "shield_own_gate4": {
+    "win": 93.0,
+    "draw": 1.6,
+    "loss": 5.4,
+    "own_crash": 0.33,
+    "opp_crash": 1.86,
+    "shield_s_own": 4.351,
+    "attack": 17.2
+   }
+  },
+  "base_maspo_s7_30M|3": {
+   "none": {
+    "win": 60.0,
+    "draw": 5.0,
+    "loss": 35.0,
+    "own_crash": 1.19,
+    "opp_crash": 1.59,
+    "shield_s_own": null,
+    "attack": 35.9
+   },
+   "shield_own": {
+    "win": 79.0,
+    "draw": 5.6,
+    "loss": 15.4,
+    "own_crash": 0.53,
+    "opp_crash": 1.83,
+    "shield_s_own": 9.544066666666668,
+    "attack": 35.4
+   },
+   "shield_both": {
+    "win": 26.6,
+    "draw": 42.4,
+    "loss": 31.0,
+    "own_crash": 1.13,
+    "opp_crash": 0.89,
+    "shield_s_own": 43.449600000000004,
+    "attack": 43.2
+   },
+   "gate4": {
+    "win": 73.8,
+    "draw": 15.2,
+    "loss": 11.0,
+    "own_crash": 0.87,
+    "opp_crash": 1.64,
+    "shield_s_own": null,
+    "attack": 12.8
+   },
+   "gate8": {
+    "win": 69.4,
+    "draw": 12.6,
+    "loss": 18.0,
+    "own_crash": 0.99,
+    "opp_crash": 1.53,
+    "shield_s_own": null,
+    "attack": 19.1
+   },
+   "condopp": {
+    "win": 38.4,
+    "draw": 2.6,
+    "loss": 59.0,
+    "own_crash": 0.99,
+    "opp_crash": 1.23,
+    "shield_s_own": null,
+    "attack": 42.5
+   },
+   "shield_own_gate4": {
+    "win": 77.4,
+    "draw": 15.2,
+    "loss": 7.4,
+    "own_crash": 0.53,
+    "opp_crash": 1.77,
+    "shield_s_own": 10.066800000000002,
+    "attack": 12.1
+   }
+  },
+  "base_maspo_rllib_s3_30M|10": {
+   "none": {
+    "win": 80.4,
+    "draw": 15.2,
+    "loss": 4.4,
+    "own_crash": 3.66,
+    "opp_crash": 5.43,
+    "shield_s_own": null,
+    "attack": 58.8
+   },
+   "shield_own": {
+    "win": 97.6,
+    "draw": 2.4,
+    "loss": 0.0,
+    "own_crash": 0.4,
+    "opp_crash": 5.74,
+    "shield_s_own": 13.362279999999998,
+    "attack": 60.0
+   },
+   "shield_both": {
+    "win": 21.6,
+    "draw": 76.8,
+    "loss": 1.6,
+    "own_crash": 3.08,
+    "opp_crash": 3.03,
+    "shield_s_own": 73.34012000000001,
+    "attack": 64.2
+   },
+   "gate4": {
+    "win": 88.8,
+    "draw": 10.4,
+    "loss": 0.8,
+    "own_crash": 3.19,
+    "opp_crash": 5.86,
+    "shield_s_own": null,
+    "attack": 16.4
+   },
+   "gate8": {
+    "win": 81.6,
+    "draw": 17.0,
+    "loss": 1.4,
+    "own_crash": 3.68,
+    "opp_crash": 5.58,
+    "shield_s_own": null,
+    "attack": 33.5
+   },
+   "condopp": {
+    "win": 35.4,
+    "draw": 17.6,
+    "loss": 47.0,
+    "own_crash": 4.34,
+    "opp_crash": 4.85,
+    "shield_s_own": null,
+    "attack": 65.4
+   },
+   "shield_own_gate4": {
+    "win": 92.6,
+    "draw": 7.4,
+    "loss": 0.0,
+    "own_crash": 2.13,
+    "opp_crash": 5.97,
+    "shield_s_own": 5.98592,
+    "attack": 16.1
+   }
+  },
+  "base_maspo_rllib_s4_30M|10": {
+   "none": {
+    "win": 99.0,
+    "draw": 1.0,
+    "loss": 0.0,
+    "own_crash": 1.88,
+    "opp_crash": 5.35,
+    "shield_s_own": null,
+    "attack": 57.0
+   },
+   "shield_own": {
+    "win": 99.8,
+    "draw": 0.2,
+    "loss": 0.0,
+    "own_crash": 0.19,
+    "opp_crash": 5.33,
+    "shield_s_own": 7.246980000000001,
+    "attack": 56.3
+   },
+   "shield_both": {
+    "win": 28.8,
+    "draw": 71.0,
+    "loss": 0.2,
+    "own_crash": 1.83,
+    "opp_crash": 2.87,
+    "shield_s_own": 38.390840000000004,
+    "attack": 51.5
+   },
+   "gate4": {
+    "win": 99.8,
+    "draw": 0.2,
+    "loss": 0.0,
+    "own_crash": 1.93,
+    "opp_crash": 5.82,
+    "shield_s_own": null,
+    "attack": 18.3
+   },
+   "gate8": {
+    "win": 99.4,
+    "draw": 0.6,
+    "loss": 0.0,
+    "own_crash": 2.04,
+    "opp_crash": 5.56,
+    "shield_s_own": null,
+    "attack": 35.4
+   },
+   "condopp": {
+    "win": 81.0,
+    "draw": 8.4,
+    "loss": 10.6,
+    "own_crash": 2.12,
+    "opp_crash": 5.77,
+    "shield_s_own": null,
+    "attack": 55.7
+   },
+   "shield_own_gate4": {
+    "win": 99.0,
+    "draw": 1.0,
+    "loss": 0.0,
+    "own_crash": 1.23,
+    "opp_crash": 5.9,
+    "shield_s_own": 3.95716,
+    "attack": 17.5
+   }
+  },
+  "base_maspo_s4_30M|10": {
+   "none": {
+    "win": 98.6,
+    "draw": 0.2,
+    "loss": 1.2,
+    "own_crash": 2.21,
+    "opp_crash": 5.46,
+    "shield_s_own": null,
+    "attack": 52.0
+   },
+   "shield_own": {
+    "win": 99.8,
+    "draw": 0.2,
+    "loss": 0.0,
+    "own_crash": 0.26,
+    "opp_crash": 5.56,
+    "shield_s_own": 6.9293200000000015,
+    "attack": 50.9
+   },
+   "shield_both": {
+    "win": 9.4,
+    "draw": 90.4,
+    "loss": 0.2,
+    "own_crash": 2.52,
+    "opp_crash": 2.71,
+    "shield_s_own": 40.551919999999996,
+    "attack": 49.2
+   },
+   "gate4": {
+    "win": 99.8,
+    "draw": 0.2,
+    "loss": 0.0,
+    "own_crash": 1.9,
+    "opp_crash": 5.25,
+    "shield_s_own": null,
+    "attack": 17.2
+   },
+   "gate8": {
+    "win": 99.6,
+    "draw": 0.2,
+    "loss": 0.2,
+    "own_crash": 2.08,
+    "opp_crash": 5.38,
+    "shield_s_own": null,
+    "attack": 32.1
+   },
+   "condopp": {
+    "win": 64.0,
+    "draw": 7.8,
+    "loss": 28.2,
+    "own_crash": 3.04,
+    "opp_crash": 5.29,
+    "shield_s_own": null,
+    "attack": 49.4
+   },
+   "shield_own_gate4": {
+    "win": 99.8,
+    "draw": 0.2,
+    "loss": 0.0,
+    "own_crash": 0.95,
+    "opp_crash": 5.28,
+    "shield_s_own": 4.73606,
+    "attack": 16.4
+   }
+  },
+  "base_maspo_s7_30M|10": {
+   "none": {
+    "win": 86.2,
+    "draw": 8.2,
+    "loss": 5.6,
+    "own_crash": 3.37,
+    "opp_crash": 5.66,
+    "shield_s_own": null,
+    "attack": 44.8
+   },
+   "shield_own": {
+    "win": 98.4,
+    "draw": 1.6,
+    "loss": 0.0,
+    "own_crash": 0.64,
+    "opp_crash": 5.78,
+    "shield_s_own": 10.4633,
+    "attack": 45.5
+   },
+   "shield_both": {
+    "win": 11.0,
+    "draw": 86.8,
+    "loss": 2.2,
+    "own_crash": 2.89,
+    "opp_crash": 2.95,
+    "shield_s_own": 50.203860000000006,
+    "attack": 49.9
+   },
+   "gate4": {
+    "win": 94.2,
+    "draw": 5.0,
+    "loss": 0.8,
+    "own_crash": 2.88,
+    "opp_crash": 5.68,
+    "shield_s_own": null,
+    "attack": 14.5
+   },
+   "gate8": {
+    "win": 90.2,
+    "draw": 8.0,
+    "loss": 1.8,
+    "own_crash": 3.09,
+    "opp_crash": 5.5,
+    "shield_s_own": null,
+    "attack": 25.7
+   },
+   "condopp": {
+    "win": 48.2,
+    "draw": 7.8,
+    "loss": 44.0,
+    "own_crash": 3.64,
+    "opp_crash": 5.1,
+    "shield_s_own": null,
+    "attack": 47.0
+   },
+   "shield_own_gate4": {
+    "win": 95.0,
+    "draw": 5.0,
+    "loss": 0.0,
+    "own_crash": 1.46,
+    "opp_crash": 5.71,
+    "shield_s_own": 8.9962,
+    "attack": 13.5
+   }
+  }
+ },
+ "mean": {
+  "none|3": {
+   "win": 0.0,
+   "loss": 0.0,
+   "own_crash": 0.0,
+   "opp_crash": 0.0,
+   "k": 4
+  },
+  "shield_own|3": {
+   "win": 11.4,
+   "loss": -11.65,
+   "own_crash": -0.54,
+   "opp_crash": 0.18,
+   "k": 4
+  },
+  "shield_both|3": {
+   "win": -42.25,
+   "loss": -2.85,
+   "own_crash": -0.02,
+   "opp_crash": -0.81,
+   "k": 4
+  },
+  "gate4|3": {
+   "win": 5.0,
+   "loss": -9.15,
+   "own_crash": -0.03,
+   "opp_crash": 0.11,
+   "k": 4
+  },
+  "gate8|3": {
+   "win": 3.85,
+   "loss": -6.65,
+   "own_crash": 0.01,
+   "opp_crash": -0.04,
+   "k": 4
+  },
+  "condopp|3": {
+   "win": -24.95,
+   "loss": 24.55,
+   "own_crash": 0.04,
+   "opp_crash": -0.22,
+   "k": 4
+  },
+  "shield_own_gate4|3": {
+   "win": 6.95,
+   "loss": -12.2,
+   "own_crash": -0.29,
+   "opp_crash": 0.19,
+   "k": 4
+  },
+  "none|10": {
+   "win": 0.0,
+   "loss": 0.0,
+   "own_crash": 0.0,
+   "opp_crash": 0.0,
+   "k": 4
+  },
+  "shield_own|10": {
+   "win": 7.85,
+   "loss": -2.8,
+   "own_crash": -2.41,
+   "opp_crash": 0.13,
+   "k": 4
+  },
+  "shield_both|10": {
+   "win": -73.35,
+   "loss": -1.75,
+   "own_crash": -0.2,
+   "opp_crash": -2.58,
+   "k": 4
+  },
+  "gate4|10": {
+   "win": 4.6,
+   "loss": -2.4,
+   "own_crash": -0.31,
+   "opp_crash": 0.18,
+   "k": 4
+  },
+  "gate8|10": {
+   "win": 1.65,
+   "loss": -1.95,
+   "own_crash": -0.06,
+   "opp_crash": 0.03,
+   "k": 4
+  },
+  "condopp|10": {
+   "win": -33.9,
+   "loss": 29.65,
+   "own_crash": 0.51,
+   "opp_crash": -0.22,
+   "k": 4
+  },
+  "shield_own_gate4|10": {
+   "win": 5.55,
+   "loss": -2.8,
+   "own_crash": -1.34,
+   "opp_crash": 0.24,
+   "k": 4
+  }
+ },
+ "safe": {
+  "safe_maspo_s1_30M|3": {
+   "both": {
+    "win": 67.2,
+    "draw": 16.4,
+    "loss": 16.4,
+    "own_crash": 0.75,
+    "opp_crash": 1.34,
+    "shield_s_own": null,
+    "attack": 54.3
+   },
+   "own": {
+    "win": 89.2,
+    "draw": 4.2,
+    "loss": 6.6,
+    "own_crash": 0.54,
+    "opp_crash": 1.71,
+    "shield_s_own": null,
+    "attack": 53.9
+   }
+  },
+  "safe_maspo_s2_30M|3": {
+   "both": {
+    "win": 79.8,
+    "draw": 10.4,
+    "loss": 9.8,
+    "own_crash": 0.46,
+    "opp_crash": 1.47,
+    "shield_s_own": null,
+    "attack": 60.7
+   },
+   "own": {
+    "win": 93.8,
+    "draw": 2.2,
+    "loss": 4.0,
+    "own_crash": 0.33,
+    "opp_crash": 1.76,
+    "shield_s_own": null,
+    "attack": 57.3
+   }
+  },
+  "safe_maspo_s3_30M|3": {
+   "both": {
+    "win": 80.6,
+    "draw": 10.0,
+    "loss": 9.4,
+    "own_crash": 0.4,
+    "opp_crash": 1.43,
+    "shield_s_own": null,
+    "attack": 62.9
+   },
+   "own": {
+    "win": 93.4,
+    "draw": 3.2,
+    "loss": 3.4,
+    "own_crash": 0.32,
+    "opp_crash": 1.69,
+    "shield_s_own": null,
+    "attack": 61.4
+   }
+  },
+  "safe_maspo_s1_30M|10": {
+   "both": {
+    "win": 82.0,
+    "draw": 15.0,
+    "loss": 3.0,
+    "own_crash": 2.92,
+    "opp_crash": 4.9,
+    "shield_s_own": null,
+    "attack": 61.1
+   },
+   "own": {
+    "win": 99.0,
+    "draw": 0.4,
+    "loss": 0.6,
+    "own_crash": 2.05,
+    "opp_crash": 5.46,
+    "shield_s_own": null,
+    "attack": 58.7
+   }
+  },
+  "safe_maspo_s2_30M|10": {
+   "both": {
+    "win": 87.6,
+    "draw": 10.6,
+    "loss": 1.8,
+    "own_crash": 2.27,
+    "opp_crash": 5.05,
+    "shield_s_own": null,
+    "attack": 62.0
+   },
+   "own": {
+    "win": 99.2,
+    "draw": 0.6,
+    "loss": 0.2,
+    "own_crash": 1.32,
+    "opp_crash": 5.45,
+    "shield_s_own": null,
+    "attack": 57.3
+   }
+  },
+  "safe_maspo_s3_30M|10": {
+   "both": {
+    "win": 87.6,
+    "draw": 10.4,
+    "loss": 2.0,
+    "own_crash": 2.33,
+    "opp_crash": 4.92,
+    "shield_s_own": null,
+    "attack": 65.8
+   },
+   "own": {
+    "win": 99.4,
+    "draw": 0.6,
+    "loss": 0.0,
+    "own_crash": 1.34,
+    "opp_crash": 5.31,
+    "shield_s_own": null,
+    "attack": 63.7
+   }
+  }
+ },
+ "rule": {
+  "rule_own|3": {
+   "win": 85.2,
+   "draw": 3.0,
+   "loss": 11.8,
+   "own_crash": 0.88,
+   "opp_crash": 1.53,
+   "shield_s_own": null,
+   "attack": 39.4
+  },
+  "rule_both|3": {
+   "win": 49.0,
+   "draw": 2.2,
+   "loss": 48.8,
+   "own_crash": 1.13,
+   "opp_crash": 1.17,
+   "shield_s_own": null,
+   "attack": 31.7
+  },
+  "rule_own_shield|3": {
+   "win": 95.8,
+   "draw": 2.4,
+   "loss": 1.8,
+   "own_crash": 0.4,
+   "opp_crash": 1.69,
+   "shield_s_own": 4.6096,
+   "attack": 39.0
+  },
+  "rule_own|10": {
+   "win": 95.4,
+   "draw": 2.6,
+   "loss": 2.0,
+   "own_crash": 3.46,
+   "opp_crash": 5.1,
+   "shield_s_own": null,
+   "attack": 37.8
+  },
+  "rule_both|10": {
+   "win": 48.4,
+   "draw": 4.0,
+   "loss": 47.6,
+   "own_crash": 3.81,
+   "opp_crash": 4.02,
+   "shield_s_own": null,
+   "attack": 33.2
+  },
+  "rule_own_shield|10": {
+   "win": 99.4,
+   "draw": 0.6,
+   "loss": 0.0,
+   "own_crash": 1.3,
+   "opp_crash": 5.2,
+   "shield_s_own": 5.39376,
+   "attack": 36.8
+  }
+ }
+}

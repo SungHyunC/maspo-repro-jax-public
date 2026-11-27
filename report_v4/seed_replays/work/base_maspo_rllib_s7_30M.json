@@ -1,0 +1,51 @@
+{
+ "tag": "base_maspo_rllib_s7_30M",
+ "status": "done",
+ "battle_seed": 100203,
+ "label": "MA-SPO RLlib식 · 시드 7",
+ "policy_dir": "/home/moiq/sunghyun/GoogleDrive_MASPO_repro/sim2sim_jax/hh_runs_v4/hier_base_maspo_rllib_s7_30M",
+ "runs_dir": "/home/moiq/sunghyun/GoogleDrive_MASPO_repro/sim2sim_jax/hh_runs_v4",
+ "started": "2026-11-20 15:31:43",
+ "steps_from": "table1",
+ "render_s": 30.5,
+ "encode": {
+  "mode": "crf 31"
+ },
+ "encode_s": 4.2,
+ "probe": {
+  "codec": "h264",
+  "width": 640,
+  "height": 360,
+  "fps": 30.0,
+  "duration_s": 38.3,
+  "decodes": true,
+  "decode_errors": ""
+ },
+ "result": {
+  "outcome": "win",
+  "steps": 216,
+  "t": 322.1,
+  "kills": 1,
+  "red_crashes": 2,
+  "blue_shot_down": 1,
+  "blue_crashes": 0,
+  "red_lost": 3,
+  "blue_lost": 1,
+  "time_up": false,
+  "opp_dead": 3,
+  "opp_shot": 1,
+  "own_dead": 1,
+  "own_shot": 1,
+  "n_opp": 3,
+  "n_own": 3,
+  "result": "win",
+  "episode": 1,
+  "seed": 100203
+ },
+ "patches": [],
+ "frame_skip": 3,
+ "speed": 9.0,
+ "bytes": 1272300,
+ "duration_s": 38.3,
+ "wall_s": 35.3
+}

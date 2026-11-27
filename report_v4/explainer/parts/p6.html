@@ -1,0 +1,449 @@
+<section id="s-devices">
+<h2><small>17. 3대3 승률 올리기: 안전 장치</small>우리 기체의 추락만 막아도 지휘관 16개 모두 오르고, 평균 80.5%가 96%가 된다</h2>
+<p>평가 규칙(Table I 상대, 연사 10회, 1,500초)과 상대는 그대로 두고 <b>우리 편만</b> 바꿨다. 지휘관은 다시 학습하지 않았다. 지휘관 16개가 각각 같은 500판(시드 777)을 조건마다 치렀으므로, 같은 지휘관끼리 짝지어 비교한다.</p>
+<h3>장치의 정의</h3>
+<table class="stack">
+<thead><tr><th>장치</th><th>동작</th><th>왜</th></tr></thead>
+<tbody>
+<tr><td><b>방패</b> (Auto-GCAS 방식)</td><td>매 조종 결정마다 6초 뒤 고도를 예측한다. [2.8 km, 9.7 km] 밖으로 나갈 것 같으면 그 기체의 조종을 빼앗아 날개를 수평으로 하고 당겨 올리거나(바닥 쪽, 스로틀 최대) 밀어 내린다(천장 쪽, 스로틀 절반). 사격은 하지 않는다. 범위 안으로 200 m 이상 돌아오고, 한계에서 멀어지는 방향으로 움직이며, 최소 20 결정(2초)이 지나면 돌려준다</td><td>실제 전투기의 자동 지면 충돌 회피 장치와 같은 생각. 손실의 2/3가 스스로 추락이므로</td></tr>
+<tr><td><b>안전 기술</b></td><td>우리 팀의 공격 스킬만 16절의 안전 공격 스킬(LF2-alt)로 바꾼다. 상대는 원래 스킬</td><td>10월 실험에서 양 팀이 함께 바꾸면 상대도 강해졌으므로 우리 팀만</td></tr>
+<tr><td><b>비행 단계 경계 장치</b></td><td>20초 뒤 수평 위치가 중심에서 37 km를 넘으면 기종별로 맞춘 선회 법칙(F-16 경사 70°, A-4 80°, 속도 190 m/s 유지)으로 중심 쪽으로 돌린다. 33 km 안으로 들어오고 20 결정이 지나면 놓는다. 방패가 그 위에서 작동한다</td><td>지도 밖 이탈 추락을 막으려고 (반지름 40 km)</td></tr>
+<tr><td>혼합 지휘관</td><td>학습한 선택을 쓰되, 3 km 안의 적이 뒤에서 나를 겨누면 회피, 4 km 밖에서는 공격 대신 추적</td><td>위험 상황만 규칙으로 덮어 보기</td></tr>
+<tr><td>규칙 지휘관 (비교 기준)</td><td>학습 없이 3줄 규칙: 위협받으면 회피, 아니면 공격 거리 안의 적에게 공격, 그 밖엔 추적</td><td>학습된 지휘관이 넘어야 할 기준선</td></tr>
+</tbody>
+</table>
+<div class="easy" data-k="aeb"><b>쉽게 말하면</b><p>자동차의 차선 이탈 방지·긴급 제동 장치와 같다. 평소에는 AI가 조종하지만, 6초 뒤 바닥이나 천장에 닿을 것 같으면 장치가 핸들을 잠깐 빼앗아 안전한 높이로 되돌린 뒤 돌려준다. 실제 F-16에도 이런 장치(Auto-GCAS)가 있다.</p></div>
+{{EQ:shield}}
+{{EQ:fence}}
+<h3>결과: 지휘관 16개, 같은 500판 (JAX, 3대3)</h3>
+<table>
+<thead><tr><th>조건</th><th class="n">승률 평균</th><th class="n">같은 지휘관 대비</th><th class="n">오른 지휘관</th><th class="n">우리 자체 추락 (판당)</th></tr></thead>
+<tbody>
+<tr><td>바꾸지 않음</td><td class="n">80.5</td><td class="n">–</td><td class="n">–</td><td class="n">0.73</td></tr>
+<tr><td>방패</td><td class="n">91.6</td><td class="n">+11.1</td><td class="n">16 / 16</td><td class="n">0.16</td></tr>
+<tr><td>안전 기술</td><td class="n">92.4</td><td class="n">+11.9</td><td class="n">16 / 16</td><td class="n">0.35</td></tr>
+<tr><td>안전 기술 + 방패</td><td class="n">95.0</td><td class="n">+14.5</td><td class="n">16 / 16</td><td class="n">0.11</td></tr>
+<tr><td>방패 + 경계 장치</td><td class="n">93.0</td><td class="n">+12.5</td><td class="n">16 / 16</td><td class="n">0.07</td></tr>
+<tr class="hl"><td>안전 기술 + 방패 + 경계 장치</td><td class="n">96.0</td><td class="n">+15.5</td><td class="n">16 / 16</td><td class="n">0.05</td></tr>
+<tr><td>혼합 지휘관</td><td class="n">87.4</td><td class="n">+6.9</td><td class="n">15 / 16</td><td class="n">0.68</td></tr>
+<tr><td>혼합 지휘관 + 방패</td><td class="n">91.2</td><td class="n">+10.7</td><td class="n">15 / 16</td><td class="n">0.42</td></tr>
+<tr><td>규칙 지휘관 (5 km / 3 km), 학습 없음</td><td class="n">85.2</td><td class="n">–</td><td class="n">–</td><td class="n">–</td></tr>
+<tr><td>규칙 지휘관 + 방패</td><td class="n">95.8</td><td class="n">–</td><td class="n">–</td><td class="n">–</td></tr>
+</tbody>
+</table>
+<p>JSBSim(300판)에서도 같다. 바꾸지 않은 80.2%가 방패 91.6, 안전 기술 92.4, 안전 기술 + 방패 95.0, 방패 + 경계 장치 93.2, 셋 모두 96.1%가 되었고, 모든 조건에서 16개 모두 올랐다(부호 검정 p &lt; 0.001). 경계 장치는 지도 이탈 추락을 0으로 만들지만, 안전 기술 + 방패 위에 더한 승률 이득(약 +1%p)은 Holm 보정 후 유의하지 않다(p 0.06~0.09).</p>
+{{FIG:fr_crashcause.png|지휘관 4개(공개 코드식 4·7번, RLlib식 3·4번)의 우리 편 자기 추락 원인 (3대3 500판). 바닥(2.5 km 아래), 천장(10 km 위), 지도 경계 이탈, 과부하(9 g). 방패가 바닥과 천장 추락을 거의 없앤다. 그림의 "경계"는 11월 초의 경계 규칙(34 km 밖에서는 회피 대신 추적)으로, 지도 이탈을 일부만 줄였다. 그 뒤 만든 비행 단계 경계 장치는 지도 이탈을 0으로 만든다.}}
+<div class="why"><b>왜 이 방법은 "학습법의 개선"이 아닌가</b>
+<p>장치는 우리 기체의 추락만 줄인다. 이기는 방식을 보면, 우리가 격추한 적은 전투당 1.00대에서 0.99대로 그대로이고, 적 사망 중 자멸 비율도 63%에서 66%로 비슷하다. 즉 전술이 좋아진 것이 아니라 <b>생존</b>이 좋아진 것이다. 실제 전투기에도 자동 지면 충돌 회피 장치가 있으므로 정당한 시스템 개선이지만, 논문의 학습법(MA-SPO)만으로 논문 수치에 도달했다는 증거는 아니다. 그래서 따로 보고한다.</p>
+</div>
+<h3>상대가 바뀌면 약하다 (조건부 공격 상대)</h3>
+<p>상대 지휘관을 무작위 스크립트 대신 3줄 규칙(5 km 안이면 공격, 3 km 안에서 뒤를 잡히면 회피, 그 밖엔 추적)으로 바꾸면 우리 지휘관 16개의 평균이 50.5%로 30%p 떨어진다. 우리 방패를 켜면 68.8%다. 지금 지휘관들은 Table I의 무작위 상대에 맞춰져 있다. 이 약점을 줄이는 것이 19절 연구 확장 B1의 목표다.</p>
+<h3>방패를 켜고 다시 학습하면?</h3>
+<p>RLlib식 지휘관을 방패를 켠 채로 처음부터 학습했다(시드 3개). 방패를 켜고 평가하면 89.9%로, 방패를 평가 때만 켠 기존 지휘관(93.8%)보다 낫지 않았다. 방패를 끄고 평가하면 72.2%로 떨어진다. 학습 때부터 방패가 있으면 지휘관이 방패에 기대게 된다.</p>
+</section>
+
+<section id="s-plan">
+<h2><small>18. 앙상블과 시뮬레이션 미리 보기</small>결정할 때마다 15초 앞을 시뮬레이션해 보는 미리 보기로 지휘관 16개 모두 98%대가 되었고, 원래 시뮬레이터 JSBSim에서도 같았다</h2>
+<h3>지휘관 앙상블</h3>
+<p>지휘관 16개(공개 코드식 8, RLlib식 8)의 스킬 선택 확률을 평균해 하나를 고른다. 다시 학습하지 않는다.</p>
+<div class="easy" data-k="experts"><b>쉽게 말하면</b><p>여러 전문가의 의견을 평균하면 한 사람의 실수가 묻힌다. 지휘관 16명이 각자 낸 '공격·추적·회피 확률'을 평균해 가장 높은 것을 따른다.</p></div>
+{{EQ:ens}}
+<table>
+<caption>앙상블 결과 (3대3, 500판, 승률 %)</caption>
+<thead><tr><th>조건</th><th class="n">확률 평균</th><th class="n">다수결</th><th class="n">구성원 평균</th><th class="n">가장 좋은 구성원</th></tr></thead>
+<tbody>
+<tr><td>장치 없음</td><td class="n">85.8</td><td class="n">88.6</td><td class="n">80.5</td><td class="n">93.8</td></tr>
+<tr><td>안전 기술 + 방패 + 경계 장치</td><td class="n">98.4</td><td class="n">97.6</td><td class="n">96.0</td><td class="n">98.2</td></tr>
+<tr><td>조건부 공격 상대</td><td class="n">56.0</td><td class="n">61.4</td><td class="n">50.5</td><td class="n">69.4</td></tr>
+<tr><td>조건부 공격 상대 + 방패</td><td class="n">79.4</td><td class="n">79.4</td><td class="n">68.8</td><td class="n">75.8</td></tr>
+<tr><td>새 전투 묶음(778), 장치 없음</td><td class="n">88.6</td><td class="n">–</td><td class="n">81.7</td><td class="n">16개 중 11개보다 높음</td></tr>
+</tbody>
+</table>
+<p>앙상블은 평균 지휘관보다 확실히 낫다. 장치가 없을 때는 가장 좋은 지휘관 하나를 넘지 못하지만, 안전 장치와 함께 쓰거나 조건부 공격 상대를 만나면 구성원 최고보다 높다. 새 전투 묶음에서도 재현되었다.</p>
+
+<h3>시뮬레이션 미리 보기 (시험 시점 계획)</h3>
+<div class="easy" data-k="baduk"><b>쉽게 말하면</b><p>바둑에서 돌을 놓기 전에 머릿속으로 몇 수 앞을 읽어 보는 것과 같다. 1.5초마다 '공격하면? 따라붙으면? 피하면?'을 컴퓨터 안에서 15초 앞까지 8번씩 미리 돌려 보고, 지휘관의 선택보다 확실히 나은 것이 있을 때만 바꾼다.</p></div>
+<figure class="dg">
+<svg viewBox="0 0 900 300" role="img" aria-label="결정 시점마다 기체 하나씩, 행동 세 가지를 같은 난수로 8번씩 15초 앞까지 시뮬레이션하고, 개선이 표준오차보다 클 때만 지휘관의 선택을 바꾼다">
+<defs><marker id="am" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="7" markerHeight="7" orient="auto"><path d="M0 0L10 5L0 10z" fill="currentColor"/></marker></defs>
+<rect x="20" y="105" width="170" height="90" rx="10" fill="var(--panel)" stroke="var(--blue)" stroke-width="2"/>
+<text x="105" y="135" text-anchor="middle" font-size="16" font-weight="700">지휘관의 선택 a₀</text>
+<text x="105" y="158" text-anchor="middle" font-size="13">지금 상태 전체를</text>
+<text x="105" y="176" text-anchor="middle" font-size="13">복사해 둔다</text>
+<line x1="190" y1="150" x2="250" y2="70" stroke="currentColor" marker-end="url(#am)"/>
+<line x1="190" y1="150" x2="250" y2="150" stroke="currentColor" marker-end="url(#am)"/>
+<line x1="190" y1="150" x2="250" y2="230" stroke="currentColor" marker-end="url(#am)"/>
+<g font-size="14" font-weight="600">
+<text x="258" y="66">공격</text><text x="258" y="146">추적</text><text x="258" y="226">회피</text>
+</g>
+<g stroke-width="1.5" fill="none">
+<path d="M300 62 C 380 40, 440 90, 560 50" stroke="var(--red)"/><path d="M300 62 C 380 70, 450 30, 560 72" stroke="var(--red)" opacity=".7"/><path d="M300 62 C 370 90, 470 60, 560 94" stroke="var(--red)" opacity=".5"/>
+<path d="M300 142 C 380 120, 460 170, 560 130" stroke="var(--mute)"/><path d="M300 142 C 390 160, 450 120, 560 152" stroke="var(--mute)" opacity=".7"/><path d="M300 142 C 380 180, 470 150, 560 174" stroke="var(--mute)" opacity=".5"/>
+<path d="M300 222 C 380 200, 440 250, 560 212" stroke="var(--blue)"/><path d="M300 222 C 390 240, 450 200, 560 232" stroke="var(--blue)" opacity=".7"/><path d="M300 222 C 380 260, 470 230, 560 254" stroke="var(--blue)" opacity=".5"/>
+</g>
+<text x="430" y="20" text-anchor="middle" font-size="13">같은 난수 8벌(K = 8)로 15초(H = 10 결정) 앞까지</text>
+<text x="430" y="290" text-anchor="middle" font-size="13" style="fill:var(--mute)">상대 지휘관은 40/40/20 무작위로 가정 (시험 상대 70/20/10은 쓰지 않음)</text>
+<line x1="568" y1="150" x2="628" y2="150" stroke="currentColor" marker-end="url(#am)"/>
+<rect x="632" y="95" width="250" height="110" rx="10" fill="var(--panel)" stroke="var(--rule)"/>
+<text x="757" y="125" text-anchor="middle" font-size="15" font-weight="700">할인 보상 합 비교</text>
+<text x="757" y="149" text-anchor="middle" font-size="13">짝지은 개선 Δ가 표준오차보다</text>
+<text x="757" y="168" text-anchor="middle" font-size="13">클 때만 a₀를 a*로 바꿈</text>
+<text x="757" y="190" text-anchor="middle" font-size="13">기체 한 대씩 차례로 정함</text>
+</svg>
+<figcaption>미리 보기의 한 결정. 다른 기체의 선택을 정해 둔 채 기체 하나씩 차례로 정하는 다중 에이전트 롤아웃(Bertsekas) 방식이다. "같은 난수"로 세 행동을 비교하므로 운의 차이가 상쇄되어 짝 비교가 정밀하다.</figcaption>
+</figure>
+{{EQ:plan}}
+{{EQ:plan_rule}}
+<p class="small">설정 h10k8z1: 앞을 보는 길이 H = 10 지휘 결정(15초), 반복 K = 8, 문턱 z = 1, 할인율 γ = 0.995, 학습된 가치(critic)는 쓰지 않음. 시뮬레이터는 JAX이고, 상태 전체(모든 기체)를 복사해 굴린다.</p>
+<h4>지휘관 16개 모두 올랐다 (Table I 3대3, 100판씩)</h4>
+<div class="legend"><span><i style="background:var(--mute)"></i>계획 없음</span><span><i style="background:var(--blue)"></i>미리 보기</span></div>
+<div class="rows" role="img" aria-label="16개 지휘관의 승률이 계획 없음에서 미리 보기로 모두 오른다">
+<div class="axis"><div></div><div><span>40%</span><span>70%</span><span>100%</span></div><div></div></div>
+<div class="row"><div>RLlib식 1</div><div class="track"><div class="seg" style="left:80%;width:20%"></div><div class="dot a" style="left:80%"></div><div class="dot b" style="left:100%"></div></div><div class="val">88 → 100</div></div>
+<div class="row"><div>RLlib식 2</div><div class="track"><div class="seg" style="left:81.7%;width:18.3%"></div><div class="dot a" style="left:81.7%"></div><div class="dot b" style="left:100%"></div></div><div class="val">89 → 100</div></div>
+<div class="row"><div>RLlib식 3</div><div class="track"><div class="seg" style="left:65%;width:30%"></div><div class="dot a" style="left:65%"></div><div class="dot b" style="left:95%"></div></div><div class="val">79 → 97</div></div>
+<div class="row"><div>RLlib식 4</div><div class="track"><div class="seg" style="left:95%;width:5%"></div><div class="dot a" style="left:95%"></div><div class="dot b" style="left:100%"></div></div><div class="val">97 → 100</div></div>
+<div class="row"><div>RLlib식 5</div><div class="track"><div class="seg" style="left:58.3%;width:41.7%"></div><div class="dot a" style="left:58.3%"></div><div class="dot b" style="left:100%"></div></div><div class="val">75 → 100</div></div>
+<div class="row"><div>RLlib식 6</div><div class="track"><div class="seg" style="left:78.3%;width:21.7%"></div><div class="dot a" style="left:78.3%"></div><div class="dot b" style="left:100%"></div></div><div class="val">87 → 100</div></div>
+<div class="row"><div>RLlib식 7</div><div class="track"><div class="seg" style="left:88.3%;width:10%"></div><div class="dot a" style="left:88.3%"></div><div class="dot b" style="left:98.3%"></div></div><div class="val">93 → 99</div></div>
+<div class="row"><div>RLlib식 8</div><div class="track"><div class="seg" style="left:71.7%;width:26.6%"></div><div class="dot a" style="left:71.7%"></div><div class="dot b" style="left:98.3%"></div></div><div class="val">83 → 99</div></div>
+<div class="row"><div>공개 코드식 1</div><div class="track"><div class="seg" style="left:48.3%;width:45%"></div><div class="dot a" style="left:48.3%"></div><div class="dot b" style="left:93.3%"></div></div><div class="val">69 → 96</div></div>
+<div class="row"><div>공개 코드식 2</div><div class="track"><div class="seg" style="left:55%;width:45%"></div><div class="dot a" style="left:55%"></div><div class="dot b" style="left:100%"></div></div><div class="val">73 → 100</div></div>
+<div class="row"><div>공개 코드식 3</div><div class="track"><div class="seg" style="left:76.7%;width:21.6%"></div><div class="dot a" style="left:76.7%"></div><div class="dot b" style="left:98.3%"></div></div><div class="val">86 → 99</div></div>
+<div class="row"><div>공개 코드식 4</div><div class="track"><div class="seg" style="left:80%;width:18.3%"></div><div class="dot a" style="left:80%"></div><div class="dot b" style="left:98.3%"></div></div><div class="val">88 → 99</div></div>
+<div class="row"><div>공개 코드식 5</div><div class="track"><div class="seg" style="left:75%;width:18.3%"></div><div class="dot a" style="left:75%"></div><div class="dot b" style="left:93.3%"></div></div><div class="val">85 → 96</div></div>
+<div class="row"><div>공개 코드식 6</div><div class="track"><div class="seg" style="left:56.7%;width:41.6%"></div><div class="dot a" style="left:56.7%"></div><div class="dot b" style="left:98.3%"></div></div><div class="val">74 → 99</div></div>
+<div class="row"><div>공개 코드식 7</div><div class="track"><div class="seg" style="left:33.3%;width:46.7%"></div><div class="dot a" style="left:33.3%"></div><div class="dot b" style="left:80%"></div></div><div class="val">60 → 88</div></div>
+<div class="row"><div>공개 코드식 8</div><div class="track"><div class="seg" style="left:63.3%;width:35%"></div><div class="dot a" style="left:63.3%"></div><div class="dot b" style="left:98.3%"></div></div><div class="val">78 → 99</div></div>
+</div>
+<p>평균 81.5% → 98.2%(+16.7%p), 16개 모두 상승, 부호 검정 p = 3×10<sup>−5</sup>. RLlib식 86.4 → 99.4%, 공개 코드식 76.6 → 97.0%. 가장 낮은 지휘관(공개 코드식 7)도 60 → 88%.</p>
+<h4>계획기가 모르는 상대와 틀린 모델에서도 유지되었다</h4>
+<table>
+<thead><tr><th>확인</th><th>지휘관</th><th class="n">계획 없음</th><th class="n">미리 보기</th></tr></thead>
+<tbody>
+<tr><td>조건부 공격 상대 (계획기는 모름)</td><td>RLlib식 1 / 3 / 8, 공개 코드식 4 / 7</td><td class="n">68 / 51 / 46 / 58 / 44</td><td class="n">88 / 88 / 96 / 92 / 83</td></tr>
+<tr><td>새 전투 묶음 (778)</td><td>RLlib식 3 / 공개 코드식 7</td><td class="n">69 / 59</td><td class="n">95 / 94</td></tr>
+<tr><td>명중률을 잘못 앎 (계획기 0.5, 실제 0.8)</td><td>RLlib식 3</td><td class="n">79</td><td class="n">96</td></tr>
+<tr><td>상대 조종 신경망을 잘못 앎 (JSBSim에서 학습한 스킬로 가정)</td><td>RLlib식 3</td><td class="n">79</td><td class="n">91</td></tr>
+<tr><td>양 팀 탄약 무제한</td><td>RLlib식 3</td><td class="n">79</td><td class="n">93</td></tr>
+<tr><td>다른 학습법</td><td>MA-PPO RLlib식 4</td><td class="n">67</td><td class="n">92</td></tr>
+<tr><td>안전 장치와 함께</td><td>RLlib식 3</td><td class="n">96</td><td class="n">98</td></tr>
+</tbody>
+</table>
+<p>조건부 공격 상대에서는 지휘관 5개 모두 올라 평균 53 → 89%가 되었다.</p>
+<table>
+<caption>이기는 방식의 차이 (3대3)</caption>
+<thead><tr><th>방법</th><th class="n">우리가 격추한 적 (판당)</th><th class="n">적 사망 중 자멸 비율</th><th class="n">전투 길이 (지휘 스텝)</th></tr></thead>
+<tbody>
+<tr><td>바꾸지 않음 (16개, 500판)</td><td class="n">1.00</td><td class="n">63%</td><td class="n">348</td></tr>
+<tr><td>안전 기술 + 방패 + 경계 장치</td><td class="n">0.99</td><td class="n">66%</td><td class="n">301</td></tr>
+<tr><td>지휘관 16개 앙상블</td><td class="n">약 1.3</td><td class="n">54%</td><td class="n">300</td></tr>
+<tr class="hl"><td>미리 보기</td><td class="n">약 2.0</td><td class="n">34%</td><td class="n">약 200</td></tr>
+</tbody>
+</table>
+<div class="why ok"><b>왜 의미 있는 결과인가</b>
+<ul>
+<li><b>격추로 이긴다.</b> 미리 보기는 결정의 약 4%만 바꾸는데 격추를 두 배로 늘리고 전투를 짧게 끝낸다. 상대 자멸을 기다리는 방식이 아니다.</li>
+<li><b>시험 상대를 쓰지 않는다.</b> 계획기는 상대 지휘관을 학습 때의 40/40/20으로 가정하고, 실제 시험 상대(70/20/10, 조건부 공격)는 모른다.</li>
+<li><b>모델이 틀려도 유지된다.</b> 명중률, 상대 조종, 탄약 규칙을 틀리게 알아도 91~96%다.</li>
+</ul>
+</div>
+<h4>원래 시뮬레이터 JSBSim에서도 확인했다 (지휘관 16개 모두, 11-22)</h4>
+<div class="easy" data-k="jsbplan"><b>쉽게 말하면</b><p>지금까지의 미리 보기는 빠른 계산기(JAX) 안에서만 했다. 논문의 시합장(JSBSim)에서도 통하는지 보려고, 지휘관이 결정할 때마다 시합장에 있는 모든 비행기의 위치·속도·자세를 계산기로 그대로 옮겼다. 계산기에서 15초 앞을 미리 돌려 보고, 고른 행동은 다시 시합장에서 비행시켰다. 결과는 계산기 안에서와 같았다.</p></div>
+<ul>
+<li><b>방법</b>: JSBSim(HHMARL 환경)으로 전투를 치르면서, 지휘관이 결정할 때마다 모든 기체의 상태를 JAX로 복사해 미리 보기를 계산한다(<code>tests/plan_hier_jsbsim.py</code>). 설정은 JAX 때와 같다(15초 앞, 같은 난수 8번, z = 1, 학습된 가치 없음, 상대 40/40/20 가정).</li>
+<li><b>전투</b>: Table I 3대3 100판(전투 번호 100000~100099). 지휘관마다 같은 100판을 계획 없이 한 번, 미리 보기로 한 번 치러 전투별로 짝지어 비교했다(McNemar 검정).</li>
+</ul>
+<div class="legend"><span><i style="background:var(--mute)"></i>계획 없음 (JSBSim)</span><span><i style="background:var(--blue)"></i>미리 보기 (JSBSim)</span></div>
+<div class="rows" role="img" aria-label="JSBSim에서도 16개 지휘관의 승률이 계획 없음에서 미리 보기로 모두 오른다">
+<div class="axis"><div></div><div><span>40%</span><span>70%</span><span>100%</span></div><div></div></div>
+<div class="row"><div>RLlib식 1</div><div class="track"><div class="seg" style="left:73.3%;width:23.3%"></div><div class="dot a" style="left:73.3%"></div><div class="dot b" style="left:96.7%"></div></div><div class="val">84 → 98</div></div>
+<div class="row"><div>RLlib식 2</div><div class="track"><div class="seg" style="left:76.7%;width:23.3%"></div><div class="dot a" style="left:76.7%"></div><div class="dot b" style="left:100.0%"></div></div><div class="val">86 → 100</div></div>
+<div class="row"><div>RLlib식 3</div><div class="track"><div class="seg" style="left:43.3%;width:51.7%"></div><div class="dot a" style="left:43.3%"></div><div class="dot b" style="left:95.0%"></div></div><div class="val">66 → 97</div></div>
+<div class="row"><div>RLlib식 4</div><div class="track"><div class="seg" style="left:95.0%;width:5.0%"></div><div class="dot a" style="left:95.0%"></div><div class="dot b" style="left:100.0%"></div></div><div class="val">97 → 100</div></div>
+<div class="row"><div>RLlib식 5</div><div class="track"><div class="seg" style="left:70.0%;width:28.3%"></div><div class="dot a" style="left:70.0%"></div><div class="dot b" style="left:98.3%"></div></div><div class="val">82 → 99</div></div>
+<div class="row"><div>RLlib식 6</div><div class="track"><div class="seg" style="left:76.7%;width:21.7%"></div><div class="dot a" style="left:76.7%"></div><div class="dot b" style="left:98.3%"></div></div><div class="val">86 → 99</div></div>
+<div class="row"><div>RLlib식 7</div><div class="track"><div class="seg" style="left:80.0%;width:20.0%"></div><div class="dot a" style="left:80.0%"></div><div class="dot b" style="left:100.0%"></div></div><div class="val">88 → 100</div></div>
+<div class="row"><div>RLlib식 8</div><div class="track"><div class="seg" style="left:70.0%;width:23.3%"></div><div class="dot a" style="left:70.0%"></div><div class="dot b" style="left:93.3%"></div></div><div class="val">82 → 96</div></div>
+<div class="row"><div>공개 코드식 1</div><div class="track"><div class="seg" style="left:50.0%;width:43.3%"></div><div class="dot a" style="left:50.0%"></div><div class="dot b" style="left:93.3%"></div></div><div class="val">70 → 96</div></div>
+<div class="row"><div>공개 코드식 2</div><div class="track"><div class="seg" style="left:50.0%;width:48.3%"></div><div class="dot a" style="left:50.0%"></div><div class="dot b" style="left:98.3%"></div></div><div class="val">70 → 99</div></div>
+<div class="row"><div>공개 코드식 3</div><div class="track"><div class="seg" style="left:75.0%;width:20.0%"></div><div class="dot a" style="left:75.0%"></div><div class="dot b" style="left:95.0%"></div></div><div class="val">85 → 97</div></div>
+<div class="row"><div>공개 코드식 4</div><div class="track"><div class="seg" style="left:80.0%;width:20.0%"></div><div class="dot a" style="left:80.0%"></div><div class="dot b" style="left:100.0%"></div></div><div class="val">88 → 100</div></div>
+<div class="row"><div>공개 코드식 5</div><div class="track"><div class="seg" style="left:73.3%;width:25.0%"></div><div class="dot a" style="left:73.3%"></div><div class="dot b" style="left:98.3%"></div></div><div class="val">84 → 99</div></div>
+<div class="row"><div>공개 코드식 6</div><div class="track"><div class="seg" style="left:53.3%;width:43.3%"></div><div class="dot a" style="left:53.3%"></div><div class="dot b" style="left:96.7%"></div></div><div class="val">72 → 98</div></div>
+<div class="row"><div>공개 코드식 7</div><div class="track"><div class="seg" style="left:41.7%;width:55.0%"></div><div class="dot a" style="left:41.7%"></div><div class="dot b" style="left:96.7%"></div></div><div class="val">65 → 98</div></div>
+<div class="row"><div>공개 코드식 8</div><div class="track"><div class="seg" style="left:65.0%;width:33.3%"></div><div class="dot a" style="left:65.0%"></div><div class="dot b" style="left:98.3%"></div></div><div class="val">79 → 99</div></div>
+</div>
+<p>평균 80.3% → 98.4%(+18.2%p), 16개 모두 상승, 지휘관 단위 부호 검정 p = 3×10<sup>−5</sup>(지휘관 16개로 가능한 가장 작은 값). RLlib 방식 83.9 → 98.6%, 공개 코드 방식 76.6 → 98.3%. 미리 보기를 켜면 가장 낮은 지휘관도 96%다. 전투별 짝 비교에서 미리 보기로 새로 이기게 된 전투가 304판, 반대로 놓친 전투가 13판이다. 지휘관별 McNemar p는 16개 중 15개가 0.0042 이하다. 나머지 하나(RLlib식 4)는 계획 없이도 97판을 이겨 바뀔 수 있는 전투가 3판뿐이었고, 3판 모두 이겼다(p는 0.25보다 작아질 수 없다).</p>
+<table>
+<caption>JSBSim에서 이기는 방식 (전투당 대수, 지휘관 16개 평균, 계획 없음 → 미리 보기)</caption>
+<thead><tr><th>지표</th><th class="n">계획 없음</th><th class="n">미리 보기</th></tr></thead>
+<tbody>
+<tr><td>우리 기체 자체 추락</td><td class="n">0.76</td><td class="n">0.06</td></tr>
+<tr><td>우리가 격추당함</td><td class="n">0.44</td><td class="n">0.16</td></tr>
+<tr class="hl"><td>우리가 격추한 적</td><td class="n">0.99</td><td class="n">1.90</td></tr>
+<tr><td>적 자멸</td><td class="n">1.72</td><td class="n">1.08</td></tr>
+<tr><td>전투 길이 (지휘 스텝)</td><td class="n">353</td><td class="n">228</td></tr>
+<tr><td>지휘관 선택을 바꾼 비율</td><td class="n">–</td><td class="n">3.8%</td></tr>
+</tbody>
+</table>
+<p>JAX에서와 같은 모습이다. 결정의 약 4%만 바꾸는데 격추가 거의 두 배가 되고, 우리 추락은 거의 사라진다. 적의 자멸은 오히려 줄었으므로 상대의 자멸을 기다려 이기는 방식이 아니다.</p>
+<div class="why ok"><b>구현이 맞다는 확인</b>
+<ul>
+<li>계획 없이 돌린 16개 실행(1,600판)이 기존에 저장해 둔 JSBSim Table I 전투를 한 판도 빠짐없이 그대로 재현했다(걸음 수, 격추, 추락 모두 같음).</li>
+<li>JSBSim에서 JAX로 옮긴 상태는 나란히 계산한 JAX 상태와 상대 오차 2×10<sup>−11</sup> 안에서 같고, 옮긴 상태로 계산한 지휘관 관측은 HHMARL의 관측과 6×10<sup>−8</sup> 안에서 같다(결정 929,714번).</li>
+<li>JAX로 옮긴 지휘관은 원래(PyTorch) 지휘관과 같은 선택을 한다. CPU에서는 1,210,773번 중 1번만 달랐다. 미리 보기를 돌린 GPU에서는 0.04%(996,511번 중 356번)가 달랐는데, 미리 보기가 바꾸는 결정(3.8%)의 약 1/100이다.</li>
+<li>JAX(전투 묶음 777)와 JSBSim(다른 100판)은 짝이 아니지만, 결론은 같다: JAX 81.5 → 98.2%, JSBSim 80.3 → 98.4%.</li>
+<li>계산량: GPU 조각 하나에서 100판에 1.1~2.2시간(평균 1.75시간). 계획 없는 실행은 CPU에서 8~13분.</li>
+</ul>
+</div>
+<div class="why warn"><b>미리 보기가 쓰는 정보 (논문에 밝혀야 할 것)</b>
+<ul>
+<li>모든 기체의 상태 전체를 본다. 지휘관 관측은 가까운 적 2대와 아군 1대뿐이다.</li>
+<li>비행 물리 모델(JAX 시뮬레이터 자체)로 미래를 굴린다. 그래서 학습법의 개선이 아니라 <b>모델 기반 시험 시점 계획</b>으로 따로 보고한다.</li>
+<li>계산량: 1g GPU 조각에서 100판에 약 2.1시간(JSBSim과 함께 돌리면 평균 1.75시간). 배치로 돌리면 실시간보다 빠르다.</li>
+<li>MA-PPO 지휘관도 올린다(67 → 92%). 그래서 MA-SPO 대 MA-PPO 비교는 장치 없이 하거나 양쪽에 같은 장치를 붙여야 한다.</li>
+</ul>
+</div>
+<div class="easy" data-k="calculator"><b>쉽게 말하면</b><p>미리 보기는 '연습으로 쌓은 실력'이 아니라 '시합 중에 계산기를 들고 몇 수 앞을 읽는 것'이다. 상대의 성향은 모르지만 비행 물리는 정확히 안다는 점에서 유리하다. 그래서 학습법의 성과와 섞지 않고 따로 보고한다.</p></div>
+<h4>실패한 설정과 짝 비교에 대한 주의</h4>
+<p>처음에는 학습된 가치(critic)를 써서 짧게 보는 설정을 시험했다. 1.5초 앞 + 가치는 69.5 → 66.5%, 6초 앞 + 가치는 79 → 54%로 오히려 떨어졌다. 가치가 행동 사이의 차이를 안정적으로 매기지 못해 결정을 45~66%나 바꿨기 때문이다. 실제 시뮬레이션 결과만 보는 15초 설정은 결정의 2~4.5%만 바꾼다.</p>
+<p>같은 지휘관을 배치 구성만 바꿔 두 번 돌리면 전체 승률은 79 대 78%로 같았지만, 100판 중 35판은 개별 결말이 바뀌었다. 비행이 혼돈적이라 아주 작은 수치 차이도 개별 전투의 결말을 바꾼다. 그래서 계획 유무 비교는 두 독립 표본의 비교로 읽는다. 그렇게 읽어도 100판씩 79 대 97%는 p &lt; 0.001이고, 16개 모두 상승이라는 결론은 그대로다.</p>
+</section>
+
+<section id="s-b">
+<h2><small>19. 연구 확장 (11월 9일~22일, 다시 학습)</small>학습법을 바꾼 네 가지 가운데 확실한 개선은 없었다. 긴 전투 학습만 150초 추가 학습보다 나았다</h2>
+<p>여기부터는 장치가 아니라 <b>학습법 자체</b>를 바꾸는 실험이다. RLlib 방식 MA-SPO가 기준이고, 바꾸는 것은 하나씩이다. 모두 끝났고 아래 판정은 최종이다.</p>
+<table class="stack">
+<thead><tr><th>확장</th><th>무엇을 바꾸나</th><th>왜</th><th>판정</th></tr></thead>
+<tbody>
+<tr><td>B1 다양한 상대</td><td>판마다 상대 종류를 1/3씩 뽑음: 무작위 스크립트 혼합(Table I 70/20/10 근처는 제외), 공격·회피 거리가 무작위인 규칙 지휘관(시험용 5 km / 3 km 근처는 제외), 이전 지휘관 8개(나머지 8개는 교차 대전 시험용으로 남김)</td><td>조건부 공격 상대에서 30%p 떨어지는 약점</td><td><span class="tag n">효과 없음</span> 150초 설정, 시드 3개</td></tr>
+<tr><td>B2 관측 보강</td><td>지휘관 관측에 6개 추가: 아군·적 생존 비율, 내 남은 탄약, 팀 남은 탄약, 6초 뒤 고도 여유, 지도 가장자리까지 여유</td><td>지휘관이 탄약·고도·경계를 못 봄</td><td><span class="tag n">효과 없음</span> 오히려 낮음, 시드 5개</td></tr>
+<tr><td>B3 경계 장치</td><td>17절의 비행 단계 경계 장치</td><td>지도 이탈 추락</td><td><span class="tag m">일부</span> 이탈 0, 승률 이득은 불확실</td></tr>
+<tr><td>B4 목표 선택</td><td>지휘관이 스킬과 함께 가장 가까운 적과 두 번째로 가까운 적 중 목표를 고름(행동 6개). 스킬은 고른 적을 보고 비행</td><td>집중 사격, 목표 분배</td><td><span class="tag n">효과 없음</span> 시드 5개</td></tr>
+<tr><td>긴 전투 학습</td><td>학습 전투를 1,000 스텝(평가와 같은 길이)으로, 승리 +10·패배 −10·무승부 −5, 판마다 탄약 한도 {5, 10, 20, 50, 1,000} 무작위</td><td>학습(150초)과 평가(1,500초)의 차이</td><td><span class="tag m">불확실</span> 150초 추가 학습보다는 낫지만 출발점보다 낫다고는 증명 못 함, 시드 8개</td></tr>
+</tbody>
+</table>
+
+<h3>B1 다양한 상대: 처음부터 학습은 실패, 짝 비교 미세조정은 효과 없음</h3>
+<p>처음에는 논문 설정 그대로(150초, 격추 보상) 처음부터 학습했다. Table I 3대3이 5M에서 25.6%(관측 보강 포함), 10M에서 16.5%, 상대만 다양화한 것은 5M에서 39.5%였다(같은 단계의 기준 지휘관 58~80%). 강한 상대가 2/3라서 싸우는 법을 배우기 전에 피하는 쪽으로 굳었고, 달아나는 상대를 쫓다 지도 밖으로 나가는 추락이 많았다. 그래서 학습된 기준 지휘관(30M)에서 출발해 10M을 더 학습하고, 같은 지휘관을 논문 상대로 같은 만큼 더 학습한 <b>대조군</b>과 시드별로 짝지어 비교하는 방식으로 바꿨다. 추가 학습량이 아니라 상대 풀의 효과만 남기기 위해서다.</p>
+<p>결과(150초, 시드 3개 짝): Table I 3대3 +2.2%p, 조건부 공격 상대 +0.9%p, 교차 대전 +0.5%p로 모두 p ≥ 0.25. 효과가 없어 시드 4·5는 돌리지 않았다.</p>
+<div class="easy" data-k="pool"><b>쉽게 말하면</b><p>다양한 상대와 연습시키면 처음 보는 상대에게 강해질 것이라 기대했다. 처음부터 그렇게 가르치니 너무 어려워 싸움을 피하기만 하는 지휘관이 되었다. 이미 배운 지휘관에게 추가로 연습시켜 보니 150초 연습으로는 차이가 없었다.</p></div>
+
+<h3>긴 전투 학습: 시드 8개 짝 비교 (최종)</h3>
+<p>같은 기준 지휘관(RLlib 방식 MA-SPO, 30M)에서 출발해 10M 걸음을 더 학습했다. 같은 시드끼리 짝지어 두 설정을 비교한다.</p>
+<ul>
+<li><b>150초 대조군</b>: 논문 설정 그대로 더 학습한다. 학습 전투는 100걸음(150초)이고 격추하면 보상을 받는다.</li>
+<li><b>긴 전투</b>: 학습 전투를 1,000걸음(평가와 같은 1,500초)으로 늘리고, 끝날 때 승패 보상(이기면 +10, 지면 −10, 비기면 −5)을 더하고, 기체당 사격 횟수를 판마다 5·10·20·50·1,000회 중에서 뽑는다.</li>
+<li>상대는 두 쪽 모두 논문의 학습 상대(40/40/20)다. 시험 상대(70/20/10)로 학습하지 않았고 추가 학습량도 같다. 따라서 차이는 전투 설정에서 온다.</li>
+</ul>
+{{FIG:longbattle8.png|시드 8개의 Table I 3대3 승률(JAX 1,000판). 왼쪽은 출발점(30M), 가운데는 논문 설정으로 10M 더 학습한 150초 대조군, 오른쪽은 긴 전투로 10M 더 학습한 결과. 굵은 파랑은 평균, 주황은 긴 전투가 150초 대조군보다 낮은 시드(시드 2). 긴 전투는 150초 대조군보다 7개 시드에서 높지만, 출발점과 비교하면 시드 4·7·8은 오히려 조금 낮다.}}
+<div class="easy" data-k="long"><b>쉽게 말하면</b><p>연습 경기 시간을 시험과 같은 25분으로 늘리고, 이기면 큰 상, 지면 큰 벌, 비기면 작은 벌을 주고, 총알 수를 매번 바꿨다. 같은 출발점에서 "그냥 원래 방식대로 더 연습한 학생"과 비교하면 8명 중 7명이 나았다. 그런데 원래 방식대로 더 연습한 학생은 오히려 조금 퇴보했기 때문에, "처음 상태보다 나아졌다"고 하기에는 근거가 약하다. 또 더 잘 싸워서가 아니라 덜 떨어져서 이겼다.</p></div>
+<div class="scroll"><table>
+<caption>장치 없이 쓸 때 (승률 %, 시드 8개 평균). p는 시드 8개 짝 차이의 부호 뒤집기 검정, 8개 모두 같은 방향이면 0.0078(가능한 최솟값)</caption>
+<thead><tr><th>평가</th><th class="n">150초 대조군</th><th class="n">긴 전투</th><th class="n">차이 (%p)</th><th class="n">오른 시드</th><th class="n">p</th></tr></thead>
+<tbody>
+<tr class="hl"><td>Table I 3대3 (JAX, 1,000판)</td><td class="n">83.4</td><td class="n">90.5</td><td class="n">+7.1</td><td class="n">7/8</td><td class="n">0.023</td></tr>
+<tr><td>Table I 5대5</td><td class="n">86.9</td><td class="n">93.7</td><td class="n">+6.9</td><td class="n">8/8</td><td class="n">0.0078</td></tr>
+<tr><td>Table I 10대10</td><td class="n">93.0</td><td class="n">97.6</td><td class="n">+4.7</td><td class="n">8/8</td><td class="n">0.0078</td></tr>
+<tr><td>JSBSim 3대3 (300판)</td><td class="n">82.7</td><td class="n">89.8</td><td class="n">+7.0</td><td class="n">7/8</td><td class="n">0.016</td></tr>
+<tr><td>JSBSim 5대5 (200판)</td><td class="n">86.4</td><td class="n">94.8</td><td class="n">+8.3</td><td class="n">8/8</td><td class="n">0.0078</td></tr>
+<tr><td>JSBSim 10대10 (100판)</td><td class="n">91.9</td><td class="n">98.0</td><td class="n">+6.1</td><td class="n">7/8</td><td class="n">0.016</td></tr>
+<tr><td>조건부 공격 상대 (같은 500판)</td><td class="n">52.7</td><td class="n">58.4</td><td class="n">+5.7</td><td class="n">7/8</td><td class="n">0.047</td></tr>
+<tr><td>교차 대전: 시험용 학습 지휘관</td><td class="n">46.1</td><td class="n">53.3</td><td class="n">+7.2</td><td class="n">7/8</td><td class="n">0.016</td></tr>
+<tr><td>교차 대전: 리그 지휘관</td><td class="n">40.8</td><td class="n">44.7</td><td class="n">+4.0</td><td class="n">6/8</td><td class="n">0.047</td></tr>
+<tr><td>처음 보는 상대: 공격 90% (3대3)</td><td class="n">67.0</td><td class="n">81.8</td><td class="n">+14.7</td><td class="n">8/8</td><td class="n">0.0078</td></tr>
+<tr class="pp"><td>처음 보는 상대: 교전 70% (3대3)</td><td class="n">57.6</td><td class="n">52.8</td><td class="n">−4.8</td><td class="n">1/8</td><td class="n">0.016</td></tr>
+<tr class="pp"><td>처음 보는 상대: 교전 70% (5대5)</td><td class="n">48.8</td><td class="n">40.3</td><td class="n">−8.5</td><td class="n">1/8</td><td class="n">0.016</td></tr>
+<tr><td>처음 보는 크기: 4대4</td><td class="n">88.4</td><td class="n">94.2</td><td class="n">+5.9</td><td class="n">8/8</td><td class="n">0.0078</td></tr>
+</tbody>
+</table></div>
+<div class="scroll"><table>
+<caption>장치를 켜거나 규칙을 바꾸면 (같은 500판, 탄약 무제한은 Table I 1,000판, 승률 %, 시드 8개 평균)</caption>
+<thead><tr><th>조건</th><th class="n">150초 대조군</th><th class="n">긴 전투</th><th class="n">차이 (%p)</th><th class="n">오른 시드</th><th class="n">p</th></tr></thead>
+<tbody>
+<tr><td>장치 없음</td><td class="n">83.9</td><td class="n">90.2</td><td class="n">+6.3</td><td class="n">7/8</td><td class="n">0.016</td></tr>
+<tr><td>방패</td><td class="n">93.2</td><td class="n">92.5</td><td class="n">−0.7</td><td class="n">4/8</td><td class="n">0.63</td></tr>
+<tr class="pp"><td>안전 공격 기술 + 방패</td><td class="n">97.2</td><td class="n">94.8</td><td class="n">−2.5</td><td class="n">0/8</td><td class="n">0.0078</td></tr>
+<tr class="pp"><td>안전 기술 + 방패 + 경계 장치</td><td class="n">97.5</td><td class="n">95.5</td><td class="n">−2.0</td><td class="n">1/8</td><td class="n">0.016</td></tr>
+<tr class="pp"><td>조건부 공격 상대 + 방패</td><td class="n">73.0</td><td class="n">63.8</td><td class="n">−9.3</td><td class="n">1/8</td><td class="n">0.016</td></tr>
+<tr class="pp"><td>탄약 무제한 3대3</td><td class="n">92.3</td><td class="n">86.6</td><td class="n">−5.8</td><td class="n">0/8</td><td class="n">0.0078</td></tr>
+<tr class="pp"><td>탄약 무제한 5대5</td><td class="n">93.2</td><td class="n">89.4</td><td class="n">−3.8</td><td class="n">0/8</td><td class="n">0.0078</td></tr>
+<tr class="pp"><td>탄약 무제한 10대10</td><td class="n">96.4</td><td class="n">93.0</td><td class="n">−3.4</td><td class="n">0/8</td><td class="n">0.0078</td></tr>
+</tbody>
+</table></div>
+<table>
+<caption>어떻게 이기나 (Table I 3대3 JAX, 전투당 대수, 시드 8개 평균)</caption>
+<thead><tr><th>전투당</th><th class="n">150초 대조군</th><th class="n">긴 전투</th><th>시드 8개</th></tr></thead>
+<tbody>
+<tr><td>우리 자체 추락</td><td class="n">0.64</td><td class="n">0.33</td><td>8개 모두 감소</td></tr>
+<tr><td>우리가 격추당함</td><td class="n">0.43</td><td class="n">0.50</td><td>8개 모두 증가</td></tr>
+<tr><td>우리가 격추한 적</td><td class="n">1.03</td><td class="n">0.80</td><td>8개 모두 감소</td></tr>
+<tr><td>적 자멸</td><td class="n">1.71</td><td class="n">2.06</td><td>8개 모두 증가</td></tr>
+<tr><td>탄약 무제한: 우리가 격추당함</td><td class="n">0.45</td><td class="n">0.71</td><td>8개 모두 증가</td></tr>
+</tbody>
+</table>
+<div class="why warn"><b>그래서 판정이 "불확실"인 이유</b>
+<ul>
+<li><b>출발점과 비교하면 이득이 작다.</b> 같은 시드의 출발점(30M)보다 Table I 3대3 +4.4%p(8개 중 5개 상승, p = 0.11), JSBSim 3대3 +5.8%p(5/8, p = 0.10)다. 시드 4·7·8은 긴 전투도 출발점보다 조금 낮다. 짝 비교의 +7.1%p에는 150초 대조군이 출발점보다 낮아진 몫(−2.7%p, 8개 중 6개 하락)이 들어 있다.</li>
+<li><b>여러 비교를 함께 보정하면 남는 것이 없다.</b> 짝 비교 항목 35개를 Holm 방식으로 함께 보정하면 0.05 아래로 남는 것이 없다(가장 작은 p 0.0078 × 35 = 0.27). Table I 여섯 항목(JAX·JSBSim × 3·5·10대)만 묶어 보정하면 여섯 모두 0.047로 경계선이다.</li>
+<li><b>꼼수 검사를 다 통과하지 못한다.</b> 덜 추락해서 이기고(0.64 → 0.33대), 격추는 오히려 줄며(1.03 → 0.80대) 적의 자멸이 늘었다(1.71 → 2.06대). 탄약이 떨어지지 않는 상대와 처음 보는 교전형 상대에게는 낮다.</li>
+<li><b>장치와 효과가 겹친다.</b> 추락을 막는 장치를 켜면 이득이 사라지거나 오히려 조금 낮다.</li>
+</ul>
+<p>그래서 논문에는 "학습 전투를 평가 전투와 같은 길이로 맞추면 장치 없는 승률이 오른다. 대신 덜 싸우고 덜 추락하는 쪽으로 바뀐다" 정도로만 쓸 수 있다.</p>
+</div>
+<p class="small">긴 전투 + 다양한 상대(시드 1~3)를 긴 전투 대조군과 비교하면 Table I 3대3 −1.0%p, 조건부 공격 상대 +5.5%p(3개 모두 상승), 교차 대전 −0.6%p다. 시드 3개라 p가 0.25 아래로 내려갈 수 없어 판단하지 못한다.</p>
+
+<h3>B2 관측 보강과 B4 목표 선택: 시드 5개씩 (최종)</h3>
+<div class="easy" data-k="b2b4"><b>쉽게 말하면</b><p>지휘관에게 정보를 더 주거나(남은 총알, 고도 여유 등) "누구를 노릴지"까지 정하게 해 봤다. 다섯 명씩 가르쳐 같은 번호의 원래 학생과 비교했더니, 정보를 더 준 쪽(B2)은 대부분의 시험에서 오히려 낮았고, 목표를 고르게 한 쪽(B4)은 기본 시험에서는 같고 낯선 상대에게는 낮았다.</p></div>
+<p>둘 다 처음부터 따로 학습했으므로 짝지은 대조군이 없다. 같은 시드 번호의 기준 지휘관과 비교하고, 시드에 대한 부호 검정을 쓴다. 시드 5개로 가능한 가장 작은 p는 0.0625라서, 판정은 평균 차이의 방향, 높은 시드 수, 교차 대전, 기준 8개 전체와의 순열 검정을 함께 보고 내렸다.</p>
+<div class="scroll"><table>
+<caption>시드 5개 평균 (승률 %). 기준 = 같은 시드 번호의 RLlib 방식 MA-SPO. "높은 시드"는 5개 중 같은 시드 기준보다 높은 수</caption>
+<thead><tr><th>평가</th><th class="n">기준</th><th class="n">B2</th><th class="n">차이</th><th class="n">높은 시드</th><th class="n">B4</th><th class="n">차이</th><th class="n">높은 시드</th></tr></thead>
+<tbody>
+<tr><td>Table I 3대3 (JAX)</td><td class="n">85.3</td><td class="n">78.2</td><td class="n">−7.1</td><td class="n">1/5</td><td class="n">84.4</td><td class="n">−1.0</td><td class="n">1/5</td></tr>
+<tr><td>Table I 5대5</td><td class="n">86.5</td><td class="n">78.6</td><td class="n">−8.0</td><td class="n">1/5</td><td class="n">85.9</td><td class="n">−0.6</td><td class="n">1/5</td></tr>
+<tr><td>Table I 10대10</td><td class="n">92.3</td><td class="n">83.8</td><td class="n">−8.5</td><td class="n">0/5</td><td class="n">90.5</td><td class="n">−1.8</td><td class="n">1/5</td></tr>
+<tr><td>JSBSim Table I 3대3</td><td class="n">83.2</td><td class="n">78.6</td><td class="n">−4.6</td><td class="n">2/5</td><td class="n">83.7</td><td class="n">+0.5</td><td class="n">2/5</td></tr>
+<tr><td>같은 500판, 장치 없음</td><td class="n">85.0</td><td class="n">77.4</td><td class="n">−7.6</td><td class="n">1/5</td><td class="n">83.8</td><td class="n">−1.2</td><td class="n">1/5</td></tr>
+<tr class="pp"><td>조건부 공격 상대</td><td class="n">56.2</td><td class="n">45.4</td><td class="n">−10.8</td><td class="n">1/5</td><td class="n">42.2</td><td class="n">−14.0</td><td class="n">1/5</td></tr>
+<tr><td>안전 기술 + 방패 + 경계 장치</td><td class="n">96.5</td><td class="n">98.5</td><td class="n">+2.0</td><td class="n">5/5</td><td class="n">97.8</td><td class="n">+1.2</td><td class="n">3/5</td></tr>
+<tr class="pp"><td>교차 대전: 시험용 학습 지휘관</td><td class="n">49.2</td><td class="n">39.8</td><td class="n">−9.4</td><td class="n">1/5</td><td class="n">42.4</td><td class="n">−6.8</td><td class="n">1/5</td></tr>
+<tr class="pp"><td>교차 대전: 리그 지휘관</td><td class="n">43.1</td><td class="n">34.6</td><td class="n">−8.5</td><td class="n">1/5</td><td class="n">37.5</td><td class="n">−5.6</td><td class="n">1/5</td></tr>
+<tr><td>탄약 무제한 3대3</td><td class="n">88.5</td><td class="n">88.9</td><td class="n">+0.4</td><td class="n">2/5</td><td class="n">89.9</td><td class="n">+1.4</td><td class="n">1/5</td></tr>
+</tbody>
+</table></div>
+<ul>
+<li><b>B2는 개선이 아니다.</b> 같은 시드 기준과 비교한 평가 33개 중 28개에서 낮다. 높은 것은 대부분 시드 5뿐인데, 기준 시드 5는 8개 중 두 번째로 약한 지휘관이다(80.4%). 기준 8개 전체 평균과 비교해도 Table I 3대3 78.2 대 86.1%(순열 검정 p = 0.034)로 낮다. 낮은 이유는 무승부(평균 9.8 대 4.0%)와 우리 추락이다. 안전 장치를 모두 켜야 5개 모두 조금 높아진다.</li>
+<li><b>B4도 개선이 아니다.</b> Table I에서는 JAX와 JSBSim 모두 같은 시드 기준과 차이가 없다. 대신 상대가 바뀌면 낮다(조건부 공격 −14.0%p, 교차 대전 −6.8%p). 평가 33개 중 25개에서 낮다. 기준 8개 전체와 비교해도 조건부 공격 상대에서 42.2 대 54.9%(p = 0.0062)로 낮다.</li>
+<li>B2의 학습 곡선(Table I 3대3, 시드 5개 평균)은 5M 73, 10M 77, 15M 74, 20M 79, 25M 81, 30M 78%로 10M 뒤로 거의 오르지 않는다. 기준 8개는 71, 73, 82, 83, 83, 86%다.</li>
+</ul>
+</section>
+
+<section id="s-diff">
+<h2><small>20. 논문과의 차이 총정리</small>핵심 주장은 재현되었고, 구체 수치 셋(3대3 승률, 편대 크기 추세, 옵션 비율)과 결투는 재현되지 않았다</h2>
+<div class="scroll"><table class="stack">
+<thead><tr><th>항목</th><th>논문</th><th>우리 결과</th><th>판정</th><th>이유</th></tr></thead>
+<tbody>
+<tr><td>계층형 ≫ 평면형</td><td>FC-SPO 0%</td><td>FC-SPO 2~5%</td><td><span class="tag y">재현</span></td><td>평면형은 1,500초 보상을 0.1초 조종으로 배우지 못함</td></tr>
+<tr><td>MA-SPO &gt; MA-PPO</td><td>2~5%p 차이</td><td>약 12~15%p 차이 (16 대 16, p ≤ 0.0022)</td><td><span class="tag y">방향 재현</span></td><td>MA-PPO가 불안정. 일부 시드 붕괴</td></tr>
+<tr><td>MA-SPO 3대3 승률</td><td>90%</td><td>평균 80% (59~95%)</td><td><span class="tag m">분포 안</span></td><td>시드 편차, 탄약 제한, 고도 추락</td></tr>
+<tr><td>MA-SPO 5대5</td><td>87%</td><td>86%</td><td><span class="tag y">재현</span></td><td></td></tr>
+<tr><td>MA-SPO 10대10</td><td>83%</td><td>92%</td><td><span class="tag n">우리가 높음</span></td><td>편대 크기 추세가 반대</td></tr>
+<tr><td>편대 크기 추세</td><td>커질수록 하락</td><td>커질수록 상승 (16개 모두)</td><td><span class="tag n">반대</span></td><td>손실 교환비 0.66~0.70 &gt; 0.5. 규칙 차이 신호</td></tr>
+<tr><td>MA-PPO Table I</td><td>88 / 82 / 80</td><td>69 / 71 / 79 (16개 평균, JAX)</td><td><span class="tag n">낮음</span></td><td>PPO 불안정, 구현 민감</td></tr>
+<tr><td>옵션 비율 (공격)</td><td>72~77%</td><td>47~63%</td><td><span class="tag n">재현 안 됨</span></td><td>우리 공격 스킬의 장시간 추락</td></tr>
+<tr><td>1대1 결투</td><td>64/21/15, 56/25/19</td><td>28/48/24, 8/56/36</td><td><span class="tag n">재현 안 됨</span></td><td>L4가 L3보다 크게 낫지 않음(F-16), 고도 유지 실패(A-4)</td></tr>
+<tr><td>L1 SPO ≥ PPO (Fig. 4)</td><td>조금 높음</td><td>6개 중 5개 높음, 공격은 크게</td><td><span class="tag y">방향 재현</span></td><td>시드 1개씩</td></tr>
+<tr><td>지휘관 곡선 순서 (Fig. 5)</td><td>SPO &gt; PPO &gt; FC</td><td>같은 순서</td><td><span class="tag y">재현</span></td><td>보상 절대값은 집계 방식 차이</td></tr>
+<tr><td>탄약 규칙</td><td>언급 없음</td><td>공개 코드 연사 10회. 무제한이면 +12%p</td><td><span class="tag m">미기재</span></td><td>N2</td></tr>
+<tr><td>천장·9 g 추락</td><td>언급 없음</td><td>공개 코드에 있음. 추락의 주원인</td><td><span class="tag m">미기재</span></td><td>N8</td></tr>
+<tr><td>시드 수와 편차</td><td>언급 없음</td><td>16개, 표준편차 약 8%p</td><td><span class="tag m">미기재</span></td><td></td></tr>
+</tbody>
+</table></div>
+<div class="easy" data-k="diff"><b>쉽게 말하면</b><p>핵심 결론(계층형이 훨씬 낫다, SPO가 PPO보다 낫다)은 같게 나왔다. 숫자 몇 개(3대3 90%, 편대가 커질수록 떨어지는 추세, 공격 비율, 1대1 결투)는 달랐고, 그 차이는 대부분 시드 운과 논문에 적히지 않은 규칙으로 설명된다.</p></div>
+<div class="why"><b>그래서 논문 수치를 어떻게 읽어야 하나</b>
+<p>논문 수치가 틀렸다고 볼 근거는 없다. 3대3과 5대5는 우리 시드 분포 안에 있고, 탄약 규칙에 따라서는 시드 평균으로도 나온다. 반대로 우리가 시드 1(72%)만 보고 "재현 실패"라고 했다면 틀렸을 것이다. 다만 논문은 시드 수와 편차, 탄약 같은 환경 규칙을 밝히지 않아 정확한 재현과 공정한 비교가 어렵다. 편대 크기 추세가 반대이고 옵션 비율과 결투가 다르다는 점은, 저자의 환경과 공개 코드 사이에 우리가 모르는 차이가 더 있음을 시사한다.</p>
+</div>
+</section>
+
+<section id="s-cond">
+<h2><small>21. 실험 조건 총정리</small>조건마다 무엇을 썼고 왜 그렇게 했는지</h2>
+<div class="scroll"><table class="stack">
+<thead><tr><th>조건</th><th>쓴 값</th><th>왜</th></tr></thead>
+<tbody>
+<tr><td>탄약</td><td>기본 연사 10회 / 측정용 무제한(1,000회) / 학습용 무작위 {5, 10, 20, 50, 1,000}</td><td>기본은 공개 코드를 따르고, 무제한으로 영향과 꼼수를 재고, 무작위로 규칙에 강건한 전략을 배움 (14절)</td></tr>
+<tr><td>전투 길이</td><td>스킬 학습 100초 / 지휘관 학습 150초 / 평가 1,500초 / 긴 전투 학습 1,500초 / 안전 스킬 학습 300초</td><td>논문과 저자 답변. 학습과 평가의 차이가 추락·탄약 문제를 만들어서 긴 전투 학습과 안전 스킬을 시험</td></tr>
+<tr><td>학습 상대</td><td>40/40/20 혼합 스크립트 (논문) / Dirichlet 무작위 혼합, 공격 0.5 초과 제외 (D1b) / 상대 풀 (B1)</td><td>논문을 따르되, 평가 상대(70/20/10)는 학습에서 빼야 공정</td></tr>
+<tr><td>평가 상대</td><td>70/20/10 스크립트 (Table I) / 조건부 공격 규칙 / 학습된 지휘관 (교차 대전) / 처음 보는 조건 7개</td><td>Table I은 논문 비교용, 나머지는 강건성 확인용</td></tr>
+<tr><td>전투 크기</td><td>3대3 학습, 3대3·5대5·10대10 평가. 비대칭 1~3 대 1~5는 추가 평가</td><td>논문 Table I. 비대칭은 수적 열세에서의 행동 확인</td></tr>
+<tr><td>시작 조건</td><td>진영 무작위, 위치 상자 안 무작위, 방향 0~350° 무작위, 고도 6.7~8.5 km, 속도 150~305 m/s</td><td>공개 코드의 지휘관 학습·평가 설정 그대로. 어느 쪽에도 선공 이점 없음</td></tr>
+<tr><td>평가 판 수</td><td>JAX 1,000판 (장치 비교 500판, 미리 보기 100판) / JSBSim 300·200·100판</td><td>신뢰구간과 계산 시간의 균형. 미리 보기는 계산이 무거워 100판</td></tr>
+<tr><td>전투 묶음</td><td>시드 777 (모든 비교 공통) / 778 (재현 확인용 새 묶음)</td><td>같은 시작 상황에서 비교하고, 새 묶음으로 우연을 배제</td></tr>
+<tr><td>실행 방식</td><td>지휘관 최댓값 선택, 스킬 가우시안 평균</td><td>논문. 무작위성 없이 실력만</td></tr>
+<tr><td>지휘관 업데이트</td><td>공개 코드식 / RLlib식 (각 8 시드)</td><td>논문이 쓴 RLlib과 공개 코드가 달라서</td></tr>
+<tr><td>학습 시드</td><td>MA-SPO 16개, MA-PPO 16개 (+ RLlib 방식 시드 9~20 각 12개 진행 중), 미세조정·확장 실험 3~8개</td><td>시드 편차가 커서 여러 시드 없이는 결론 불가</td></tr>
+<tr><td>시뮬레이터</td><td>학습은 JAX(GPU), 주요 결과는 JSBSim(CPU)에서 다시 평가</td><td>속도와 원래 환경 검증을 함께</td></tr>
+<tr><td>스킬 라이브러리</td><td>원래 L4 / 안전 스킬(LF2, LF2-alt) / 우리 팀만 안전 공격 스킬</td><td>추락 문제. 양 팀이 함께 바꾸면 상대도 강해져서 우리 팀만</td></tr>
+<tr><td>지휘관 보상</td><td>논문(격추·손실) / 승패 팀 보상 추가 (X, V1, 긴 전투)</td><td>평가가 승패로 정해지는데 학습 보상에는 승패가 없어서</td></tr>
+<tr><td>장치</td><td>방패, 안전 기술, 경계 장치, 혼합 지휘관, 앙상블, 미리 보기</td><td>학습법과 별개로 승률을 올리는 시스템 개선. 따로 보고</td></tr>
+</tbody>
+</table></div>
+</section>
+
+<section id="s-merit">
+<h2><small>22. 우리 방식의 이점</small>빠른 시뮬레이터 덕분에 시드를 늘릴 수 있었고, 그래서 틀린 결론 세 개를 스스로 정정할 수 있었다</h2>
+<ol>
+<li><b>약 10배 빠른 학습, 20배 빠른 평가.</b> 지휘관 하나가 190시간에서 20시간으로 줄었다. JSBSim이었다면 8~9개월 걸릴 실험량을 몇 주에 했다.</li>
+<li><b>결과를 원래 시뮬레이터에서 믿을 수 있다.</b> 다섯 단계 동등성 검증으로, JAX에서 학습한 정책을 JSBSim에 그대로 쓸 수 있음을 보였다. 이 절차는 다른 비행 시뮬레이터 이식에도 쓸 수 있다.</li>
+<li><b>시드를 많이 쓸 수 있다.</b> MA-SPO 16개, MA-PPO 16개, 확장 실험 시드 수십 개(지휘관 110개 이상). 덕분에 시드 1개 비교로는 보이지 않거나 잘못 보이는 것을 바로잡았다.</li>
+<li><b>스스로 정정한 결론이 셋이다.</b> 평가 상대로 학습한 X의 이득(불공정), D1b의 높은 승률(명세 게이밍), 구현 방식의 +17%p(시드 운으로 부풀려짐).</li>
+<li><b>승률을 분해해 본다.</b> 격추, 자멸, 탄약 소진, 전투 길이를 따로 보고하므로 꼼수와 진짜 개선을 구별할 수 있다.</li>
+<li><b>RLlib식 업데이트는 3대3에서 도움이 될 수 있다</b>(+8.7%p, p = 0.03). 다만 크기는 불확실하다.</li>
+<li><b>다시 학습하지 않고 올리는 방법을 찾았다.</b> 안전 장치(80.5 → 96%)와 미리 보기(JAX 81.5 → 98.2%, JSBSim 80.3 → 98.4%)는 이미 학습한 지휘관에 바로 붙일 수 있다.</li>
+<li><b>JAX에서 만든 장치를 원래 시뮬레이터에서 그대로 확인할 수 있다.</b> 미리 보기를 JSBSim에서 돌릴 때도 JSBSim 상태를 매 결정마다 JAX로 옮겨 계산했고, 계획 없는 실행이 저장된 전투 1,600판을 그대로 재현해 연결이 정확함을 보였다.</li>
+</ol>
+<div class="why"><b>한계</b>
+<ul>
+<li>저자의 원래 코드(이전 Ray RLlib 기반)를 볼 수 없어서 차이의 일부는 원인을 확인할 수 없다.</li>
+<li>고도 한계 추락은 장치로 막았지만, 학습만으로 근본적으로 해결하지는 못했다.</li>
+<li>앙상블은 아직 JSBSim에서 확인하지 않았다(구현은 간단하다). 미리 보기는 11-22에 JSBSim 확인을 마쳤다.</li>
+<li>학습법을 바꾼 연구 확장 넷 가운데 확실한 개선으로 판정된 것은 없다. 긴 전투 학습도 출발점보다 낫다고는 증명하지 못했다.</li>
+<li>결론은 근접 기관포 전투와 두 기종(F-16, A-4)에 한정된다. 사람 조종사와의 대결은 하지 않았다.</li>
+<li>미세조정 실험의 "시드 3개"는 같은 기준선에서 갈라진 것이라 완전히 독립적인 시드가 아니다.</li>
+</ul>
+</div>
+</section>
+
+<section id="s-now">
+<h2><small>23. 지금 진행 중인 것 (11-24 기준)</small>남은 실험은 RLlib 방식 MA-SPO · MA-PPO 시드 9~20 학습뿐이고, 11월 30일 아침쯤 끝날 예정이다</h2>
+<p>미리 보기의 JSBSim 확인, 연구 확장(B1~B4, 긴 전투 학습), MA-PPO 16개, 기준 지휘관 교차 대전은 모두 끝났다. 대기열에는 시드 추가만 남아 있다.</p>
+<table class="stack">
+<thead><tr><th>시드</th><th>상태 (11-24 16시 기준)</th><th>예상 학습 완료</th></tr></thead>
+<tbody>
+<tr><td>9</td><td>MA-SPO 29M / 30M (25M에서 Table I 3대3 69%), MA-PPO 19M / 30M (15M에서 63%)</td><td>11-24 저녁 / 11-25 새벽</td></tr>
+<tr><td>10</td><td>MA-SPO 9M / 30M (5M에서 81%), MA-PPO 3M / 30M</td><td>11-25 아침 / 11-25 낮</td></tr>
+<tr><td>11~12</td><td>대기</td><td>11-25 ~ 11-26</td></tr>
+<tr><td>13~14</td><td>대기</td><td>11-26 ~ 11-27</td></tr>
+<tr><td>15~16</td><td>대기</td><td>11-27 ~ 11-28</td></tr>
+<tr><td>17~18</td><td>대기</td><td>11-28 ~ 11-29</td></tr>
+<tr><td>19~20</td><td>대기</td><td>11-29 ~ 11-30 아침</td></tr>
+</tbody>
+</table>
+<ul>
+<li><b>작업 하나가 하는 일</b>: 30M 걸음까지 학습하며 5M마다 Table I 3대3로 중간 평가하고, 30M에서 Table I 3대3·5대5·10대10을 JAX로 1,000판씩 평가한 뒤, CPU에서 JSBSim 확인(300·200·100판)을 차례로 돌린다. GPU를 아끼려고 처음 보는 조건, 탄약 무제한, 교차 대전은 하지 않는다.</li>
+<li><b>끝나면</b>: RLlib 방식은 MA-SPO 20개 대 MA-PPO 20개, 공개 코드 방식까지 합치면 28개 대 28개가 된다. 이 문서의 비교 표와 그림을 그 수로 다시 만든다.</li>
+<li><b>GPU</b>: A100의 MIG 1g 조각 두 개(우리 몫)와, 다른 사용자의 3g · 2g 조각을 우리 몫 메모리가 남을 때 빌려 쓴다(3 GB 이상이면 빌리고, 1.5 GB 아래로 떨어지면 즉시 돌려준다). 지휘관 하나에 우리 1g에서 약 23시간, 빌린 2g에서 약 20시간, 3g에서 약 27시간이 걸린다. 빌린 조각을 돌려줘야 하면 완료가 늦어진다. 1g 조각에 작업 두 개를 겹치면 각각 약 30% 속도로 떨어지므로 조각 하나에 작업 하나만 둔다.</li>
+<li><b>남은 일</b>: 앙상블의 JSBSim 확인(구현 간단, 아직 안 함). 3대3 승률 향상 연구(안전 장치, 앙상블, 미리 보기)를 학위논문과 원고에 넣을지는 결정을 기다리고 있다.</li>
+</ul>
+</section>
+
+<section id="s-terms">
+<h2><small>용어</small>이 문서에 나오는 말</h2>
+<table class="stack">
+<thead><tr><th>용어</th><th>뜻</th></tr></thead>
+<tbody>
+<tr><td>시드</td><td>학습의 난수 출발점. 같은 설정이라도 시드가 다르면 다른 지휘관이 나온다</td></tr>
+<tr><td>지휘 스텝</td><td>지휘관의 결정 한 번 (1.5초)</td></tr>
+<tr><td>옵션 / 스킬</td><td>지휘관이 고르는 공격·추적·회피 조종 정책. 고른 뒤 15 결정 동안 실행</td></tr>
+<tr><td>Table I</td><td>논문의 주 평가표. 공격형 상대 70/20/10, 1,500초, 3대3·5대5·10대10 승률</td></tr>
+<tr><td>WEZ</td><td>기관포 교전 구역. 반각 8°, 3.5 km 원뿔</td></tr>
+<tr><td>AA / ATA (ω<sub>t</sub> / ω<sub>a</sub>)</td><td>두 기체의 상대 자세를 나타내는 각. 2절 그림</td></tr>
+<tr><td>공개 코드식 / RLlib식</td><td>지휘관 갱신 방식 두 가지. 미니배치와 critic 구성이 다름 (5절)</td></tr>
+<tr><td>CTDE</td><td>중앙집중 학습, 분산 실행. 학습 때만 팀 전체 정보를 씀</td></tr>
+<tr><td>GAE</td><td>일반화 이점 추정. 행동이 평소보다 얼마나 좋았는지 계산하는 방법</td></tr>
+<tr><td>신뢰 영역 ε</td><td>한 번 갱신할 때 정책이 바뀔 수 있는 폭 (0.25)</td></tr>
+<tr><td>JAX / JSBSim</td><td>우리가 만든 GPU 시뮬레이터 / 논문의 원래 CPU 시뮬레이터</td></tr>
+<tr><td>MIG</td><td>GPU 하나를 독립된 조각(1g, 2g, 3g)으로 나누는 기능</td></tr>
+<tr><td>명세 게이밍</td><td>규칙의 허점을 이용해 점수를 올리는 현상 (D1b)</td></tr>
+<tr><td>PBRS</td><td>퍼텐셜 기반 보상 설계. 최적 정책을 바꾸지 않는 보상 추가</td></tr>
+<tr><td>TOST</td><td>두 단측 검정. "차이가 범위 Δ 안"을 보이는 동등성 검정</td></tr>
+<tr><td>부호 검정</td><td>짝마다 올랐는지 내렸는지만 세는 검정</td></tr>
+<tr><td>Holm 보정</td><td>여러 검정을 함께 할 때 우연한 유의를 막는 p값 보정</td></tr>
+<tr><td>D1a / D1b / X / V1 / C0~C2</td><td>10월의 승률 개선 실험 이름 (15절)</td></tr>
+<tr><td>LF v1 / LF2 / LF2-alt</td><td>장시간 비행 스킬 학습. LF2-alt는 고도 퍼텐셜 보상 포함 (16절)</td></tr>
+<tr><td>h10k8z1</td><td>미리 보기 설정: 10 결정(15초) 앞, 8번 반복, 문턱 1 표준오차</td></tr>
+<tr><td>%p</td><td>퍼센트포인트. 두 비율의 차이</td></tr>
+</tbody>
+</table>
+</section>

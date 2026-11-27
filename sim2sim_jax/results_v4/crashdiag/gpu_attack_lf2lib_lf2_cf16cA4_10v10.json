@@ -1,0 +1,113 @@
+{
+ "summary": {
+  "episodes": 1000,
+  "win": 0.568,
+  "draw": 0.24300000000000005,
+  "loss": 0.189,
+  "kills_per_ep": 8.948,
+  "own_losses_per_ep": 7.244,
+  "own_shot_per_ep": 2.338,
+  "mean_len": 713.697,
+  "unfinished": 0,
+  "option_freq": {
+   "attack": 1.0,
+   "engage": 0.0,
+   "defend": 0.0
+  },
+  "bursts_used_own_per_ep": 89.33,
+  "bursts_used_opp_per_ep": 79.902,
+  "own_empty_frac": 0.774,
+  "opp_empty_frac": 0.5926,
+  "own_shotdowns_per_burst": 0.046121123922534424,
+  "opp_crashes_per_ep": 4.828,
+  "own_crashes_per_ep": 4.906,
+  "draws_own_out_of_ammo": 1.0,
+  "crash": {
+   "own": {
+    "crashes_per_ep": 4.906,
+    "by_reason_per_ep": {
+     "diverged": 0.0,
+     "boundary": 0.096,
+     "overload": 0.072,
+     "floor": 1.251,
+     "ceiling": 3.487,
+     "unexplained": 0.0
+    },
+    "by_skill": {
+     "attack": {
+      "crashes_per_ep": 4.906,
+      "boundary": 96,
+      "overload": 72,
+      "floor": 1251,
+      "ceiling": 3487
+     },
+     "engage": {
+      "crashes_per_ep": 0.0
+     },
+     "defend": {
+      "crashes_per_ep": 0.0
+     }
+    },
+    "by_airframe_per_ep": {
+     "A4": 1.021,
+     "f16": 3.885
+    },
+    "crash_time_s_quartiles": [
+     251.39999999991633,
+     384.54999999979526,
+     639.1749999995637
+    ]
+   },
+   "opp": {
+    "crashes_per_ep": 4.828,
+    "by_reason_per_ep": {
+     "diverged": 0.0,
+     "boundary": 0.374,
+     "overload": 0.03,
+     "floor": 1.505,
+     "ceiling": 2.919,
+     "unexplained": 0.0
+    },
+    "by_skill": {
+     "attack": {
+      "crashes_per_ep": 3.445,
+      "boundary": 268,
+      "floor": 1065,
+      "ceiling": 2112
+     },
+     "engage": {
+      "crashes_per_ep": 0.917,
+      "boundary": 73,
+      "floor": 301,
+      "ceiling": 543
+     },
+     "defend": {
+      "crashes_per_ep": 0.466,
+      "boundary": 33,
+      "overload": 30,
+      "floor": 139,
+      "ceiling": 264
+     }
+    },
+    "by_airframe_per_ep": {
+     "A4": 1.517,
+     "f16": 3.311
+    },
+    "crash_time_s_quartiles": [
+     261.0499999999076,
+     407.3499999997745,
+     699.349999999509
+    ]
+   }
+  },
+  "skill_exec": "mean",
+  "no_ceiling": false,
+  "no_overload": false,
+  "commander": "attack",
+  "n": 10,
+  "strategy": "aggressive",
+  "horizon": 1000,
+  "num_missiles": 10,
+  "wall_s": 427.88812255859375
+ }
+}

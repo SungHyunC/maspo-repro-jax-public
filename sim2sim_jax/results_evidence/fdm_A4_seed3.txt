@@ -1,0 +1,240 @@
+$ .venv/bin/python tests/compare_jsbsim.py A4 300 3
+started 2026-10-20 11:20:04
+[A4] init 3.6s  IC lon=-0.1077 lat=-0.0684 h=23088ft psi=280 u=934
+after reset (JSBSim | JAX | diff):
+  position/long-gc-deg                 -0.107731217 | -0.107731217 |  1.39e-17
+  position/lat-geod-deg                -0.0684292683 | -0.0684292683 | -6.94e-17
+  position/h-sl-ft                      23088 |  23088 |  0
+  velocities/v-north-fps                162.187398 |  162.187398 | -2.84e-14
+  velocities/v-east-fps                -919.810441 | -919.810441 |  1.14e-13
+  velocities/v-down-fps                -5.57451763e-14 | -5.49636959e-14 |  7.81e-16
+  velocities/u-fps                      934 |  934 | -1.14e-13
+  velocities/v-fps                     -5.68434189e-14 | -4.29389836e-14 |  1.39e-14
+  velocities/w-fps                     -2.62012634e-14 | -2.61119704e-14 |  8.93e-17
+  velocities/p-rad_sec                  0 |  0 |  0
+  velocities/q-rad_sec                  0 |  0 |  0
+  velocities/r-rad_sec                  0 |  0 |  0
+  attitude/roll-rad                    -5.28385807e-17 | -5.17308842e-17 |  1.11e-18
+  attitude/pitch-rad                    1.82729022e-17 |  1.76529561e-17 | -6.2e-19
+  attitude/heading-true-rad             4.88692191 |  4.88692191 |  0
+  aero/alpha-rad                       -2.80527445e-17 | -2.79571418e-17 |  9.56e-20
+  aero/beta-rad                        -6.08601915e-17 | -4.59732159e-17 |  1.49e-17
+  aero/qbar-psf                         497.239655 |  497.239655 | -5.68e-14
+  velocities/mach                       0.912007987 |  0.912007987 | -1.11e-16
+  velocities/vc-fps                     683.60603 |  683.60603 | -1.02e-12
+  accelerations/n-pilot-x-norm         -0.548704383 | -0.548704383 |  0
+  accelerations/n-pilot-y-norm         -3.59375991e-13 | -3.59628005e-13 | -2.52e-16
+  accelerations/n-pilot-z-norm         -0.94170329 | -0.94170329 | -3.33e-16
+  propulsion/engine/thrust-lbs          69.9614251 |  69.9614251 |  7.11e-14
+  fcs/elevator-pos-rad                  0 |  0 |  0
+  fcs/rudder-pos-rad                    0 |  0 |  0
+  gear/gear-pos-norm                    0.996666667 |  0.996666667 |  0
+  atmosphere/density-altitude           23088 |  23088 |  0
+  propulsion/engine/n2                  60 |  60 |  0
+  inertia/cg-x-in                       300.31 |  300.31 |  0
+  position/ecef-x-ft                    20948682.4538 |  20948682.4538 |  0
+  position/ecef-z-ft                   -24852.0987151 | -24852.0987151 | -2.18e-11
+frame 1:
+  position/long-gc-deg                 -0.107756374 | -0.107756374 |  1.39e-17
+  position/lat-geod-deg                -0.0684248025 | -0.0684248025 | -2.78e-17
+  position/h-sl-ft                      23088 |  23088 |  2.57e-09
+  velocities/v-north-fps                162.157073 |  162.157073 |  2.84e-14
+  velocities/v-east-fps                -919.638466 | -919.638466 | -2.27e-13
+  velocities/v-down-fps                 0.037886168 |  0.037886168 |  6.81e-14
+  velocities/u-fps                      933.825371 |  933.825371 |  1.14e-13
+  velocities/v-fps                     -1.62412832e-06 | -1.62412831e-06 |  8.4e-15
+  velocities/w-fps                      0.0383025988 |  0.0383025988 |  1.6e-14
+  velocities/p-rad_sec                  6.30264375e-14 |  6.30136321e-14 | -1.28e-17
+  velocities/q-rad_sec                  0.00254210943 |  0.00254210943 |  1.91e-17
+  velocities/r-rad_sec                 -9.11156309e-12 | -9.11155992e-12 |  3.16e-18
+  attitude/roll-rad                    -5.13281387e-10 | -5.1328136e-10 |  2.72e-17
+  attitude/pitch-rad                    4.45940828e-07 |  4.45940828e-07 | -2.53e-17
+  attitude/heading-true-rad             4.88692191 |  4.88692191 |  0
+  aero/alpha-rad                        4.10168753e-05 |  4.10168753e-05 |  1.72e-17
+  aero/beta-rad                        -1.73922059e-09 | -1.73922058e-09 |  9e-18
+  aero/qbar-psf                         497.053737 |  497.053737 | -4.47e-11
+  velocities/mach                       0.911837471 |  0.911837471 |  9.77e-15
+  velocities/vc-fps                     683.465715 |  683.465715 | -2.63e-11
+  accelerations/n-pilot-x-norm         -0.571721887 | -0.571721887 | -2.22e-16
+  accelerations/n-pilot-y-norm          1.66635643e-08 |  1.66635641e-08 | -1.69e-16
+  accelerations/n-pilot-z-norm         -1.0120427 | -1.0120427 | -8.88e-16
+  propulsion/engine/thrust-lbs          70.1111076 |  70.1111076 |  5.13e-11
+  fcs/elevator-pos-rad                 -0.28 | -0.28 |  0
+  fcs/rudder-pos-rad                   -0.1225 | -0.1225 |  0
+  gear/gear-pos-norm                    0.995 |  0.995 |  0
+  atmosphere/density-altitude           23088 |  23088 |  2.6e-09
+frame 2:
+  position/long-gc-deg                 -0.107781522 | -0.107781522 |  2.78e-17
+  position/lat-geod-deg                -0.0684203384 | -0.0684203384 | -9.71e-17
+  position/h-sl-ft                      23087.9993 |  23087.9993 |  1.02e-10
+  velocities/v-north-fps                162.116652 |  162.116652 |  0
+  velocities/v-east-fps                -919.409235 | -919.409235 |  0
+  velocities/v-down-fps                 0.372398907 |  0.372398907 | -1.83e-14
+  velocities/u-fps                      933.592593 |  933.592593 |  0
+  velocities/v-fps                     -3.18739166e-06 | -3.18739166e-06 | -4.08e-15
+  velocities/w-fps                      0.396964357 |  0.396964357 |  3.31e-14
+  velocities/p-rad_sec                  0.00898095954 |  0.00898095954 | -9.04e-16
+  velocities/q-rad_sec                  0.0535900593 |  0.0535900593 | -4.73e-15
+  velocities/r-rad_sec                  0.0216789623 |  0.0216789623 | -1.95e-15
+  attitude/roll-rad                    -1.02636663e-09 | -1.02636663e-09 | -5.03e-18
+  attitude/pitch-rad                    2.63128161e-05 |  2.63128161e-05 |  4.17e-17
+  attitude/heading-true-rad             4.88692191 |  4.88692191 |  0
+  aero/alpha-rad                        0.000425200817 |  0.000425200817 |  3.55e-17
+  aero/beta-rad                        -3.41411381e-09 | -3.41411382e-09 | -4.37e-18
+  aero/qbar-psf                         496.806065 |  496.806065 | -1.48e-12
+  velocities/mach                       0.911610253 |  0.911610253 |  5.55e-16
+  velocities/vc-fps                     683.278761 |  683.278761 | -9.09e-13
+  accelerations/n-pilot-x-norm         -1.30538701 | -1.30538701 |  1.15e-13
+  accelerations/n-pilot-y-norm          1.2371289 |  1.2371289 | -1.13e-13
+  accelerations/n-pilot-z-norm         -2.91225913 | -2.91225913 |  2.7e-13
+  propulsion/engine/thrust-lbs          70.3342301 |  70.3342301 |  1.38e-12
+  fcs/elevator-pos-rad                 -0.28 | -0.28 |  0
+  fcs/rudder-pos-rad                   -0.1225 | -0.1225 |  0
+  gear/gear-pos-norm                    0.993333333 |  0.993333333 |  0
+  atmosphere/density-altitude           23087.9993 |  23087.9993 |  8e-11
+frame 3:
+  position/long-gc-deg                 -0.107806665 | -0.107806665 |  0
+  position/lat-geod-deg                -0.0684158752 | -0.0684158752 | -5.55e-17
+  position/h-sl-ft                      23087.9926 |  23087.9926 | -5.18e-09
+  velocities/v-north-fps                162.080212 |  162.080212 |  0
+  velocities/v-east-fps                -919.202578 | -919.202578 |  2.27e-13
+  velocities/v-down-fps                 0.600773188 |  0.600773188 | -5.4e-14
+  velocities/u-fps                      933.382251 |  933.382251 | -1.14e-13
+  velocities/v-fps                     -0.202273633 | -0.202273633 |  6.25e-15
+  velocities/w-fps                      1.12595844 |  1.12595844 | -2.66e-15
+  velocities/p-rad_sec                  0.0179400945 |  0.0179400945 | -9.3e-16
+  velocities/q-rad_sec                  0.104018653 |  0.104018653 | -4.87e-15
+  velocities/r-rad_sec                  0.0432575715 |  0.0432575715 | -2.01e-15
+  attitude/roll-rad                     8.98718742e-05 |  8.98718742e-05 | -2.5e-17
+  attitude/pitch-rad                    0.000562649346 |  0.000562649346 |  2.5e-17
+  attitude/heading-true-rad             4.88713872 |  4.88713872 |  0
+  aero/alpha-rad                        0.00120632023 |  0.00120632023 | -2.6e-18
+  aero/beta-rad                        -0.00021671023 | -0.00021671023 |  6.67e-18
+  aero/qbar-psf                         496.582995 |  496.582995 |  8.86e-11
+  velocities/mach                       0.911405441 |  0.911405441 | -1.93e-14
+  velocities/vc-fps                     683.110331 |  683.110331 |  5.26e-11
+  accelerations/n-pilot-x-norm         -1.29584322 | -1.29584322 |  4e-15
+  accelerations/n-pilot-y-norm          1.23195019 |  1.23195019 | -3.33e-15
+  accelerations/n-pilot-z-norm         -2.89387607 | -2.89387607 |  7.55e-15
+  propulsion/engine/thrust-lbs          70.5680219 |  70.5680219 | -1.02e-10
+  fcs/elevator-pos-rad                 -0.28 | -0.28 |  0
+  fcs/rudder-pos-rad                   -0.107324726 | -0.107324726 | -1.36e-15
+  gear/gear-pos-norm                    0.991666667 |  0.991666667 |  0
+  atmosphere/density-altitude           23087.9926 |  23087.9926 | -5.15e-09
+frame 10:
+  position/long-gc-deg                 -0.107982509 | -0.107982509 |  2.78e-17
+  position/lat-geod-deg                -0.0683846564 | -0.0683846564 | -4.16e-17
+  position/h-sl-ft                      23087.9093 |  23087.9093 | -6.37e-09
+  velocities/v-north-fps                161.88983 |  161.88983 | -2.84e-14
+  velocities/v-east-fps                -917.726031 | -917.726031 |  1.14e-13
+  velocities/v-down-fps                 1.5169102 |  1.5169102 |  4.62e-14
+  velocities/u-fps                      931.697727 |  931.697727 | -1.14e-13
+  velocities/v-fps                     -6.05491628 | -6.05491628 | -2.35e-13
+  velocities/w-fps                      18.285774 |  18.285774 |  3.84e-13
+  velocities/p-rad_sec                  0.105420695 |  0.105420695 |  4.72e-15
+  velocities/q-rad_sec                  0.432842543 |  0.432842543 |  1.47e-14
+  velocities/r-rad_sec                  0.148714917 |  0.148714917 |  4.66e-15
+  attitude/roll-rad                     0.00382970655 |  0.00382970655 |  3.84e-16
+  attitude/pitch-rad                    0.0179709503 |  0.0179709503 |  4.06e-16
+  attitude/heading-true-rad             4.89356841 |  4.89356841 |  8.88e-16
+  aero/alpha-rad                        0.0196237752 |  0.0196237752 |  4.16e-16
+  aero/beta-rad                        -0.00649745631 | -0.00649745631 | -2.54e-16
+  aero/qbar-psf                         495.004368 |  495.004368 |  1.09e-10
+  velocities/mach                       0.909953994 |  0.909953994 | -2.38e-14
+  velocities/vc-fps                     681.917452 |  681.917452 |  6.5e-11
+  accelerations/n-pilot-x-norm         -1.31647683 | -1.31647683 | -4.55e-14
+  accelerations/n-pilot-y-norm          0.957313241 |  0.957313241 |  3.55e-14
+  accelerations/n-pilot-z-norm         -3.12651723 | -3.12651723 | -1.05e-13
+  propulsion/engine/thrust-lbs          73.0401059 |  73.0401059 | -1.29e-10
+  fcs/elevator-pos-rad                 -0.28 | -0.28 |  0
+  fcs/rudder-pos-rad                   -0.0875 | -0.0875 |  0
+  gear/gear-pos-norm                    0.98 |  0.98 |  0
+  atmosphere/density-altitude           23087.9093 |  23087.9093 | -6.38e-09
+frame 100:
+  position/long-gc-deg                 -0.110216662 | -0.110216662 |  1.39e-17
+  position/lat-geod-deg                -0.0679917672 | -0.0679917672 | -5.55e-17
+  position/h-sl-ft                      23112.8144 |  23112.8144 | -2.18e-11
+  velocities/v-north-fps                152.67952 |  152.67952 |  3.41e-13
+  velocities/v-east-fps                -897.779637 | -897.779637 |  1.59e-12
+  velocities/v-down-fps                -49.2735716 | -49.2735716 | -3.11e-12
+  velocities/u-fps                      909.957817 |  909.957817 | -1.02e-12
+  velocities/v-fps                     -18.9695799 | -18.9695799 |  1.45e-12
+  velocities/w-fps                     -58.0010775 | -58.0010775 |  3.55e-13
+  velocities/p-rad_sec                  1.20533003 |  1.20533003 |  2.18e-14
+  velocities/q-rad_sec                 -0.856394327 | -0.856394327 |  1.11e-16
+  velocities/r-rad_sec                  0.243304207 |  0.243304207 | -2.47e-15
+  attitude/roll-rad                     0.0107993589 |  0.0107993589 |  2.43e-14
+  attitude/pitch-rad                   -0.00980959963 | -0.00980959963 |  3.28e-15
+  attitude/heading-true-rad             4.90098353 |  4.90098353 | -2.66e-15
+  aero/alpha-rad                       -0.06365429 | -0.06365429 |  3.19e-16
+  aero/beta-rad                        -0.0208014381 | -0.0208014381 |  1.56e-15
+  aero/qbar-psf                         473.684711 |  473.684711 | -7.96e-13
+  velocities/mach                       0.890617811 |  0.890617811 | -1.11e-15
+  velocities/vc-fps                     665.726245 |  665.726245 |  0
+  accelerations/n-pilot-x-norm         -0.780056174 | -0.780056174 |  0
+  accelerations/n-pilot-y-norm          1.66545007 |  1.66545007 | -6.66e-15
+  accelerations/n-pilot-z-norm          2.0585636 |  2.0585636 |  1.95e-14
+  propulsion/engine/thrust-lbs          281.130256 |  281.130256 | -1.14e-12
+  fcs/elevator-pos-rad                  0.24 |  0.24 |  0
+  fcs/rudder-pos-rad                   -0.0525 | -0.0525 |  0
+  gear/gear-pos-norm                    0.83 |  0.83 |  0
+  atmosphere/density-altitude           23112.8144 |  23112.8144 | -1.82e-11
+frame 300:
+  position/long-gc-deg                 -0.114991699 | -0.114991699 |  2.78e-17
+  position/lat-geod-deg                -0.0669548743 | -0.0669548743 | -5.55e-17
+  position/h-sl-ft                      23153.1619 |  23153.1619 | -2.04e-10
+  velocities/v-north-fps                217.970684 |  217.970684 |  2.87e-12
+  velocities/v-east-fps                -849.942413 | -849.942413 |  2.27e-12
+  velocities/v-down-fps                -29.6422231 | -29.6422231 |  3.21e-12
+  velocities/u-fps                      877.217947 |  877.217947 | -1.48e-12
+  velocities/v-fps                      9.40055079 |  9.40055079 |  2.18e-12
+  velocities/w-fps                      34.5295514 |  34.5295514 | -3.27e-13
+  velocities/p-rad_sec                 -1.77587721 | -1.77587721 | -8.48e-14
+  velocities/q-rad_sec                  0.108411433 |  0.108411433 | -2.07e-14
+  velocities/r-rad_sec                  0.151123231 |  0.151123231 |  6.88e-15
+  attitude/roll-rad                    -0.291966392 | -0.291966392 |  5.7e-14
+  attitude/pitch-rad                    0.0683757512 |  0.0683757512 | -3.29e-15
+  attitude/heading-true-rad             4.94184341 |  4.94184341 |  3.55e-15
+  aero/alpha-rad                        0.0393422576 |  0.0393422576 | -3.05e-16
+  aero/beta-rad                         0.0107076213 |  0.0107076213 |  2.5e-15
+  aero/qbar-psf                         438.356012 |  438.356012 |  1.71e-12
+  velocities/mach                       0.857503215 |  0.857503215 | -2.11e-15
+  velocities/vc-fps                     638.23808 |  638.23808 |  1.02e-12
+  accelerations/n-pilot-x-norm         -0.633147056 | -0.633147056 |  4.4e-14
+  accelerations/n-pilot-y-norm          0.496042962 |  0.496042962 | -2.85e-14
+  accelerations/n-pilot-z-norm         -2.8450609 | -2.8450609 |  2.45e-13
+  propulsion/engine/thrust-lbs          1310.20057 |  1310.20057 |  6.82e-13
+  fcs/elevator-pos-rad                 -0.224 | -0.224 |  0
+  fcs/rudder-pos-rad                    0.1225 |  0.1225 |  0
+  gear/gear-pos-norm                    0.496666667 |  0.496666667 |  0
+  atmosphere/density-altitude           23153.1619 |  23153.1619 | -2.15e-10
+300 frames in 1.3s. worst abs diff over the run:
+  position/long-gc-deg                 8.33e-17
+  position/lat-geod-deg                9.71e-17
+  position/h-sl-ft                     7.05e-09
+  velocities/v-north-fps               2.87e-12
+  velocities/v-east-fps                2.96e-12
+  velocities/v-down-fps                3.84e-12
+  velocities/u-fps                     2.39e-12
+  velocities/v-fps                     3.58e-12
+  velocities/w-fps                     6.75e-12
+  velocities/p-rad_sec                 8.48e-14
+  velocities/q-rad_sec                 4.17e-14
+  velocities/r-rad_sec                 1.36e-14
+  attitude/roll-rad                    6.24e-14
+  attitude/pitch-rad                   7.77e-15
+  attitude/heading-true-rad            8.88e-15
+  aero/alpha-rad                       7.48e-15
+  aero/beta-rad                        4.02e-15
+  aero/qbar-psf                        1.16e-10
+  velocities/mach                      2.44e-14
+  velocities/vc-fps                    7.21e-11
+  accelerations/n-pilot-x-norm         2.68e-13
+  accelerations/n-pilot-y-norm         4.4e-13
+  accelerations/n-pilot-z-norm         7.98e-13
+  propulsion/engine/thrust-lbs         1.29e-10
+  fcs/elevator-pos-rad                 0
+  fcs/rudder-pos-rad                   9.51e-15
+  gear/gear-pos-norm                   0
+  atmosphere/density-altitude          7.07e-09
+exit 0  (2026-10-20 11:20:09)

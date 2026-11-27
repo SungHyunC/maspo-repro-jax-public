@@ -1,0 +1,1 @@
+{"summary": {"episodes": 1024, "opp_killed": 0.0, "agent_killed": 0.0, "agent_crashed": 1.0, "opp_crashed": 0.0, "timeout": 0.0, "mean_return": -4.986594013671876, "mean_length": 384.630859375, "unfinished": 0, "opp_killed_95ci": 0.0, "sim": "jax", "policy": "runs_v4/escape_L3_A4", "task": "escape", "level": 3, "model": "A4", "stochastic": false, "wall_s": 54.17906951904297}}

@@ -1,0 +1,53 @@
+{
+ "tag": "ext_ftpoolh_s3_40M",
+ "status": "done",
+ "battle_seed": 100203,
+ "label": "B1 상대 풀 · 긴 전투 학습 · 시드 3",
+ "policy_dir": "/home/moiq/sunghyun/GoogleDrive_MASPO_repro/sim2sim_jax/hh_runs_v4/hier_ext_ftpoolh_s3_40M",
+ "runs_dir": "/home/moiq/sunghyun/GoogleDrive_MASPO_repro/sim2sim_jax/hh_runs_v4",
+ "started": "2026-11-20 16:09:46",
+ "steps_from": "table1",
+ "render_s": 56.4,
+ "encode": {
+  "mode": "crf 31"
+ },
+ "encode_s": 4.2,
+ "probe": {
+  "codec": "h264",
+  "width": 640,
+  "height": 360,
+  "fps": 30.0,
+  "duration_s": 36.53,
+  "decodes": true,
+  "decode_errors": ""
+ },
+ "mode": "hier",
+ "conditions": "",
+ "result": {
+  "outcome": "win",
+  "steps": 478,
+  "t": 714.3,
+  "kills": 1,
+  "red_crashes": 2,
+  "blue_shot_down": 0,
+  "blue_crashes": 0,
+  "red_lost": 3,
+  "blue_lost": 0,
+  "time_up": false,
+  "opp_dead": 3,
+  "opp_shot": 1,
+  "own_dead": 0,
+  "own_shot": 0,
+  "n_opp": 3,
+  "n_own": 3,
+  "result": "win",
+  "episode": 1,
+  "seed": 100203
+ },
+ "patches": [],
+ "frame_skip": 7,
+ "speed": 21.0,
+ "bytes": 1379251,
+ "duration_s": 36.53,
+ "wall_s": 61.2
+}

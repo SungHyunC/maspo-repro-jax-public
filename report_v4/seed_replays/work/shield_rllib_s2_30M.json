@@ -1,0 +1,57 @@
+{
+ "tag": "shield_rllib_s2_30M",
+ "status": "done",
+ "battle_seed": 100203,
+ "label": "방패 켜고 학습 · 시드 2",
+ "policy_dir": "/home/moiq/sunghyun/GoogleDrive_MASPO_repro/sim2sim_jax/hh_runs_v4_replay/hier_shield_rllib_s2_30M",
+ "runs_dir": "/home/moiq/sunghyun/GoogleDrive_MASPO_repro/sim2sim_jax/hh_runs_v4_replay",
+ "started": "2026-11-20 17:01:59",
+ "steps_from": "dry_run",
+ "dry_run_s": 9.845946073532104,
+ "render_s": 16.7,
+ "encode": {
+  "mode": "crf 31"
+ },
+ "encode_s": 2.7,
+ "probe": {
+  "codec": "h264",
+  "width": 640,
+  "height": 360,
+  "fps": 30.0,
+  "duration_s": 36.23,
+  "decodes": true,
+  "decode_errors": ""
+ },
+ "mode": "hier",
+ "conditions": "v4 skills (runs_v4) for both teams; shield on for the commander's team (look-ahead 6 s, margin 300 m), as trained and as in its reference Table I",
+ "result": {
+  "outcome": "win",
+  "steps": 69,
+  "t": 101.1,
+  "kills": 3,
+  "red_crashes": 0,
+  "blue_shot_down": 0,
+  "blue_crashes": 0,
+  "red_lost": 3,
+  "blue_lost": 0,
+  "time_up": false,
+  "opp_dead": 3,
+  "opp_shot": 3,
+  "own_dead": 0,
+  "own_shot": 0,
+  "n_opp": 3,
+  "n_own": 3,
+  "result": "win",
+  "episode": 1,
+  "seed": 100203,
+  "shield_s_per_aircraft": 0.0
+ },
+ "patches": [
+  "shield_own(t=6s,margin=300m)"
+ ],
+ "frame_skip": 1,
+ "speed": 3.0,
+ "bytes": 1016216,
+ "duration_s": 36.23,
+ "wall_s": 29.8
+}

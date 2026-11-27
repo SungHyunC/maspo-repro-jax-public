@@ -1,0 +1,177 @@
+<!DOCTYPE html>
+<html lang="ko">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>두 팀의 조종 구조</title>
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=IBM+Plex+Sans+KR:wght@400;500;600;700&display=swap" rel="stylesheet">
+<style>
+/* VOICE  clinical explainer for a student and their professor: exact, calm, no decoration
+   IDEA   a cockpit chain-of-command card: who decides, who flies, for each team, side by side
+   PICTURE one layered diagram: decision layer (differs) over a shared skill layer over the six aircraft
+   COLOUR white ground, blue = our team, red = opponents, everything else in ink and grey
+   TYPE   IBM Plex Sans KR 700 for titles, 400/500 for text
+   LAYOUT figure first, then the direct answer, the table, the time scale and the variants */
+:root{color-scheme:light dark;
+--bg:light-dark(#ffffff,#101215);--ink:light-dark(#111418,#eceae4);--muted:light-dark(#5d6168,#a3a6ad);
+--line:light-dark(#d9dbe0,#30333a);--soft:light-dark(#f3f4f7,#1a1d22);
+--blue:light-dark(#2457c5,#6d9cff);--red:light-dark(#c63b3b,#ff7a7a);
+--bluewash:light-dark(rgba(36,87,197,.08),rgba(109,156,255,.14));--redwash:light-dark(rgba(198,59,59,.08),rgba(255,122,122,.14));
+--font:"IBM Plex Sans KR",system-ui,-apple-system,"Apple SD Gothic Neo","Malgun Gothic","Noto Sans KR",sans-serif}
+:root[data-theme=light]{color-scheme:light}:root[data-theme=dark]{color-scheme:dark}
+*{box-sizing:border-box;min-width:0}
+body{margin:0;background:var(--bg);color:var(--ink);font:16px/1.6 var(--font);overflow-x:clip}
+.band{padding:clamp(24px,4vw,56px) max(5vw,16px)}
+.wrap{max-width:1040px;margin:0 auto}
+h1{font-size:clamp(28px,4.2vw,42px);line-height:1.1;margin:0 0 10px;text-wrap:balance}
+h2{font-size:22px;line-height:1.25;margin:36px 0 10px}
+.lead{color:var(--muted);margin:0 0 18px;max-width:70ch}
+figure{margin:0}
+.fig svg{display:block;width:100%;height:auto;color:var(--ink)}
+figcaption{color:var(--muted);font-size:14px;margin-top:8px;max-width:80ch}
+.answer{border-left:4px solid var(--red);padding:4px 0 4px 16px;margin:24px 0 0;max-width:72ch}
+.answer b{color:var(--red)}
+table{border-collapse:collapse;width:100%;font-size:15px;margin-top:8px}
+th,td{border-bottom:1px solid var(--line);padding:10px 8px;text-align:left;vertical-align:top}
+th{font-weight:600;color:var(--muted);font-size:14px}
+td.b{color:var(--blue)}td.r{color:var(--red)}
+ul{padding-left:20px;max-width:74ch}li{margin:4px 0}
+.note{color:var(--muted);font-size:14px}
+@media(max-width:600px){table{font-size:13px}.stack thead{display:none}.stack tr{display:grid;padding-block:10px}.stack td{display:flow-root;border:0;padding:3px 0;padding-inline-start:8em;text-align:start}.stack td::before{content:attr(data-l);float:inline-start;width:7.5em;margin-inline-start:-8em;white-space:normal;color:var(--muted)}.stack td:empty{display:none}}
+</style>
+<script>new MutationObserver(()=>{for(const c of document.querySelectorAll('.stack td:not([data-l])')){let i=0,p=c;while(p=p.previousElementSibling)i+=p.colSpan;c.dataset.l=c.closest('table').rows[0].cells[i]?.textContent||''}}).observe(document,{childList:true,subtree:true})</script>
+</head>
+<body>
+<section class="band"><div class="wrap">
+<h1>두 팀은 같은 기술로 날고, '무엇을 할지' 정하는 쪽만 다릅니다</h1>
+<p class="lead">3대 3 공중전 한 판의 구조입니다. 지휘관은 비행기가 아니라 판단만 하는 신경망입니다. 아래 그림에서 위층이 판단, 가운데가 실제 비행 기술, 맨 아래가 기체입니다.</p>
+
+<figure class="fig">
+<svg viewBox="0 0 960 610" role="img" aria-label="파랑 팀은 학습한 지휘관 신경망이 기체마다 관측을 보고 1.5초마다 기술을 정하고, 빨강 팀은 전장을 보지 않는 주사위 스크립트가 정한다. 두 팀 모두 같은 기술 신경망이 0.1초마다 기체를 조종한다.">
+<defs>
+  <marker id="ah" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="7" markerHeight="7" orient="auto-start-reverse"><path d="M0,0 L10,5 L0,10 z" fill="currentColor"/></marker>
+  <marker id="ahb" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="7" markerHeight="7" orient="auto-start-reverse"><path d="M0,0 L10,5 L0,10 z" style="fill:var(--blue)"/></marker>
+  <symbol id="plane" viewBox="-20 -20 40 40"><path d="M0,-18 L4,-8 L4,-2 L18,6 L18,9 L4,5 L3,12 L8,16 L8,18 L0,16 L-8,18 L-8,16 L-3,12 L-4,5 L-18,9 L-18,6 L-4,-2 L-4,-8 Z"/></symbol>
+</defs>
+<g font-family="IBM Plex Sans KR, system-ui, sans-serif" font-size="13" fill="currentColor">
+  <!-- team headers -->
+  <text x="250" y="30" text-anchor="middle" font-size="17" font-weight="700" style="fill:var(--blue)">파랑 · 우리 팀</text>
+  <text x="250" y="50" text-anchor="middle" style="fill:var(--muted)">학습한 지휘관이 판단</text>
+  <text x="710" y="30" text-anchor="middle" font-size="17" font-weight="700" style="fill:var(--red)">빨강 · 상대 팀</text>
+  <text x="710" y="50" text-anchor="middle" style="fill:var(--muted)">주사위 스크립트가 판단 (학습 안 함)</text>
+  <line x1="480" y1="64" x2="480" y2="296" stroke-dasharray="4 5" style="stroke:var(--line)"/>
+
+  <!-- blue: optional planner -->
+  <rect x="60" y="72" width="380" height="40" rx="8" fill="none" stroke-dasharray="6 4" style="stroke:var(--blue)"/>
+  <text x="250" y="97" text-anchor="middle">미리 보기 (시험 때만 켜는 추가 장치) · 결정의 약 4%를 고침</text>
+  <line x1="250" y1="112" x2="250" y2="132" marker-end="url(#ahb)" style="stroke:var(--blue)"/>
+
+  <!-- blue: commander networks -->
+  <rect x="60" y="136" width="230" height="64" rx="10" style="fill:var(--bluewash);stroke:var(--blue)"/>
+  <text x="175" y="162" text-anchor="middle" font-weight="600">지휘관 신경망 · F-16용</text>
+  <text x="175" y="184" text-anchor="middle" style="fill:var(--muted)">B1·B3이 함께 씀</text>
+  <rect x="310" y="136" width="130" height="64" rx="10" style="fill:var(--bluewash);stroke:var(--blue)"/>
+  <text x="375" y="162" text-anchor="middle" font-weight="600">지휘관 · A-4용</text>
+  <text x="375" y="184" text-anchor="middle" style="fill:var(--muted)">B2</text>
+
+  <!-- red: scripted dice -->
+  <rect x="520" y="136" width="380" height="64" rx="10" style="fill:var(--redwash);stroke:var(--red)"/>
+  <text x="710" y="162" text-anchor="middle" font-weight="600">주사위: 공격 70% · 접근 20% · 회피 10%</text>
+  <text x="710" y="184" text-anchor="middle" style="fill:var(--muted)">기체마다 따로 뽑음 · 전장은 보지 않음</text>
+
+  <!-- decision arrows -->
+  <g stroke="currentColor" fill="none" marker-end="url(#ah)">
+    <line x1="110" y1="200" x2="110" y2="297"/><line x1="230" y1="200" x2="230" y2="297"/><line x1="375" y1="200" x2="375" y2="297"/>
+    <line x1="570" y1="200" x2="570" y2="297"/><line x1="690" y1="200" x2="690" y2="297"/><line x1="835" y1="200" x2="835" y2="297"/>
+  </g>
+  <text x="118" y="262">1.5초마다</text><text x="118" y="278">기술 지정</text>
+  <text x="578" y="262">1.5초마다</text><text x="578" y="278">무작위 지정</text>
+
+  <!-- blue observation loop (red has none) -->
+  <path d="M86,470 H40 V168 H58" fill="none" stroke-dasharray="3 4" marker-end="url(#ahb)" style="stroke:var(--blue)"/>
+  <text transform="translate(30,330) rotate(-90)" text-anchor="middle" style="fill:var(--blue)">관측: 자기 + 적 2대 + 아군 1대</text>
+
+  <!-- shared skill layer -->
+  <rect x="46" y="300" width="874" height="72" rx="12" style="fill:var(--soft);stroke:var(--line)"/>
+  <text x="483" y="318" text-anchor="middle" font-weight="600">기술 신경망 (공격 · 접근 · 회피) × (F-16 · A-4) — 두 팀이 똑같은 것을 씀</text>
+  <g font-size="12" text-anchor="middle">
+    <rect x="70" y="330" width="80" height="30" rx="6" style="fill:var(--bg);stroke:var(--blue)"/><text x="110" y="350">공격</text>
+    <rect x="190" y="330" width="80" height="30" rx="6" style="fill:var(--bg);stroke:var(--blue)"/><text x="230" y="350">접근</text>
+    <rect x="335" y="330" width="80" height="30" rx="6" style="fill:var(--bg);stroke:var(--blue)"/><text x="375" y="350">회피</text>
+    <rect x="530" y="330" width="80" height="30" rx="6" style="fill:var(--bg);stroke:var(--red)"/><text x="570" y="350">공격</text>
+    <rect x="650" y="330" width="80" height="30" rx="6" style="fill:var(--bg);stroke:var(--red)"/><text x="690" y="350">공격</text>
+    <rect x="795" y="330" width="80" height="30" rx="6" style="fill:var(--bg);stroke:var(--red)"/><text x="835" y="350">접근</text>
+  </g>
+
+  <!-- control arrows -->
+  <g stroke="currentColor" fill="none" marker-end="url(#ah)">
+    <line x1="110" y1="372" x2="110" y2="440"/><line x1="230" y1="372" x2="230" y2="440"/><line x1="375" y1="372" x2="375" y2="440"/>
+    <line x1="570" y1="372" x2="570" y2="440"/><line x1="690" y1="372" x2="690" y2="440"/><line x1="835" y1="372" x2="835" y2="440"/>
+  </g>
+  <text x="118" y="404">0.1초마다</text><text x="118" y="420">조종면·추력</text>
+  <text x="578" y="404">0.1초마다</text><text x="578" y="420">조종면·추력</text>
+
+  <!-- aircraft -->
+  <use href="#plane" x="90" y="450" width="40" height="40" transform="rotate(90 110 470)" style="fill:var(--blue)"/>
+  <use href="#plane" x="210" y="450" width="40" height="40" transform="rotate(90 230 470)" style="fill:var(--blue)"/>
+  <use href="#plane" x="355" y="450" width="40" height="40" transform="rotate(90 375 470)" style="fill:var(--blue)"/>
+  <use href="#plane" x="550" y="450" width="40" height="40" transform="rotate(-90 570 470)" style="fill:var(--red)"/>
+  <use href="#plane" x="670" y="450" width="40" height="40" transform="rotate(-90 690 470)" style="fill:var(--red)"/>
+  <use href="#plane" x="815" y="450" width="40" height="40" transform="rotate(-90 835 470)" style="fill:var(--red)"/>
+  <g text-anchor="middle">
+    <text x="110" y="512">B1 · F-16</text><text x="230" y="512">B3 · F-16</text><text x="375" y="512">B2 · A-4</text>
+    <text x="570" y="512">R4 · F-16</text><text x="690" y="512">R6 · F-16</text><text x="835" y="512">R5 · A-4</text>
+  </g>
+
+  <!-- physics -->
+  <rect x="46" y="534" width="874" height="44" rx="10" fill="none" style="stroke:var(--line)"/>
+  <text x="483" y="561" text-anchor="middle" style="fill:var(--muted)">비행 물리 시뮬레이터: JSBSim(논문) 또는 JAX(우리 재현, 같은 계산을 GPU로)</text>
+</g>
+</svg>
+<figcaption>점선 화살표(관측)는 파랑에만 있습니다. 파랑의 지휘관은 기체마다 전장을 보고 기술을 고르고, 빨강은 보지 않고 비율대로 뽑습니다. 가운데 기술 층과 그 아래는 두 팀이 똑같습니다. 칸 속 기술 이름은 한 순간의 예입니다.</figcaption>
+</figure>
+
+<div class="answer">
+<p><b>빨간 기체는 누가 조종하나요?</b> 실제 비행은 우리와 똑같은 기술 신경망이 합니다(공격·접근·회피, 기종별). 다만 빨강에는 학습한 지휘관이 없습니다. 1.5초마다 기체마다 따로 주사위를 굴려 기술을 정합니다. 시험(논문 Table I)에서는 공격 70%, 접근 20%, 회피 10%이고, 학습할 때 만나는 상대는 40/40/20입니다. 이 주사위는 적과의 거리나 자기 고도 같은 전장 상황을 전혀 보지 않습니다.</p>
+</div>
+
+<h2>층별로 정리</h2>
+<table class="stack">
+<thead><tr><th>층</th><th>파랑 · 우리 팀</th><th>빨강 · 상대 팀</th></tr></thead>
+<tbody>
+<tr><td>무엇을 할지 정함 (1.5초마다)</td><td class="b">지휘관 신경망, 학습함 · 기종별 2개(F-16용은 B1·B3 공유, A-4용은 B2)</td><td class="r">주사위 스크립트, 학습 안 함 · 시험 70/20/10, 학습 상대 40/40/20</td></tr>
+<tr><td>그 판단이 보는 것</td><td>자기 상태 + 가까운 적 2대 + 가장 가까운 아군 1대 (기체마다 자기 시점)</td><td>없음</td></tr>
+<tr><td>실제 비행 (0.1초마다)</td><td>기술 신경망 3종 × 기종 2종 (논문 방식으로 먼저 학습한 것)</td><td>같은 기술 신경망</td></tr>
+<tr><td>시험 때 붙이는 추가 장치</td><td>실험에 따라 미리 보기, 방패, 안전 기술, 경계 장치</td><td>없음</td></tr>
+</tbody>
+</table>
+<p class="note">학습 중에는 팀 전체 상태를 보는 평가용 신경망(critic)이 따로 있지만, 실제 전투에서는 각 기체의 지휘관 신경망만 씁니다.</p>
+
+<h2>시간 단위</h2>
+<figure class="fig">
+<svg viewBox="0 0 960 96" role="img" aria-label="지휘관의 결정 한 번(1.5초) 동안 기술 신경망이 0.1초마다 15번 조종한다.">
+<g font-family="IBM Plex Sans KR, system-ui, sans-serif" font-size="13" fill="currentColor">
+  <rect x="40" y="22" width="880" height="26" rx="6" style="fill:var(--bluewash);stroke:var(--blue)"/>
+  <text x="480" y="40" text-anchor="middle">지휘관 결정 1번 = 1.5초</text>
+  <g stroke="currentColor">
+    <line x1="40" y1="56" x2="40" y2="70"/><line x1="98.7" y1="56" x2="98.7" y2="70"/><line x1="157.3" y1="56" x2="157.3" y2="70"/><line x1="216" y1="56" x2="216" y2="70"/><line x1="274.7" y1="56" x2="274.7" y2="70"/><line x1="333.3" y1="56" x2="333.3" y2="70"/><line x1="392" y1="56" x2="392" y2="70"/><line x1="450.7" y1="56" x2="450.7" y2="70"/><line x1="509.3" y1="56" x2="509.3" y2="70"/><line x1="568" y1="56" x2="568" y2="70"/><line x1="626.7" y1="56" x2="626.7" y2="70"/><line x1="685.3" y1="56" x2="685.3" y2="70"/><line x1="744" y1="56" x2="744" y2="70"/><line x1="802.7" y1="56" x2="802.7" y2="70"/><line x1="861.3" y1="56" x2="861.3" y2="70"/><line x1="920" y1="56" x2="920" y2="70"/>
+  </g>
+  <text x="480" y="88" text-anchor="middle" style="fill:var(--muted)">기술 신경망의 조종 15번 (0.1초마다) · 한 판은 최대 1000번의 결정(시험 기준)</text>
+</g>
+</svg>
+</figure>
+
+<h2>실험에 따라 바꾼 빨강</h2>
+<ul>
+<li><b>규칙 상대.</b> 주사위 대신 간단한 규칙으로 고릅니다. 적이 5 km 안이면 공격, 3 km 안에서 뒤를 잡히면 회피, 아니면 접근. 전장을 보는 상대입니다.</li>
+<li><b>교차 대전.</b> 빨강 자리에 다른 학습된 지휘관(우리가 따로 학습한 것)을 앉힙니다.</li>
+<li><b>처음 보는 비율.</b> 공격 90%, 교전 위주 등 학습 때 없던 주사위 비율입니다.</li>
+</ul>
+
+<h2>보고서의 '지휘관 16개'</h2>
+<p style="max-width:72ch">위 그림의 파랑 지휘관 신경망(F-16용 + A-4용 한 세트)을 따로따로 학습한 16벌입니다. 공개 코드 방식 8벌과 RLlib 방식 8벌이고, '시드'는 각 학습 실행에 붙인 난수 번호입니다. 한 벌이 우리 팀 3대 전체를 맡습니다. 기술 신경망은 16벌 모두 같은 것을 씁니다.</p>
+</div></section>
+</body>
+</html>

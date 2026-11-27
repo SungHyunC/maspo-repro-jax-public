@@ -1,0 +1,10 @@
+$ .venv/bin/python tests/parity_hier.py 3 0
+started 2026-10-20 11:28:16
+episode 0: reset obs diff 1.60e-16
+  ended at commander step 25: status [1, 0, 1, 1, 1, 1] (jax [1, 0, 1, 1, 1, 1]) term True trunc False
+episode 1: reset obs diff 2.00e-16
+  ended at commander step 28: status [1, 1, 1, 1, 0, 1] (jax [1, 1, 1, 1, 0, 1]) term True trunc False
+episode 2: reset obs diff 9.71e-17
+  ended at commander step 23: status [1, 1, 1, 0, 0, 0] (jax [1, 1, 1, 0, 0, 0]) term True trunc False
+paper4: 76 commander steps, worst obs diff 5.376e-06, mismatched steps 0
+exit 0  (2026-10-20 11:28:44)

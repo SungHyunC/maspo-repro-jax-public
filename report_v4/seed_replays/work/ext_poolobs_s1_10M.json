@@ -1,0 +1,57 @@
+{
+ "tag": "ext_poolobs_s1_10M",
+ "status": "done",
+ "battle_seed": 100203,
+ "label": "다양한 상대 + 관측 보강 (중단) · 시드 1",
+ "policy_dir": "/home/moiq/sunghyun/GoogleDrive_MASPO_repro/sim2sim_jax/hh_runs_v4_replay/hier_ext_poolobs_s1_10M",
+ "runs_dir": "/home/moiq/sunghyun/GoogleDrive_MASPO_repro/sim2sim_jax/hh_runs_v4_replay",
+ "started": "2026-11-20 16:46:04",
+ "steps_from": "dry_run",
+ "dry_run_s": 44.35369515419006,
+ "render_s": 49.4,
+ "encode": {
+  "mode": "two-pass",
+  "kbit_s": 267
+ },
+ "encode_s": 10.1,
+ "probe": {
+  "codec": "h264",
+  "width": 640,
+  "height": 360,
+  "fps": 30.0,
+  "duration_s": 37.77,
+  "decodes": true,
+  "decode_errors": ""
+ },
+ "mode": "hier",
+ "conditions": "v4 skills (runs_v4) for both teams; situation token (watch_ext patch); training stopped at 10.0M steps (snapshot ext_poolobs_s1_10M)",
+ "result": {
+  "outcome": "loss",
+  "steps": 567,
+  "t": 845.9,
+  "kills": 1,
+  "red_crashes": 1,
+  "blue_shot_down": 0,
+  "blue_crashes": 3,
+  "red_lost": 2,
+  "blue_lost": 3,
+  "time_up": false,
+  "opp_dead": 2,
+  "opp_shot": 1,
+  "own_dead": 3,
+  "own_shot": 0,
+  "n_opp": 3,
+  "n_own": 3,
+  "result": "loss",
+  "episode": 1,
+  "seed": 100203
+ },
+ "patches": [
+  "situation_token"
+ ],
+ "frame_skip": 8,
+ "speed": 24.0,
+ "bytes": 1275119,
+ "duration_s": 37.77,
+ "wall_s": 104.5
+}

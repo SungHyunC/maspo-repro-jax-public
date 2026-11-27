@@ -1,0 +1,450 @@
+[
+ {
+  "as": "index.html",
+  "path": "/home/moiq/sunghyun/GoogleDrive_MASPO_repro/report_v4/seed_dashboard/index.html"
+ },
+ {
+  "as": "data.json",
+  "path": "/home/moiq/sunghyun/GoogleDrive_MASPO_repro/report_v4/seed_dashboard/data.json"
+ },
+ {
+  "as": "videos/maspo.mp4",
+  "path": "/home/moiq/sunghyun/GoogleDrive_MASPO_repro/report_v4/seed_replays/videos/maspo.mp4"
+ },
+ {
+  "as": "videos/base_maspo_s2_30M.mp4",
+  "path": "/home/moiq/sunghyun/GoogleDrive_MASPO_repro/report_v4/seed_replays/videos/base_maspo_s2_30M.mp4"
+ },
+ {
+  "as": "videos/base_maspo_s3_30M.mp4",
+  "path": "/home/moiq/sunghyun/GoogleDrive_MASPO_repro/report_v4/seed_replays/videos/base_maspo_s3_30M.mp4"
+ },
+ {
+  "as": "videos/base_maspo_s4_30M.mp4",
+  "path": "/home/moiq/sunghyun/GoogleDrive_MASPO_repro/report_v4/seed_replays/videos/base_maspo_s4_30M.mp4"
+ },
+ {
+  "as": "videos/base_maspo_s5_30M.mp4",
+  "path": "/home/moiq/sunghyun/GoogleDrive_MASPO_repro/report_v4/seed_replays/videos/base_maspo_s5_30M.mp4"
+ },
+ {
+  "as": "videos/base_maspo_s6_30M.mp4",
+  "path": "/home/moiq/sunghyun/GoogleDrive_MASPO_repro/report_v4/seed_replays/videos/base_maspo_s6_30M.mp4"
+ },
+ {
+  "as": "videos/base_maspo_s7_30M.mp4",
+  "path": "/home/moiq/sunghyun/GoogleDrive_MASPO_repro/report_v4/seed_replays/videos/base_maspo_s7_30M.mp4"
+ },
+ {
+  "as": "videos/base_maspo_s8_30M.mp4",
+  "path": "/home/moiq/sunghyun/GoogleDrive_MASPO_repro/report_v4/seed_replays/videos/base_maspo_s8_30M.mp4"
+ },
+ {
+  "as": "videos/base_maspo_rllib_s1_30M.mp4",
+  "path": "/home/moiq/sunghyun/GoogleDrive_MASPO_repro/report_v4/seed_replays/videos/base_maspo_rllib_s1_30M.mp4"
+ },
+ {
+  "as": "videos/base_maspo_rllib_s2_30M.mp4",
+  "path": "/home/moiq/sunghyun/GoogleDrive_MASPO_repro/report_v4/seed_replays/videos/base_maspo_rllib_s2_30M.mp4"
+ },
+ {
+  "as": "videos/base_maspo_rllib_s3_30M.mp4",
+  "path": "/home/moiq/sunghyun/GoogleDrive_MASPO_repro/report_v4/seed_replays/videos/base_maspo_rllib_s3_30M.mp4"
+ },
+ {
+  "as": "videos/base_maspo_rllib_s4_30M.mp4",
+  "path": "/home/moiq/sunghyun/GoogleDrive_MASPO_repro/report_v4/seed_replays/videos/base_maspo_rllib_s4_30M.mp4"
+ },
+ {
+  "as": "videos/base_maspo_rllib_s5_30M.mp4",
+  "path": "/home/moiq/sunghyun/GoogleDrive_MASPO_repro/report_v4/seed_replays/videos/base_maspo_rllib_s5_30M.mp4"
+ },
+ {
+  "as": "videos/base_maspo_rllib_s6_30M.mp4",
+  "path": "/home/moiq/sunghyun/GoogleDrive_MASPO_repro/report_v4/seed_replays/videos/base_maspo_rllib_s6_30M.mp4"
+ },
+ {
+  "as": "videos/base_maspo_rllib_s7_30M.mp4",
+  "path": "/home/moiq/sunghyun/GoogleDrive_MASPO_repro/report_v4/seed_replays/videos/base_maspo_rllib_s7_30M.mp4"
+ },
+ {
+  "as": "videos/base_maspo_rllib_s8_30M.mp4",
+  "path": "/home/moiq/sunghyun/GoogleDrive_MASPO_repro/report_v4/seed_replays/videos/base_maspo_rllib_s8_30M.mp4"
+ },
+ {
+  "as": "videos/base_mappo_s1_30M.mp4",
+  "path": "/home/moiq/sunghyun/GoogleDrive_MASPO_repro/report_v4/seed_replays/videos/base_mappo_s1_30M.mp4"
+ },
+ {
+  "as": "videos/base_mappo_s2_30M.mp4",
+  "path": "/home/moiq/sunghyun/GoogleDrive_MASPO_repro/report_v4/seed_replays/videos/base_mappo_s2_30M.mp4"
+ },
+ {
+  "as": "videos/base_mappo_s3_30M.mp4",
+  "path": "/home/moiq/sunghyun/GoogleDrive_MASPO_repro/report_v4/seed_replays/videos/base_mappo_s3_30M.mp4"
+ },
+ {
+  "as": "videos/base_mappo_s4_30M.mp4",
+  "path": "/home/moiq/sunghyun/GoogleDrive_MASPO_repro/report_v4/seed_replays/videos/base_mappo_s4_30M.mp4"
+ },
+ {
+  "as": "videos/base_mappo_s5_30M.mp4",
+  "path": "/home/moiq/sunghyun/GoogleDrive_MASPO_repro/report_v4/seed_replays/videos/base_mappo_s5_30M.mp4"
+ },
+ {
+  "as": "videos/base_mappo_rllib_s1_30M.mp4",
+  "path": "/home/moiq/sunghyun/GoogleDrive_MASPO_repro/report_v4/seed_replays/videos/base_mappo_rllib_s1_30M.mp4"
+ },
+ {
+  "as": "videos/base_mappo_rllib_s2_30M.mp4",
+  "path": "/home/moiq/sunghyun/GoogleDrive_MASPO_repro/report_v4/seed_replays/videos/base_mappo_rllib_s2_30M.mp4"
+ },
+ {
+  "as": "videos/base_mappo_rllib_s3_30M.mp4",
+  "path": "/home/moiq/sunghyun/GoogleDrive_MASPO_repro/report_v4/seed_replays/videos/base_mappo_rllib_s3_30M.mp4"
+ },
+ {
+  "as": "videos/base_mappo_rllib_s4_30M.mp4",
+  "path": "/home/moiq/sunghyun/GoogleDrive_MASPO_repro/report_v4/seed_replays/videos/base_mappo_rllib_s4_30M.mp4"
+ },
+ {
+  "as": "videos/base_mappo_rllib_s5_30M.mp4",
+  "path": "/home/moiq/sunghyun/GoogleDrive_MASPO_repro/report_v4/seed_replays/videos/base_mappo_rllib_s5_30M.mp4"
+ },
+ {
+  "as": "videos/mamars.mp4",
+  "path": "/home/moiq/sunghyun/GoogleDrive_MASPO_repro/report_v4/seed_replays/videos/mamars.mp4"
+ },
+ {
+  "as": "videos/fcspo_v4.mp4",
+  "path": "/home/moiq/sunghyun/GoogleDrive_MASPO_repro/report_v4/seed_replays/videos/fcspo_v4.mp4"
+ },
+ {
+  "as": "videos/base_maspo_rlmb_s1_30M.mp4",
+  "path": "/home/moiq/sunghyun/GoogleDrive_MASPO_repro/report_v4/seed_replays/videos/base_maspo_rlmb_s1_30M.mp4"
+ },
+ {
+  "as": "videos/base_maspo_rlcr_s1_30M.mp4",
+  "path": "/home/moiq/sunghyun/GoogleDrive_MASPO_repro/report_v4/seed_replays/videos/base_maspo_rlcr_s1_30M.mp4"
+ },
+ {
+  "as": "videos/shield_rllib_s1_30M.mp4",
+  "path": "/home/moiq/sunghyun/GoogleDrive_MASPO_repro/report_v4/seed_replays/videos/shield_rllib_s1_30M.mp4"
+ },
+ {
+  "as": "videos/shield_rllib_s2_30M.mp4",
+  "path": "/home/moiq/sunghyun/GoogleDrive_MASPO_repro/report_v4/seed_replays/videos/shield_rllib_s2_30M.mp4"
+ },
+ {
+  "as": "videos/shield_rllib_s3_30M.mp4",
+  "path": "/home/moiq/sunghyun/GoogleDrive_MASPO_repro/report_v4/seed_replays/videos/shield_rllib_s3_30M.mp4"
+ },
+ {
+  "as": "videos/ext_ftctrl_s1_40M.mp4",
+  "path": "/home/moiq/sunghyun/GoogleDrive_MASPO_repro/report_v4/seed_replays/videos/ext_ftctrl_s1_40M.mp4"
+ },
+ {
+  "as": "videos/ext_ftctrl_s2_40M.mp4",
+  "path": "/home/moiq/sunghyun/GoogleDrive_MASPO_repro/report_v4/seed_replays/videos/ext_ftctrl_s2_40M.mp4"
+ },
+ {
+  "as": "videos/ext_ftctrl_s3_40M.mp4",
+  "path": "/home/moiq/sunghyun/GoogleDrive_MASPO_repro/report_v4/seed_replays/videos/ext_ftctrl_s3_40M.mp4"
+ },
+ {
+  "as": "videos/ext_ftctrl_s4_40M.mp4",
+  "path": "/home/moiq/sunghyun/GoogleDrive_MASPO_repro/report_v4/seed_replays/videos/ext_ftctrl_s4_40M.mp4"
+ },
+ {
+  "as": "videos/ext_ftctrl_s5_40M.mp4",
+  "path": "/home/moiq/sunghyun/GoogleDrive_MASPO_repro/report_v4/seed_replays/videos/ext_ftctrl_s5_40M.mp4"
+ },
+ {
+  "as": "videos/ext_ftctrl_s6_40M.mp4",
+  "path": "/home/moiq/sunghyun/GoogleDrive_MASPO_repro/report_v4/seed_replays/videos/ext_ftctrl_s6_40M.mp4"
+ },
+ {
+  "as": "videos/ext_ftctrl_s7_40M.mp4",
+  "path": "/home/moiq/sunghyun/GoogleDrive_MASPO_repro/report_v4/seed_replays/videos/ext_ftctrl_s7_40M.mp4"
+ },
+ {
+  "as": "videos/ext_ftctrl_s8_40M.mp4",
+  "path": "/home/moiq/sunghyun/GoogleDrive_MASPO_repro/report_v4/seed_replays/videos/ext_ftctrl_s8_40M.mp4"
+ },
+ {
+  "as": "videos/ext_ftctrlh_s1_40M.mp4",
+  "path": "/home/moiq/sunghyun/GoogleDrive_MASPO_repro/report_v4/seed_replays/videos/ext_ftctrlh_s1_40M.mp4"
+ },
+ {
+  "as": "videos/ext_ftctrlh_s2_40M.mp4",
+  "path": "/home/moiq/sunghyun/GoogleDrive_MASPO_repro/report_v4/seed_replays/videos/ext_ftctrlh_s2_40M.mp4"
+ },
+ {
+  "as": "videos/ext_ftctrlh_s3_40M.mp4",
+  "path": "/home/moiq/sunghyun/GoogleDrive_MASPO_repro/report_v4/seed_replays/videos/ext_ftctrlh_s3_40M.mp4"
+ },
+ {
+  "as": "videos/ext_ftctrlh_s4_40M.mp4",
+  "path": "/home/moiq/sunghyun/GoogleDrive_MASPO_repro/report_v4/seed_replays/videos/ext_ftctrlh_s4_40M.mp4"
+ },
+ {
+  "as": "videos/ext_ftctrlh_s5_40M.mp4",
+  "path": "/home/moiq/sunghyun/GoogleDrive_MASPO_repro/report_v4/seed_replays/videos/ext_ftctrlh_s5_40M.mp4"
+ },
+ {
+  "as": "videos/ext_ftctrlh_s6_40M.mp4",
+  "path": "/home/moiq/sunghyun/GoogleDrive_MASPO_repro/report_v4/seed_replays/videos/ext_ftctrlh_s6_40M.mp4"
+ },
+ {
+  "as": "videos/ext_ftctrlh_s7_40M.mp4",
+  "path": "/home/moiq/sunghyun/GoogleDrive_MASPO_repro/report_v4/seed_replays/videos/ext_ftctrlh_s7_40M.mp4"
+ },
+ {
+  "as": "videos/ext_ftctrlh_s8_40M.mp4",
+  "path": "/home/moiq/sunghyun/GoogleDrive_MASPO_repro/report_v4/seed_replays/videos/ext_ftctrlh_s8_40M.mp4"
+ },
+ {
+  "as": "videos/ext_ftpool_s1_40M.mp4",
+  "path": "/home/moiq/sunghyun/GoogleDrive_MASPO_repro/report_v4/seed_replays/videos/ext_ftpool_s1_40M.mp4"
+ },
+ {
+  "as": "videos/ext_ftpool_s2_40M.mp4",
+  "path": "/home/moiq/sunghyun/GoogleDrive_MASPO_repro/report_v4/seed_replays/videos/ext_ftpool_s2_40M.mp4"
+ },
+ {
+  "as": "videos/ext_ftpool_s3_40M.mp4",
+  "path": "/home/moiq/sunghyun/GoogleDrive_MASPO_repro/report_v4/seed_replays/videos/ext_ftpool_s3_40M.mp4"
+ },
+ {
+  "as": "videos/ext_ftpoolh_s1_40M.mp4",
+  "path": "/home/moiq/sunghyun/GoogleDrive_MASPO_repro/report_v4/seed_replays/videos/ext_ftpoolh_s1_40M.mp4"
+ },
+ {
+  "as": "videos/ext_ftpoolh_s2_40M.mp4",
+  "path": "/home/moiq/sunghyun/GoogleDrive_MASPO_repro/report_v4/seed_replays/videos/ext_ftpoolh_s2_40M.mp4"
+ },
+ {
+  "as": "videos/ext_ftpoolh_s3_40M.mp4",
+  "path": "/home/moiq/sunghyun/GoogleDrive_MASPO_repro/report_v4/seed_replays/videos/ext_ftpoolh_s3_40M.mp4"
+ },
+ {
+  "as": "videos/ext_obs_s1_30M.mp4",
+  "path": "/home/moiq/sunghyun/GoogleDrive_MASPO_repro/report_v4/seed_replays/videos/ext_obs_s1_30M.mp4"
+ },
+ {
+  "as": "videos/ext_obs_s2_30M.mp4",
+  "path": "/home/moiq/sunghyun/GoogleDrive_MASPO_repro/report_v4/seed_replays/videos/ext_obs_s2_30M.mp4"
+ },
+ {
+  "as": "videos/ext_obs_s3_30M.mp4",
+  "path": "/home/moiq/sunghyun/GoogleDrive_MASPO_repro/report_v4/seed_replays/videos/ext_obs_s3_30M.mp4"
+ },
+ {
+  "as": "videos/ext_obs_s4_30M.mp4",
+  "path": "/home/moiq/sunghyun/GoogleDrive_MASPO_repro/report_v4/seed_replays/videos/ext_obs_s4_30M.mp4"
+ },
+ {
+  "as": "videos/ext_obs_s5_30M.mp4",
+  "path": "/home/moiq/sunghyun/GoogleDrive_MASPO_repro/report_v4/seed_replays/videos/ext_obs_s5_30M.mp4"
+ },
+ {
+  "as": "videos/ext_tgt_s1_30M.mp4",
+  "path": "/home/moiq/sunghyun/GoogleDrive_MASPO_repro/report_v4/seed_replays/videos/ext_tgt_s1_30M.mp4"
+ },
+ {
+  "as": "videos/ext_tgt_s2_30M.mp4",
+  "path": "/home/moiq/sunghyun/GoogleDrive_MASPO_repro/report_v4/seed_replays/videos/ext_tgt_s2_30M.mp4"
+ },
+ {
+  "as": "videos/ext_tgt_s3_30M.mp4",
+  "path": "/home/moiq/sunghyun/GoogleDrive_MASPO_repro/report_v4/seed_replays/videos/ext_tgt_s3_30M.mp4"
+ },
+ {
+  "as": "videos/ext_tgt_s4_30M.mp4",
+  "path": "/home/moiq/sunghyun/GoogleDrive_MASPO_repro/report_v4/seed_replays/videos/ext_tgt_s4_30M.mp4"
+ },
+ {
+  "as": "videos/ext_tgt_s5_30M.mp4",
+  "path": "/home/moiq/sunghyun/GoogleDrive_MASPO_repro/report_v4/seed_replays/videos/ext_tgt_s5_30M.mp4"
+ },
+ {
+  "as": "videos/ext_pool_s1_5M.mp4",
+  "path": "/home/moiq/sunghyun/GoogleDrive_MASPO_repro/report_v4/seed_replays/videos/ext_pool_s1_5M.mp4"
+ },
+ {
+  "as": "videos/ext_poolobs_s1_10M.mp4",
+  "path": "/home/moiq/sunghyun/GoogleDrive_MASPO_repro/report_v4/seed_replays/videos/ext_poolobs_s1_10M.mp4"
+ },
+ {
+  "as": "videos/fair_c0_s1_35M.mp4",
+  "path": "/home/moiq/sunghyun/GoogleDrive_MASPO_repro/report_v4/seed_replays/videos/fair_c0_s1_35M.mp4"
+ },
+ {
+  "as": "videos/fair_c0_s2_35M.mp4",
+  "path": "/home/moiq/sunghyun/GoogleDrive_MASPO_repro/report_v4/seed_replays/videos/fair_c0_s2_35M.mp4"
+ },
+ {
+  "as": "videos/fair_c0_s3_35M.mp4",
+  "path": "/home/moiq/sunghyun/GoogleDrive_MASPO_repro/report_v4/seed_replays/videos/fair_c0_s3_35M.mp4"
+ },
+ {
+  "as": "videos/fair_c1_s1_35M.mp4",
+  "path": "/home/moiq/sunghyun/GoogleDrive_MASPO_repro/report_v4/seed_replays/videos/fair_c1_s1_35M.mp4"
+ },
+ {
+  "as": "videos/fair_c1_s2_35M.mp4",
+  "path": "/home/moiq/sunghyun/GoogleDrive_MASPO_repro/report_v4/seed_replays/videos/fair_c1_s2_35M.mp4"
+ },
+ {
+  "as": "videos/fair_c1_s3_35M.mp4",
+  "path": "/home/moiq/sunghyun/GoogleDrive_MASPO_repro/report_v4/seed_replays/videos/fair_c1_s3_35M.mp4"
+ },
+ {
+  "as": "videos/fair_c2_s1_35M.mp4",
+  "path": "/home/moiq/sunghyun/GoogleDrive_MASPO_repro/report_v4/seed_replays/videos/fair_c2_s1_35M.mp4"
+ },
+ {
+  "as": "videos/fair_c2_s2_35M.mp4",
+  "path": "/home/moiq/sunghyun/GoogleDrive_MASPO_repro/report_v4/seed_replays/videos/fair_c2_s2_35M.mp4"
+ },
+ {
+  "as": "videos/fair_c2_s3_35M.mp4",
+  "path": "/home/moiq/sunghyun/GoogleDrive_MASPO_repro/report_v4/seed_replays/videos/fair_c2_s3_35M.mp4"
+ },
+ {
+  "as": "videos/x6_ftA30_35M.mp4",
+  "path": "/home/moiq/sunghyun/GoogleDrive_MASPO_repro/report_v4/seed_replays/videos/x6_35M.mp4"
+ },
+ {
+  "as": "videos/x8_ftA30_s2_35M.mp4",
+  "path": "/home/moiq/sunghyun/GoogleDrive_MASPO_repro/report_v4/seed_replays/videos/x8_35M.mp4"
+ },
+ {
+  "as": "videos/x10_ftA30_s3_35M.mp4",
+  "path": "/home/moiq/sunghyun/GoogleDrive_MASPO_repro/report_v4/seed_replays/videos/x10_35M.mp4"
+ },
+ {
+  "as": "videos/v1_ftA30_mixed_35M.mp4",
+  "path": "/home/moiq/sunghyun/GoogleDrive_MASPO_repro/report_v4/seed_replays/videos/v1_35M.mp4"
+ },
+ {
+  "as": "videos/v1_ftA30_mixed_s2_35M.mp4",
+  "path": "/home/moiq/sunghyun/GoogleDrive_MASPO_repro/report_v4/seed_replays/videos/v1_s2_35M.mp4"
+ },
+ {
+  "as": "videos/v1_ftA30_mixed_s3_35M.mp4",
+  "path": "/home/moiq/sunghyun/GoogleDrive_MASPO_repro/report_v4/seed_replays/videos/v1_s3_35M.mp4"
+ },
+ {
+  "as": "videos/d1a_s1_35M.mp4",
+  "path": "/home/moiq/sunghyun/GoogleDrive_MASPO_repro/report_v4/seed_replays/videos/d1a_s1_35M.mp4"
+ },
+ {
+  "as": "videos/d1a_s2_35M.mp4",
+  "path": "/home/moiq/sunghyun/GoogleDrive_MASPO_repro/report_v4/seed_replays/videos/d1a_s2_35M.mp4"
+ },
+ {
+  "as": "videos/d1a_s3_35M.mp4",
+  "path": "/home/moiq/sunghyun/GoogleDrive_MASPO_repro/report_v4/seed_replays/videos/d1a_s3_35M.mp4"
+ },
+ {
+  "as": "videos/d1b_s1_35M.mp4",
+  "path": "/home/moiq/sunghyun/GoogleDrive_MASPO_repro/report_v4/seed_replays/videos/d1b_s1_35M.mp4"
+ },
+ {
+  "as": "videos/d1b_s2_35M.mp4",
+  "path": "/home/moiq/sunghyun/GoogleDrive_MASPO_repro/report_v4/seed_replays/videos/d1b_s2_35M.mp4"
+ },
+ {
+  "as": "videos/d1b_s3_35M.mp4",
+  "path": "/home/moiq/sunghyun/GoogleDrive_MASPO_repro/report_v4/seed_replays/videos/d1b_s3_35M.mp4"
+ },
+ {
+  "as": "videos/d1b_scratch_s1_30M.mp4",
+  "path": "/home/moiq/sunghyun/GoogleDrive_MASPO_repro/report_v4/seed_replays/videos/d1b_scratch_s1_30M.mp4"
+ },
+ {
+  "as": "videos/d1b_scratch_s2_30M.mp4",
+  "path": "/home/moiq/sunghyun/GoogleDrive_MASPO_repro/report_v4/seed_replays/videos/d1b_scratch_s2_30M.mp4"
+ },
+ {
+  "as": "videos/d1b_scratch_s3_30M.mp4",
+  "path": "/home/moiq/sunghyun/GoogleDrive_MASPO_repro/report_v4/seed_replays/videos/d1b_scratch_s3_30M.mp4"
+ },
+ {
+  "as": "videos/d1b_mars_s1_35M.mp4",
+  "path": "/home/moiq/sunghyun/GoogleDrive_MASPO_repro/report_v4/seed_replays/videos/d1b_mars_s1_35M.mp4"
+ },
+ {
+  "as": "videos/d1b_mars_s2_35M.mp4",
+  "path": "/home/moiq/sunghyun/GoogleDrive_MASPO_repro/report_v4/seed_replays/videos/d1b_mars_s2_35M.mp4"
+ },
+ {
+  "as": "videos/d1b_mars_s3_35M.mp4",
+  "path": "/home/moiq/sunghyun/GoogleDrive_MASPO_repro/report_v4/seed_replays/videos/d1b_mars_s3_35M.mp4"
+ },
+ {
+  "as": "videos/x7_ftMARS30_35M.mp4",
+  "path": "/home/moiq/sunghyun/GoogleDrive_MASPO_repro/report_v4/seed_replays/videos/x7_35M.mp4"
+ },
+ {
+  "as": "videos/x13_ftMARS30_s2_35M.mp4",
+  "path": "/home/moiq/sunghyun/GoogleDrive_MASPO_repro/report_v4/seed_replays/videos/x13_35M.mp4"
+ },
+ {
+  "as": "videos/x14_ftMARS30_s3_35M.mp4",
+  "path": "/home/moiq/sunghyun/GoogleDrive_MASPO_repro/report_v4/seed_replays/videos/x14_35M.mp4"
+ },
+ {
+  "as": "videos/d1b_ppo_scratch_s1_30M.mp4",
+  "path": "/home/moiq/sunghyun/GoogleDrive_MASPO_repro/report_v4/seed_replays/videos/d1b_ppo_scratch_s1_30M.mp4"
+ },
+ {
+  "as": "videos/d1b_ppo_scratch_s2_30M.mp4",
+  "path": "/home/moiq/sunghyun/GoogleDrive_MASPO_repro/report_v4/seed_replays/videos/d1b_ppo_scratch_s2_30M.mp4"
+ },
+ {
+  "as": "videos/d1b_ppo_scratch_s3_30M.mp4",
+  "path": "/home/moiq/sunghyun/GoogleDrive_MASPO_repro/report_v4/seed_replays/videos/d1b_ppo_scratch_s3_30M.mp4"
+ },
+ {
+  "as": "videos/base_maspo_ammo1000_s1_30M.mp4",
+  "path": "/home/moiq/sunghyun/GoogleDrive_MASPO_repro/report_v4/seed_replays/videos/base_maspo_ammo1000_s1_30M.mp4"
+ },
+ {
+  "as": "videos/base_maspo_ammo1000_s2_30M.mp4",
+  "path": "/home/moiq/sunghyun/GoogleDrive_MASPO_repro/report_v4/seed_replays/videos/base_maspo_ammo1000_s2_30M.mp4"
+ },
+ {
+  "as": "videos/base_maspo_ammo1000_s3_30M.mp4",
+  "path": "/home/moiq/sunghyun/GoogleDrive_MASPO_repro/report_v4/seed_replays/videos/base_maspo_ammo1000_s3_30M.mp4"
+ },
+ {
+  "as": "videos/d1b_ammo1000_s1_30M.mp4",
+  "path": "/home/moiq/sunghyun/GoogleDrive_MASPO_repro/report_v4/seed_replays/videos/d1b_ammo1000_s1_30M.mp4"
+ },
+ {
+  "as": "videos/d1b_ammorand_s1_30M.mp4",
+  "path": "/home/moiq/sunghyun/GoogleDrive_MASPO_repro/report_v4/seed_replays/videos/d1b_ammorand_s1_30M.mp4"
+ },
+ {
+  "as": "videos/d1b_ammorand_s2_30M.mp4",
+  "path": "/home/moiq/sunghyun/GoogleDrive_MASPO_repro/report_v4/seed_replays/videos/d1b_ammorand_s2_30M.mp4"
+ },
+ {
+  "as": "videos/d1b_ammorand_s3_30M.mp4",
+  "path": "/home/moiq/sunghyun/GoogleDrive_MASPO_repro/report_v4/seed_replays/videos/d1b_ammorand_s3_30M.mp4"
+ },
+ {
+  "as": "videos/safe_maspo_s1_30M.mp4",
+  "path": "/home/moiq/sunghyun/GoogleDrive_MASPO_repro/report_v4/seed_replays/videos/safe_maspo_s1_30M.mp4"
+ },
+ {
+  "as": "videos/safe_maspo_s2_30M.mp4",
+  "path": "/home/moiq/sunghyun/GoogleDrive_MASPO_repro/report_v4/seed_replays/videos/safe_maspo_s2_30M.mp4"
+ },
+ {
+  "as": "videos/safe_maspo_s3_30M.mp4",
+  "path": "/home/moiq/sunghyun/GoogleDrive_MASPO_repro/report_v4/seed_replays/videos/safe_maspo_s3_30M.mp4"
+ }
+]

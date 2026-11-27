@@ -1,0 +1,26 @@
+{
+ "summary": {
+  "episodes": 2000,
+  "win": 0.337,
+  "draw": 0.4335,
+  "loss": 0.195,
+  "mutual": 0.0345,
+  "hhmarl_win_incl_mutual": 0.3715,
+  "win_95ci": 0.0207,
+  "l4_shot": 0.2295,
+  "l4_crash": 0.0,
+  "l3_shot": 0.301,
+  "l3_crash": 0.0705,
+  "mean_len": 769.947,
+  "unfinished": 0,
+  "model": "f16",
+  "task": "cannon",
+  "horizon": 1000,
+  "swap": true,
+  "symmetric_crash": false,
+  "l4_side": "R2",
+  "sim": "jax",
+  "seed": 4242,
+  "wall_s": 213.45287466049194
+ }
+}
