@@ -86,7 +86,7 @@ in %. Seed ranges in parentheses.
 Each dot is one commander (circles: public-code update, triangles: RLlib-style update); black bars: mean and 95 %
 confidence interval; open diamonds: the paper's values. The 16 seeds are 8 trained with the public code's update and 8
 with an RLlib-style update. JAX: 1,000 battles per size; JSBSim: 300 / 200 / 100. Twelve more RLlib-style seeds per
-algorithm (seeds 9-20) are being trained; the ones finished at the time of this export (MA-SPO seeds 9-18 and MA-PPO seeds 9-18) are included as
+algorithm (seeds 9-20) are being trained; the ones finished at the time of this export (MA-SPO seeds 9-19 and MA-PPO seeds 9-18) are included as
 results and weights but are not in the table or the figures yet. Over the 10 finished pairs so far, MA-SPO wins 81.8 % and MA-PPO 72.9 % of the 3v3 battles in JAX (+8.8 pp; MA-SPO higher in 7 of 10 pairs; the 16-seed table: +13.2 pp).
 
 What the table shows:
@@ -136,7 +136,7 @@ evaluation-length battles (8) gave no established gain. Long battles beat a 150-
 same start by +7.1 pp at 3v3 (7 of 8 seeds, p = 0.023), but only +4.4 pp over the start itself (5/8, p = 0.11), and
 they win by crashing less while shooting down fewer opponents.
 
-**Scale.** 131 trained commanders with actor weights, 4,181 result files.
+**Scale.** 132 trained commanders with actor weights, 4,191 result files.
 
 ## About the authors' code
 
