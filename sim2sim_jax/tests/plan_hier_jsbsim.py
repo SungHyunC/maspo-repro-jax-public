@@ -50,6 +50,11 @@ needed): the opponents' next options (drawn by the planner's own opponent model,
 
 Checks: tests/check_transfer_jsbsim.py (state copy vs JSBSim / lock-step JAX), --plan_off --compare (battle by battle).
 A stopped run resumes: finished battles are kept in <out>.partial.jsonl and skipped when the same command runs again.
+--record_opts FILE (optional, 11-30): every commander decision of the battles run by this process, as JSON {"agents",
+"options", ..., "battles": [{"seed", "episode" (the battle's record), "decisions": [{"step", "ll_step", "alive",
+"chosen" (applied to the learning team), "base" (the commander's own option on the copied state: changed = chosen !=
+base), "cmd" (HHMARL's own commander option)}]}]}, per aircraft in agent order; report_v4/seed_replays/watch_ext.py
+--options_from replays a battle with these options in the renderer. Off unless given (nothing else changes).
 usage: python tests/plan_hier_jsbsim.py --policy hh_runs_v4/hier_base_maspo_rllib_s3_30M --episodes 100 \
          --plan_h 10 --plan_k 8 --plan_z 1 [--plan_off] [--workers 8] [--max_batch 100] [--compare stored.json] --out X.json
        CPU tests: CUDA_VISIBLE_DEVICES= ... --host_devices 8 --min_batch 8 [--max_wall 1700]
@@ -501,6 +506,8 @@ def main():
     ap.add_argument("--compare", default=None, help="stored JSBSim evaluation of the same commander (per-battle check)")
     ap.add_argument("--jax_cache", default=None, help="persistent XLA compilation cache dir (shared by the commanders)")
     ap.add_argument("--out", required=True)
+    ap.add_argument("--record_opts", default=None,
+                    help="optional: write every decision's options (applied / commander's own) per battle to this JSON")
     a = ap.parse_args()
     if a.host_devices > 1:
         os.environ["XLA_FLAGS"] = (os.environ.get("XLA_FLAGS", "") +
@@ -634,6 +641,7 @@ def main():
     pool = collections.deque(seeds)
     in_flight = [0] * W
     eps, rounds = [], []
+    rec_opts = {}                                        # --record_opts: seed -> decisions
     obs_diff = {"max": 0.0, "n_over_1e-4": 0, "n": 0}
     active = [True] * W
     msgs = [pipes[w].recv() for w in range(W)]
@@ -673,6 +681,11 @@ def main():
                 obs_diff["n_over_1e-4"] += int(dm > 1e-4)
                 obs_diff["n"] += 1
                 opts[r["seed"]] = {"chosen": chosen[j].tolist(), "base": base[j].tolist(), "cmd": r["cmd"].tolist()}
+                if a.record_opts:
+                    rec_opts.setdefault(int(r["seed"]), []).append(
+                        {"step": int(r["snap"]["steps"]), "ll_step": int(r["snap"]["ll_steps"]),
+                         "alive": [bool(x) for x in r["alive"]], **{k: [int(x) for x in v]
+                                                                   for k, v in opts[r["seed"]].items()}})
         t_plan = time.time() - t0
         t_step = max((msgs[w]["t_step"] for w in range(W) if active[w]), default=0.0)
         if n_real:
@@ -726,6 +739,17 @@ def main():
     print(json.dumps(s))
     os.makedirs(os.path.dirname(os.path.abspath(a.out)), exist_ok=True)
     json.dump({"summary": s, "episodes": eps, "rounds": rounds}, open(a.out, "w"))
+    if a.record_opts:
+        by_seed = {e["seed"]: e for e in eps}
+        os.makedirs(os.path.dirname(os.path.abspath(a.record_opts)), exist_ok=True)
+        json.dump({"policy": a.policy, "policy_dir": policy_dir, "n": a.n, "strategy": a.strategy, "horizon": a.horizon,
+                   "config_set": a.config_set, "plan": s["plan"], "platform": s["platform"], "host_devices": ndev,
+                   "agents": [r[0] for r in roster if r[2] == 0], "options": list(TASKS), "out": a.out,
+                   "note": "per decision and aircraft (agent order): chosen = applied, base = the commander's own "
+                           "option on the copied state (changed = chosen != base, alive only), cmd = HHMARL's own",
+                   "battles": [{"seed": sd, "episode": by_seed.get(sd), "decisions": dec}
+                               for sd, dec in sorted(rec_opts.items())]}, open(a.record_opts, "w"))
+        print(f"options of {len(rec_opts)} battles written to {a.record_opts}", flush=True)
 
 
 if __name__ == "__main__":

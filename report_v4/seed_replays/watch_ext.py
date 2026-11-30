@@ -18,6 +18,18 @@ installs patches, then runs watch.main() with the remaining arguments (all of wa
       mode "flat": a flat FC policy (no commander, e.g. hh_runs_v4/flat_fcspo_v4) in the flat Table I battle, as
         eval_hier_jsbsim --mode flat builds it (template flat_spec, horizon 10000, hierarchy level 3); watch.py draws it
         with its duel loop (one frame per 0.1 s step), so --frame_skip counts 0.1 s steps.
+  - Optional (11-30, demo video), off unless given (hier mode):
+      --options_from FILE [--battle_index I]: replay a battle of sim2sim_jax/tests/plan_hier_jsbsim.py --record_opts
+        (e.g. the rollout planner's): at every commander decision the recorded options are applied instead of the
+        commander's own choice. Checked at every decision: decision count, commander step / low-level clock, the alive
+        set of the commander's team and the commander's own choice (= the record's HHMARL option) must match the record,
+        else the run stops with exit code 2. The HUD marks the options the planner changed (e.g. "B2:DEFEND*") and
+        counts them ("미리 보기 변경 N회"); --summary adds "options_check".
+      --demo_hud: a compact Korean HUD: options in Korean (공격 / 추적 / 회피), the altitude of each blue aircraft (warning
+        colour within 500 m of the 2.5 / 10 km limits) and a message for every aircraft lost (e.g. "B2 추락: 고도 2.5 km
+        아래", "R5 격추됨") shown for --event_s seconds of video.
+      --timeline FILE: per recorded frame the low-level step, commander decision and the alive aircraft, plus the loss
+        events and the changed decisions with their frame numbers (for cutting the video).
 
 usage (from anywhere; python = HHMARL_AirCombat/venv_render/bin/python):
   python report_v4/seed_replays/watch_ext.py hier --runs_dir sim2sim_jax/hh_runs_v4 \
@@ -69,6 +81,12 @@ def parse():
     p.add_argument("--shield", default=None, choices=["own"], help="safety shield on the commander's team (hier only)")
     p.add_argument("--shield_t", type=float, default=6.0, help="shield look-ahead in s")
     p.add_argument("--shield_margin", type=float, default=300.0, help="shield margin to the altitude limits in m")
+    p.add_argument("--options_from", default=None,
+                   help="plan_hier_jsbsim.py --record_opts file: apply its recorded options at every decision (hier)")
+    p.add_argument("--battle_index", type=int, default=0, help="battle of --options_from (its seed must be --seed)")
+    p.add_argument("--demo_hud", action="store_true", help="compact Korean HUD with altitudes and loss messages")
+    p.add_argument("--event_s", type=float, default=4.0, help="--demo_hud: seconds of video a loss message stays")
+    p.add_argument("--timeline", default=None, help="write per-frame steps / alive aircraft / events as JSON")
     if "-h" in sys.argv[1:] or "--help" in sys.argv[1:]:
         print(__doc__)
         p.print_help()
@@ -95,6 +113,16 @@ def parse():
         p.error("--shield needs mode hier")
     if flat and not w.policy:
         p.error("flat mode needs --policy (the flat policy's run dir)")
+    if (own.options_from or own.demo_hud or own.timeline) and w.mode != "hier":
+        p.error("--options_from / --demo_hud / --timeline need mode hier")
+    if own.options_from:                                 # the battle to replay: watch.py's --seed / --episodes
+        r = argparse.ArgumentParser(add_help=False)
+        r.add_argument("--seed", type=int, default=100000)
+        r.add_argument("--episodes", type=int, default=5)
+        x, _ = r.parse_known_args(rest)
+        if x.episodes != 1:
+            p.error("--options_from replays one battle: add --episodes 1")
+        w.seed = x.seed
     return own, w, rest
 
 
