@@ -1,6 +1,6 @@
 diff -ruN a/algorithm/learner.py b/algorithm/learner.py
---- a/algorithm/learner.py	2026-06-23 21:51:23.000000000 +0900
-+++ b/algorithm/learner.py	2026-10-14 15:39:35.163805080 +0900
+--- a/algorithm/learner.py
++++ b/algorithm/learner.py
 @@ -26,6 +26,8 @@
      rnn_states_actor: Optional[torch.Tensor]   # (T, E, A, L, H) or None
      rnn_states_critic: Optional[torch.Tensor]  # (T, E, A, L, H) — per-agent for both centralized and IPPO
@@ -260,8 +260,8 @@ diff -ruN a/algorithm/learner.py b/algorithm/learner.py
  
                  # ---- critic ----
 diff -ruN a/algorithm/networks.py b/algorithm/networks.py
---- a/algorithm/networks.py	2026-06-23 21:51:23.000000000 +0900
-+++ b/algorithm/networks.py	2026-10-13 16:59:37.134821019 +0900
+--- a/algorithm/networks.py
++++ b/algorithm/networks.py
 @@ -37,6 +37,69 @@
          return self.norm(x + attn_out)
  
@@ -577,8 +577,8 @@ diff -ruN a/algorithm/networks.py b/algorithm/networks.py
      """
      Run actors for one rollout step.
 diff -ruN a/algorithm/utils.py b/algorithm/utils.py
---- a/algorithm/utils.py	2026-06-23 21:51:23.000000000 +0900
-+++ b/algorithm/utils.py	2026-10-14 15:39:35.164074145 +0900
+--- a/algorithm/utils.py
++++ b/algorithm/utils.py
 @@ -1,7 +1,17 @@
  import numpy as np
  import torch
@@ -708,8 +708,8 @@ diff -ruN a/algorithm/utils.py b/algorithm/utils.py
                  args=(
                      env_ends[i],
 diff -ruN a/algorithm/valuenorm.py b/algorithm/valuenorm.py
---- a/algorithm/valuenorm.py	2026-06-23 21:51:23.000000000 +0900
-+++ b/algorithm/valuenorm.py	2026-09-27 20:20:41.000000000 +0900
+--- a/algorithm/valuenorm.py
++++ b/algorithm/valuenorm.py
 @@ -1,111 +1,111 @@
 -import math
 -
@@ -934,8 +934,8 @@ diff -ruN a/algorithm/valuenorm.py b/algorithm/valuenorm.py
 +        mean, var = self._debiased_mean_var()
 +        return x * torch.sqrt(var) + mean
 diff -ruN a/args.py b/args.py
---- a/args.py	2026-06-23 21:51:23.000000000 +0900
-+++ b/args.py	2026-10-06 13:43:44.067223112 +0900
+--- a/args.py
++++ b/args.py
 @@ -123,3 +123,46 @@
      """ If True, apply torch.compile to actors' .act and critic.forward (dynamic shapes). Disable if compilation regresses on your hardware. """
      restore_path: str | None = None
@@ -984,8 +984,8 @@ diff -ruN a/args.py b/args.py
 +    "hl" = 3000 commander transitions, "hl_all" = batch and lr / entropy schedules in commander steps (v3, first
 +    author's e-mail of 2026-10-06). """
 diff -ruN a/atk_reward_update.patch b/atk_reward_update.patch
---- a/atk_reward_update.patch	1970-01-01 09:00:00.000000000 +0900
-+++ b/atk_reward_update.patch	2026-09-30 01:30:18.158383857 +0900
+--- a/atk_reward_update.patch
++++ b/atk_reward_update.patch
 @@ -0,0 +1,1000 @@
 +diff --git a/.gitignore b/.gitignore
 +index 53c570f..beee7a7 100644
@@ -1988,8 +1988,8 @@ diff -ruN a/atk_reward_update.patch b/atk_reward_update.patch
 +         args.batch_size = 5000
 +         args.minibatch_size = 1000
 diff -ruN a/env/base_actor/baseline_actor.py b/env/base_actor/baseline_actor.py
---- a/env/base_actor/baseline_actor.py	2026-06-23 21:51:23.000000000 +0900
-+++ b/env/base_actor/baseline_actor.py	2026-09-27 20:20:41.000000000 +0900
+--- a/env/base_actor/baseline_actor.py
++++ b/env/base_actor/baseline_actor.py
 @@ -1,71 +1,71 @@
 -import torch
 -import torch.nn as nn
@@ -2134,8 +2134,8 @@ diff -ruN a/env/base_actor/baseline_actor.py b/env/base_actor/baseline_actor.py
 +        actions = torch.cat(actions, dim=-1)
 +        return actions, h_s
 diff -ruN a/env/catalog.py b/env/catalog.py
---- a/env/catalog.py	2026-06-23 21:51:23.000000000 +0900
-+++ b/env/catalog.py	2026-09-27 20:20:41.000000000 +0900
+--- a/env/catalog.py
++++ b/env/catalog.py
 @@ -1,589 +1,589 @@
 -import re
 -import math
@@ -3316,8 +3316,8 @@ diff -ruN a/env/catalog.py b/env/catalog.py
 +# an instantiation of MixedCatalog used for simulation
 +Catalog = MixedCatalog()
 diff -ruN a/env/configs/base_paper3.yaml b/env/configs/base_paper3.yaml
---- a/env/configs/base_paper3.yaml	1970-01-01 09:00:00.000000000 +0900
-+++ b/env/configs/base_paper3.yaml	2026-10-06 13:43:19.106687749 +0900
+--- a/env/configs/base_paper3.yaml
++++ b/env/configs/base_paper3.yaml
 @@ -0,0 +1,52 @@
 +# [repro] Paper-spec v3 config set (HHMARL_CONFIG_SET=paper3): base_paper.yaml (v2) plus the answers of the
 +# first author (A. Selmonaj, e-mail 2026-10-06) about the Ray RLlib code base the paper results came from.
@@ -3372,8 +3372,8 @@ diff -ruN a/env/configs/base_paper3.yaml b/env/configs/base_paper3.yaml
 +ll_spawn_lateral_km: 1.0          # lateral offset of the agent from the opponent's track, U(-1, 1) km (assumed)
 +ll_spawn_half_deg: 0.13           # L2-L4 (and, assumed, track/escape L1): lon/lat U(-0.13, 0.13) deg
 diff -ruN a/env/configs/base_paper4.yaml b/env/configs/base_paper4.yaml
---- a/env/configs/base_paper4.yaml	1970-01-01 09:00:00.000000000 +0900
-+++ b/env/configs/base_paper4.yaml	2026-10-22 11:00:18.146272876 +0900
+--- a/env/configs/base_paper4.yaml
++++ b/env/configs/base_paper4.yaml
 @@ -0,0 +1,89 @@
 +# [repro] Paper-spec v4 config set (HHMARL_CONFIG_SET=paper4): base_paper3.yaml (v3) plus the continuous action
 +# space of the authors' Ray version (e-mail 2026-10-06). Merged over base.yaml for every config; level files
@@ -3465,8 +3465,8 @@ diff -ruN a/env/configs/base_paper4.yaml b/env/configs/base_paper4.yaml
 +# attack kill 0.10 vs 0.04 and crash 0.05 vs 0.08, defend crash 0.31 vs 0.42 against both schedules continued.
 +ll_restart_entropy: true
 diff -ruN a/env/configs/base_paper.yaml b/env/configs/base_paper.yaml
---- a/env/configs/base_paper.yaml	1970-01-01 09:00:00.000000000 +0900
-+++ b/env/configs/base_paper.yaml	2026-10-01 20:42:39.151652842 +0900
+--- a/env/configs/base_paper.yaml
++++ b/env/configs/base_paper.yaml
 @@ -0,0 +1,41 @@
 +# [repro] Paper-spec config set (arXiv:2510.11474, Sec. IV-V). Merged over base.yaml for every
 +# config when HHMARL_CONFIG_SET=paper (train.py / evaluate.py --config_set paper); level files are
@@ -3510,8 +3510,8 @@ diff -ruN a/env/configs/base_paper.yaml b/env/configs/base_paper.yaml
 +option_ends_on_kill: true     # Sec. V: an option ends with "the destruction of an agent" (code: after k steps)
 +timeout_is_truncation: true   # commander / flat time limit = truncation (code: also marked terminal -> no bootstrap)
 diff -ruN a/env/configs/base.yaml b/env/configs/base.yaml
---- a/env/configs/base.yaml	2026-06-23 21:51:23.000000000 +0900
-+++ b/env/configs/base.yaml	2026-09-27 20:20:41.000000000 +0900
+--- a/env/configs/base.yaml
++++ b/env/configs/base.yaml
 @@ -1,43 +1,43 @@
 -# Global defaults shared by every task and level.
 -# Per-level YAMLs in env/configs/levels/ deep-merge on top of this file.
@@ -3600,8 +3600,8 @@ diff -ruN a/env/configs/base.yaml b/env/configs/base.yaml
 +      ic_psi_true_deg: 0.0
 +      ic_u_fps: 600.0
 diff -ruN a/env/configs/eval_flat_10vs10_aggressive_h10000.yaml b/env/configs/eval_flat_10vs10_aggressive_h10000.yaml
---- a/env/configs/eval_flat_10vs10_aggressive_h10000.yaml	1970-01-01 09:00:00.000000000 +0900
-+++ b/env/configs/eval_flat_10vs10_aggressive_h10000.yaml	2026-09-29 16:39:47.095847260 +0900
+--- a/env/configs/eval_flat_10vs10_aggressive_h10000.yaml
++++ b/env/configs/eval_flat_10vs10_aggressive_h10000.yaml
 @@ -0,0 +1,119 @@
 +# [repro] auto-generated by repro/evaluate.py from flat.yaml
 +sim_freq: 75
@@ -3723,8 +3723,8 @@ diff -ruN a/env/configs/eval_flat_10vs10_aggressive_h10000.yaml b/env/configs/ev
 +ShootReward_orientation_kill: true
 +EventDrivenReward_scale: 1.0
 diff -ruN a/env/configs/eval_flat_10vs10_aggressive_h300.yaml b/env/configs/eval_flat_10vs10_aggressive_h300.yaml
---- a/env/configs/eval_flat_10vs10_aggressive_h300.yaml	1970-01-01 09:00:00.000000000 +0900
-+++ b/env/configs/eval_flat_10vs10_aggressive_h300.yaml	2026-09-27 22:10:14.620816146 +0900
+--- a/env/configs/eval_flat_10vs10_aggressive_h300.yaml
++++ b/env/configs/eval_flat_10vs10_aggressive_h300.yaml
 @@ -0,0 +1,119 @@
 +# [repro] auto-generated by repro/evaluate.py from flat.yaml
 +sim_freq: 75
@@ -3846,8 +3846,8 @@ diff -ruN a/env/configs/eval_flat_10vs10_aggressive_h300.yaml b/env/configs/eval
 +ShootReward_orientation_kill: true
 +EventDrivenReward_scale: 1.0
 diff -ruN a/env/configs/eval_flat_3vs3_aggressive_h10000.yaml b/env/configs/eval_flat_3vs3_aggressive_h10000.yaml
---- a/env/configs/eval_flat_3vs3_aggressive_h10000.yaml	1970-01-01 09:00:00.000000000 +0900
-+++ b/env/configs/eval_flat_3vs3_aggressive_h10000.yaml	2026-09-29 16:39:47.093847253 +0900
+--- a/env/configs/eval_flat_3vs3_aggressive_h10000.yaml
++++ b/env/configs/eval_flat_3vs3_aggressive_h10000.yaml
 @@ -0,0 +1,49 @@
 +# [repro] auto-generated by repro/evaluate.py from flat.yaml
 +sim_freq: 75
@@ -3899,8 +3899,8 @@ diff -ruN a/env/configs/eval_flat_3vs3_aggressive_h10000.yaml b/env/configs/eval
 +ShootReward_orientation_kill: true
 +EventDrivenReward_scale: 1.0
 diff -ruN a/env/configs/eval_flat_3vs3_aggressive_h300.yaml b/env/configs/eval_flat_3vs3_aggressive_h300.yaml
---- a/env/configs/eval_flat_3vs3_aggressive_h300.yaml	1970-01-01 09:00:00.000000000 +0900
-+++ b/env/configs/eval_flat_3vs3_aggressive_h300.yaml	2026-09-27 22:10:14.619816146 +0900
+--- a/env/configs/eval_flat_3vs3_aggressive_h300.yaml
++++ b/env/configs/eval_flat_3vs3_aggressive_h300.yaml
 @@ -0,0 +1,49 @@
 +# [repro] auto-generated by repro/evaluate.py from flat.yaml
 +sim_freq: 75
@@ -3952,8 +3952,8 @@ diff -ruN a/env/configs/eval_flat_3vs3_aggressive_h300.yaml b/env/configs/eval_f
 +ShootReward_orientation_kill: true
 +EventDrivenReward_scale: 1.0
 diff -ruN a/env/configs/eval_flat_5vs5_aggressive_h10000.yaml b/env/configs/eval_flat_5vs5_aggressive_h10000.yaml
---- a/env/configs/eval_flat_5vs5_aggressive_h10000.yaml	1970-01-01 09:00:00.000000000 +0900
-+++ b/env/configs/eval_flat_5vs5_aggressive_h10000.yaml	2026-09-29 16:42:57.121495742 +0900
+--- a/env/configs/eval_flat_5vs5_aggressive_h10000.yaml
++++ b/env/configs/eval_flat_5vs5_aggressive_h10000.yaml
 @@ -0,0 +1,69 @@
 +# [repro] auto-generated by repro/evaluate.py from flat.yaml
 +sim_freq: 75
@@ -4025,8 +4025,8 @@ diff -ruN a/env/configs/eval_flat_5vs5_aggressive_h10000.yaml b/env/configs/eval
 +ShootReward_orientation_kill: true
 +EventDrivenReward_scale: 1.0
 diff -ruN a/env/configs/eval_flat_5vs5_aggressive_h300.yaml b/env/configs/eval_flat_5vs5_aggressive_h300.yaml
---- a/env/configs/eval_flat_5vs5_aggressive_h300.yaml	1970-01-01 09:00:00.000000000 +0900
-+++ b/env/configs/eval_flat_5vs5_aggressive_h300.yaml	2026-09-27 22:10:14.624816148 +0900
+--- a/env/configs/eval_flat_5vs5_aggressive_h300.yaml
++++ b/env/configs/eval_flat_5vs5_aggressive_h300.yaml
 @@ -0,0 +1,69 @@
 +# [repro] auto-generated by repro/evaluate.py from flat.yaml
 +sim_freq: 75
@@ -4098,8 +4098,8 @@ diff -ruN a/env/configs/eval_flat_5vs5_aggressive_h300.yaml b/env/configs/eval_f
 +ShootReward_orientation_kill: true
 +EventDrivenReward_scale: 1.0
 diff -ruN a/env/configs/eval_flat_hetero_paper_10vs10_aggressive_h10000.yaml b/env/configs/eval_flat_hetero_paper_10vs10_aggressive_h10000.yaml
---- a/env/configs/eval_flat_hetero_paper_10vs10_aggressive_h10000.yaml	1970-01-01 09:00:00.000000000 +0900
-+++ b/env/configs/eval_flat_hetero_paper_10vs10_aggressive_h10000.yaml	2026-09-29 22:51:19.747275854 +0900
+--- a/env/configs/eval_flat_hetero_paper_10vs10_aggressive_h10000.yaml
++++ b/env/configs/eval_flat_hetero_paper_10vs10_aggressive_h10000.yaml
 @@ -0,0 +1,126 @@
 +# [repro] auto-generated by repro/evaluate.py from flat_hetero_paper.yaml
 +sim_freq: 75
@@ -4228,8 +4228,8 @@ diff -ruN a/env/configs/eval_flat_hetero_paper_10vs10_aggressive_h10000.yaml b/e
 +critic_state: concat_obs
 +opponent_terminations: true
 diff -ruN a/env/configs/eval_flat_hetero_paper_10vs10_aggressive_h300.yaml b/env/configs/eval_flat_hetero_paper_10vs10_aggressive_h300.yaml
---- a/env/configs/eval_flat_hetero_paper_10vs10_aggressive_h300.yaml	1970-01-01 09:00:00.000000000 +0900
-+++ b/env/configs/eval_flat_hetero_paper_10vs10_aggressive_h300.yaml	2026-09-27 22:11:08.707845528 +0900
+--- a/env/configs/eval_flat_hetero_paper_10vs10_aggressive_h300.yaml
++++ b/env/configs/eval_flat_hetero_paper_10vs10_aggressive_h300.yaml
 @@ -0,0 +1,125 @@
 +# [repro] auto-generated by repro/evaluate.py from flat_hetero_paper.yaml
 +sim_freq: 75
@@ -4357,8 +4357,8 @@ diff -ruN a/env/configs/eval_flat_hetero_paper_10vs10_aggressive_h300.yaml b/env
 +EventPenalty_on_death: -5
 +critic_state: concat_obs
 diff -ruN a/env/configs/eval_flat_hetero_paper_3vs3_aggressive_h10000.yaml b/env/configs/eval_flat_hetero_paper_3vs3_aggressive_h10000.yaml
---- a/env/configs/eval_flat_hetero_paper_3vs3_aggressive_h10000.yaml	1970-01-01 09:00:00.000000000 +0900
-+++ b/env/configs/eval_flat_hetero_paper_3vs3_aggressive_h10000.yaml	2026-09-29 22:51:19.747275854 +0900
+--- a/env/configs/eval_flat_hetero_paper_3vs3_aggressive_h10000.yaml
++++ b/env/configs/eval_flat_hetero_paper_3vs3_aggressive_h10000.yaml
 @@ -0,0 +1,56 @@
 +# [repro] auto-generated by repro/evaluate.py from flat_hetero_paper.yaml
 +sim_freq: 75
@@ -4417,8 +4417,8 @@ diff -ruN a/env/configs/eval_flat_hetero_paper_3vs3_aggressive_h10000.yaml b/env
 +critic_state: concat_obs
 +opponent_terminations: true
 diff -ruN a/env/configs/eval_flat_hetero_paper_3vs3_aggressive_h300.yaml b/env/configs/eval_flat_hetero_paper_3vs3_aggressive_h300.yaml
---- a/env/configs/eval_flat_hetero_paper_3vs3_aggressive_h300.yaml	1970-01-01 09:00:00.000000000 +0900
-+++ b/env/configs/eval_flat_hetero_paper_3vs3_aggressive_h300.yaml	2026-09-27 22:11:08.709845529 +0900
+--- a/env/configs/eval_flat_hetero_paper_3vs3_aggressive_h300.yaml
++++ b/env/configs/eval_flat_hetero_paper_3vs3_aggressive_h300.yaml
 @@ -0,0 +1,55 @@
 +# [repro] auto-generated by repro/evaluate.py from flat_hetero_paper.yaml
 +sim_freq: 75
@@ -4476,8 +4476,8 @@ diff -ruN a/env/configs/eval_flat_hetero_paper_3vs3_aggressive_h300.yaml b/env/c
 +EventPenalty_on_death: -5
 +critic_state: concat_obs
 diff -ruN a/env/configs/eval_flat_hetero_paper_5vs5_aggressive_h10000.yaml b/env/configs/eval_flat_hetero_paper_5vs5_aggressive_h10000.yaml
---- a/env/configs/eval_flat_hetero_paper_5vs5_aggressive_h10000.yaml	1970-01-01 09:00:00.000000000 +0900
-+++ b/env/configs/eval_flat_hetero_paper_5vs5_aggressive_h10000.yaml	2026-09-29 22:51:19.748275856 +0900
+--- a/env/configs/eval_flat_hetero_paper_5vs5_aggressive_h10000.yaml
++++ b/env/configs/eval_flat_hetero_paper_5vs5_aggressive_h10000.yaml
 @@ -0,0 +1,76 @@
 +# [repro] auto-generated by repro/evaluate.py from flat_hetero_paper.yaml
 +sim_freq: 75
@@ -4556,8 +4556,8 @@ diff -ruN a/env/configs/eval_flat_hetero_paper_5vs5_aggressive_h10000.yaml b/env
 +critic_state: concat_obs
 +opponent_terminations: true
 diff -ruN a/env/configs/eval_flat_hetero_paper_5vs5_aggressive_h300.yaml b/env/configs/eval_flat_hetero_paper_5vs5_aggressive_h300.yaml
---- a/env/configs/eval_flat_hetero_paper_5vs5_aggressive_h300.yaml	1970-01-01 09:00:00.000000000 +0900
-+++ b/env/configs/eval_flat_hetero_paper_5vs5_aggressive_h300.yaml	2026-09-27 22:11:08.709845529 +0900
+--- a/env/configs/eval_flat_hetero_paper_5vs5_aggressive_h300.yaml
++++ b/env/configs/eval_flat_hetero_paper_5vs5_aggressive_h300.yaml
 @@ -0,0 +1,75 @@
 +# [repro] auto-generated by repro/evaluate.py from flat_hetero_paper.yaml
 +sim_freq: 75
@@ -4635,8 +4635,8 @@ diff -ruN a/env/configs/eval_flat_hetero_paper_5vs5_aggressive_h300.yaml b/env/c
 +EventPenalty_on_death: -5
 +critic_state: concat_obs
 diff -ruN a/env/configs/eval_hier_10vs10_aggressive_h1000.yaml b/env/configs/eval_hier_10vs10_aggressive_h1000.yaml
---- a/env/configs/eval_hier_10vs10_aggressive_h1000.yaml	1970-01-01 09:00:00.000000000 +0900
-+++ b/env/configs/eval_hier_10vs10_aggressive_h1000.yaml	2026-10-01 11:16:36.354364988 +0900
+--- a/env/configs/eval_hier_10vs10_aggressive_h1000.yaml
++++ b/env/configs/eval_hier_10vs10_aggressive_h1000.yaml
 @@ -0,0 +1,119 @@
 +# [repro] auto-generated by repro/evaluate.py from hier.yaml
 +sim_freq: 75
@@ -4758,8 +4758,8 @@ diff -ruN a/env/configs/eval_hier_10vs10_aggressive_h1000.yaml b/env/configs/eva
 +ShootReward_orientation_kill: true
 +EventDrivenReward_scale: 1.0
 diff -ruN a/env/configs/eval_hier_10vs10_aggressive_h30.yaml b/env/configs/eval_hier_10vs10_aggressive_h30.yaml
---- a/env/configs/eval_hier_10vs10_aggressive_h30.yaml	1970-01-01 09:00:00.000000000 +0900
-+++ b/env/configs/eval_hier_10vs10_aggressive_h30.yaml	2026-09-27 22:09:59.592807986 +0900
+--- a/env/configs/eval_hier_10vs10_aggressive_h30.yaml
++++ b/env/configs/eval_hier_10vs10_aggressive_h30.yaml
 @@ -0,0 +1,119 @@
 +# [repro] auto-generated by repro/evaluate.py from hier.yaml
 +sim_freq: 75
@@ -4881,8 +4881,8 @@ diff -ruN a/env/configs/eval_hier_10vs10_aggressive_h30.yaml b/env/configs/eval_
 +ShootReward_orientation_kill: true
 +EventDrivenReward_scale: 1.0
 diff -ruN a/env/configs/eval_hier_3vs3_aggressive_h1000.yaml b/env/configs/eval_hier_3vs3_aggressive_h1000.yaml
---- a/env/configs/eval_hier_3vs3_aggressive_h1000.yaml	1970-01-01 09:00:00.000000000 +0900
-+++ b/env/configs/eval_hier_3vs3_aggressive_h1000.yaml	2026-10-01 11:23:06.376288021 +0900
+--- a/env/configs/eval_hier_3vs3_aggressive_h1000.yaml
++++ b/env/configs/eval_hier_3vs3_aggressive_h1000.yaml
 @@ -0,0 +1,49 @@
 +# [repro] auto-generated by repro/evaluate.py from hier.yaml
 +sim_freq: 75
@@ -4934,8 +4934,8 @@ diff -ruN a/env/configs/eval_hier_3vs3_aggressive_h1000.yaml b/env/configs/eval_
 +ShootReward_orientation_kill: true
 +EventDrivenReward_scale: 1.0
 diff -ruN a/env/configs/eval_hier_3vs3_aggressive_h30.yaml b/env/configs/eval_hier_3vs3_aggressive_h30.yaml
---- a/env/configs/eval_hier_3vs3_aggressive_h30.yaml	1970-01-01 09:00:00.000000000 +0900
-+++ b/env/configs/eval_hier_3vs3_aggressive_h30.yaml	2026-09-27 22:09:59.607807994 +0900
+--- a/env/configs/eval_hier_3vs3_aggressive_h30.yaml
++++ b/env/configs/eval_hier_3vs3_aggressive_h30.yaml
 @@ -0,0 +1,49 @@
 +# [repro] auto-generated by repro/evaluate.py from hier.yaml
 +sim_freq: 75
@@ -4987,8 +4987,8 @@ diff -ruN a/env/configs/eval_hier_3vs3_aggressive_h30.yaml b/env/configs/eval_hi
 +ShootReward_orientation_kill: true
 +EventDrivenReward_scale: 1.0
 diff -ruN a/env/configs/eval_hier_5vs5_aggressive_h1000.yaml b/env/configs/eval_hier_5vs5_aggressive_h1000.yaml
---- a/env/configs/eval_hier_5vs5_aggressive_h1000.yaml	1970-01-01 09:00:00.000000000 +0900
-+++ b/env/configs/eval_hier_5vs5_aggressive_h1000.yaml	2026-10-01 11:23:06.378288032 +0900
+--- a/env/configs/eval_hier_5vs5_aggressive_h1000.yaml
++++ b/env/configs/eval_hier_5vs5_aggressive_h1000.yaml
 @@ -0,0 +1,69 @@
 +# [repro] auto-generated by repro/evaluate.py from hier.yaml
 +sim_freq: 75
@@ -5060,8 +5060,8 @@ diff -ruN a/env/configs/eval_hier_5vs5_aggressive_h1000.yaml b/env/configs/eval_
 +ShootReward_orientation_kill: true
 +EventDrivenReward_scale: 1.0
 diff -ruN a/env/configs/eval_hier_5vs5_aggressive_h30.yaml b/env/configs/eval_hier_5vs5_aggressive_h30.yaml
---- a/env/configs/eval_hier_5vs5_aggressive_h30.yaml	1970-01-01 09:00:00.000000000 +0900
-+++ b/env/configs/eval_hier_5vs5_aggressive_h30.yaml	2026-09-27 22:09:59.591807985 +0900
+--- a/env/configs/eval_hier_5vs5_aggressive_h30.yaml
++++ b/env/configs/eval_hier_5vs5_aggressive_h30.yaml
 @@ -0,0 +1,69 @@
 +# [repro] auto-generated by repro/evaluate.py from hier.yaml
 +sim_freq: 75
@@ -5133,8 +5133,8 @@ diff -ruN a/env/configs/eval_hier_5vs5_aggressive_h30.yaml b/env/configs/eval_hi
 +ShootReward_orientation_kill: true
 +EventDrivenReward_scale: 1.0
 diff -ruN a/env/configs/eval_hier_hetero_paper_10vs10_aggressive_h1000.yaml b/env/configs/eval_hier_hetero_paper_10vs10_aggressive_h1000.yaml
---- a/env/configs/eval_hier_hetero_paper_10vs10_aggressive_h1000.yaml	1970-01-01 09:00:00.000000000 +0900
-+++ b/env/configs/eval_hier_hetero_paper_10vs10_aggressive_h1000.yaml	2026-10-01 11:47:16.687650153 +0900
+--- a/env/configs/eval_hier_hetero_paper_10vs10_aggressive_h1000.yaml
++++ b/env/configs/eval_hier_hetero_paper_10vs10_aggressive_h1000.yaml
 @@ -0,0 +1,126 @@
 +# [repro] auto-generated by repro/evaluate.py from hier_hetero_paper.yaml
 +sim_freq: 75
@@ -5263,8 +5263,8 @@ diff -ruN a/env/configs/eval_hier_hetero_paper_10vs10_aggressive_h1000.yaml b/en
 +critic_state: concat_obs
 +opponent_terminations: true
 diff -ruN a/env/configs/eval_hier_hetero_paper_10vs10_aggressive_h30.yaml b/env/configs/eval_hier_hetero_paper_10vs10_aggressive_h30.yaml
---- a/env/configs/eval_hier_hetero_paper_10vs10_aggressive_h30.yaml	1970-01-01 09:00:00.000000000 +0900
-+++ b/env/configs/eval_hier_hetero_paper_10vs10_aggressive_h30.yaml	2026-09-27 22:09:59.596807988 +0900
+--- a/env/configs/eval_hier_hetero_paper_10vs10_aggressive_h30.yaml
++++ b/env/configs/eval_hier_hetero_paper_10vs10_aggressive_h30.yaml
 @@ -0,0 +1,125 @@
 +# [repro] auto-generated by repro/evaluate.py from hier_hetero_paper.yaml
 +sim_freq: 75
@@ -5392,8 +5392,8 @@ diff -ruN a/env/configs/eval_hier_hetero_paper_10vs10_aggressive_h30.yaml b/env/
 +EventPenalty_on_death: -5
 +critic_state: concat_obs
 diff -ruN a/env/configs/eval_hier_hetero_paper_3vs3_aggressive_h1000.yaml b/env/configs/eval_hier_hetero_paper_3vs3_aggressive_h1000.yaml
---- a/env/configs/eval_hier_hetero_paper_3vs3_aggressive_h1000.yaml	1970-01-01 09:00:00.000000000 +0900
-+++ b/env/configs/eval_hier_hetero_paper_3vs3_aggressive_h1000.yaml	2026-10-01 12:04:26.802840646 +0900
+--- a/env/configs/eval_hier_hetero_paper_3vs3_aggressive_h1000.yaml
++++ b/env/configs/eval_hier_hetero_paper_3vs3_aggressive_h1000.yaml
 @@ -0,0 +1,56 @@
 +# [repro] auto-generated by repro/evaluate.py from hier_hetero_paper.yaml
 +sim_freq: 75
@@ -5452,8 +5452,8 @@ diff -ruN a/env/configs/eval_hier_hetero_paper_3vs3_aggressive_h1000.yaml b/env/
 +critic_state: concat_obs
 +opponent_terminations: true
 diff -ruN a/env/configs/eval_hier_hetero_paper_3vs3_aggressive_h30.yaml b/env/configs/eval_hier_hetero_paper_3vs3_aggressive_h30.yaml
---- a/env/configs/eval_hier_hetero_paper_3vs3_aggressive_h30.yaml	1970-01-01 09:00:00.000000000 +0900
-+++ b/env/configs/eval_hier_hetero_paper_3vs3_aggressive_h30.yaml	2026-09-27 22:09:59.594807987 +0900
+--- a/env/configs/eval_hier_hetero_paper_3vs3_aggressive_h30.yaml
++++ b/env/configs/eval_hier_hetero_paper_3vs3_aggressive_h30.yaml
 @@ -0,0 +1,55 @@
 +# [repro] auto-generated by repro/evaluate.py from hier_hetero_paper.yaml
 +sim_freq: 75
@@ -5511,8 +5511,8 @@ diff -ruN a/env/configs/eval_hier_hetero_paper_3vs3_aggressive_h30.yaml b/env/co
 +EventPenalty_on_death: -5
 +critic_state: concat_obs
 diff -ruN a/env/configs/eval_hier_hetero_paper_5vs5_aggressive_h1000.yaml b/env/configs/eval_hier_hetero_paper_5vs5_aggressive_h1000.yaml
---- a/env/configs/eval_hier_hetero_paper_5vs5_aggressive_h1000.yaml	1970-01-01 09:00:00.000000000 +0900
-+++ b/env/configs/eval_hier_hetero_paper_5vs5_aggressive_h1000.yaml	2026-10-01 12:07:06.872662008 +0900
+--- a/env/configs/eval_hier_hetero_paper_5vs5_aggressive_h1000.yaml
++++ b/env/configs/eval_hier_hetero_paper_5vs5_aggressive_h1000.yaml
 @@ -0,0 +1,76 @@
 +# [repro] auto-generated by repro/evaluate.py from hier_hetero_paper.yaml
 +sim_freq: 75
@@ -5591,8 +5591,8 @@ diff -ruN a/env/configs/eval_hier_hetero_paper_5vs5_aggressive_h1000.yaml b/env/
 +critic_state: concat_obs
 +opponent_terminations: true
 diff -ruN a/env/configs/eval_hier_hetero_paper_5vs5_aggressive_h30.yaml b/env/configs/eval_hier_hetero_paper_5vs5_aggressive_h30.yaml
---- a/env/configs/eval_hier_hetero_paper_5vs5_aggressive_h30.yaml	1970-01-01 09:00:00.000000000 +0900
-+++ b/env/configs/eval_hier_hetero_paper_5vs5_aggressive_h30.yaml	2026-09-27 22:09:59.594807987 +0900
+--- a/env/configs/eval_hier_hetero_paper_5vs5_aggressive_h30.yaml
++++ b/env/configs/eval_hier_hetero_paper_5vs5_aggressive_h30.yaml
 @@ -0,0 +1,75 @@
 +# [repro] auto-generated by repro/evaluate.py from hier_hetero_paper.yaml
 +sim_freq: 75
@@ -5670,8 +5670,8 @@ diff -ruN a/env/configs/eval_hier_hetero_paper_5vs5_aggressive_h30.yaml b/env/co
 +EventPenalty_on_death: -5
 +critic_state: concat_obs
 diff -ruN a/env/configs/eval_hier_spec_10vs10_aggressive_h1000.yaml b/env/configs/eval_hier_spec_10vs10_aggressive_h1000.yaml
---- a/env/configs/eval_hier_spec_10vs10_aggressive_h1000.yaml	1970-01-01 09:00:00.000000000 +0900
-+++ b/env/configs/eval_hier_spec_10vs10_aggressive_h1000.yaml	2026-10-11 20:41:16.230378255 +0900
+--- a/env/configs/eval_hier_spec_10vs10_aggressive_h1000.yaml
++++ b/env/configs/eval_hier_spec_10vs10_aggressive_h1000.yaml
 @@ -0,0 +1,129 @@
 +# [repro] auto-generated by repro/evaluate.py from hier_spec.yaml
 +sim_freq: 100
@@ -5803,8 +5803,8 @@ diff -ruN a/env/configs/eval_hier_spec_10vs10_aggressive_h1000.yaml b/env/config
 +EventPenalty_on_death: -5
 +critic_state: concat_obs
 diff -ruN a/env/configs/eval_hier_spec_10vs10_aggressive_h30.yaml b/env/configs/eval_hier_spec_10vs10_aggressive_h30.yaml
---- a/env/configs/eval_hier_spec_10vs10_aggressive_h30.yaml	1970-01-01 09:00:00.000000000 +0900
-+++ b/env/configs/eval_hier_spec_10vs10_aggressive_h30.yaml	2026-10-11 09:35:57.778148925 +0900
+--- a/env/configs/eval_hier_spec_10vs10_aggressive_h30.yaml
++++ b/env/configs/eval_hier_spec_10vs10_aggressive_h30.yaml
 @@ -0,0 +1,129 @@
 +# [repro] auto-generated by repro/evaluate.py from hier_spec.yaml
 +sim_freq: 100
@@ -5936,8 +5936,8 @@ diff -ruN a/env/configs/eval_hier_spec_10vs10_aggressive_h30.yaml b/env/configs/
 +EventPenalty_on_death: -5
 +critic_state: concat_obs
 diff -ruN a/env/configs/eval_hier_spec_3vs3_aggressive_h1000.yaml b/env/configs/eval_hier_spec_3vs3_aggressive_h1000.yaml
---- a/env/configs/eval_hier_spec_3vs3_aggressive_h1000.yaml	1970-01-01 09:00:00.000000000 +0900
-+++ b/env/configs/eval_hier_spec_3vs3_aggressive_h1000.yaml	2026-10-30 14:54:20.218546548 +0900
+--- a/env/configs/eval_hier_spec_3vs3_aggressive_h1000.yaml
++++ b/env/configs/eval_hier_spec_3vs3_aggressive_h1000.yaml
 @@ -0,0 +1,59 @@
 +# [repro] auto-generated by repro/evaluate.py from hier_spec.yaml
 +sim_freq: 100
@@ -5999,8 +5999,8 @@ diff -ruN a/env/configs/eval_hier_spec_3vs3_aggressive_h1000.yaml b/env/configs/
 +EventPenalty_on_death: -5
 +critic_state: concat_obs
 diff -ruN a/env/configs/eval_hier_spec_3vs3_aggressive_h30.yaml b/env/configs/eval_hier_spec_3vs3_aggressive_h30.yaml
---- a/env/configs/eval_hier_spec_3vs3_aggressive_h30.yaml	1970-01-01 09:00:00.000000000 +0900
-+++ b/env/configs/eval_hier_spec_3vs3_aggressive_h30.yaml	2026-10-11 09:35:57.777148922 +0900
+--- a/env/configs/eval_hier_spec_3vs3_aggressive_h30.yaml
++++ b/env/configs/eval_hier_spec_3vs3_aggressive_h30.yaml
 @@ -0,0 +1,59 @@
 +# [repro] auto-generated by repro/evaluate.py from hier_spec.yaml
 +sim_freq: 100
@@ -6062,8 +6062,8 @@ diff -ruN a/env/configs/eval_hier_spec_3vs3_aggressive_h30.yaml b/env/configs/ev
 +EventPenalty_on_death: -5
 +critic_state: concat_obs
 diff -ruN a/env/configs/eval_hier_spec_5vs5_aggressive_h1000.yaml b/env/configs/eval_hier_spec_5vs5_aggressive_h1000.yaml
---- a/env/configs/eval_hier_spec_5vs5_aggressive_h1000.yaml	1970-01-01 09:00:00.000000000 +0900
-+++ b/env/configs/eval_hier_spec_5vs5_aggressive_h1000.yaml	2026-10-11 22:16:07.021546359 +0900
+--- a/env/configs/eval_hier_spec_5vs5_aggressive_h1000.yaml
++++ b/env/configs/eval_hier_spec_5vs5_aggressive_h1000.yaml
 @@ -0,0 +1,79 @@
 +# [repro] auto-generated by repro/evaluate.py from hier_spec.yaml
 +sim_freq: 100
@@ -6145,8 +6145,8 @@ diff -ruN a/env/configs/eval_hier_spec_5vs5_aggressive_h1000.yaml b/env/configs/
 +EventPenalty_on_death: -5
 +critic_state: concat_obs
 diff -ruN a/env/configs/eval_hier_spec_5vs5_aggressive_h30.yaml b/env/configs/eval_hier_spec_5vs5_aggressive_h30.yaml
---- a/env/configs/eval_hier_spec_5vs5_aggressive_h30.yaml	1970-01-01 09:00:00.000000000 +0900
-+++ b/env/configs/eval_hier_spec_5vs5_aggressive_h30.yaml	2026-10-11 09:35:57.777148922 +0900
+--- a/env/configs/eval_hier_spec_5vs5_aggressive_h30.yaml
++++ b/env/configs/eval_hier_spec_5vs5_aggressive_h30.yaml
 @@ -0,0 +1,79 @@
 +# [repro] auto-generated by repro/evaluate.py from hier_spec.yaml
 +sim_freq: 100
@@ -6228,8 +6228,8 @@ diff -ruN a/env/configs/eval_hier_spec_5vs5_aggressive_h30.yaml b/env/configs/ev
 +EventPenalty_on_death: -5
 +critic_state: concat_obs
 diff -ruN a/env/configs/flat_hetero_paper.yaml b/env/configs/flat_hetero_paper.yaml
---- a/env/configs/flat_hetero_paper.yaml	1970-01-01 09:00:00.000000000 +0900
-+++ b/env/configs/flat_hetero_paper.yaml	2026-09-28 14:46:52.988931325 +0900
+--- a/env/configs/flat_hetero_paper.yaml
++++ b/env/configs/flat_hetero_paper.yaml
 @@ -0,0 +1,31 @@
 +# [repro] FLAT FC baseline variant of hier_hetero_paper.yaml (hierarchy_level=3): learning aircraft output low-level controls.
 +# [repro] "paper" profile: heterogeneous teams (at least one F16 and one A4 per team, Sec. V),
@@ -6263,8 +6263,8 @@ diff -ruN a/env/configs/flat_hetero_paper.yaml b/env/configs/flat_hetero_paper.y
 +critic_state: concat_obs        # paper Sec. IV-E: critic on the full state (code: first aircraft's obs)
 +opponent_terminations: true   # [repro] opponents crash like learning aircraft (code: opponents never terminated)
 diff -ruN a/env/configs/flat_paper.yaml b/env/configs/flat_paper.yaml
---- a/env/configs/flat_paper.yaml	1970-01-01 09:00:00.000000000 +0900
-+++ b/env/configs/flat_paper.yaml	2026-09-28 14:46:53.004931376 +0900
+--- a/env/configs/flat_paper.yaml
++++ b/env/configs/flat_paper.yaml
 @@ -0,0 +1,31 @@
 +# [repro] FLAT FC baseline variant of hier_paper.yaml (hierarchy_level=3): learning aircraft output low-level controls.
 +# [repro] "paper" reward profile, F16 only. Same battle as hier.yaml, but the commander reward
@@ -6298,8 +6298,8 @@ diff -ruN a/env/configs/flat_paper.yaml b/env/configs/flat_paper.yaml
 +critic_state: concat_obs        # paper Sec. IV-E: critic on the full state (code: first aircraft's obs)
 +opponent_terminations: true   # [repro] opponents crash like learning aircraft (code: opponents never terminated)
 diff -ruN a/env/configs/flat_spec.yaml b/env/configs/flat_spec.yaml
---- a/env/configs/flat_spec.yaml	1970-01-01 09:00:00.000000000 +0900
-+++ b/env/configs/flat_spec.yaml	2026-10-01 16:45:07.448391767 +0900
+--- a/env/configs/flat_spec.yaml
++++ b/env/configs/flat_spec.yaml
 @@ -0,0 +1,31 @@
 +# [repro] Paper-spec FLAT FC baseline (FC-SPO) matching hier_spec.yaml (hierarchy_level=3): the learning
 +# aircraft output low-level controls directly against the same opponents and reward.
@@ -6333,8 +6333,8 @@ diff -ruN a/env/configs/flat_spec.yaml b/env/configs/flat_spec.yaml
 +EventPenalty_on_death: -5
 +critic_state: concat_obs
 diff -ruN a/env/configs/flat.yaml b/env/configs/flat.yaml
---- a/env/configs/flat.yaml	1970-01-01 09:00:00.000000000 +0900
-+++ b/env/configs/flat.yaml	2026-09-27 20:59:18.000000000 +0900
+--- a/env/configs/flat.yaml
++++ b/env/configs/flat.yaml
 @@ -0,0 +1,26 @@
 +# [repro] FLAT FC baseline variant of hier.yaml (hierarchy_level=3): learning aircraft output low-level controls.
 +# Hierarchical training base. Inherits _base.yaml.
@@ -6364,8 +6364,8 @@ diff -ruN a/env/configs/flat.yaml b/env/configs/flat.yaml
 +EventDrivenReward_scale: 1.0
 \ No newline at end of file
 diff -ruN a/env/configs/hier_hetero_paper.yaml b/env/configs/hier_hetero_paper.yaml
---- a/env/configs/hier_hetero_paper.yaml	1970-01-01 09:00:00.000000000 +0900
-+++ b/env/configs/hier_hetero_paper.yaml	2026-09-28 14:46:52.980931299 +0900
+--- a/env/configs/hier_hetero_paper.yaml
++++ b/env/configs/hier_hetero_paper.yaml
 @@ -0,0 +1,30 @@
 +# [repro] "paper" profile: heterogeneous teams (at least one F16 and one A4 per team, Sec. V),
 +# commander reward of Eq. (11), full-state critic. Train with --policy_per_model (pi_h^f16, pi_h^A4).
@@ -6398,8 +6398,8 @@ diff -ruN a/env/configs/hier_hetero_paper.yaml b/env/configs/hier_hetero_paper.y
 +critic_state: concat_obs        # paper Sec. IV-E: critic on the full state (code: first aircraft's obs)
 +opponent_terminations: true   # [repro] opponents crash like learning aircraft (code: opponents never terminated)
 diff -ruN a/env/configs/hier_paper.yaml b/env/configs/hier_paper.yaml
---- a/env/configs/hier_paper.yaml	1970-01-01 09:00:00.000000000 +0900
-+++ b/env/configs/hier_paper.yaml	2026-09-28 14:46:52.996931351 +0900
+--- a/env/configs/hier_paper.yaml
++++ b/env/configs/hier_paper.yaml
 @@ -0,0 +1,30 @@
 +# [repro] "paper" reward profile, F16 only. Same battle as hier.yaml, but the commander reward
 +# follows Eq. (11) of arXiv:2510.11474 and the centralized critic sees all learning aircraft.
@@ -6432,8 +6432,8 @@ diff -ruN a/env/configs/hier_paper.yaml b/env/configs/hier_paper.yaml
 +critic_state: concat_obs        # paper Sec. IV-E: critic on the full state (code: first aircraft's obs)
 +opponent_terminations: true   # [repro] opponents crash like learning aircraft (code: opponents never terminated)
 diff -ruN a/env/configs/hier_spec.yaml b/env/configs/hier_spec.yaml
---- a/env/configs/hier_spec.yaml	1970-01-01 09:00:00.000000000 +0900
-+++ b/env/configs/hier_spec.yaml	2026-10-01 16:45:07.448414341 +0900
+--- a/env/configs/hier_spec.yaml
++++ b/env/configs/hier_spec.yaml
 @@ -0,0 +1,37 @@
 +# [repro] Paper-spec commander config (variant "spec", config set "paper": base.yaml <- base_paper.yaml <- this file).
 +# Heterogeneous F16+A4 teams with one commander per aircraft type (train with --policy_per_model),
@@ -6473,8 +6473,8 @@ diff -ruN a/env/configs/hier_spec.yaml b/env/configs/hier_spec.yaml
 +EventPenalty_on_death: -5       # Eq. (11): r_e = -5 when shot down / crashed
 +critic_state: concat_obs        # Sec. IV-E: critic on the full state
 diff -ruN a/env/configs/hier.yaml b/env/configs/hier.yaml
---- a/env/configs/hier.yaml	2026-06-23 21:51:23.000000000 +0900
-+++ b/env/configs/hier.yaml	2026-09-27 20:20:41.000000000 +0900
+--- a/env/configs/hier.yaml
++++ b/env/configs/hier.yaml
 @@ -1,25 +1,25 @@
 -# Hierarchical training base. Inherits _base.yaml.
 -
@@ -6527,8 +6527,8 @@ diff -ruN a/env/configs/hier.yaml b/env/configs/hier.yaml
  EventDrivenReward_scale: 1.0
 \ No newline at end of file
 diff -ruN a/env/configs/levels/cannon_DuelcannonL3A4.yaml b/env/configs/levels/cannon_DuelcannonL3A4.yaml
---- a/env/configs/levels/cannon_DuelcannonL3A4.yaml	1970-01-01 09:00:00.000000000 +0900
-+++ b/env/configs/levels/cannon_DuelcannonL3A4.yaml	2026-10-01 02:54:21.048948217 +0900
+--- a/env/configs/levels/cannon_DuelcannonL3A4.yaml
++++ b/env/configs/levels/cannon_DuelcannonL3A4.yaml
 @@ -0,0 +1,9 @@
 +# [repro] auto-generated duel config (repro/evaluate.py)
 +aircraft:
@@ -6540,8 +6540,8 @@ diff -ruN a/env/configs/levels/cannon_DuelcannonL3A4.yaml b/env/configs/levels/c
 +    mission: model_SPManeuver
 +sp_policy_name: cannon_L3_A4
 diff -ruN a/env/configs/levels/cannon_DuelcannonL3f16.yaml b/env/configs/levels/cannon_DuelcannonL3f16.yaml
---- a/env/configs/levels/cannon_DuelcannonL3f16.yaml	1970-01-01 09:00:00.000000000 +0900
-+++ b/env/configs/levels/cannon_DuelcannonL3f16.yaml	2026-10-01 09:51:55.346669571 +0900
+--- a/env/configs/levels/cannon_DuelcannonL3f16.yaml
++++ b/env/configs/levels/cannon_DuelcannonL3f16.yaml
 @@ -0,0 +1,9 @@
 +# [repro] auto-generated duel config (repro/evaluate.py)
 +aircraft:
@@ -6553,8 +6553,8 @@ diff -ruN a/env/configs/levels/cannon_DuelcannonL3f16.yaml b/env/configs/levels/
 +    mission: model_SPManeuver
 +sp_policy_name: cannon_L3_f16
 diff -ruN a/env/configs/levels/cannon_L1.yaml b/env/configs/levels/cannon_L1.yaml
---- a/env/configs/levels/cannon_L1.yaml	2026-06-23 21:51:23.000000000 +0900
-+++ b/env/configs/levels/cannon_L1.yaml	2026-09-27 20:20:41.000000000 +0900
+--- a/env/configs/levels/cannon_L1.yaml
++++ b/env/configs/levels/cannon_L1.yaml
 @@ -1,16 +1,16 @@
 -# Cannon L1: easy opponent (L2 maneuver model).
 -
@@ -6589,8 +6589,8 @@ diff -ruN a/env/configs/levels/cannon_L1.yaml b/env/configs/levels/cannon_L1.yam
 +ShootPenaltyReward_scale: 1
 +ShootPenaltyReward_posture_punish: false
 diff -ruN a/env/configs/levels/cannon_L2.yaml b/env/configs/levels/cannon_L2.yaml
---- a/env/configs/levels/cannon_L2.yaml	2026-06-23 21:51:23.000000000 +0900
-+++ b/env/configs/levels/cannon_L2.yaml	2026-09-27 20:20:41.000000000 +0900
+--- a/env/configs/levels/cannon_L2.yaml
++++ b/env/configs/levels/cannon_L2.yaml
 @@ -1,16 +1,16 @@
 -# Cannon L2: L3 maneuver opponent on far side.
 -
@@ -6625,8 +6625,8 @@ diff -ruN a/env/configs/levels/cannon_L2.yaml b/env/configs/levels/cannon_L2.yam
 +ShootPenaltyReward_scale: 1
 +ShootPenaltyReward_posture_punish: false
 diff -ruN a/env/configs/levels/cannon_L3.yaml b/env/configs/levels/cannon_L3.yaml
---- a/env/configs/levels/cannon_L3.yaml	2026-06-23 21:51:23.000000000 +0900
-+++ b/env/configs/levels/cannon_L3.yaml	2026-09-27 20:20:41.000000000 +0900
+--- a/env/configs/levels/cannon_L3.yaml
++++ b/env/configs/levels/cannon_L3.yaml
 @@ -1,18 +1,18 @@
 -# Cannon L3: agent-vs-agent (R2 also runs task_cannon).
 -
@@ -6665,8 +6665,8 @@ diff -ruN a/env/configs/levels/cannon_L3.yaml b/env/configs/levels/cannon_L3.yam
 +ShootPenaltyReward_scale: 1
 +ShootPenaltyReward_posture_punish: false
 diff -ruN a/env/configs/levels/cannon_L4.yaml b/env/configs/levels/cannon_L4.yaml
---- a/env/configs/levels/cannon_L4.yaml	2026-06-23 21:51:23.000000000 +0900
-+++ b/env/configs/levels/cannon_L4.yaml	2026-09-27 20:20:41.000000000 +0900
+--- a/env/configs/levels/cannon_L4.yaml
++++ b/env/configs/levels/cannon_L4.yaml
 @@ -1,16 +1,16 @@
 -# Cannon L4: strategy-model opponent.
 -
@@ -6701,8 +6701,8 @@ diff -ruN a/env/configs/levels/cannon_L4.yaml b/env/configs/levels/cannon_L4.yam
 +ShootPenaltyReward_scale: 1
 +ShootPenaltyReward_posture_punish: false
 diff -ruN a/env/configs/levels/escape_L1.yaml b/env/configs/levels/escape_L1.yaml
---- a/env/configs/levels/escape_L1.yaml	2026-06-23 21:51:23.000000000 +0900
-+++ b/env/configs/levels/escape_L1.yaml	2026-09-27 20:20:41.000000000 +0900
+--- a/env/configs/levels/escape_L1.yaml
++++ b/env/configs/levels/escape_L1.yaml
 @@ -1,22 +1,22 @@
 -# Escape L1: L3 maneuver opponent.
 -
@@ -6749,8 +6749,8 @@ diff -ruN a/env/configs/levels/escape_L1.yaml b/env/configs/levels/escape_L1.yam
  EventDrivenReward_scale: 10 
 \ No newline at end of file
 diff -ruN a/env/configs/levels/escape_L2.yaml b/env/configs/levels/escape_L2.yaml
---- a/env/configs/levels/escape_L2.yaml	2026-06-23 21:51:23.000000000 +0900
-+++ b/env/configs/levels/escape_L2.yaml	2026-09-27 20:20:41.000000000 +0900
+--- a/env/configs/levels/escape_L2.yaml
++++ b/env/configs/levels/escape_L2.yaml
 @@ -1,22 +1,22 @@
 -# Escape L2: strategy-model opponent.
 -
@@ -6797,8 +6797,8 @@ diff -ruN a/env/configs/levels/escape_L2.yaml b/env/configs/levels/escape_L2.yam
  EventDrivenReward_scale: 10 
 \ No newline at end of file
 diff -ruN a/env/configs/levels/track_L1.yaml b/env/configs/levels/track_L1.yaml
---- a/env/configs/levels/track_L1.yaml	2026-06-23 21:51:23.000000000 +0900
-+++ b/env/configs/levels/track_L1.yaml	2026-09-27 20:20:41.000000000 +0900
+--- a/env/configs/levels/track_L1.yaml
++++ b/env/configs/levels/track_L1.yaml
 @@ -1,13 +1,13 @@
 -# Track L1: L2 maneuver opponent.
 -
@@ -6827,8 +6827,8 @@ diff -ruN a/env/configs/levels/track_L1.yaml b/env/configs/levels/track_L1.yaml
  ShootPenaltyReward_scale: 1.0
 \ No newline at end of file
 diff -ruN a/env/configs/levels/track_L2.yaml b/env/configs/levels/track_L2.yaml
---- a/env/configs/levels/track_L2.yaml	2026-06-23 21:51:23.000000000 +0900
-+++ b/env/configs/levels/track_L2.yaml	2026-09-27 20:20:41.000000000 +0900
+--- a/env/configs/levels/track_L2.yaml
++++ b/env/configs/levels/track_L2.yaml
 @@ -1,13 +1,13 @@
 -# Track L2: L3 maneuver opponent.
 -
@@ -6857,8 +6857,8 @@ diff -ruN a/env/configs/levels/track_L2.yaml b/env/configs/levels/track_L2.yaml
 +ShootPenaltyReward_posture_punish: false
 +ShootPenaltyReward_scale: 1.0
 diff -ruN a/env/configs/levels/track_L3.yaml b/env/configs/levels/track_L3.yaml
---- a/env/configs/levels/track_L3.yaml	2026-06-23 21:51:23.000000000 +0900
-+++ b/env/configs/levels/track_L3.yaml	2026-09-27 20:20:41.000000000 +0900
+--- a/env/configs/levels/track_L3.yaml
++++ b/env/configs/levels/track_L3.yaml
 @@ -1,15 +1,15 @@
 -# Track L3: agent-vs-agent (R2 also runs task_track).
 -
@@ -6891,8 +6891,8 @@ diff -ruN a/env/configs/levels/track_L3.yaml b/env/configs/levels/track_L3.yaml
 +ShootPenaltyReward_posture_punish: false
 +ShootPenaltyReward_scale: 1.0
 diff -ruN a/env/configs/levels/track_L4.yaml b/env/configs/levels/track_L4.yaml
---- a/env/configs/levels/track_L4.yaml	2026-06-23 21:51:23.000000000 +0900
-+++ b/env/configs/levels/track_L4.yaml	2026-09-27 20:20:41.000000000 +0900
+--- a/env/configs/levels/track_L4.yaml
++++ b/env/configs/levels/track_L4.yaml
 @@ -1,15 +1,15 @@
 -# Track L4: strategy-model opponent.
 -
@@ -6925,8 +6925,8 @@ diff -ruN a/env/configs/levels/track_L4.yaml b/env/configs/levels/track_L4.yaml
  EventDrivenReward_scale: 1.0
 \ No newline at end of file
 diff -ruN a/env/configs/levels_paper/cannon_DuelcannonL3A4.yaml b/env/configs/levels_paper/cannon_DuelcannonL3A4.yaml
---- a/env/configs/levels_paper/cannon_DuelcannonL3A4.yaml	1970-01-01 09:00:00.000000000 +0900
-+++ b/env/configs/levels_paper/cannon_DuelcannonL3A4.yaml	2026-10-06 09:26:29.477102339 +0900
+--- a/env/configs/levels_paper/cannon_DuelcannonL3A4.yaml
++++ b/env/configs/levels_paper/cannon_DuelcannonL3A4.yaml
 @@ -0,0 +1,9 @@
 +# [repro] auto-generated duel config (repro/evaluate.py)
 +aircraft:
@@ -6938,8 +6938,8 @@ diff -ruN a/env/configs/levels_paper/cannon_DuelcannonL3A4.yaml b/env/configs/le
 +    mission: model_SPManeuver
 +sp_policy_name: cannon_L3_A4
 diff -ruN a/env/configs/levels_paper/cannon_L1.yaml b/env/configs/levels_paper/cannon_L1.yaml
---- a/env/configs/levels_paper/cannon_L1.yaml	1970-01-01 09:00:00.000000000 +0900
-+++ b/env/configs/levels_paper/cannon_L1.yaml	2026-10-01 16:45:07.448475032 +0900
+--- a/env/configs/levels_paper/cannon_L1.yaml
++++ b/env/configs/levels_paper/cannon_L1.yaml
 @@ -0,0 +1,9 @@
 +# [repro] Paper-spec cannon level 1 (config set 'paper', merged over base.yaml + base_paper.yaml).
 +# attack pi_a: r_s + r_e + r_k + 0.05 r_o (Eq. 8)
@@ -6951,8 +6951,8 @@ diff -ruN a/env/configs/levels_paper/cannon_L1.yaml b/env/configs/levels_paper/c
 +  R2:
 +    mission: model_L1Maneuver
 diff -ruN a/env/configs/levels_paper/cannon_L2.yaml b/env/configs/levels_paper/cannon_L2.yaml
---- a/env/configs/levels_paper/cannon_L2.yaml	1970-01-01 09:00:00.000000000 +0900
-+++ b/env/configs/levels_paper/cannon_L2.yaml	2026-10-01 16:45:07.448514642 +0900
+--- a/env/configs/levels_paper/cannon_L2.yaml
++++ b/env/configs/levels_paper/cannon_L2.yaml
 @@ -0,0 +1,9 @@
 +# [repro] Paper-spec cannon level 2 (config set 'paper', merged over base.yaml + base_paper.yaml).
 +# attack pi_a: r_s + r_e + r_k + 0.05 r_o (Eq. 8)
@@ -6964,8 +6964,8 @@ diff -ruN a/env/configs/levels_paper/cannon_L2.yaml b/env/configs/levels_paper/c
 +  R2:
 +    mission: model_L2Maneuver
 diff -ruN a/env/configs/levels_paper/cannon_L3.yaml b/env/configs/levels_paper/cannon_L3.yaml
---- a/env/configs/levels_paper/cannon_L3.yaml	1970-01-01 09:00:00.000000000 +0900
-+++ b/env/configs/levels_paper/cannon_L3.yaml	2026-10-01 16:45:07.448534482 +0900
+--- a/env/configs/levels_paper/cannon_L3.yaml
++++ b/env/configs/levels_paper/cannon_L3.yaml
 @@ -0,0 +1,10 @@
 +# [repro] Paper-spec cannon level 3 (config set 'paper', merged over base.yaml + base_paper.yaml).
 +# attack pi_a: r_s + r_e + r_k + 0.05 r_o (Eq. 8)
@@ -6978,8 +6978,8 @@ diff -ruN a/env/configs/levels_paper/cannon_L3.yaml b/env/configs/levels_paper/c
 +    mission: model_SPManeuver
 +sp_policy_name: cannon_L2_f16   # renamed to <task>_L2_A4 when training the A4 skill
 diff -ruN a/env/configs/levels_paper/cannon_L4.yaml b/env/configs/levels_paper/cannon_L4.yaml
---- a/env/configs/levels_paper/cannon_L4.yaml	1970-01-01 09:00:00.000000000 +0900
-+++ b/env/configs/levels_paper/cannon_L4.yaml	2026-10-01 16:45:07.448555543 +0900
+--- a/env/configs/levels_paper/cannon_L4.yaml
++++ b/env/configs/levels_paper/cannon_L4.yaml
 @@ -0,0 +1,9 @@
 +# [repro] Paper-spec cannon level 4 (config set 'paper', merged over base.yaml + base_paper.yaml).
 +# attack pi_a: r_s + r_e + r_k + 0.05 r_o (Eq. 8)
@@ -6991,8 +6991,8 @@ diff -ruN a/env/configs/levels_paper/cannon_L4.yaml b/env/configs/levels_paper/c
 +  R2:
 +    mission: model_strategy
 diff -ruN a/env/configs/levels_paper/escape_L1.yaml b/env/configs/levels_paper/escape_L1.yaml
---- a/env/configs/levels_paper/escape_L1.yaml	1970-01-01 09:00:00.000000000 +0900
-+++ b/env/configs/levels_paper/escape_L1.yaml	2026-10-01 16:45:07.448581052 +0900
+--- a/env/configs/levels_paper/escape_L1.yaml
++++ b/env/configs/levels_paper/escape_L1.yaml
 @@ -0,0 +1,9 @@
 +# [repro] Paper-spec escape level 1 (config set 'paper', merged over base.yaml + base_paper.yaml).
 +# defend pi_d: r_s + r_e + r_d (Eq. 10)
@@ -7004,8 +7004,8 @@ diff -ruN a/env/configs/levels_paper/escape_L1.yaml b/env/configs/levels_paper/e
 +  R2:
 +    mission: model_L1Maneuver
 diff -ruN a/env/configs/levels_paper/escape_L2.yaml b/env/configs/levels_paper/escape_L2.yaml
---- a/env/configs/levels_paper/escape_L2.yaml	1970-01-01 09:00:00.000000000 +0900
-+++ b/env/configs/levels_paper/escape_L2.yaml	2026-10-01 16:45:07.448601683 +0900
+--- a/env/configs/levels_paper/escape_L2.yaml
++++ b/env/configs/levels_paper/escape_L2.yaml
 @@ -0,0 +1,9 @@
 +# [repro] Paper-spec escape level 2 (config set 'paper', merged over base.yaml + base_paper.yaml).
 +# defend pi_d: r_s + r_e + r_d (Eq. 10)
@@ -7017,8 +7017,8 @@ diff -ruN a/env/configs/levels_paper/escape_L2.yaml b/env/configs/levels_paper/e
 +  R2:
 +    mission: model_L2Maneuver
 diff -ruN a/env/configs/levels_paper/escape_L3.yaml b/env/configs/levels_paper/escape_L3.yaml
---- a/env/configs/levels_paper/escape_L3.yaml	1970-01-01 09:00:00.000000000 +0900
-+++ b/env/configs/levels_paper/escape_L3.yaml	2026-10-01 16:45:07.448621753 +0900
+--- a/env/configs/levels_paper/escape_L3.yaml
++++ b/env/configs/levels_paper/escape_L3.yaml
 @@ -0,0 +1,10 @@
 +# [repro] Paper-spec escape level 3 (config set 'paper', merged over base.yaml + base_paper.yaml).
 +# defend pi_d: r_s + r_e + r_d (Eq. 10)
@@ -7031,8 +7031,8 @@ diff -ruN a/env/configs/levels_paper/escape_L3.yaml b/env/configs/levels_paper/e
 +    mission: model_SPManeuver
 +sp_policy_name: escape_L2_f16   # renamed to <task>_L2_A4 when training the A4 skill
 diff -ruN a/env/configs/levels_paper/escape_L4.yaml b/env/configs/levels_paper/escape_L4.yaml
---- a/env/configs/levels_paper/escape_L4.yaml	1970-01-01 09:00:00.000000000 +0900
-+++ b/env/configs/levels_paper/escape_L4.yaml	2026-10-01 16:45:07.448641382 +0900
+--- a/env/configs/levels_paper/escape_L4.yaml
++++ b/env/configs/levels_paper/escape_L4.yaml
 @@ -0,0 +1,9 @@
 +# [repro] Paper-spec escape level 4 (config set 'paper', merged over base.yaml + base_paper.yaml).
 +# defend pi_d: r_s + r_e + r_d (Eq. 10)
@@ -7044,8 +7044,8 @@ diff -ruN a/env/configs/levels_paper/escape_L4.yaml b/env/configs/levels_paper/e
 +  R2:
 +    mission: model_strategy
 diff -ruN a/env/configs/levels_paper/track_L1.yaml b/env/configs/levels_paper/track_L1.yaml
---- a/env/configs/levels_paper/track_L1.yaml	1970-01-01 09:00:00.000000000 +0900
-+++ b/env/configs/levels_paper/track_L1.yaml	2026-10-01 16:45:07.448661202 +0900
+--- a/env/configs/levels_paper/track_L1.yaml
++++ b/env/configs/levels_paper/track_L1.yaml
 @@ -0,0 +1,9 @@
 +# [repro] Paper-spec track level 1 (config set 'paper', merged over base.yaml + base_paper.yaml).
 +# engage pi_e: r_s + r_e + 0.05 r_p (Eq. 5)
@@ -7057,8 +7057,8 @@ diff -ruN a/env/configs/levels_paper/track_L1.yaml b/env/configs/levels_paper/tr
 +  R2:
 +    mission: model_L1Maneuver
 diff -ruN a/env/configs/levels_paper/track_L2.yaml b/env/configs/levels_paper/track_L2.yaml
---- a/env/configs/levels_paper/track_L2.yaml	1970-01-01 09:00:00.000000000 +0900
-+++ b/env/configs/levels_paper/track_L2.yaml	2026-10-01 16:45:07.448681082 +0900
+--- a/env/configs/levels_paper/track_L2.yaml
++++ b/env/configs/levels_paper/track_L2.yaml
 @@ -0,0 +1,9 @@
 +# [repro] Paper-spec track level 2 (config set 'paper', merged over base.yaml + base_paper.yaml).
 +# engage pi_e: r_s + r_e + 0.05 r_p (Eq. 5)
@@ -7070,8 +7070,8 @@ diff -ruN a/env/configs/levels_paper/track_L2.yaml b/env/configs/levels_paper/tr
 +  R2:
 +    mission: model_L2Maneuver
 diff -ruN a/env/configs/levels_paper/track_L3.yaml b/env/configs/levels_paper/track_L3.yaml
---- a/env/configs/levels_paper/track_L3.yaml	1970-01-01 09:00:00.000000000 +0900
-+++ b/env/configs/levels_paper/track_L3.yaml	2026-10-01 16:45:07.448702574 +0900
+--- a/env/configs/levels_paper/track_L3.yaml
++++ b/env/configs/levels_paper/track_L3.yaml
 @@ -0,0 +1,10 @@
 +# [repro] Paper-spec track level 3 (config set 'paper', merged over base.yaml + base_paper.yaml).
 +# engage pi_e: r_s + r_e + 0.05 r_p (Eq. 5)
@@ -7084,8 +7084,8 @@ diff -ruN a/env/configs/levels_paper/track_L3.yaml b/env/configs/levels_paper/tr
 +    mission: model_SPManeuver
 +sp_policy_name: track_L2_f16   # renamed to <task>_L2_A4 when training the A4 skill
 diff -ruN a/env/configs/levels_paper/track_L4.yaml b/env/configs/levels_paper/track_L4.yaml
---- a/env/configs/levels_paper/track_L4.yaml	1970-01-01 09:00:00.000000000 +0900
-+++ b/env/configs/levels_paper/track_L4.yaml	2026-10-01 16:45:07.448722174 +0900
+--- a/env/configs/levels_paper/track_L4.yaml
++++ b/env/configs/levels_paper/track_L4.yaml
 @@ -0,0 +1,9 @@
 +# [repro] Paper-spec track level 4 (config set 'paper', merged over base.yaml + base_paper.yaml).
 +# engage pi_e: r_s + r_e + 0.05 r_p (Eq. 5)
@@ -7097,8 +7097,8 @@ diff -ruN a/env/configs/levels_paper/track_L4.yaml b/env/configs/levels_paper/tr
 +  R2:
 +    mission: model_strategy
 diff -ruN a/env/configs/levels_paper3/cannon_DuelcannonL3A4.yaml b/env/configs/levels_paper3/cannon_DuelcannonL3A4.yaml
---- a/env/configs/levels_paper3/cannon_DuelcannonL3A4.yaml	1970-01-01 09:00:00.000000000 +0900
-+++ b/env/configs/levels_paper3/cannon_DuelcannonL3A4.yaml	2026-10-11 01:22:47.212371087 +0900
+--- a/env/configs/levels_paper3/cannon_DuelcannonL3A4.yaml
++++ b/env/configs/levels_paper3/cannon_DuelcannonL3A4.yaml
 @@ -0,0 +1,9 @@
 +# [repro] auto-generated duel config (repro/evaluate.py)
 +aircraft:
@@ -7110,8 +7110,8 @@ diff -ruN a/env/configs/levels_paper3/cannon_DuelcannonL3A4.yaml b/env/configs/l
 +    mission: model_SPManeuver
 +sp_policy_name: cannon_L3_A4
 diff -ruN a/env/configs/levels_paper3/cannon_DuelcannonL3f16.yaml b/env/configs/levels_paper3/cannon_DuelcannonL3f16.yaml
---- a/env/configs/levels_paper3/cannon_DuelcannonL3f16.yaml	1970-01-01 09:00:00.000000000 +0900
-+++ b/env/configs/levels_paper3/cannon_DuelcannonL3f16.yaml	2026-10-11 09:31:06.642975153 +0900
+--- a/env/configs/levels_paper3/cannon_DuelcannonL3f16.yaml
++++ b/env/configs/levels_paper3/cannon_DuelcannonL3f16.yaml
 @@ -0,0 +1,9 @@
 +# [repro] auto-generated duel config (repro/evaluate.py)
 +aircraft:
@@ -7123,8 +7123,8 @@ diff -ruN a/env/configs/levels_paper3/cannon_DuelcannonL3f16.yaml b/env/configs/
 +    mission: model_SPManeuver
 +sp_policy_name: cannon_L3_f16
 diff -ruN a/env/configs/levels_paper3/cannon_L1.yaml b/env/configs/levels_paper3/cannon_L1.yaml
---- a/env/configs/levels_paper3/cannon_L1.yaml	1970-01-01 09:00:00.000000000 +0900
-+++ b/env/configs/levels_paper3/cannon_L1.yaml	2026-10-06 13:43:10.092656241 +0900
+--- a/env/configs/levels_paper3/cannon_L1.yaml
++++ b/env/configs/levels_paper3/cannon_L1.yaml
 @@ -0,0 +1,9 @@
 +# [repro] Paper-spec v3 (config set paper3) cannon level 1 (config set 'paper', merged over base.yaml + base_paper.yaml).
 +# attack pi_a: r_s + r_e + r_k + 0.05 r_o (Eq. 8)
@@ -7136,8 +7136,8 @@ diff -ruN a/env/configs/levels_paper3/cannon_L1.yaml b/env/configs/levels_paper3
 +  R2:
 +    mission: model_L1Maneuver
 diff -ruN a/env/configs/levels_paper3/cannon_L2.yaml b/env/configs/levels_paper3/cannon_L2.yaml
---- a/env/configs/levels_paper3/cannon_L2.yaml	1970-01-01 09:00:00.000000000 +0900
-+++ b/env/configs/levels_paper3/cannon_L2.yaml	2026-10-06 13:43:10.096656255 +0900
+--- a/env/configs/levels_paper3/cannon_L2.yaml
++++ b/env/configs/levels_paper3/cannon_L2.yaml
 @@ -0,0 +1,9 @@
 +# [repro] Paper-spec v3 (config set paper3) cannon level 2 (config set 'paper', merged over base.yaml + base_paper.yaml).
 +# attack pi_a: r_s + r_e + r_k + 0.05 r_o (Eq. 8)
@@ -7149,8 +7149,8 @@ diff -ruN a/env/configs/levels_paper3/cannon_L2.yaml b/env/configs/levels_paper3
 +  R2:
 +    mission: model_L2Maneuver
 diff -ruN a/env/configs/levels_paper3/cannon_L3.yaml b/env/configs/levels_paper3/cannon_L3.yaml
---- a/env/configs/levels_paper3/cannon_L3.yaml	1970-01-01 09:00:00.000000000 +0900
-+++ b/env/configs/levels_paper3/cannon_L3.yaml	2026-10-06 13:43:10.099656265 +0900
+--- a/env/configs/levels_paper3/cannon_L3.yaml
++++ b/env/configs/levels_paper3/cannon_L3.yaml
 @@ -0,0 +1,10 @@
 +# [repro] Paper-spec v3 (config set paper3) cannon level 3 (config set 'paper', merged over base.yaml + base_paper.yaml).
 +# attack pi_a: r_s + r_e + r_k + 0.05 r_o (Eq. 8)
@@ -7163,8 +7163,8 @@ diff -ruN a/env/configs/levels_paper3/cannon_L3.yaml b/env/configs/levels_paper3
 +    mission: model_SPManeuver
 +sp_policy_name: cannon_L2_f16   # renamed to <task>_L2_A4 when training the A4 skill
 diff -ruN a/env/configs/levels_paper3/cannon_L4.yaml b/env/configs/levels_paper3/cannon_L4.yaml
---- a/env/configs/levels_paper3/cannon_L4.yaml	1970-01-01 09:00:00.000000000 +0900
-+++ b/env/configs/levels_paper3/cannon_L4.yaml	2026-10-06 13:43:10.102656276 +0900
+--- a/env/configs/levels_paper3/cannon_L4.yaml
++++ b/env/configs/levels_paper3/cannon_L4.yaml
 @@ -0,0 +1,9 @@
 +# [repro] Paper-spec v3 (config set paper3) cannon level 4 (config set 'paper', merged over base.yaml + base_paper.yaml).
 +# attack pi_a: r_s + r_e + r_k + 0.05 r_o (Eq. 8)
@@ -7176,8 +7176,8 @@ diff -ruN a/env/configs/levels_paper3/cannon_L4.yaml b/env/configs/levels_paper3
 +  R2:
 +    mission: model_strategy
 diff -ruN a/env/configs/levels_paper3/escape_L1.yaml b/env/configs/levels_paper3/escape_L1.yaml
---- a/env/configs/levels_paper3/escape_L1.yaml	1970-01-01 09:00:00.000000000 +0900
-+++ b/env/configs/levels_paper3/escape_L1.yaml	2026-10-06 13:43:10.117656328 +0900
+--- a/env/configs/levels_paper3/escape_L1.yaml
++++ b/env/configs/levels_paper3/escape_L1.yaml
 @@ -0,0 +1,9 @@
 +# [repro] Paper-spec v3 (config set paper3) escape level 1 (config set 'paper', merged over base.yaml + base_paper.yaml).
 +# defend pi_d: r_s + r_e + r_d (Eq. 10)
@@ -7189,8 +7189,8 @@ diff -ruN a/env/configs/levels_paper3/escape_L1.yaml b/env/configs/levels_paper3
 +  R2:
 +    mission: model_L1Maneuver
 diff -ruN a/env/configs/levels_paper3/escape_L2.yaml b/env/configs/levels_paper3/escape_L2.yaml
---- a/env/configs/levels_paper3/escape_L2.yaml	1970-01-01 09:00:00.000000000 +0900
-+++ b/env/configs/levels_paper3/escape_L2.yaml	2026-10-06 13:43:10.121538422 +0900
+--- a/env/configs/levels_paper3/escape_L2.yaml
++++ b/env/configs/levels_paper3/escape_L2.yaml
 @@ -0,0 +1,9 @@
 +# [repro] Paper-spec v3 (config set paper3) escape level 2 (config set 'paper', merged over base.yaml + base_paper.yaml).
 +# defend pi_d: r_s + r_e + r_d (Eq. 10)
@@ -7202,8 +7202,8 @@ diff -ruN a/env/configs/levels_paper3/escape_L2.yaml b/env/configs/levels_paper3
 +  R2:
 +    mission: model_L2Maneuver
 diff -ruN a/env/configs/levels_paper3/escape_L3.yaml b/env/configs/levels_paper3/escape_L3.yaml
---- a/env/configs/levels_paper3/escape_L3.yaml	1970-01-01 09:00:00.000000000 +0900
-+++ b/env/configs/levels_paper3/escape_L3.yaml	2026-10-06 13:43:10.122656346 +0900
+--- a/env/configs/levels_paper3/escape_L3.yaml
++++ b/env/configs/levels_paper3/escape_L3.yaml
 @@ -0,0 +1,10 @@
 +# [repro] Paper-spec v3 (config set paper3) escape level 3 (config set 'paper', merged over base.yaml + base_paper.yaml).
 +# defend pi_d: r_s + r_e + r_d (Eq. 10)
@@ -7216,8 +7216,8 @@ diff -ruN a/env/configs/levels_paper3/escape_L3.yaml b/env/configs/levels_paper3
 +    mission: model_SPManeuver
 +sp_policy_name: escape_L2_f16   # renamed to <task>_L2_A4 when training the A4 skill
 diff -ruN a/env/configs/levels_paper3/escape_L4.yaml b/env/configs/levels_paper3/escape_L4.yaml
---- a/env/configs/levels_paper3/escape_L4.yaml	1970-01-01 09:00:00.000000000 +0900
-+++ b/env/configs/levels_paper3/escape_L4.yaml	2026-10-06 13:43:10.125656356 +0900
+--- a/env/configs/levels_paper3/escape_L4.yaml
++++ b/env/configs/levels_paper3/escape_L4.yaml
 @@ -0,0 +1,9 @@
 +# [repro] Paper-spec v3 (config set paper3) escape level 4 (config set 'paper', merged over base.yaml + base_paper.yaml).
 +# defend pi_d: r_s + r_e + r_d (Eq. 10)
@@ -7229,8 +7229,8 @@ diff -ruN a/env/configs/levels_paper3/escape_L4.yaml b/env/configs/levels_paper3
 +  R2:
 +    mission: model_strategy
 diff -ruN a/env/configs/levels_paper3/track_L1.yaml b/env/configs/levels_paper3/track_L1.yaml
---- a/env/configs/levels_paper3/track_L1.yaml	1970-01-01 09:00:00.000000000 +0900
-+++ b/env/configs/levels_paper3/track_L1.yaml	2026-10-06 13:43:10.105656286 +0900
+--- a/env/configs/levels_paper3/track_L1.yaml
++++ b/env/configs/levels_paper3/track_L1.yaml
 @@ -0,0 +1,9 @@
 +# [repro] Paper-spec v3 (config set paper3) track level 1 (config set 'paper', merged over base.yaml + base_paper.yaml).
 +# engage pi_e: r_s + r_e + 0.05 r_p (Eq. 5)
@@ -7242,8 +7242,8 @@ diff -ruN a/env/configs/levels_paper3/track_L1.yaml b/env/configs/levels_paper3/
 +  R2:
 +    mission: model_L1Maneuver
 diff -ruN a/env/configs/levels_paper3/track_L2.yaml b/env/configs/levels_paper3/track_L2.yaml
---- a/env/configs/levels_paper3/track_L2.yaml	1970-01-01 09:00:00.000000000 +0900
-+++ b/env/configs/levels_paper3/track_L2.yaml	2026-10-06 13:43:10.109499023 +0900
+--- a/env/configs/levels_paper3/track_L2.yaml
++++ b/env/configs/levels_paper3/track_L2.yaml
 @@ -0,0 +1,9 @@
 +# [repro] Paper-spec v3 (config set paper3) track level 2 (config set 'paper', merged over base.yaml + base_paper.yaml).
 +# engage pi_e: r_s + r_e + 0.05 r_p (Eq. 5)
@@ -7255,8 +7255,8 @@ diff -ruN a/env/configs/levels_paper3/track_L2.yaml b/env/configs/levels_paper3/
 +  R2:
 +    mission: model_L2Maneuver
 diff -ruN a/env/configs/levels_paper3/track_L3.yaml b/env/configs/levels_paper3/track_L3.yaml
---- a/env/configs/levels_paper3/track_L3.yaml	1970-01-01 09:00:00.000000000 +0900
-+++ b/env/configs/levels_paper3/track_L3.yaml	2026-10-06 13:43:10.111656307 +0900
+--- a/env/configs/levels_paper3/track_L3.yaml
++++ b/env/configs/levels_paper3/track_L3.yaml
 @@ -0,0 +1,10 @@
 +# [repro] Paper-spec v3 (config set paper3) track level 3 (config set 'paper', merged over base.yaml + base_paper.yaml).
 +# engage pi_e: r_s + r_e + 0.05 r_p (Eq. 5)
@@ -7269,8 +7269,8 @@ diff -ruN a/env/configs/levels_paper3/track_L3.yaml b/env/configs/levels_paper3/
 +    mission: model_SPManeuver
 +sp_policy_name: track_L2_f16   # renamed to <task>_L2_A4 when training the A4 skill
 diff -ruN a/env/configs/levels_paper3/track_L4.yaml b/env/configs/levels_paper3/track_L4.yaml
---- a/env/configs/levels_paper3/track_L4.yaml	1970-01-01 09:00:00.000000000 +0900
-+++ b/env/configs/levels_paper3/track_L4.yaml	2026-10-06 13:43:10.114656318 +0900
+--- a/env/configs/levels_paper3/track_L4.yaml
++++ b/env/configs/levels_paper3/track_L4.yaml
 @@ -0,0 +1,9 @@
 +# [repro] Paper-spec v3 (config set paper3) track level 4 (config set 'paper', merged over base.yaml + base_paper.yaml).
 +# engage pi_e: r_s + r_e + 0.05 r_p (Eq. 5)
@@ -7282,8 +7282,8 @@ diff -ruN a/env/configs/levels_paper3/track_L4.yaml b/env/configs/levels_paper3/
 +  R2:
 +    mission: model_strategy
 diff -ruN a/env/configs/levels_paper4/cannon_DuelcannonL3A4.yaml b/env/configs/levels_paper4/cannon_DuelcannonL3A4.yaml
---- a/env/configs/levels_paper4/cannon_DuelcannonL3A4.yaml	1970-01-01 09:00:00.000000000 +0900
-+++ b/env/configs/levels_paper4/cannon_DuelcannonL3A4.yaml	2026-10-15 13:16:34.365955428 +0900
+--- a/env/configs/levels_paper4/cannon_DuelcannonL3A4.yaml
++++ b/env/configs/levels_paper4/cannon_DuelcannonL3A4.yaml
 @@ -0,0 +1,9 @@
 +# [repro] auto-generated duel config (repro/evaluate.py)
 +aircraft:
@@ -7295,8 +7295,8 @@ diff -ruN a/env/configs/levels_paper4/cannon_DuelcannonL3A4.yaml b/env/configs/l
 +    mission: model_SPManeuver
 +sp_policy_name: cannon_L3_A4
 diff -ruN a/env/configs/levels_paper4/cannon_DuelcannonL3f16.yaml b/env/configs/levels_paper4/cannon_DuelcannonL3f16.yaml
---- a/env/configs/levels_paper4/cannon_DuelcannonL3f16.yaml	1970-01-01 09:00:00.000000000 +0900
-+++ b/env/configs/levels_paper4/cannon_DuelcannonL3f16.yaml	2026-10-30 14:53:22.617984651 +0900
+--- a/env/configs/levels_paper4/cannon_DuelcannonL3f16.yaml
++++ b/env/configs/levels_paper4/cannon_DuelcannonL3f16.yaml
 @@ -0,0 +1,9 @@
 +# [repro] auto-generated duel config (repro/evaluate.py)
 +aircraft:
@@ -7308,8 +7308,8 @@ diff -ruN a/env/configs/levels_paper4/cannon_DuelcannonL3f16.yaml b/env/configs/
 +    mission: model_SPManeuver
 +sp_policy_name: cannon_L3_f16
 diff -ruN a/env/configs/levels_paper4/cannon_L1.yaml b/env/configs/levels_paper4/cannon_L1.yaml
---- a/env/configs/levels_paper4/cannon_L1.yaml	1970-01-01 09:00:00.000000000 +0900
-+++ b/env/configs/levels_paper4/cannon_L1.yaml	2026-10-11 09:26:52.872231954 +0900
+--- a/env/configs/levels_paper4/cannon_L1.yaml
++++ b/env/configs/levels_paper4/cannon_L1.yaml
 @@ -0,0 +1,9 @@
 +# [repro] Paper-spec v4 (config set paper4) cannon level 1 (config set 'paper', merged over base.yaml + base_paper.yaml).
 +# attack pi_a: r_s + r_e + r_k + 0.05 r_o (Eq. 8)
@@ -7321,8 +7321,8 @@ diff -ruN a/env/configs/levels_paper4/cannon_L1.yaml b/env/configs/levels_paper4
 +  R2:
 +    mission: model_L1Maneuver
 diff -ruN a/env/configs/levels_paper4/cannon_L2.yaml b/env/configs/levels_paper4/cannon_L2.yaml
---- a/env/configs/levels_paper4/cannon_L2.yaml	1970-01-01 09:00:00.000000000 +0900
-+++ b/env/configs/levels_paper4/cannon_L2.yaml	2026-10-11 09:26:52.875231965 +0900
+--- a/env/configs/levels_paper4/cannon_L2.yaml
++++ b/env/configs/levels_paper4/cannon_L2.yaml
 @@ -0,0 +1,9 @@
 +# [repro] Paper-spec v4 (config set paper4) cannon level 2 (config set 'paper', merged over base.yaml + base_paper.yaml).
 +# attack pi_a: r_s + r_e + r_k + 0.05 r_o (Eq. 8)
@@ -7334,8 +7334,8 @@ diff -ruN a/env/configs/levels_paper4/cannon_L2.yaml b/env/configs/levels_paper4
 +  R2:
 +    mission: model_L2Maneuver
 diff -ruN a/env/configs/levels_paper4/cannon_L3.yaml b/env/configs/levels_paper4/cannon_L3.yaml
---- a/env/configs/levels_paper4/cannon_L3.yaml	1970-01-01 09:00:00.000000000 +0900
-+++ b/env/configs/levels_paper4/cannon_L3.yaml	2026-10-11 09:26:52.878231975 +0900
+--- a/env/configs/levels_paper4/cannon_L3.yaml
++++ b/env/configs/levels_paper4/cannon_L3.yaml
 @@ -0,0 +1,10 @@
 +# [repro] Paper-spec v4 (config set paper4) cannon level 3 (config set 'paper', merged over base.yaml + base_paper.yaml).
 +# attack pi_a: r_s + r_e + r_k + 0.05 r_o (Eq. 8)
@@ -7348,8 +7348,8 @@ diff -ruN a/env/configs/levels_paper4/cannon_L3.yaml b/env/configs/levels_paper4
 +    mission: model_SPManeuver
 +sp_policy_name: cannon_L2_f16   # renamed to <task>_L2_A4 when training the A4 skill
 diff -ruN a/env/configs/levels_paper4/cannon_L4.yaml b/env/configs/levels_paper4/cannon_L4.yaml
---- a/env/configs/levels_paper4/cannon_L4.yaml	1970-01-01 09:00:00.000000000 +0900
-+++ b/env/configs/levels_paper4/cannon_L4.yaml	2026-10-11 09:26:52.882231990 +0900
+--- a/env/configs/levels_paper4/cannon_L4.yaml
++++ b/env/configs/levels_paper4/cannon_L4.yaml
 @@ -0,0 +1,9 @@
 +# [repro] Paper-spec v4 (config set paper4) cannon level 4 (config set 'paper', merged over base.yaml + base_paper.yaml).
 +# attack pi_a: r_s + r_e + r_k + 0.05 r_o (Eq. 8)
@@ -7361,8 +7361,8 @@ diff -ruN a/env/configs/levels_paper4/cannon_L4.yaml b/env/configs/levels_paper4
 +  R2:
 +    mission: model_strategy
 diff -ruN a/env/configs/levels_paper4/escape_L1.yaml b/env/configs/levels_paper4/escape_L1.yaml
---- a/env/configs/levels_paper4/escape_L1.yaml	1970-01-01 09:00:00.000000000 +0900
-+++ b/env/configs/levels_paper4/escape_L1.yaml	2026-10-11 09:26:52.897232042 +0900
+--- a/env/configs/levels_paper4/escape_L1.yaml
++++ b/env/configs/levels_paper4/escape_L1.yaml
 @@ -0,0 +1,9 @@
 +# [repro] Paper-spec v4 (config set paper4) escape level 1 (config set 'paper', merged over base.yaml + base_paper.yaml).
 +# defend pi_d: r_s + r_e + r_d (Eq. 10)
@@ -7374,8 +7374,8 @@ diff -ruN a/env/configs/levels_paper4/escape_L1.yaml b/env/configs/levels_paper4
 +  R2:
 +    mission: model_L1Maneuver
 diff -ruN a/env/configs/levels_paper4/escape_L2.yaml b/env/configs/levels_paper4/escape_L2.yaml
---- a/env/configs/levels_paper4/escape_L2.yaml	1970-01-01 09:00:00.000000000 +0900
-+++ b/env/configs/levels_paper4/escape_L2.yaml	2026-10-11 09:26:52.900560557 +0900
+--- a/env/configs/levels_paper4/escape_L2.yaml
++++ b/env/configs/levels_paper4/escape_L2.yaml
 @@ -0,0 +1,9 @@
 +# [repro] Paper-spec v4 (config set paper4) escape level 2 (config set 'paper', merged over base.yaml + base_paper.yaml).
 +# defend pi_d: r_s + r_e + r_d (Eq. 10)
@@ -7387,8 +7387,8 @@ diff -ruN a/env/configs/levels_paper4/escape_L2.yaml b/env/configs/levels_paper4
 +  R2:
 +    mission: model_L2Maneuver
 diff -ruN a/env/configs/levels_paper4/escape_L3.yaml b/env/configs/levels_paper4/escape_L3.yaml
---- a/env/configs/levels_paper4/escape_L3.yaml	1970-01-01 09:00:00.000000000 +0900
-+++ b/env/configs/levels_paper4/escape_L3.yaml	2026-10-11 09:26:52.902232060 +0900
+--- a/env/configs/levels_paper4/escape_L3.yaml
++++ b/env/configs/levels_paper4/escape_L3.yaml
 @@ -0,0 +1,10 @@
 +# [repro] Paper-spec v4 (config set paper4) escape level 3 (config set 'paper', merged over base.yaml + base_paper.yaml).
 +# defend pi_d: r_s + r_e + r_d (Eq. 10)
@@ -7401,8 +7401,8 @@ diff -ruN a/env/configs/levels_paper4/escape_L3.yaml b/env/configs/levels_paper4
 +    mission: model_SPManeuver
 +sp_policy_name: escape_L2_f16   # renamed to <task>_L2_A4 when training the A4 skill
 diff -ruN a/env/configs/levels_paper4/escape_L4.yaml b/env/configs/levels_paper4/escape_L4.yaml
---- a/env/configs/levels_paper4/escape_L4.yaml	1970-01-01 09:00:00.000000000 +0900
-+++ b/env/configs/levels_paper4/escape_L4.yaml	2026-10-11 09:26:52.905232070 +0900
+--- a/env/configs/levels_paper4/escape_L4.yaml
++++ b/env/configs/levels_paper4/escape_L4.yaml
 @@ -0,0 +1,9 @@
 +# [repro] Paper-spec v4 (config set paper4) escape level 4 (config set 'paper', merged over base.yaml + base_paper.yaml).
 +# defend pi_d: r_s + r_e + r_d (Eq. 10)
@@ -7414,8 +7414,8 @@ diff -ruN a/env/configs/levels_paper4/escape_L4.yaml b/env/configs/levels_paper4
 +  R2:
 +    mission: model_strategy
 diff -ruN a/env/configs/levels_paper4/track_L1.yaml b/env/configs/levels_paper4/track_L1.yaml
---- a/env/configs/levels_paper4/track_L1.yaml	1970-01-01 09:00:00.000000000 +0900
-+++ b/env/configs/levels_paper4/track_L1.yaml	2026-10-11 09:26:52.886232004 +0900
+--- a/env/configs/levels_paper4/track_L1.yaml
++++ b/env/configs/levels_paper4/track_L1.yaml
 @@ -0,0 +1,9 @@
 +# [repro] Paper-spec v4 (config set paper4) track level 1 (config set 'paper', merged over base.yaml + base_paper.yaml).
 +# engage pi_e: r_s + r_e + 0.05 r_p (Eq. 5)
@@ -7427,8 +7427,8 @@ diff -ruN a/env/configs/levels_paper4/track_L1.yaml b/env/configs/levels_paper4/
 +  R2:
 +    mission: model_L1Maneuver
 diff -ruN a/env/configs/levels_paper4/track_L2.yaml b/env/configs/levels_paper4/track_L2.yaml
---- a/env/configs/levels_paper4/track_L2.yaml	1970-01-01 09:00:00.000000000 +0900
-+++ b/env/configs/levels_paper4/track_L2.yaml	2026-10-11 09:26:52.889232014 +0900
+--- a/env/configs/levels_paper4/track_L2.yaml
++++ b/env/configs/levels_paper4/track_L2.yaml
 @@ -0,0 +1,9 @@
 +# [repro] Paper-spec v4 (config set paper4) track level 2 (config set 'paper', merged over base.yaml + base_paper.yaml).
 +# engage pi_e: r_s + r_e + 0.05 r_p (Eq. 5)
@@ -7440,8 +7440,8 @@ diff -ruN a/env/configs/levels_paper4/track_L2.yaml b/env/configs/levels_paper4/
 +  R2:
 +    mission: model_L2Maneuver
 diff -ruN a/env/configs/levels_paper4/track_L3.yaml b/env/configs/levels_paper4/track_L3.yaml
---- a/env/configs/levels_paper4/track_L3.yaml	1970-01-01 09:00:00.000000000 +0900
-+++ b/env/configs/levels_paper4/track_L3.yaml	2026-10-11 09:26:52.892232025 +0900
+--- a/env/configs/levels_paper4/track_L3.yaml
++++ b/env/configs/levels_paper4/track_L3.yaml
 @@ -0,0 +1,10 @@
 +# [repro] Paper-spec v4 (config set paper4) track level 3 (config set 'paper', merged over base.yaml + base_paper.yaml).
 +# engage pi_e: r_s + r_e + 0.05 r_p (Eq. 5)
@@ -7454,8 +7454,8 @@ diff -ruN a/env/configs/levels_paper4/track_L3.yaml b/env/configs/levels_paper4/
 +    mission: model_SPManeuver
 +sp_policy_name: track_L2_f16   # renamed to <task>_L2_A4 when training the A4 skill
 diff -ruN a/env/configs/levels_paper4/track_L4.yaml b/env/configs/levels_paper4/track_L4.yaml
---- a/env/configs/levels_paper4/track_L4.yaml	1970-01-01 09:00:00.000000000 +0900
-+++ b/env/configs/levels_paper4/track_L4.yaml	2026-10-11 09:26:52.894232032 +0900
+--- a/env/configs/levels_paper4/track_L4.yaml
++++ b/env/configs/levels_paper4/track_L4.yaml
 @@ -0,0 +1,9 @@
 +# [repro] Paper-spec v4 (config set paper4) track level 4 (config set 'paper', merged over base.yaml + base_paper.yaml).
 +# engage pi_e: r_s + r_e + 0.05 r_p (Eq. 5)
@@ -7467,8 +7467,8 @@ diff -ruN a/env/configs/levels_paper4/track_L4.yaml b/env/configs/levels_paper4/
 +  R2:
 +    mission: model_strategy
 diff -ruN a/env/env.py b/env/env.py
---- a/env/env.py	2026-06-23 21:51:23.000000000 +0900
-+++ b/env/env.py	2026-10-11 09:26:39.836704626 +0900
+--- a/env/env.py
++++ b/env/env.py
 @@ -1,382 +1,560 @@
 -import logging
 -import importlib
@@ -8413,8 +8413,8 @@ diff -ruN a/env/env.py b/env/env.py
 +    def close(self):
 +        self.env.close()
 diff -ruN a/env/env_spec.py b/env/env_spec.py
---- a/env/env_spec.py	1970-01-01 09:00:00.000000000 +0900
-+++ b/env/env_spec.py	2026-10-16 10:40:34.309472604 +0900
+--- a/env/env_spec.py
++++ b/env/env_spec.py
 @@ -0,0 +1,419 @@
 +"""[repro] Simulation rules of the paper specification v2 (config set "paper", keys in base_paper.yaml).
 +
@@ -8836,8 +8836,8 @@ diff -ruN a/env/env_spec.py b/env/env_spec.py
 +    cls = AircombatMARLSpec if config_set() in ("paper", "paper3", "paper4") else AircombatMARL
 +    return cls(task=task, **kwargs)
 diff -ruN a/env/missions.py b/env/missions.py
---- a/env/missions.py	2026-06-23 21:51:23.000000000 +0900
-+++ b/env/missions.py	2026-10-11 09:26:29.050853470 +0900
+--- a/env/missions.py
++++ b/env/missions.py
 @@ -6,7 +6,7 @@
  from gymnasium import spaces
  
@@ -9144,8 +9144,8 @@ diff -ruN a/env/missions.py b/env/missions.py
 +        assert not np.isnan(obs).any(), self.log.error(f"Observation contains NaN values: {obs}")
 +        return obs
 diff -ruN a/env/models.py b/env/models.py
---- a/env/models.py	2026-06-23 21:51:23.000000000 +0900
-+++ b/env/models.py	2026-10-16 10:40:34.309642108 +0900
+--- a/env/models.py
++++ b/env/models.py
 @@ -5,12 +5,24 @@
  from gymnasium import spaces
  
@@ -9386,8 +9386,8 @@ diff -ruN a/env/models.py b/env/models.py
          actors = self.policy_to_use[agent.aid]
          assert actors is not None, f"No low-level policy selected for opponent {agent.aid}"
 diff -ruN a/env/rewards.py b/env/rewards.py
---- a/env/rewards.py	2026-06-23 21:51:23.000000000 +0900
-+++ b/env/rewards.py	2026-10-01 20:42:39.151810719 +0900
+--- a/env/rewards.py
++++ b/env/rewards.py
 @@ -107,13 +107,32 @@
      def __init__(self, config):
          super().__init__(config)
@@ -9483,8 +9483,8 @@ diff -ruN a/env/rewards.py b/env/rewards.py
 +        _, _, _, _, _, dist = self.get_orientation_metrics(env, agent_id, deg=False)
 +        return self._process(dist / self.map_m, agent_id)
 diff -ruN a/env/sim.py b/env/sim.py
---- a/env/sim.py	2026-06-23 21:51:23.000000000 +0900
-+++ b/env/sim.py	2026-10-01 20:42:39.151841205 +0900
+--- a/env/sim.py
++++ b/env/sim.py
 @@ -234,6 +234,12 @@
          """
          Runs JSBSim simulation.
@@ -9577,8 +9577,8 @@ diff -ruN a/env/sim.py b/env/sim.py
          self.parent_aircraft = None
 \ No newline at end of file
 diff -ruN a/env/terminations.py b/env/terminations.py
---- a/env/terminations.py	2026-06-23 21:51:23.000000000 +0900
-+++ b/env/terminations.py	2026-09-27 20:20:41.000000000 +0900
+--- a/env/terminations.py
++++ b/env/terminations.py
 @@ -1,92 +1,92 @@
 -import logging
 -import math
@@ -9765,8 +9765,8 @@ diff -ruN a/env/terminations.py b/env/terminations.py
          return False, False, info
 \ No newline at end of file
 diff -ruN a/env/utils.py b/env/utils.py
---- a/env/utils.py	2026-06-23 21:51:23.000000000 +0900
-+++ b/env/utils.py	2026-10-01 16:45:07.448826039 +0900
+--- a/env/utils.py
++++ b/env/utils.py
 @@ -1,4 +1,6 @@
  import glob
 +import json
@@ -9925,8 +9925,8 @@ diff -ruN a/env/utils.py b/env/utils.py
      ego_v = np.linalg.norm([ego_vx, ego_vy, ego_vz])
      enm_x, enm_y, enm_z, enm_vx, enm_vy, enm_vz = enm_feature
 diff -ruN a/.gitignore b/.gitignore
---- a/.gitignore	2026-06-23 21:51:23.000000000 +0900
-+++ b/.gitignore	2026-10-01 20:42:39.151209313 +0900
+--- a/.gitignore
++++ b/.gitignore
 @@ -1,3 +1,30 @@
  /runs
  /venv
@@ -9961,8 +9961,8 @@ diff -ruN a/.gitignore b/.gitignore
 +/repro/pipeline_spec.out
 +/repro/pipeline_spec2*.out
 diff -ruN a/paper_spec2_from_v1.patch b/paper_spec2_from_v1.patch
---- a/paper_spec2_from_v1.patch	1970-01-01 09:00:00.000000000 +0900
-+++ b/paper_spec2_from_v1.patch	2026-10-01 20:42:29.875397446 +0900
+--- a/paper_spec2_from_v1.patch
++++ b/paper_spec2_from_v1.patch
 @@ -0,0 +1,1561 @@
 +diff --git a/.gitignore b/.gitignore
 +index 6025582..68c32d7 100644
@@ -11526,8 +11526,8 @@ diff -ruN a/paper_spec2_from_v1.patch b/paper_spec2_from_v1.patch
 +         logger.log_train_stats(
 +             metrics, learner.training_step, update_step,
 diff -ruN a/paper_spec_update.patch b/paper_spec_update.patch
---- a/paper_spec_update.patch	1970-01-01 09:00:00.000000000 +0900
-+++ b/paper_spec_update.patch	2026-10-01 16:44:59.344316454 +0900
+--- a/paper_spec_update.patch
++++ b/paper_spec_update.patch
 @@ -0,0 +1,2586 @@
 +diff --git a/.gitignore b/.gitignore
 +index beee7a7..6025582 100644
@@ -14116,8 +14116,8 @@ diff -ruN a/paper_spec_update.patch b/paper_spec_update.patch
 +         logger.log_train_stats(
 +             metrics, learner.training_step, update_step,
 diff -ruN a/README.md b/README.md
---- a/README.md	2026-06-23 21:51:23.000000000 +0900
-+++ b/README.md	2026-09-27 21:31:08.000000000 +0900
+--- a/README.md
++++ b/README.md
 @@ -1,80 +1,84 @@
 -# Hierarchical Multi-Agent Reinforcement Learning for simulated Air Combat
 -3D Heterogeneous Hierarchical MARL for realistic Air Combat Simulation. This is the official implementation of [this paper](https://arxiv.org/pdf/2510.11474). This project is a continuation of the 2D Hierarchical MARL Air Combat model found [here](https://github.com/IDSIA/hhmarl_2D).
@@ -14284,8 +14284,8 @@ diff -ruN a/README.md b/README.md
 +}
 +```
 diff -ruN a/rendering/objects/cone.obj b/rendering/objects/cone.obj
---- a/rendering/objects/cone.obj	2026-06-23 21:51:23.000000000 +0900
-+++ b/rendering/objects/cone.obj	2026-09-27 20:20:41.000000000 +0900
+--- a/rendering/objects/cone.obj
++++ b/rendering/objects/cone.obj
 @@ -1,105 +1,105 @@
 -# Blender v2.79 (sub 0) OBJ File: ''
 -# www.blender.org
@@ -14498,8 +14498,8 @@ diff -ruN a/rendering/objects/cone.obj b/rendering/objects/cone.obj
 +f 33//32 24//32 1//32
 +f 1//33 2//33 3//33 4//33 5//33 6//33 7//33 8//33 9//33 10//33 11//33 12//33 13//33 14//33 15//33 16//33 17//33 18//33 19//33 20//33 21//33 22//33 23//33 25//33 26//33 27//33 28//33 29//33 30//33 31//33 32//33 33//33
 diff -ruN a/rendering/objects/f16_cone.obj b/rendering/objects/f16_cone.obj
---- a/rendering/objects/f16_cone.obj	2026-06-23 21:51:23.000000000 +0900
-+++ b/rendering/objects/f16_cone.obj	2026-09-27 20:20:41.000000000 +0900
+--- a/rendering/objects/f16_cone.obj
++++ b/rendering/objects/f16_cone.obj
 @@ -1,5201 +1,5201 @@
 -o Fuselage_Cube
 -v -0.2579970061779022 0.2167939990758896 6.740426063537598
@@ -24904,8 +24904,8 @@ diff -ruN a/rendering/objects/f16_cone.obj b/rendering/objects/f16_cone.obj
 +f 2221//2221 2222//2222 2223//2223
 +f 2224//2224 2225//2225 2226//2226
 diff -ruN a/rendering/objects/f16.obj b/rendering/objects/f16.obj
---- a/rendering/objects/f16.obj	2026-06-23 21:51:23.000000000 +0900
-+++ b/rendering/objects/f16.obj	2026-09-27 20:20:41.000000000 +0900
+--- a/rendering/objects/f16.obj
++++ b/rendering/objects/f16.obj
 @@ -1,1011 +1,1011 @@
 -# Blender v2.83.7 OBJ File: 'f16.blend'
 -# www.blender.org
@@ -26930,8 +26930,8 @@ diff -ruN a/rendering/objects/f16.obj b/rendering/objects/f16.obj
 +f 341//302 359//302 349//302 333//302
 +f 359//303 360//303 350//303 349//303
 diff -ruN a/rendering/objects/simple.frag b/rendering/objects/simple.frag
---- a/rendering/objects/simple.frag	2026-06-23 21:51:23.000000000 +0900
-+++ b/rendering/objects/simple.frag	2026-09-27 20:20:41.000000000 +0900
+--- a/rendering/objects/simple.frag
++++ b/rendering/objects/simple.frag
 @@ -1,13 +1,13 @@
 -#version 330 core
 -
@@ -26960,8 +26960,8 @@ diff -ruN a/rendering/objects/simple.frag b/rendering/objects/simple.frag
  }
 \ No newline at end of file
 diff -ruN a/rendering/objects/simple.vert b/rendering/objects/simple.vert
---- a/rendering/objects/simple.vert	2026-06-23 21:51:23.000000000 +0900
-+++ b/rendering/objects/simple.vert	2026-09-27 20:20:41.000000000 +0900
+--- a/rendering/objects/simple.vert
++++ b/rendering/objects/simple.vert
 @@ -1,16 +1,16 @@
 -#version 330 core
 -layout (location = 0) in vec3 aPos;
@@ -26996,8 +26996,8 @@ diff -ruN a/rendering/objects/simple.vert b/rendering/objects/simple.vert
  }
 \ No newline at end of file
 diff -ruN a/rendering/objects/unlit.frag b/rendering/objects/unlit.frag
---- a/rendering/objects/unlit.frag	2026-06-23 21:51:23.000000000 +0900
-+++ b/rendering/objects/unlit.frag	2026-09-27 20:20:41.000000000 +0900
+--- a/rendering/objects/unlit.frag
++++ b/rendering/objects/unlit.frag
 @@ -1,11 +1,11 @@
 -#version 330 core
 -
@@ -27022,8 +27022,8 @@ diff -ruN a/rendering/objects/unlit.frag b/rendering/objects/unlit.frag
  }
 \ No newline at end of file
 diff -ruN a/rendering/quaternion.py b/rendering/quaternion.py
---- a/rendering/quaternion.py	2026-06-23 21:51:23.000000000 +0900
-+++ b/rendering/quaternion.py	2026-09-27 20:20:41.000000000 +0900
+--- a/rendering/quaternion.py
++++ b/rendering/quaternion.py
 @@ -1,87 +1,87 @@
 -import numpy as np
 -
@@ -27200,8 +27200,8 @@ diff -ruN a/rendering/quaternion.py b/rendering/quaternion.py
      #endregion Properties
 \ No newline at end of file
 diff -ruN a/rendering/render.py b/rendering/render.py
---- a/rendering/render.py	2026-06-23 21:51:23.000000000 +0900
-+++ b/rendering/render.py	2026-09-27 20:20:41.000000000 +0900
+--- a/rendering/render.py
++++ b/rendering/render.py
 @@ -1,400 +1,400 @@
 -import pygame as pg
 -import numpy as np
@@ -28004,8 +28004,8 @@ diff -ruN a/rendering/render.py b/rendering/render.py
  #     print(np.sum(np.abs(trans.inv_matrix) - np.abs(inv(trans.matrix))))
 \ No newline at end of file
 diff -ruN a/rendering/scene.py b/rendering/scene.py
---- a/rendering/scene.py	2026-06-23 21:51:23.000000000 +0900
-+++ b/rendering/scene.py	2026-09-27 20:20:41.000000000 +0900
+--- a/rendering/scene.py
++++ b/rendering/scene.py
 @@ -1,111 +1,111 @@
 -import datetime
 -import numpy as np
@@ -28230,8 +28230,8 @@ diff -ruN a/rendering/scene.py b/rendering/scene.py
          return txt_objects
 \ No newline at end of file
 diff -ruN a/repro/compare_runs.py b/repro/compare_runs.py
---- a/repro/compare_runs.py	1970-01-01 09:00:00.000000000 +0900
-+++ b/repro/compare_runs.py	2026-09-30 01:30:30.636937641 +0900
+--- a/repro/compare_runs.py
++++ b/repro/compare_runs.py
 @@ -0,0 +1,204 @@
 +"""Compares a follow-up experiment with the base reproduction and writes a Korean markdown report.
 +
@@ -28438,8 +28438,8 @@ diff -ruN a/repro/compare_runs.py b/repro/compare_runs.py
 +if __name__ == "__main__":
 +    main()
 diff -ruN a/repro/eval_scripted.py b/repro/eval_scripted.py
---- a/repro/eval_scripted.py	1970-01-01 09:00:00.000000000 +0900
-+++ b/repro/eval_scripted.py	2026-10-01 20:42:39.151952783 +0900
+--- a/repro/eval_scripted.py
++++ b/repro/eval_scripted.py
 @@ -0,0 +1,119 @@
 +"""Scripted-commander baselines for Table I: how much does the learned commander add?
 +
@@ -28561,8 +28561,8 @@ diff -ruN a/repro/eval_scripted.py b/repro/eval_scripted.py
 +if __name__ == "__main__":
 +    main()
 diff -ruN a/repro/evaluate.py b/repro/evaluate.py
---- a/repro/evaluate.py	1970-01-01 09:00:00.000000000 +0900
-+++ b/repro/evaluate.py	2026-10-01 20:42:39.151978352 +0900
+--- a/repro/evaluate.py
++++ b/repro/evaluate.py
 @@ -0,0 +1,212 @@
 +"""Headless, parallel evaluation for the reproduction of arXiv:2510.11474.
 +
@@ -28777,8 +28777,8 @@ diff -ruN a/repro/evaluate.py b/repro/evaluate.py
 +if __name__ == "__main__":
 +    main()
 diff -ruN a/repro/EXPERIMENT_atk_reward.md b/repro/EXPERIMENT_atk_reward.md
---- a/repro/EXPERIMENT_atk_reward.md	1970-01-01 09:00:00.000000000 +0900
-+++ b/repro/EXPERIMENT_atk_reward.md	2026-09-30 01:30:30.636853795 +0900
+--- a/repro/EXPERIMENT_atk_reward.md
++++ b/repro/EXPERIMENT_atk_reward.md
 @@ -0,0 +1,68 @@
 +# 실험: 공격 스킬 킬 보상을 논문 식 (6)으로 (`atk_reward`)
 +
@@ -28849,8 +28849,8 @@ diff -ruN a/repro/EXPERIMENT_atk_reward.md b/repro/EXPERIMENT_atk_reward.md
 +- 동시 격추는 줄었는데 승률이 그대로면 → 보상만으로는 부족합니다. 다음 단계는 지휘관 쪽 개선(탐험, 옵션 전환, critic)입니다.
 +- 동시 격추가 그대로면 → 가설을 기각합니다. 다른 원인(교전 규칙, 관측, 학습 설정)을 찾아야 합니다.
 diff -ruN a/repro/EXPERIMENT_paper_spec2.md b/repro/EXPERIMENT_paper_spec2.md
---- a/repro/EXPERIMENT_paper_spec2.md	1970-01-01 09:00:00.000000000 +0900
-+++ b/repro/EXPERIMENT_paper_spec2.md	2026-10-01 20:42:39.151903058 +0900
+--- a/repro/EXPERIMENT_paper_spec2.md
++++ b/repro/EXPERIMENT_paper_spec2.md
 @@ -0,0 +1,114 @@
 +# 실험: 논문 사양 v2 (`paper_spec2`)
 +
@@ -28967,8 +28967,8 @@ diff -ruN a/repro/EXPERIMENT_paper_spec2.md b/repro/EXPERIMENT_paper_spec2.md
 +  - 배치 해석 2가지의 차이 (`maspo` vs `maspo_b3000`)
 +  - `train/vf_clipped_frac` (가치 손실 자르기의 영향)
 diff -ruN a/repro/EXPERIMENT_paper_spec.md b/repro/EXPERIMENT_paper_spec.md
---- a/repro/EXPERIMENT_paper_spec.md	1970-01-01 09:00:00.000000000 +0900
-+++ b/repro/EXPERIMENT_paper_spec.md	2026-10-22 11:00:18.146923544 +0900
+--- a/repro/EXPERIMENT_paper_spec.md
++++ b/repro/EXPERIMENT_paper_spec.md
 @@ -0,0 +1,134 @@
 +# 실험: 논문 사양 전체 구현 (`paper_spec`)
 +
@@ -29105,8 +29105,8 @@ diff -ruN a/repro/EXPERIMENT_paper_spec.md b/repro/EXPERIMENT_paper_spec.md
 +  - 학습 지휘관 vs '항상 공격' 규칙
 +  - 공격 스킬의 격추율 (공격 보상 실험에서 본 수동화가 논문 보상에서도 생기는지)
 diff -ruN a/repro/launch_spec4_after_spec3.sh b/repro/launch_spec4_after_spec3.sh
---- a/repro/launch_spec4_after_spec3.sh	1970-01-01 09:00:00.000000000 +0900
-+++ b/repro/launch_spec4_after_spec3.sh	2026-10-11 09:36:51.112423717 +0900
+--- a/repro/launch_spec4_after_spec3.sh
++++ b/repro/launch_spec4_after_spec3.sh
 @@ -0,0 +1,16 @@
 +#!/usr/bin/env bash
 +# Start the paper_spec4 (continuous actions) pipeline once paper_spec3 has finished without failures.
@@ -29125,8 +29125,8 @@ diff -ruN a/repro/launch_spec4_after_spec3.sh b/repro/launch_spec4_after_spec3.s
 +    setsid nohup bash repro/run_paper_spec4.sh > repro/run_spec4_nohup.out 2>&1 < /dev/null &
 +echo "$(date '+%F %T') paper_spec4 started (HIER_STEPS=${HIER_STEPS:-2000000}, CPUS=${CPUS:-126}, CPUs 0-31,64-95)"
 diff -ruN a/repro/official_code_changes.patch b/repro/official_code_changes.patch
---- a/repro/official_code_changes.patch	1970-01-01 09:00:00.000000000 +0900
-+++ b/repro/official_code_changes.patch	2026-09-27 21:45:37.000000000 +0900
+--- a/repro/official_code_changes.patch
++++ b/repro/official_code_changes.patch
 @@ -0,0 +1,874 @@
 +diff --git a/.gitignore b/.gitignore
 +index 2f670c0..53c570f 100644
@@ -30003,8 +30003,8 @@ diff -ruN a/repro/official_code_changes.patch b/repro/official_code_changes.patc
 +
 +# New files (not in the patch): env/configs/{hier_paper,hier_hetero_paper,flat,flat_paper,flat_hetero_paper}.yaml, repro/*
 diff -ruN a/repro/pack_results.sh b/repro/pack_results.sh
---- a/repro/pack_results.sh	1970-01-01 09:00:00.000000000 +0900
-+++ b/repro/pack_results.sh	2026-10-01 20:42:39.152001587 +0900
+--- a/repro/pack_results.sh
++++ b/repro/pack_results.sh
 @@ -0,0 +1,45 @@
 +#!/usr/bin/env bash
 +# Bundles the results of a (finished or running) reproduction into one archive, e.g. to upload
@@ -30052,8 +30052,8 @@ diff -ruN a/repro/pack_results.sh b/repro/pack_results.sh
 +rm -f "$list"
 +echo "[pack] wrote $out ($(du -h "$out" | cut -f1))"
 diff -ruN a/repro/pipeline.py b/repro/pipeline.py
---- a/repro/pipeline.py	1970-01-01 09:00:00.000000000 +0900
-+++ b/repro/pipeline.py	2026-10-14 04:20:42.470166395 +0900
+--- a/repro/pipeline.py
++++ b/repro/pipeline.py
 @@ -0,0 +1,686 @@
 +"""End-to-end reproduction pipeline for arXiv:2510.11474 (HHMARL air combat, MA-SPO).
 +
@@ -30742,8 +30742,8 @@ diff -ruN a/repro/pipeline.py b/repro/pipeline.py
 +if __name__ == "__main__":
 +    main()
 diff -ruN a/repro/progress_atk.sh b/repro/progress_atk.sh
---- a/repro/progress_atk.sh	1970-01-01 09:00:00.000000000 +0900
-+++ b/repro/progress_atk.sh	2026-09-30 01:32:28.407424580 +0900
+--- a/repro/progress_atk.sh
++++ b/repro/progress_atk.sh
 @@ -0,0 +1,16 @@
 +#!/usr/bin/env bash
 +# Progress of the atk_reward pipeline:  bash repro/progress_atk.sh   (live: watch -n 60 bash repro/progress_atk.sh)
@@ -30762,8 +30762,8 @@ diff -ruN a/repro/progress_atk.sh b/repro/progress_atk.sh
 +    print('  FAILED:', ', '.join(d['failed']))
 +EOF
 diff -ruN a/repro/progress_spec2.sh b/repro/progress_spec2.sh
---- a/repro/progress_spec2.sh	1970-01-01 09:00:00.000000000 +0900
-+++ b/repro/progress_spec2.sh	2026-10-01 20:46:03.430126361 +0900
+--- a/repro/progress_spec2.sh
++++ b/repro/progress_spec2.sh
 @@ -0,0 +1,16 @@
 +#!/usr/bin/env bash
 +# Progress of the paper_spec2 pipeline:  bash repro/progress_spec2.sh   (live: watch -n 60 bash repro/progress_spec2.sh)
@@ -30782,8 +30782,8 @@ diff -ruN a/repro/progress_spec2.sh b/repro/progress_spec2.sh
 +    print('  FAILED:', ', '.join(d['failed']))
 +EOF
 diff -ruN a/repro/progress_spec3.sh b/repro/progress_spec3.sh
---- a/repro/progress_spec3.sh	1970-01-01 09:00:00.000000000 +0900
-+++ b/repro/progress_spec3.sh	2026-10-06 13:44:07.048855270 +0900
+--- a/repro/progress_spec3.sh
++++ b/repro/progress_spec3.sh
 @@ -0,0 +1,16 @@
 +#!/usr/bin/env bash
 +# Progress of the paper_spec3 pipeline:  bash repro/progress_spec3.sh   (live: watch -n 60 bash repro/progress_spec3.sh)
@@ -30802,8 +30802,8 @@ diff -ruN a/repro/progress_spec3.sh b/repro/progress_spec3.sh
 +    print('  FAILED:', ', '.join(d['failed']))
 +EOF
 diff -ruN a/repro/progress_spec4.sh b/repro/progress_spec4.sh
---- a/repro/progress_spec4.sh	1970-01-01 09:00:00.000000000 +0900
-+++ b/repro/progress_spec4.sh	2026-10-11 09:27:03.405268986 +0900
+--- a/repro/progress_spec4.sh
++++ b/repro/progress_spec4.sh
 @@ -0,0 +1,16 @@
 +#!/usr/bin/env bash
 +# Progress of the paper_spec4 pipeline:  bash repro/progress_spec4.sh   (live: watch -n 60 bash repro/progress_spec4.sh)
@@ -30822,8 +30822,8 @@ diff -ruN a/repro/progress_spec4.sh b/repro/progress_spec4.sh
 +    print('  FAILED:', ', '.join(d['failed']))
 +EOF
 diff -ruN a/repro/progress_spec.sh b/repro/progress_spec.sh
---- a/repro/progress_spec.sh	1970-01-01 09:00:00.000000000 +0900
-+++ b/repro/progress_spec.sh	2026-10-01 16:56:32.970321221 +0900
+--- a/repro/progress_spec.sh
++++ b/repro/progress_spec.sh
 @@ -0,0 +1,16 @@
 +#!/usr/bin/env bash
 +# Progress of the paper_spec pipeline:  bash repro/progress_spec.sh   (live: watch -n 60 bash repro/progress_spec.sh)
@@ -30842,8 +30842,8 @@ diff -ruN a/repro/progress_spec.sh b/repro/progress_spec.sh
 +    print('  FAILED:', ', '.join(d['failed']))
 +EOF
 diff -ruN a/repro/README_repro.md b/repro/README_repro.md
---- a/repro/README_repro.md	1970-01-01 09:00:00.000000000 +0900
-+++ b/repro/README_repro.md	2026-10-01 20:42:39.151925712 +0900
+--- a/repro/README_repro.md
++++ b/repro/README_repro.md
 @@ -0,0 +1,235 @@
 +# MA-SPO 계층형 공중전 논문 재현 패키지
 +
@@ -31081,8 +31081,8 @@ diff -ruN a/repro/README_repro.md b/repro/README_repro.md
 +- 발표용 재생: `--save_replay demo.jsonl`로 저장 → `python repro/unreal_replay.py demo.jsonl --loop`
 +- 조작과 옵션은 [`unreal_viewer/README.md`](../unreal_viewer/README.md)
 diff -ruN a/repro/report.py b/repro/report.py
---- a/repro/report.py	1970-01-01 09:00:00.000000000 +0900
-+++ b/repro/report.py	2026-10-01 20:42:39.152052053 +0900
+--- a/repro/report.py
++++ b/repro/report.py
 @@ -0,0 +1,225 @@
 +"""Collects training curves and evaluation results and compares them with arXiv:2510.11474.
 +
@@ -31310,8 +31310,8 @@ diff -ruN a/repro/report.py b/repro/report.py
 +if __name__ == "__main__":
 +    main()
 diff -ruN a/repro/requirements-server.txt b/repro/requirements-server.txt
---- a/repro/requirements-server.txt	1970-01-01 09:00:00.000000000 +0900
-+++ b/repro/requirements-server.txt	2026-09-27 21:04:24.000000000 +0900
+--- a/repro/requirements-server.txt
++++ b/repro/requirements-server.txt
 @@ -0,0 +1,18 @@
 +# Pinned to the versions of the official requirements.txt (pyyaml 6.0.0 has no py3.12 wheel -> 6.0.2).
 +# PyTorch is installed separately by setup_server.sh (CUDA wheel index).
@@ -31332,8 +31332,8 @@ diff -ruN a/repro/requirements-server.txt b/repro/requirements-server.txt
 +# moderngl==5.12.0
 +# pygame==2.6.0
 diff -ruN a/repro/run_atk_reward.sh b/repro/run_atk_reward.sh
---- a/repro/run_atk_reward.sh	1970-01-01 09:00:00.000000000 +0900
-+++ b/repro/run_atk_reward.sh	2026-09-30 01:30:30.637047576 +0900
+--- a/repro/run_atk_reward.sh
++++ b/repro/run_atk_reward.sh
 @@ -0,0 +1,22 @@
 +#!/usr/bin/env bash
 +# Attack-reward experiment (paper Eq. 6 kill reward for the attack skill) on top of the finished
@@ -31358,8 +31358,8 @@ diff -ruN a/repro/run_atk_reward.sh b/repro/run_atk_reward.sh
 +"$PY" repro/pipeline.py --experiment atk_reward --steps_per_level "$STEPS" --cpus "$CPUS" \
 +    --no_cuda --low_priority ${BASE_SEEDS:+--base_hier_seeds "$BASE_SEEDS"} $EXTRA 2>&1 | tee -a repro/pipeline_atk.out
 diff -ruN a/repro/run_ctrl4_cmd.sh b/repro/run_ctrl4_cmd.sh
---- a/repro/run_ctrl4_cmd.sh	1970-01-01 09:00:00.000000000 +0900
-+++ b/repro/run_ctrl4_cmd.sh	2026-10-19 16:10:15.369103866 +0900
+--- a/repro/run_ctrl4_cmd.sh
++++ b/repro/run_ctrl4_cmd.sh
 @@ -0,0 +1,49 @@
 +#!/bin/bash
 +# [repro] More seeds of the JSBSim-trained commander baseline (control experiment, 2026-10-19): MA-SPO, paper protocol,
@@ -31411,8 +31411,8 @@ diff -ruN a/repro/run_ctrl4_cmd.sh b/repro/run_ctrl4_cmd.sh
 +wait
 +echo "[$(date '+%F %T')] ctrl4 commander seeds done"
 diff -ruN a/repro/run_ctrl4.sh b/repro/run_ctrl4.sh
---- a/repro/run_ctrl4.sh	1970-01-01 09:00:00.000000000 +0900
-+++ b/repro/run_ctrl4.sh	2026-10-19 00:47:00.749288320 +0900
+--- a/repro/run_ctrl4.sh
++++ b/repro/run_ctrl4.sh
 @@ -0,0 +1,50 @@
 +#!/bin/bash
 +# [repro] Control experiments for "does training in JAX give what training in JSBSim gives" (user 2026-10-19):
@@ -31465,8 +31465,8 @@ diff -ruN a/repro/run_ctrl4.sh b/repro/run_ctrl4.sh
 +wait
 +echo "[$(date '+%F %T')] ctrl4: all jobs ended"
 diff -ruN a/repro/run_full.sh b/repro/run_full.sh
---- a/repro/run_full.sh	1970-01-01 09:00:00.000000000 +0900
-+++ b/repro/run_full.sh	2026-09-28 14:52:24.941995232 +0900
+--- a/repro/run_full.sh
++++ b/repro/run_full.sh
 @@ -0,0 +1,8 @@
 +#!/usr/bin/env bash
 +# Full MA-SPO repro on the shared A100 server (128 vCPU). Re-run to resume.
@@ -31477,8 +31477,8 @@ diff -ruN a/repro/run_full.sh b/repro/run_full.sh
 +export CUDA_VISIBLE_DEVICES=
 +exec ./venv/bin/python repro/pipeline.py --cpus 112 --low_priority --no_cuda "$@" >> repro/pipeline.out 2>&1
 diff -ruN a/repro/run_paper_spec2.sh b/repro/run_paper_spec2.sh
---- a/repro/run_paper_spec2.sh	1970-01-01 09:00:00.000000000 +0900
-+++ b/repro/run_paper_spec2.sh	2026-10-01 20:42:39.152106384 +0900
+--- a/repro/run_paper_spec2.sh
++++ b/repro/run_paper_spec2.sh
 @@ -0,0 +1,31 @@
 +#!/usr/bin/env bash
 +# Paper-spec experiment v2 (repro/EXPERIMENT_paper_spec2.md): every skill and commander trained again with the
@@ -31512,8 +31512,8 @@ diff -ruN a/repro/run_paper_spec2.sh b/repro/run_paper_spec2.sh
 +    --cpus "$CPUS" --envs "$ENVS" --hier_envs "$HIER_ENVS" --hier_seeds "$HIER_SEEDS" $DEV --low_priority \
 +    ${PRESET_OVERRIDES:+--preset_overrides "$PRESET_OVERRIDES"} $EXTRA 2>&1 | tee -a repro/pipeline_spec2.out
 diff -ruN a/repro/run_paper_spec3.sh b/repro/run_paper_spec3.sh
---- a/repro/run_paper_spec3.sh	1970-01-01 09:00:00.000000000 +0900
-+++ b/repro/run_paper_spec3.sh	2026-10-06 13:44:11.985456057 +0900
+--- a/repro/run_paper_spec3.sh
++++ b/repro/run_paper_spec3.sh
 @@ -0,0 +1,30 @@
 +#!/usr/bin/env bash
 +# Paper-spec v3 experiment: v2 plus the first author's answers (2026-10-06) and an MA-MARS commander.
@@ -31546,8 +31546,8 @@ diff -ruN a/repro/run_paper_spec3.sh b/repro/run_paper_spec3.sh
 +    --cpus "$CPUS" --envs "$ENVS" --hier_envs "$HIER_ENVS" --hier_seeds "$HIER_SEEDS" $DEV --low_priority \
 +    ${PRESET_OVERRIDES:+--preset_overrides "$PRESET_OVERRIDES"} $EXTRA 2>&1 | tee -a repro/pipeline_spec3.out
 diff -ruN a/repro/run_paper_spec4.sh b/repro/run_paper_spec4.sh
---- a/repro/run_paper_spec4.sh	1970-01-01 09:00:00.000000000 +0900
-+++ b/repro/run_paper_spec4.sh	2026-10-11 14:31:57.713061826 +0900
+--- a/repro/run_paper_spec4.sh
++++ b/repro/run_paper_spec4.sh
 @@ -0,0 +1,34 @@
 +#!/usr/bin/env bash
 +# Paper-spec v4 experiment: v3 plus the continuous Box action space of the authors' Ray version (e-mail 2026-10-06).
@@ -31584,8 +31584,8 @@ diff -ruN a/repro/run_paper_spec4.sh b/repro/run_paper_spec4.sh
 +    --cpus "$CPUS" --envs "$ENVS" --hier_envs "$HIER_ENVS" --hier_seeds "$HIER_SEEDS" $DEV $LP \
 +    ${PRESET_OVERRIDES:+--preset_overrides "$PRESET_OVERRIDES"} $EXTRA 2>&1 | tee -a repro/pipeline_spec4.out
 diff -ruN a/repro/run_paper_spec.sh b/repro/run_paper_spec.sh
---- a/repro/run_paper_spec.sh	1970-01-01 09:00:00.000000000 +0900
-+++ b/repro/run_paper_spec.sh	2026-10-01 20:42:39.152083560 +0900
+--- a/repro/run_paper_spec.sh
++++ b/repro/run_paper_spec.sh
 @@ -0,0 +1,7 @@
 +#!/usr/bin/env bash
 +# WITHDRAWN on 2026-10-01: the paper-spec experiment v1 had a wrong reward (Eq. 4/7 without the square root)
@@ -31595,8 +31595,8 @@ diff -ruN a/repro/run_paper_spec.sh b/repro/run_paper_spec.sh
 +echo "paper_spec (v1) is withdrawn; run: bash repro/run_paper_spec2.sh (see repro/EXPERIMENT_paper_spec2.md)" >&2
 +exit 1
 diff -ruN a/repro/setup_server.sh b/repro/setup_server.sh
---- a/repro/setup_server.sh	1970-01-01 09:00:00.000000000 +0900
-+++ b/repro/setup_server.sh	2026-09-27 21:04:24.000000000 +0900
+--- a/repro/setup_server.sh
++++ b/repro/setup_server.sh
 @@ -0,0 +1,30 @@
 +#!/usr/bin/env bash
 +# Creates ./venv for the reproduction on a Linux GPU server (e.g. A100).
@@ -31629,8 +31629,8 @@ diff -ruN a/repro/setup_server.sh b/repro/setup_server.sh
 +PYCHECK
 +echo "OK -> next: ./venv/bin/python repro/test_spo_loss.py && ./venv/bin/python repro/pipeline.py --profile smoke"
 diff -ruN a/repro/test_config_override.py b/repro/test_config_override.py
---- a/repro/test_config_override.py	1970-01-01 09:00:00.000000000 +0900
-+++ b/repro/test_config_override.py	2026-09-30 01:30:30.637068908 +0900
+--- a/repro/test_config_override.py
++++ b/repro/test_config_override.py
 @@ -0,0 +1,71 @@
 +"""--config_overrides: the attack-reward experiment changes exactly one config key, only when asked.
 +
@@ -31704,8 +31704,8 @@ diff -ruN a/repro/test_config_override.py b/repro/test_config_override.py
 +        print(f"PASS {name}")
 +    print("config override OK")
 diff -ruN a/repro/test_fast_geometry.py b/repro/test_fast_geometry.py
---- a/repro/test_fast_geometry.py	1970-01-01 09:00:00.000000000 +0900
-+++ b/repro/test_fast_geometry.py	2026-09-27 20:36:41.000000000 +0900
+--- a/repro/test_fast_geometry.py
++++ b/repro/test_fast_geometry.py
 @@ -0,0 +1,42 @@
 +"""Equivalence of the [repro] scalar geometry helpers with the original numpy/pymap3d versions."""
 +import os
@@ -31750,8 +31750,8 @@ diff -ruN a/repro/test_fast_geometry.py b/repro/test_fast_geometry.py
 +print(f"speed: LLA2NEU {t_old:.1f} -> {t_new:.1f} us/call, get_AO_TA_R {a_old:.1f} -> {a_new:.1f} us/call")
 +print("equivalence OK")
 diff -ruN a/repro/test_opponent_crash.py b/repro/test_opponent_crash.py
---- a/repro/test_opponent_crash.py	1970-01-01 09:00:00.000000000 +0900
-+++ b/repro/test_opponent_crash.py	2026-09-28 14:49:05.329356269 +0900
+--- a/repro/test_opponent_crash.py
++++ b/repro/test_opponent_crash.py
 @@ -0,0 +1,114 @@
 +"""Opponent aircraft that fly into the ground / diverge in JSBSim (needs L4 policies).
 +
@@ -31868,8 +31868,8 @@ diff -ruN a/repro/test_opponent_crash.py b/repro/test_opponent_crash.py
 +        print("PASS", t.__name__)
 +    print(f"{len(tests)} tests passed")
 diff -ruN a/repro/test_paper_reward.py b/repro/test_paper_reward.py
---- a/repro/test_paper_reward.py	1970-01-01 09:00:00.000000000 +0900
-+++ b/repro/test_paper_reward.py	2026-09-27 21:12:39.000000000 +0900
+--- a/repro/test_paper_reward.py
++++ b/repro/test_paper_reward.py
 @@ -0,0 +1,73 @@
 +"""Diagnostic: commander reward in the official vs the paper configuration (needs L4 policies).
 +
@@ -31945,8 +31945,8 @@ diff -ruN a/repro/test_paper_reward.py b/repro/test_paper_reward.py
 +    assert len(d) == 0 or (d.min() >= -5 and np.median(d) == -5)
 +    print("paper-reward diagnostics OK")
 diff -ruN a/repro/test_paper_spec.py b/repro/test_paper_spec.py
---- a/repro/test_paper_spec.py	1970-01-01 09:00:00.000000000 +0900
-+++ b/repro/test_paper_spec.py	2026-10-14 17:37:04.096491462 +0900
+--- a/repro/test_paper_spec.py
++++ b/repro/test_paper_spec.py
 @@ -0,0 +1,493 @@
 +"""Checks of the paper-spec implementation (experiment paper_spec, config set "paper", --preset paper).
 +
@@ -32442,8 +32442,8 @@ diff -ruN a/repro/test_paper_spec.py b/repro/test_paper_spec.py
 +            print("ok", t.__name__)
 +    print("paper spec OK")
 diff -ruN a/repro/test_policy_groups.py b/repro/test_policy_groups.py
---- a/repro/test_policy_groups.py	1970-01-01 09:00:00.000000000 +0900
-+++ b/repro/test_policy_groups.py	2026-09-27 21:10:50.000000000 +0900
+--- a/repro/test_policy_groups.py
++++ b/repro/test_policy_groups.py
 @@ -0,0 +1,76 @@
 +"""Per-aircraft-type policies (paper: pi_h^f16, pi_h^A4) via aliased actors.
 +
@@ -32522,8 +32522,8 @@ diff -ruN a/repro/test_policy_groups.py b/repro/test_policy_groups.py
 +        fn()
 +        print(f"PASS {name}")
 diff -ruN a/repro/test_spo_loss.py b/repro/test_spo_loss.py
---- a/repro/test_spo_loss.py	1970-01-01 09:00:00.000000000 +0900
-+++ b/repro/test_spo_loss.py	2026-09-27 20:33:37.000000000 +0900
+--- a/repro/test_spo_loss.py
++++ b/repro/test_spo_loss.py
 @@ -0,0 +1,75 @@
 +"""Checks that the repo's SPO objective is Eq. (12) of arXiv:2510.11474 and behaves as SPO should.
 +
@@ -32601,8 +32601,8 @@ diff -ruN a/repro/test_spo_loss.py b/repro/test_spo_loss.py
 +        print(f"PASS {t.__name__}")
 +    print(f"{len(tests)} tests passed")
 diff -ruN a/repro/unreal_link.py b/repro/unreal_link.py
---- a/repro/unreal_link.py	1970-01-01 09:00:00.000000000 +0900
-+++ b/repro/unreal_link.py	2026-10-01 16:45:07.449049134 +0900
+--- a/repro/unreal_link.py
++++ b/repro/unreal_link.py
 @@ -0,0 +1,102 @@
 +"""Stream the simulation to the Unreal viewer (unreal_viewer/) over UDP, and save/replay the stream.
 +
@@ -32707,8 +32707,8 @@ diff -ruN a/repro/unreal_link.py b/repro/unreal_link.py
 +        if self.sock is not None:
 +            self.sock.close()
 diff -ruN a/repro/unreal_replay.py b/repro/unreal_replay.py
---- a/repro/unreal_replay.py	1970-01-01 09:00:00.000000000 +0900
-+++ b/repro/unreal_replay.py	2026-10-01 16:45:07.449077938 +0900
+--- a/repro/unreal_replay.py
++++ b/repro/unreal_replay.py
 @@ -0,0 +1,55 @@
 +"""Play a stream saved with `watch.py --save_replay` in the Unreal viewer again (no simulation needed).
 +
@@ -32766,8 +32766,8 @@ diff -ruN a/repro/unreal_replay.py b/repro/unreal_replay.py
 +if __name__ == "__main__":
 +    main()
 diff -ruN a/repro/watch.py b/repro/watch.py
---- a/repro/watch.py	1970-01-01 09:00:00.000000000 +0900
-+++ b/repro/watch.py	2026-10-30 14:50:18.383516262 +0900
+--- a/repro/watch.py
++++ b/repro/watch.py
 @@ -0,0 +1,522 @@
 +"""Watch trained agents in the 3D renderer of the code base (paper Fig. 3a), optionally recording a video.
 +
@@ -33292,8 +33292,8 @@ diff -ruN a/repro/watch.py b/repro/watch.py
 +if __name__ == "__main__":
 +    main()
 diff -ruN a/requirements.txt b/requirements.txt
---- a/requirements.txt	2026-06-23 21:51:23.000000000 +0900
-+++ b/requirements.txt	2026-09-27 20:20:41.000000000 +0900
+--- a/requirements.txt
++++ b/requirements.txt
 @@ -1,14 +1,14 @@
 -gymnasium==1.2.3
 -jsbsim==1.3.0
@@ -33324,8 +33324,8 @@ diff -ruN a/requirements.txt b/requirements.txt
  tyro==1.0.0
 \ No newline at end of file
 diff -ruN a/test_maneuver.py b/test_maneuver.py
---- a/test_maneuver.py	2026-06-23 21:51:23.000000000 +0900
-+++ b/test_maneuver.py	2026-09-27 20:20:41.000000000 +0900
+--- a/test_maneuver.py
++++ b/test_maneuver.py
 @@ -1,29 +1,29 @@
 -import os
 -import sys
@@ -33386,8 +33386,8 @@ diff -ruN a/test_maneuver.py b/test_maneuver.py
 +if __name__ == "__main__":
 +    main()
 diff -ruN a/test.py b/test.py
---- a/test.py	2026-06-23 21:51:23.000000000 +0900
-+++ b/test.py	2026-09-27 20:20:41.000000000 +0900
+--- a/test.py
++++ b/test.py
 @@ -1,99 +1,99 @@
 -import os
 -import glob
@@ -33588,8 +33588,8 @@ diff -ruN a/test.py b/test.py
 +if __name__ == "__main__":
 +    run_inference()
 diff -ruN a/train.py b/train.py
---- a/train.py	2026-06-23 21:51:23.000000000 +0900
-+++ b/train.py	2026-10-14 17:37:04.096295217 +0900
+--- a/train.py
++++ b/train.py
 @@ -1,4 +1,5 @@
  import os
 +import json
