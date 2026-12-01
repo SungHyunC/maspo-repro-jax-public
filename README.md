@@ -41,31 +41,33 @@ estimate $\hat{A}_t$.
 
 The authors' public code runs JSBSim on the CPU, which is slow for the number of training runs a reproduction needs.
 We re-implemented its flight dynamics and environments in JAX (`sim2sim_jax`), so that thousands of battles run in
-parallel on one GPU slice, and trained the skills and the commanders there with the paper's settings. Every trained
+parallel on one GPU slice (one commander: about 21 hours instead of about 6 days on 32 CPU cores), and trained the
+skills and the commanders there with the paper's settings. Every trained
 commander was then evaluated twice: in JAX (1,000 battles per team size) and, unchanged, in the authors' JSBSim
 environment (300 / 200 / 100 battles). The two simulators agree within sampling noise, so results from either can be
 compared with the paper.
 
 **Summary of the findings**
 
-- The JAX flight dynamics match JSBSim 1.3.0 to round-off. 126 commander pairs evaluated in both simulators differ by
-  -0.56 pp on average (TOST equivalence margin ±1.05 pp).
-- Over 16 training seeds with the paper protocol, MA-SPO wins 81.7 / 84.4 / 92.3 % (JAX) and 80.2 / 85.7 / 92.4 %
+- The JAX flight dynamics match JSBSim 1.3.0 to round-off. 435 commander-size pairs (145 commanders) evaluated in both
+  simulators differ by -0.17 pp on average (TOST equivalence margin ±0.39 pp).
+- Over 28 training seeds with the paper protocol, MA-SPO wins 82.0 / 85.1 / 92.3 % (JAX) and 81.4 / 85.8 / 92.4 %
   (JSBSim) of 3v3 / 5v5 / 10v10 battles, against the paper's 90 / 87 / 83 %.
-- MA-PPO (16 seeds) wins 68.5 / 71.1 / 79.2 % (JAX), 12-15 pp below MA-SPO at every size in both simulators
-  (permutation test p ≤ 0.0022). The paper's gap is 2-5 pp.
+- MA-PPO (28 seeds) wins 70.4 / 71.6 / 78.8 % (JAX), 11-14 pp below MA-SPO at every size in both simulators
+  (permutation test p < 0.0001). The paper's gap is 2-5 pp. The 12 seed pairs trained last (seeds 9-20) give the same
+  result on their own.
 - The seed-to-seed spread (62-94 % at 3v3 in JAX) is larger than any implementation effect we tested. An ammunition
   rule of the public code that the paper does not mention (10 cannon bursts per aircraft) changes the outcome a lot.
-- Without retraining, test-time devices raise 3v3: safety devices from 80.5 to 96.0 % (mean of the 16 commanders),
+- Without retraining, test-time devices raise 3v3: safety devices from 80.5 to 96.0 % (mean of the 16 October commanders),
   and a 15-second multi-agent rollout planner from 81.5 to 98.2 % in JAX and from 80.3 to 98.4 % in JSBSim
   (all 16 commanders improved).
 - Four changes to training (opponent pool, extra commander observations, target selection, evaluation-length battles)
   gave no established gain.
 
-The most complete write-up is the Korean explainer `reports/MA-SPO_재현연구_해설_20261124.pdf` (78 pages; web
+The most complete write-up is the Korean explainer `reports/MA-SPO_재현연구_해설_20261201.pdf` (79 pages; web
 version `report_v4/explainer/out/index.html`, white background `report_v4/explainer/out_white/index.html`).
 
-## Key results (as of 25 November 2026)
+## Key results (final, 1 December 2026)
 
 ### Table I
 
@@ -75,53 +77,56 @@ in %. Seed ranges in parentheses.
 | | 3v3 | 5v5 | 10v10 |
 |-|-|-|-|
 | Paper, MA-SPO | 90 | 87 | 83 |
-| Ours, MA-SPO, JAX evaluation (16 seeds) | 81.7 (62-94) | 84.4 (69-96) | 92.3 (80-99) |
-| Ours, MA-SPO, JSBSim evaluation (16 seeds) | 80.2 (59-95) | 85.7 (69-98) | 92.4 (82-99) |
+| Ours, MA-SPO, JAX evaluation (28 seeds) | 82.0 (62-94) | 85.1 (69-96) | 92.3 (80-99) |
+| Ours, MA-SPO, JSBSim evaluation (28 seeds) | 81.4 (59-95) | 85.8 (69-98) | 92.4 (82-99) |
 | Paper, MA-PPO | 88 | 82 | 80 |
-| Ours, MA-PPO, JAX evaluation (16 seeds) | 68.5 (50-82) | 71.1 (47-87) | 79.2 (49-95) |
-| Ours, MA-PPO, JSBSim evaluation (16 seeds) | 68.6 (55-83) | 71.1 (39-88) | 80.5 (52-95) |
+| Ours, MA-PPO, JAX evaluation (28 seeds) | 70.4 (50-93) | 71.6 (47-96) | 78.8 (49-98) |
+| Ours, MA-PPO, JSBSim evaluation (28 seeds) | 70.2 (55-91) | 71.7 (39-94) | 79.1 (46-99) |
 
-<p align="center"><img src="docs/img/en/table1.png" width="900" alt="Table I win rates of the 16 MA-SPO and 16 MA-PPO commanders in JAX and in JSBSim, with the paper's values"></p>
+<p align="center"><img src="docs/img/en/table1.png" width="900" alt="Table I win rates of the 28 MA-SPO and 28 MA-PPO commanders in JAX and in JSBSim, with the paper's values"></p>
 
 Each dot is one commander (circles: public-code update, triangles: RLlib-style update); black bars: mean and 95 %
-confidence interval; open diamonds: the paper's values. The 16 seeds are 8 trained with the public code's update and 8
-with an RLlib-style update. JAX: 1,000 battles per size; JSBSim: 300 / 200 / 100. Twelve more RLlib-style seeds per
-algorithm (seeds 9-20) are being trained; the ones finished at the time of this export (MA-SPO seeds 9-19 and MA-PPO seeds 9-19) are included as
-results and weights but are not in the table or the figures yet. Over the 11 finished pairs so far, MA-SPO wins 82.1 % and MA-PPO 74.0 % of the 3v3 battles in JAX (+8.1 pp; MA-SPO higher in 8 of 11 pairs; the 16-seed table: +13.2 pp).
+confidence interval; open diamonds: the paper's values. The 28 seeds per algorithm are 8 trained with the public code's
+update and 20 with an RLlib-style update (seeds 9-20 were added from 23 November to 1 December). JAX: 1,000 battles
+per size; JSBSim: 300 / 200 / 100.
 
 What the table shows:
 
 - **Hierarchy.** FC-SPO (flat, no hierarchy) wins 0-5 %, which reproduces the paper's conclusion that the hierarchy is
   essential.
-- **MA-SPO against MA-PPO.** MA-SPO is 12-15 pp higher at every size in both simulators (permutation test
-  p ≤ 0.0022), more than the paper's 2-5 pp. With unlimited ammunition some MA-PPO seeds collapse (public-code seeds 5
-  and 6 at 3v3: 12 and 22 %).
+- **MA-SPO against MA-PPO.** MA-SPO is 11-14 pp higher at every size in both simulators (permutation test
+  p < 0.0001), more than the paper's 2-5 pp. The 12 seed pairs added last give +9 to +15 pp on their own (sign-flip
+  test p = 0.007-0.04). With unlimited ammunition some MA-PPO seeds collapse (public-code seeds 5 and 6 at 3v3: 12 and
+  22 %).
 - **Against the paper.** 3v3 and 5v5 fall slightly below the paper's numbers and 10v10 above; each paper value lies
   inside our seed range at its own size, but no single seed reproduces all three together.
-- **Update style.** With 8 seeds each, the RLlib-style update is higher at 3v3 (JAX +8.7 pp, permutation test
-  p = 0.03; JSBSim +7.4 pp, p = 0.11) and close at 5v5 and 10v10 (p ≥ 0.17). None of the six comparisons survives a
-  correction for multiple tests.
+- **Update style.** With 8 public-code and 20 RLlib-style seeds, the RLlib-style update is higher at 3v3 (JAX +6.4 pp,
+  permutation test p = 0.023; JSBSim +6.9 pp, p = 0.031) and close at 5v5 and 10v10 (p ≥ 0.08). None of the six
+  comparisons survives a correction for multiple tests.
 - **Ammunition rule.** The 10-burst cannon limit of the public code, which the paper does not mention, matters a lot:
-  the same commanders evaluated with unlimited ammunition win about 91 / 93 / 98 % (27 October, 10 seeds).
-- **Crashes.** About two thirds of the losses are the team's own crashes from leaving the altitude limits
+  the 16 October commanders win 89.8 / 92.4 / 96.5 % with unlimited ammunition, against 81.7 / 84.4 / 92.4 % with ten
+  bursts (JAX).
+- **Crashes.** 62 % of the aircraft we lose crash on their own instead of being shot down (MA-SPO, JSBSim 3v3, 8,400
+  battles); in five diagnosed commanders about three quarters of those crashes leave the altitude limits
   (2.5 km / 10 km).
 - **Specification gaming (D1b).** A commander that holds out after its ammunition runs out and wins through the
   opponents' own crashes. The win rate alone does not show this failure mode (explainer, section 15).
 
 ### The two simulators agree
 
-<p align="center"><img src="docs/img/en/sim2sim.png" width="520" alt="JSBSim win rate against JAX win rate for the 32 commanders of the table at three team sizes"></p>
+<p align="center"><img src="docs/img/en/sim2sim.png" width="520" alt="JSBSim win rate against JAX win rate for the 56 commanders of the table at three team sizes"></p>
 
 The flight dynamics agree with JSBSim to round-off (~1e-9 ft), and 72 lock-step episodes end at the same step with
-the same outcome. For the 32 commanders of the table, the JSBSim win rate differs from the JAX one by +0.2 pp on
-average (SD 2.9 pp over 96 commander-size pairs), close to the sampling noise of 100-300 JSBSim battles. In October,
-126 commander pairs gave -0.56 pp, equivalent within ±1.05 pp by TOST (`evidence_sim2sim_20261020.pdf`).
+the same outcome. For the 56 commanders of the table, the JSBSim win rate differs from the JAX one by +0.1 pp on
+average (SD 2.7 pp over 168 commander-size pairs), close to the sampling noise of 100-300 JSBSim battles. Over all 145
+commanders evaluated in both simulators (435 pairs) the mean difference is -0.17 pp, equivalent within ±0.39 pp by
+TOST (October, 126 pairs: -0.56 pp, ±1.05 pp; `evidence_sim2sim_20261020.pdf`).
 
 ### Raising 3v3 without retraining
 
 <p align="center"><img src="docs/img/en/planner.png" width="900" alt="Win rate of each of the 16 commanders without and with the rollout planner, in JAX and in JSBSim"></p>
 
-Applied only at test time to the 16 trained commanders. All safety devices (shield, safe attack skill, flight-phase
+Applied only at test time to the 16 commanders trained in October (seeds 1-8 of each update style). All safety devices (shield, safe attack skill, flight-phase
 geofence) raise the mean from 80.5 to 96.0 %. The rollout planner (h10k8z1), which simulates 15 seconds ahead and
 changes about 4 % of the decisions, gives 81.5 → 98.2 % in JAX and 80.3 → 98.4 % in JSBSim; all 16 improve (sign test
 p = 3×10⁻⁵). It wins by shooting: in JSBSim, shoot-downs per battle go from 0.99 to 1.90 and own crashes from 0.76 to
@@ -136,7 +141,7 @@ evaluation-length battles (8) gave no established gain. Long battles beat a 150-
 same start by +7.1 pp at 3v3 (7 of 8 seeds, p = 0.023), but only +4.4 pp over the start itself (5/8, p = 0.11), and
 they win by crashing less while shooting down fewer opponents.
 
-**Scale.** 133 trained commanders with actor weights, 4,204 result files.
+**Scale.** 135 trained commanders with actor weights, 4,219 result files.
 
 ## About the authors' code
 
@@ -150,7 +155,7 @@ earlier Ray RLlib version and the public code is a new implementation of MAPPO, 
 
 | Path | Contents |
 |-|-|
-| `reports/MA-SPO_재현연구_해설_20261124.pdf` | **The most complete write-up** (Korean, 78 pages): what we did and why, equations, conditions (ammunition, start and end of a battle, forces), all results and their causes, differences from the paper, glossary |
+| `reports/MA-SPO_재현연구_해설_20261201.pdf` | **The most complete write-up** (Korean, 79 pages): what we did and why, equations, conditions (ammunition, start and end of a battle, forces), all results and their causes, differences from the paper, glossary |
 | `reports/승률향상_방법_검증_20261120.md` | Verification of the 3v3 win-rate methods (devices, ensemble, planner) and of the research extensions (Korean, updated 23 November) |
 | `reports/` (other files) | 3v3 method notes (1 November), interim verification reports (14 and 16 November), analysis of the papers citing the baselines (30 October) |
 | `docs/img/` | The figures of this README (`en/`, `ko/`) |

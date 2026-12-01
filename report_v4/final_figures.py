@@ -85,6 +85,13 @@ def sd(v):
     return st.stdev(v) if len(v) > 1 else 0.0
 
 
+
+def r1h(x):
+    """one decimal, half up (13.25 -> 13.3); the 9-digit pre-rounding removes float noise such as 13.249999999999998"""
+    from decimal import ROUND_HALF_UP, Decimal
+    return float(Decimal(repr(round(x, 9))).quantize(Decimal("0.1"), rounding=ROUND_HALF_UP))
+
+
 def perm_p(a, b):
     allv = a + b
     obs = abs(st.mean(a) - st.mean(b))
@@ -97,12 +104,32 @@ def perm_p(a, b):
     return cnt / tot
 
 
+def perm_p_any(a, b, n_mc=200000, seed=7):
+    from math import comb
+    if comb(len(a) + len(b), len(a)) <= 300000:
+        return perm_p(a, b)
+    import numpy as np
+    rng = np.random.default_rng(seed)
+    allv = np.asarray(a + b, float)
+    obs = abs(np.mean(a) - np.mean(b))
+    hits = 0
+    for _ in range(n_mc // 10000):
+        idx = np.argsort(rng.random((10000, len(allv))), axis=1)
+        x = allv[idx[:, :len(a)]].mean(axis=1)
+        y = allv[idx[:, len(a):]].mean(axis=1)
+        hits += int((np.abs(x - y) >= obs - 1e-9).sum())
+    return hits / (n_mc // 10000 * 10000)
+
+
+
 F = {}      # everything the report prints
 
 # ------------------------------------------------------------------ run families
 FAM = {
     "HH": ["maspo"] + [f"base_maspo_s{i}_30M" for i in range(2, 9)],
-    "RL": [f"base_maspo_rllib_s{i}_30M" for i in range(1, 9)],
+    # 12-01: RLlib-style seeds 1-20 (1-8 from October, 9-20 added 11-23..12-01) once their JSBSim Table I is complete
+    "RL": [t for t in (f"base_maspo_rllib_s{i}_30M" for i in range(1, 21))
+           if os.path.exists(f"{R}/table1_jsbsim_x_{t}_10v10.json")],
     "C0": ["fair_c0_s1_35M", "fair_c0_s2_35M", "fair_c0_s3_35M"],
     "C1": ["fair_c1_s1_35M", "fair_c1_s2_35M", "fair_c1_s3_35M"],
     "C2": ["fair_c2_s1_35M", "fair_c2_s2_35M", "fair_c2_s3_35M"],
@@ -117,8 +144,8 @@ FAM = {
     # MA-PPO seeds whose 30M Table I is complete (11-05: seeds are added as they finish)
     "PPO": [t for t in (f"base_mappo_s{i}_30M" for i in range(1, 9))
             if os.path.exists(f"{R}/table1_jax_x_{t}_10v10.json")],
-    "PPO_RL": [t for t in (f"base_mappo_rllib_s{i}_30M" for i in range(1, 9))
-               if os.path.exists(f"{R}/table1_jax_x_{t}_10v10.json")],
+    "PPO_RL": [t for t in (f"base_mappo_rllib_s{i}_30M" for i in range(1, 21))
+               if os.path.exists(f"{R}/table1_jax_x_{t}_10v10.json") and os.path.exists(f"{R}/table1_jsbsim_x_{t}_10v10.json")],
     "MARS": ["mamars"],
     "FC": ["fcspo_v4"],
     "ABL_MB": ["base_maspo_rlmb_s1_30M"],
@@ -127,6 +154,9 @@ FAM = {
                   if os.path.exists(os.path.join(JX, "runs_hier_v4x", t))],
     "AMMO_D1B": ["d1b_ammo1000_s1_30M"],
 }
+# 12-01: seeds 9-20 have Table I (JAX, JSBSim) and stage curves only; ammo / fresh / held-out evaluations use seeds 1-8
+FAM8 = {"RL": [f"base_maspo_rllib_s{i}_30M" for i in range(1, 9)],
+        "PPO_RL": [t for t in FAM["PPO_RL"] if int(t.split("_s")[-1].split("_")[0]) <= 8]}
 fam_out = {}
 for k, tags in FAM.items():
     d = {"tags": tags}
@@ -150,32 +180,15 @@ for sim in ("jax", "jsbsim"):
         va, vb = st.variance(a) / len(a), st.variance(b) / len(b)
         dfw = (va + vb) ** 2 / (va ** 2 / (len(a) - 1) + vb ** 2 / (len(b) - 1))    # Welch degrees of freedom
         tc = __import__("scipy.stats", fromlist=["t"]).t.ppf(0.975, dfw)
-        cmp[sim][str(n)] = {"diff": round(st.mean(a) - st.mean(b), 1), "t": round((st.mean(a) - st.mean(b)) / se, 2),
+        cmp[sim][str(n)] = {"diff": r1h(st.mean(a) - st.mean(b)), "t": round((st.mean(a) - st.mean(b)) / se, 2),
                             "ci95": [round(st.mean(a) - st.mean(b) - tc * se, 1), round(st.mean(a) - st.mean(b) + tc * se, 1)],
-                            "p": round(perm_p(a, b), 3), "n": [len(a), len(b)],
+                            "p": round(perm_p_any(a, b), 3), "n": [len(a), len(b)],
                             "pooled_mean": round(st.mean(a + b), 1), "pooled_min": round(min(a + b)),
                             "pooled_max": round(max(a + b)), "pooled_sd": round(st.stdev(a + b), 1)}
 F["cmp_rl_hh"] = cmp
 
 # MA-SPO vs MA-PPO (11-05, professor's question: is the gap larger than the seed spread?): same update style (HH vs PPO,
 # RL vs PPO_RL) and pooled (all SPO vs all PPO); exact permutation p for small sets, 200k random permutations otherwise
-def perm_p_any(a, b, n_mc=200000, seed=7):
-    from math import comb
-    if comb(len(a) + len(b), len(a)) <= 300000:
-        return perm_p(a, b)
-    import numpy as np
-    rng = np.random.default_rng(seed)
-    allv = np.asarray(a + b, float)
-    obs = abs(np.mean(a) - np.mean(b))
-    hits = 0
-    for _ in range(n_mc // 10000):
-        idx = np.argsort(rng.random((10000, len(allv))), axis=1)
-        x = allv[idx[:, :len(a)]].mean(axis=1)
-        y = allv[idx[:, len(a):]].mean(axis=1)
-        hits += int((np.abs(x - y) >= obs - 1e-9).sum())
-    return hits / (n_mc // 10000 * 10000)
-
-
 cmp_sp = {}
 for sim in ("jax", "jsbsim"):
     cmp_sp[sim] = {}
@@ -190,7 +203,7 @@ for sim in ("jax", "jsbsim"):
             dfw = (va + vb) ** 2 / (va ** 2 / (len(a) - 1) + vb ** 2 / (len(b) - 1))
             tc = __import__("scipy.stats", fromlist=["t"]).t.ppf(0.975, dfw)
             d = st.mean(a) - st.mean(b)
-            cmp_sp[sim][f"{key}|{n}"] = {"diff": round(d, 1), "ci95": [round(d - tc * se, 1), round(d + tc * se, 1)],
+            cmp_sp[sim][f"{key}|{n}"] = {"diff": r1h(d), "ci95": [round(d - tc * se, 1), round(d + tc * se, 1)],
                                          "p": round(perm_p_any(a, b), 4), "n": [len(a), len(b)],
                                          "spo_mean": round(st.mean(a), 1), "ppo_mean": round(st.mean(b), 1),
                                          "spo_range": [round(min(a), 1), round(max(a), 1)],
@@ -205,7 +218,7 @@ for sim in ("jax", "jsbsim"):
     for n in SIZES:
         a = [x[0] for x in fam_out["RL"][sim][str(n)][:5] if x]
         b = [x[0] for x in fam_out["HH"][sim][str(n)][:5] if x]
-        cmp5[sim][str(n)] = {"diff": round(st.mean(a) - st.mean(b), 1), "p": round(perm_p(a, b), 3), "n": [len(a), len(b)]}
+        cmp5[sim][str(n)] = {"diff": r1h(st.mean(a) - st.mean(b)), "p": round(perm_p(a, b), 3), "n": [len(a), len(b)]}
 F["cmp_rl_hh5"] = cmp5
 
 
@@ -263,7 +276,7 @@ F["cpu"] = cpu
 ammo = {}
 for tag in ["attack_rule", "maspo"] + [f"base_maspo_s{i}_30M" for i in range(2, 9)] + [
             "fair_c0_s1_35M", "fair_c0_s2_35M", "fair_c0_s3_35M", "x6_ftA30_35M", "x8_ftA30_s2_35M", "x10_ftA30_s3_35M",
-            "d1b_scratch_s1_30M", "d1b_scratch_s2_30M", "d1b_scratch_s3_30M"] + FAM["PPO"] + FAM["PPO_RL"] + [
+            "d1b_scratch_s1_30M", "d1b_scratch_s2_30M", "d1b_scratch_s3_30M"] + FAM["PPO"] + FAM8["PPO_RL"] + [
             f"base_maspo_rllib_s{i}_30M" for i in range(1, 9)]:
     ammo[tag] = {str(n): wdl(summ(f"{R}/ammo1000_jax_{tag}_{n}v{n}.json")) for n in SIZES}
 ammo["attack_rule_10"] = {"3": wdl(summ(f"{R}/measure_attack_base_3v3.json")), "5": None,
@@ -313,16 +326,16 @@ F["lf"] = lf
 FRESH = ["aggr_4v4", "aggr_7v7", "attack90_3v3", "attack90_5v5", "engage_3v3", "engage_5v5", "aggr_3v3_h2000"]
 fresh = {}
 for k in ("HH", "RL", "C0", "X", "V1", "D1bFT", "D1b", "PPO", "PPO_RL"):
-    fresh[k] = {c: [wdl(summ(f"{R}/fresh_jax_{t}_{c}.json")) for t in FAM[k]] for c in FRESH}
+    fresh[k] = {c: [wdl(summ(f"{R}/fresh_jax_{t}_{c}.json")) for t in FAM8.get(k, FAM[k])] for c in FRESH}
 F["fresh"] = fresh
 held = {}
 for k in ("HH", "RL", "C0", "X", "V1", "D1bFT", "D1b", "D1a", "PPO", "PPO_RL"):
     h = {}
     for strat in ("uniform", "defensive"):
         for n in (3, 5):
-            h[f"{strat}_{n}"] = [wdl(summ(f"{R}/table1heldout_jax_{t}_{strat}_{n}v{n}.json")) for t in FAM[k]]
+            h[f"{strat}_{n}"] = [wdl(summ(f"{R}/table1heldout_jax_{t}_{strat}_{n}v{n}.json")) for t in FAM8.get(k, FAM[k])]
     for n in SIZES:
-        h[f"mixed_{n}"] = [wdl(summ(f"{R}/table1mixed_jax_{t}_{n}v{n}.json")) for t in FAM[k]]
+        h[f"mixed_{n}"] = [wdl(summ(f"{R}/table1mixed_jax_{t}_{n}v{n}.json")) for t in FAM8.get(k, FAM[k])]
     held[k] = h
 F["held"] = held
 

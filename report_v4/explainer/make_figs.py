@@ -4,6 +4,7 @@
 Same style as report_v4/friend_figures.py (Noto Sans CJK, white face).
 usage: sim2sim_jax/.venv/bin/python report_v4/explainer/make_figs.py"""
 import json
+from decimal import ROUND_HALF_UP, Decimal
 import math
 import os
 import random
@@ -37,6 +38,20 @@ def win(name):
     return 100 * d.get("summary", d)["win"]
 
 
+SEEDS = {"hh": range(1, 9), "rl": range(1, 21)}     # 12-01: public-code style 1-8, RLlib style 1-8 and the extra 9-20
+PAPER_SPO = (90, 87, 83)
+
+
+def complete(alg, style, s):
+    """a commander enters the figures once its Table I results exist in JAX and JSBSim at all three sizes"""
+    return all(win(f"table1_{sim}_{tag(alg, style, s)}_{n}v{n}.json") is not None
+               for sim in ("jax", "jsbsim") for n in (3, 5, 10))
+
+
+def seeds(alg, style):
+    return [s for s in SEEDS[style] if complete(alg, style, s)]
+
+
 def tag(alg, style, seed):
     if alg == "spo" and style == "hh" and seed == 1:
         return "maspo"
@@ -68,8 +83,7 @@ def fig_spo_ppo():
             for alg, col, dx in (("spo", BLUE, -0.16), ("ppo", AQUA, 0.16)):
                 vals = []
                 for style, mk in (("hh", "o"), ("rl", "^")):
-                    v = [win(f"table1_{sim}_{tag(alg, style, s)}_{n}v{n}.json") for s in range(1, 9)]
-                    v = [x for x in v if x is not None]
+                    v = [win(f"table1_{sim}_{tag(alg, style, s)}_{n}v{n}.json") for s in seeds(alg, style)]
                     vals += v
                     ax.scatter([gi + dx + (0.04 if mk == "^" else -0.04)] * len(v), v, s=22, color=col, marker=mk,
                                edgecolor="white", lw=0.6, zorder=3)
@@ -81,7 +95,8 @@ def fig_spo_ppo():
             d = st.mean(groups["spo"]) - st.mean(groups["ppo"])
             p = perm_p(groups["spo"], groups["ppo"])
             out[f"{sim}|{n}"] = (len(groups["spo"]), len(groups["ppo"]), round(d, 1), p)
-            ax.text(gi, 101.5, f"{d:+.1f}%p\np = {p:.4f}", ha="center", va="bottom", fontsize=8.2, color=INK)
+            ptxt = "p < 0.0001" if p < 1e-4 else f"p = {p:.4f}"     # 200,000 shuffles: none as extreme -> p < 1e-4
+            ax.text(gi, 101.5, f"{float(Decimal(repr(round(d, 9))).quantize(Decimal('0.1'), rounding=ROUND_HALF_UP)):+.1f}%p\n{ptxt}", ha="center", va="bottom", fontsize=8.2, color=INK)
         ax.set_xticks(range(3))
         ax.set_xticklabels(["3대3", "5대5", "10대10"])
         ax.set_title(title, fontsize=10)
@@ -97,8 +112,54 @@ def fig_spo_ppo():
     fig.legend(*axes[0].get_legend_handles_labels(), loc="lower center", ncol=4, frameon=False, fontsize=8.4,
                bbox_to_anchor=(0.5, -0.06))
     fig.subplots_adjust(wspace=0.08)
-    save(fig, "spo_ppo16")
+    save(fig, "spo_ppo_all")
     return out
+
+
+def fig_seeds_all():
+    """MA-SPO Table I win rate per commander (JAX), public-code against RLlib-style update, with the paper's value"""
+    fig, ax = plt.subplots(figsize=(7.4, 3.6))
+    for gi, n in enumerate((3, 5, 10)):
+        for style, col, dx, mk, lab in (("hh", BLUE, -0.13, "o", "공개 코드식 업데이트"), ("rl", ORANGE, 0.13, "^", "RLlib식 업데이트")):
+            ss = seeds("spo", style)
+            v = [win(f"table1_jax_{tag('spo', style, s)}_{n}v{n}.json") for s in ss]
+            ax.scatter([gi + dx] * len(v), v, s=24, color=col, edgecolor="white", lw=0.6, marker=mk, zorder=3,
+                       label=f"MA-SPO {lab} ({len(ss)}개)" if gi == 0 else None)
+            m = st.mean(v)
+            ax.plot([gi + dx - 0.09, gi + dx + 0.09], [m, m], color=col, lw=2.2, zorder=4)
+        ax.scatter([gi], [PAPER_SPO[gi]], s=70, marker="D", color=INK, zorder=5, label="논문 MA-SPO" if gi == 0 else None)
+        ax.text(gi + 0.06, PAPER_SPO[gi] + 1.6, f"논문 {PAPER_SPO[gi]}", fontsize=8, color=INK)
+    ax.set_xticks(range(3))
+    ax.set_xticklabels(["3대3", "5대5", "10대10"])
+    ax.set_ylabel("승률 (%, JAX 1,000판)")
+    ax.set_ylim(55, 102)
+    ax.yaxis.grid(True, color=GRID, lw=0.8)
+    ax.set_axisbelow(True)
+    ax.legend(loc="lower right", fontsize=8, frameon=False)
+    save(fig, "seeds_all")
+
+
+def fig_teamsize_all():
+    """win rate against team size, one grey line per MA-SPO commander, their mean and the paper (JAX)"""
+    fig, ax = plt.subplots(figsize=(4.8, 3.3))
+    rows = [[win(f"table1_jax_{tag('spo', style, s)}_{n}v{n}.json") for n in (3, 5, 10)]
+            for style in ("hh", "rl") for s in seeds("spo", style)]
+    for r in rows:
+        ax.plot(range(3), r, color="#c9c8c3", lw=0.9, zorder=1)
+    mean = [st.mean(r[i] for r in rows) for i in range(3)]
+    ax.plot(range(3), mean, color=BLUE, lw=2.4, marker="o", ms=5, zorder=3, label=f"우리 지휘관 {len(rows)}개 평균")
+    ax.plot(range(3), PAPER_SPO, color=INK, lw=1.6, ls="--", marker="D", ms=5, zorder=3, label="논문")
+    for i in range(3):
+        ax.text(i + 0.06, mean[i] - 3.2, f"{mean[i]:.0f}", color=BLUE, fontsize=8.5)
+    ax.set_xticks(range(3))
+    ax.set_xticklabels(["3대3", "5대5", "10대10"])
+    ax.set_ylabel("승률 (%)")
+    ax.set_ylim(55, 102)
+    ax.yaxis.grid(True, color=GRID, lw=0.8)
+    ax.set_axisbelow(True)
+    ax.legend(loc="lower right", fontsize=8, frameon=False)
+    save(fig, "teamsize_all")
+    return len(rows), mean, sum(r[2] > r[0] for r in rows)
 
 
 def fig_longbattle():
@@ -143,4 +204,7 @@ if __name__ == "__main__":
     for k, v in o.items():
         print(k, "n", v[0], v[1], "diff", v[2], "p %.4f" % v[3])
     rows, means = fig_longbattle()
+    fig_seeds_all()
+    k, tm, up = fig_teamsize_all()
+    print("team size: %d commanders, mean %s, 10v10 above 3v3 in %d" % (k, [round(x, 1) for x in tm], up))
     print("long battle rows (start, ctrl150, long):", [[round(x, 1) for x in r] for r in rows], "means", [round(m, 1) for m in means])

@@ -1,0 +1,14 @@
+{
+ "step": 30000000,
+ "kl_coef": 0.0,
+ "kl_coef_per_policy": {
+  "f16": 0.0,
+  "A4": 0.0
+ },
+ "algorithm": "spo",
+ "task": "hier_spec",
+ "skills": "runs_v4",
+ "trainer": "rllib_style",
+ "critic": "per_policy",
+ "minibatch_mode": "per_policy"
+}

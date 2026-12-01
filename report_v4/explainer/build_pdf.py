@@ -114,8 +114,8 @@ def main():
         toc.append(f'<tr><td class="l"><a href="#{sid}">{lab}</a></td><td class="t">{title}</td>'
                    f'<td class="pn"><a class="pg" href="#{sid}"></a></td></tr>')
     toc.append("</table></div>")
-    page = page.replace("</header>", '<p class="covermeta">2026년 11월 24일 기준. 숫자는 모두 실험 결과 파일에서 읽었고, '
-                        '진행 중인 실험의 수치는 시드가 늘면 바뀔 수 있다.</p></header>', 1)
+    page = page.replace("</header>", '<p class="covermeta">2026년 12월 1일 기준(모든 실험 완료). 숫자는 모두 실험 결과 파일에서 읽었다.'
+                        '</p></header>', 1)
     page = page.replace("<main>", "<main>" + "".join(toc), 1)
     page = page.replace("</style>", PRINT_CSS + "</style>", 1)
     doc = weasyprint.HTML(string=page, base_url=os.path.join(HERE, "out_white") + "/")
