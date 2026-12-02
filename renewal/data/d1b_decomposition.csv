@@ -1,0 +1,8 @@
+commander,condition,size,win_pct,draw_pct,loss_pct,kills_per_battle,opp_shot_by_us_per_battle,opp_self_crash_per_battle,opp_self_crash_share_of_kills_pct,own_self_crash_per_battle,own_shot_down_per_battle,mean_len_cmd_steps,source
+paper-protocol MA-SPO seed 1,10 bursts (Table I rule),3,70.3,7.0,22.7,2.57,0.95,1.62,63.0,0.9,0.48,389,"final.json:crash.cpu300_A_mean_3v3 (300 battles, JAX on CPU)"
+D1b seed 1,10 bursts (Table I rule),3,91.7,4.0,4.3,2.86,0.51,2.35,82.2,0.34,0.51,443,"final.json:crash.cpu300_D1b_s1_mean_3v3 (300 battles, JAX on CPU)"
+always-attack rule,10 bursts (Table I rule),3,57.3,15.0,27.7,2.32,0.86,1.46,62.9,1.34,0.38,413,"final.json:crash.cpu300_attack_mean_3v3 (300 battles, JAX on CPU)"
+paper-protocol MA-SPO seed 1,10 bursts (Table I rule) [measure run],3,73.1,5.4,21.5,2.63,0.96,1.67,63.5,0.85,0.47,376,final.json:measure.A|base|3
+paper-protocol MA-SPO seed 1,unlimited ammunition [measure run],3,88.2,0.0,11.8,2.79,1.64,1.15,41.2,0.39,0.53,245,final.json:measure.A|ammo1000|3
+D1b seed 1,10 bursts (Table I rule) [measure run],3,89.9,6.3,3.8,2.85,0.58,2.27,79.6,0.31,0.47,452,final.json:measure.D1b_s1|base|3
+D1b seed 1,unlimited ammunition [measure run],3,57.3,10.8,31.9,2.25,0.92,1.33,59.1,0.4,1.27,530,final.json:measure.D1b_s1|ammo1000|3

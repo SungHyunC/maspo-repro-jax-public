@@ -1,0 +1,15 @@
+check,commander,off_win,plan_win,off_own_crash,plan_own_crash,plan_changed,battles,source
+rule opponent,RLlib s1,68.0,88.0,0.64,0.05,3.2,100.0,plan_summary.json:checks
+rule opponent,RLlib s3,51.0,88.0,1.07,0.16,3.1,100.0,plan_summary.json:checks
+rule opponent,RLlib s8,46.0,96.0,1.13,0.04,3.7,100.0,plan_summary.json:checks
+rule opponent,public s4,58.0,92.0,0.7,0.11,3.0,100.0,plan_summary.json:checks
+rule opponent,public s7,44.0,83.0,1.09,0.28,3.6,100.0,plan_summary.json:checks
+battle set 778,RLlib s3,69.0,95.0,0.95,0.11,3.7,100.0,plan_summary.json:checks
+battle set 778,public s7,59.0,94.0,1.21,0.27,3.6,100.0,plan_summary.json:checks
+"wrong hit probability (0.5, true 0.8)",RLlib s3,79.0,96.0,0.84,0.11,3.2,100.0,plan_summary.json:checks
+wrong opponent skills (JSBSim-trained),RLlib s3,79.0,91.0,0.84,0.14,4.0,100.0,plan_summary.json:checks
+unlimited ammo,RLlib s3,79.0,93.0,0.59,0.17,4.8,100.0,plan_summary.json:checks
+safe skills + shield + geofence,RLlib s3,96.0,98.0,0.01,0.0,2.1,100.0,plan_summary.json:checks
+MA-PPO commander,MA-PPO RLlib s4,67.0,92.0,0.93,0.31,2.1,100.0,plan_summary.json:checks
+look-ahead 1.5 s ending in the commander's critic,,69.5,66.5,,,45-66,,ORIG/03_보고서와_검증자료/검증보고서/승률향상_방법_검증_20261120.md:77 (text only)
+look-ahead 6 s ending in the commander's critic,,79.0,54.0,,,45-66,,ORIG/03_보고서와_검증자료/검증보고서/승률향상_방법_검증_20261120.md:77 (text only)

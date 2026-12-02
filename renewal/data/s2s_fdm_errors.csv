@@ -1,0 +1,7 @@
+variable,max_abs_error
+position/h-sl-ft,8.3e-09
+velocities/u-fps,2.4e-12
+attitude/pitch-rad,2.1e-14
+aero/alpha-rad,1.7e-14
+aero/qbar-psf,1.4e-10
+propulsion/engine/thrust-lbs,1.7e-09

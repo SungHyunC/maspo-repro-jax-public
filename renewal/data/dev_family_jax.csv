@@ -1,0 +1,42 @@
+group,condition,condition_label,condition_label_ko,k,win,draw,loss,own_crash,opp_crash,attack,min_win,max_win,d_win,d_win_sd,d_win_min,d_win_max,improved,d_own_crash,p,source
+HH,none,no device,장치 없음,8,76.1,3.6,20.3,0.81,1.67,47.2,60.0,87.0,,,,,,,,improve_summary.json:family.HH|none
+HH,shield_own,shield,방패,8,89.4,3.5,7.2,0.23,1.88,46.5,79.0,94.2,13.3,4.4,6.6,19.0,8.0,-0.58,0.0078,improve_summary.json:family.HH|shield_own
+HH,safe_own,safe attack skill,안전 공격 스킬,8,90.3,0.8,8.9,0.42,1.9,50.2,74.8,95.0,14.2,5.0,7.8,21.4,8.0,-0.39,0.0078,improve_summary.json:family.HH|safe_own
+HH,safe_shield,safe attack skill + shield,안전 공격 스킬 + 방패,8,93.4,1.5,5.1,0.16,1.96,49.4,85.2,95.6,17.3,6.6,7.0,25.2,8.0,-0.65,0.0078,improve_summary.json:family.HH|safe_shield
+HH,hybrid,hybrid commander (rule overrides),혼합 지휘관,8,86.3,2.9,10.8,0.71,1.73,16.1,78.2,88.8,10.2,5.7,1.6,18.2,8.0,-0.1,0.0078,improve_summary.json:family.HH|hybrid
+HH,hybrid_shield,hybrid + shield,혼합 지휘관 + 방패,8,90.5,3.5,6.1,0.43,1.83,15.2,82.2,93.4,14.4,6.7,2.8,22.2,8.0,-0.39,0.0078,improve_summary.json:family.HH|hybrid_shield
+HH,condopp,"rule-based opponent (robustness test, not a device)",조건부 공격 상대 (강건성 시험),8,46.1,3.0,50.9,0.97,1.35,47.5,38.4,55.4,-30.0,4.6,-36.8,-21.6,0.0,0.16,0.0078,improve_summary.json:family.HH|condopp
+HH,shield_fence,shield + geofence rule (34 km),방패 + 경계 규칙 (34 km),8,90.6,3.8,5.6,0.2,1.89,46.5,84.4,94.4,14.5,5.6,7.0,24.4,8.0,-0.62,0.0078,improve_summary.json:family.HH|shield_fence
+HH,safe_shield_fence,safe skill + shield + geofence rule,안전 스킬 + 방패 + 경계 규칙,8,94.0,1.9,4.1,0.13,1.95,49.4,86.4,96.0,17.9,6.7,7.8,26.4,8.0,-0.68,0.0078,improve_summary.json:family.HH|safe_shield_fence
+HH,condopp_shield,rule-based opponent + shield,조건부 공격 상대 + 방패,8,64.8,6.5,28.8,0.37,1.75,45.2,49.4,71.8,-11.3,6.3,-21.0,-2.8,0.0,-0.45,0.0078,improve_summary.json:family.HH|condopp_shield
+HH,shield_geo,shield + flight-phase geofence,방패 + 경계 장치,8,92.5,5.0,2.5,0.09,1.93,46.7,86.2,96.2,16.4,6.6,4.8,26.2,8.0,-0.73,0.0078,improve_summary.json:family.HH|shield_geo
+HH,safe_shield_geo,all three devices (safe skill + shield + geofence),세 장치 모두,8,95.0,2.4,2.6,0.07,1.94,49.1,89.0,97.2,19.0,6.9,10.2,29.0,8.0,-0.74,0.0078,improve_summary.json:family.HH|safe_shield_geo
+RL,none,no device,장치 없음,8,84.9,3.8,11.3,0.64,1.76,60.2,72.4,93.8,,,,,,,,improve_summary.json:family.RL|none
+RL,shield_own,shield,방패,8,93.8,3.6,2.6,0.08,1.92,60.0,88.0,96.6,8.9,3.9,2.6,15.6,8.0,-0.56,0.0078,improve_summary.json:family.RL|shield_own
+RL,safe_own,safe attack skill,안전 공격 스킬,8,94.5,1.6,3.9,0.29,1.88,61.1,85.4,97.4,9.6,4.8,3.6,15.6,8.0,-0.36,0.0078,improve_summary.json:family.RL|safe_own
+RL,safe_shield,safe attack skill + shield,안전 공격 스킬 + 방패,8,96.5,1.3,2.1,0.06,1.93,61.3,89.0,98.8,11.6,5.0,3.6,16.6,8.0,-0.58,0.0078,improve_summary.json:family.RL|safe_shield
+RL,hybrid,hybrid commander (rule overrides),혼합 지휘관,8,88.5,2.5,9.0,0.65,1.86,18.0,80.2,91.6,3.6,4.2,-4.2,7.8,7.0,0.01,0.0469,improve_summary.json:family.RL|hybrid
+RL,hybrid_shield,hybrid + shield,혼합 지휘관 + 방패,8,91.9,3.2,4.8,0.4,1.94,17.7,83.6,95.8,7.0,5.2,-2.4,11.8,7.0,-0.24,0.0234,improve_summary.json:family.RL|hybrid_shield
+RL,condopp,"rule-based opponent (robustness test, not a device)",조건부 공격 상대 (강건성 시험),8,55.0,7.4,37.7,0.85,1.48,64.5,47.4,69.4,-30.0,4.1,-34.2,-23.4,0.0,0.21,0.0078,improve_summary.json:family.RL|condopp
+RL,shield_fence,shield + geofence rule (34 km),방패 + 경계 규칙 (34 km),8,93.8,4.0,2.2,0.07,1.92,59.9,87.6,96.6,8.9,4.0,2.4,15.2,8.0,-0.57,0.0078,improve_summary.json:family.RL|shield_fence
+RL,safe_shield_fence,safe skill + shield + geofence rule,안전 스킬 + 방패 + 경계 규칙,8,96.7,1.4,1.9,0.06,1.93,61.1,93.0,98.6,11.8,5.7,4.2,20.6,8.0,-0.59,0.0078,improve_summary.json:family.RL|safe_shield_fence
+RL,condopp_shield,rule-based opponent + shield,조건부 공격 상대 + 방패,8,72.8,11.0,16.2,0.2,1.84,63.7,67.2,75.8,-12.1,4.7,-19.2,-5.2,0.0,-0.45,0.0078,improve_summary.json:family.RL|condopp_shield
+RL,shield_geo,shield + flight-phase geofence,방패 + 경계 장치,8,93.5,5.0,1.6,0.04,1.92,59.6,84.2,96.6,8.6,3.5,1.2,11.8,8.0,-0.6,0.0078,improve_summary.json:family.RL|shield_geo
+RL,safe_shield_geo,all three devices (safe skill + shield + geofence),세 장치 모두,8,97.0,1.9,1.1,0.03,1.95,61.0,93.8,98.2,12.1,5.8,4.2,21.4,8.0,-0.61,0.0078,improve_summary.json:family.RL|safe_shield_geo
+ALL,none,no device,장치 없음,16,80.5,3.7,15.8,0.73,1.72,53.7,60.0,93.8,,,,,,,,improve_summary.json:family.ALL|none
+ALL,shield_own,shield,방패,16,91.6,3.5,4.9,0.16,1.9,53.2,79.0,96.6,11.1,4.6,2.6,19.0,16.0,-0.57,0.0,improve_summary.json:family.ALL|shield_own
+ALL,safe_own,safe attack skill,안전 공격 스킬,16,92.4,1.2,6.4,0.35,1.89,55.6,74.8,97.4,11.9,5.3,3.6,21.4,16.0,-0.38,0.0,improve_summary.json:family.ALL|safe_own
+ALL,safe_shield,safe attack skill + shield,안전 공격 스킬 + 방패,16,95.0,1.4,3.6,0.11,1.95,55.3,85.2,98.8,14.5,6.4,3.6,25.2,16.0,-0.62,0.0,improve_summary.json:family.ALL|safe_shield
+ALL,hybrid,hybrid commander (rule overrides),혼합 지휘관,16,87.4,2.7,9.9,0.68,1.8,17.0,78.2,91.6,6.9,5.9,-4.2,18.2,15.0,-0.05,0.0004,improve_summary.json:family.ALL|hybrid
+ALL,hybrid_shield,hybrid + shield,혼합 지휘관 + 방패,16,91.2,3.4,5.5,0.42,1.88,16.4,82.2,95.8,10.7,6.9,-2.4,22.2,15.0,-0.31,0.0001,improve_summary.json:family.ALL|hybrid_shield
+ALL,condopp,"rule-based opponent (robustness test, not a device)",조건부 공격 상대 (강건성 시험),16,50.5,5.2,44.3,0.91,1.41,56.0,38.4,69.4,-30.0,4.2,-36.8,-21.6,0.0,0.18,0.0,improve_summary.json:family.ALL|condopp
+ALL,shield_fence,shield + geofence rule (34 km),방패 + 경계 규칙 (34 km),16,92.2,3.9,3.9,0.14,1.91,53.2,84.4,96.6,11.7,5.5,2.4,24.4,16.0,-0.59,0.0,improve_summary.json:family.ALL|shield_fence
+ALL,safe_shield_fence,safe skill + shield + geofence rule,안전 스킬 + 방패 + 경계 규칙,16,95.3,1.7,3.0,0.1,1.94,55.3,86.4,98.6,14.8,6.8,4.2,26.4,16.0,-0.63,0.0,improve_summary.json:family.ALL|safe_shield_fence
+ALL,condopp_shield,rule-based opponent + shield,조건부 공격 상대 + 방패,16,68.8,8.7,22.5,0.28,1.79,54.5,49.4,75.8,-11.7,5.4,-21.0,-2.8,0.0,-0.45,0.0,improve_summary.json:family.ALL|condopp_shield
+ALL,shield_geo,shield + flight-phase geofence,방패 + 경계 장치,16,93.0,5.0,2.0,0.07,1.92,53.1,84.2,96.6,12.5,6.5,1.2,26.2,16.0,-0.66,0.0,improve_summary.json:family.ALL|shield_geo
+ALL,safe_shield_geo,all three devices (safe skill + shield + geofence),세 장치 모두,16,96.0,2.1,1.8,0.05,1.95,55.1,89.0,98.2,15.5,7.1,4.2,29.0,16.0,-0.68,0.0,improve_summary.json:family.ALL|safe_shield_geo
+S2,none,no device,장치 없음,3,72.2,5.8,22.0,1.05,1.65,56.4,71.6,72.8,,,,,,,,improve_summary.json:family.S2|none
+S2,shield_own,shield,방패,3,89.9,5.5,4.5,0.16,1.93,54.8,86.6,92.8,17.7,2.5,15.0,20.0,3.0,-0.88,0.25,improve_summary.json:family.S2|shield_own
+S2,safe_shield,safe attack skill + shield,안전 공격 스킬 + 방패,3,94.7,0.9,4.3,0.13,2.0,56.8,92.2,98.4,22.5,2.8,20.0,25.6,3.0,-0.91,0.25,improve_summary.json:family.S2|safe_shield
+S2,condopp,"rule-based opponent (robustness test, not a device)",조건부 공격 상대 (강건성 시험),3,40.3,5.7,53.9,1.3,1.26,61.6,36.2,43.8,-31.9,4.2,-36.6,-28.4,0.0,0.25,0.25,improve_summary.json:family.S2|condopp
+S2,condopp_shield,rule-based opponent + shield,조건부 공격 상대 + 방패,3,74.6,8.1,17.3,0.2,1.93,60.3,74.0,75.0,2.4,1.1,1.2,3.2,3.0,-0.85,0.25,improve_summary.json:family.S2|condopp_shield

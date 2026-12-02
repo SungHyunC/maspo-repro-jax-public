@@ -1,0 +1,10 @@
+key,rule,condition,battle_set,win,members_mean,members_max,kills,opp_crash,own_crash,source,members_below,members
+prob|none,prob,none,777,85.8,80.5,93.8,2.78,1.51,0.62,plan_summary.json:ensemble.prob|none,,
+vote|none,vote,none,777,88.6,80.5,93.8,2.82,1.51,0.58,plan_summary.json:ensemble.vote|none,,
+prob|safe_shield_geo,prob,safe_shield_geo,777,98.4,96.0,98.2,2.97,1.61,0.02,plan_summary.json:ensemble.prob|safe_shield_geo,,
+vote|safe_shield_geo,vote,safe_shield_geo,777,97.6,96.0,98.2,2.95,1.56,0.03,plan_summary.json:ensemble.vote|safe_shield_geo,,
+prob|condopp,prob,condopp,777,56.0,50.5,69.4,2.23,1.27,0.95,plan_summary.json:ensemble.prob|condopp,,
+vote|condopp,vote,condopp,777,61.4,50.5,69.4,2.29,1.34,0.87,plan_summary.json:ensemble.vote|condopp,,
+prob|condopp_shield,prob,condopp_shield,777,79.4,68.8,75.8,2.66,1.71,0.16,plan_summary.json:ensemble.prob|condopp_shield,,
+vote|condopp_shield,vote,condopp_shield,777,79.4,68.8,75.8,2.65,1.69,0.13,plan_summary.json:ensemble.vote|condopp_shield,,
+prob|none|778,prob,none,778,88.6,81.7,,,,,plan_summary.json:ensemble.prob|none|778,11.0,16.0

@@ -1,0 +1,17 @@
+airframe,variant,label,win_incl_mutual_pct,draw_pct,loss_pct,mutual_pct,l4_shot_pct,l4_crash_pct,l3_shot_pct,l3_crash_pct,mean_len_steps,battles,source
+F-16,paper,paper (reported),64.0,21.0,15.0,,,,,,,,paper p.5 (paper_reported.csv)
+F-16,jsbsim_hhmarl,"JSBSim, HHMARL duel script",27.8,48.0,24.2,3.4,,,,,784.9,1000.0,ORIG/09_프로젝트_전체/GoogleDrive_MASPO_repro/sim2sim_jax/results_v4/duel_cannon_f16_jaxv4.json
+F-16,base_h1000,JAX: base (crash rules on L4 only),28.1,47.6,24.3,2.65,23.35,3.6,28.1,0.0,782.2,2000.0,thesis_data.json:duel_jax.f16_base_h1000 (ORIG/09_프로젝트_전체/GoogleDrive_MASPO_repro/sim2sim_jax/results_v4/duel/f16_base_h1000.json)
+F-16,sym_h1000,JAX: crash rules on both,32.7,44.05,23.25,2.65,23.3,2.6,27.4,5.3,769.4,2000.0,thesis_data.json:duel_jax.f16_sym_h1000 (ORIG/09_프로젝트_전체/GoogleDrive_MASPO_repro/sim2sim_jax/results_v4/duel/f16_sym_h1000.json)
+F-16,swap_h1000,JAX: sides swapped (rules on L3 only),37.15,43.35,19.5,3.45,22.95,0.0,30.1,7.05,769.9,2000.0,thesis_data.json:duel_jax.f16_swap_h1000 (ORIG/09_프로젝트_전체/GoogleDrive_MASPO_repro/sim2sim_jax/results_v4/duel/f16_swap_h1000.json)
+F-16,swapsym_h1000,"JAX: swapped, rules on both",36.15,42.25,21.6,3.45,22.85,2.2,29.8,6.35,764.7,2000.0,thesis_data.json:duel_jax.f16_swapsym_h1000 (ORIG/09_프로젝트_전체/GoogleDrive_MASPO_repro/sim2sim_jax/results_v4/duel/f16_swapsym_h1000.json)
+F-16,base_h10000,"JAX: base, 10x horizon",31.6,0.0,68.4,1.8,27.9,42.3,31.6,0.0,1087.4,1000.0,thesis_data.json:duel_jax.f16_base_h10000 (ORIG/09_프로젝트_전체/GoogleDrive_MASPO_repro/sim2sim_jax/results_v4/duel/f16_base_h10000.json)
+F-16,sym_h10000,"JAX: rules on both, 10x horizon",46.1,0.0,53.9,1.9,27.0,28.8,30.8,15.3,1039.9,1000.0,thesis_data.json:duel_jax.f16_sym_h10000 (ORIG/09_프로젝트_전체/GoogleDrive_MASPO_repro/sim2sim_jax/results_v4/duel/f16_sym_h10000.json)
+A-4,paper,paper (reported),56.0,25.0,19.0,,,,,,,,paper p.5 (paper_reported.csv)
+A-4,jsbsim_hhmarl,"JSBSim, HHMARL duel script",8.3,55.9,35.8,0.0,,,,,865.6,1000.0,ORIG/09_프로젝트_전체/GoogleDrive_MASPO_repro/sim2sim_jax/results_v4/duel_cannon_A4_jaxv4.json
+A-4,base_h1000,JAX: base (crash rules on L4 only),7.05,55.25,37.7,0.05,2.2,35.55,7.05,0.0,869.3,2000.0,thesis_data.json:duel_jax.A4_base_h1000 (ORIG/09_프로젝트_전체/GoogleDrive_MASPO_repro/sim2sim_jax/results_v4/duel/A4_base_h1000.json)
+A-4,sym_h1000,JAX: crash rules on both,7.55,55.1,37.35,0.05,2.2,35.2,7.05,0.5,868.3,2000.0,thesis_data.json:duel_jax.A4_sym_h1000 (ORIG/09_프로젝트_전체/GoogleDrive_MASPO_repro/sim2sim_jax/results_v4/duel/A4_sym_h1000.json)
+A-4,swap_h1000,JAX: sides swapped (rules on L3 only),27.55,69.55,2.9,0.0,2.9,0.0,7.95,19.6,912.2,2000.0,thesis_data.json:duel_jax.A4_swap_h1000 (ORIG/09_프로젝트_전체/GoogleDrive_MASPO_repro/sim2sim_jax/results_v4/duel/A4_swap_h1000.json)
+A-4,swapsym_h1000,"JAX: swapped, rules on both",8.35,54.85,36.8,0.0,2.8,34.0,7.75,0.6,863.3,2000.0,thesis_data.json:duel_jax.A4_swapsym_h1000 (ORIG/09_프로젝트_전체/GoogleDrive_MASPO_repro/sim2sim_jax/results_v4/duel/A4_swapsym_h1000.json)
+A-4,base_h10000,"JAX: base, 10x horizon",6.2,0.0,93.8,0.1,2.7,91.2,6.2,0.0,1035.4,1000.0,thesis_data.json:duel_jax.A4_base_h10000 (ORIG/09_프로젝트_전체/GoogleDrive_MASPO_repro/sim2sim_jax/results_v4/duel/A4_base_h10000.json)
+A-4,sym_h10000,"JAX: rules on both, 10x horizon",7.3,0.0,92.7,0.1,2.7,90.1,6.2,1.1,1033.8,1000.0,thesis_data.json:duel_jax.A4_sym_h10000 (ORIG/09_프로젝트_전체/GoogleDrive_MASPO_repro/sim2sim_jax/results_v4/duel/A4_sym_h10000.json)

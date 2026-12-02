@@ -1,0 +1,5 @@
+subset,pairs,commanders,mean_diff_pp,sd_pp,ci95_lo,ci95_hi,tost_pp,outside95,chi2_p,source
+all,435,145.0,-0.17,2.84,-0.44,0.1,0.39,20/435 (기대 21.8),0.84,numbers.json:C.sim2sim.all.*
+base16x2,96,32.0,0.19,2.89,-0.39,0.76,0.67,5/96 (기대 4.8),0.75,numbers.json:C.sim2sim.base16x2.*
+base_all,168,56.0,0.08,2.7,-0.32,0.49,0.43,6/168 (기대 8.4),0.99,numbers.json:C.sim2sim.base_all.*
+oct_2026_10_20,126,,-0.56,,,,1.05,,,numbers.json:C.sim2sim.oct.*

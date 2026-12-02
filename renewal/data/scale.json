@@ -1,0 +1,13 @@
+{
+ "eval_files": 3207,
+ "eval_episodes": 2740340,
+ "commander_runs": 151,
+ "commander_steps_M": 5733,
+ "jax_skill_runs": 24,
+ "commander_steps_net_1e9": 3.34,
+ "commander_steps_net_method": "sum of meta.json 'step' minus the inherited 30M (13M for ftPPO13) of fine-tuned runs, snapshot copies excluded (paper/en_numbers.py _net_cmd_steps); final.json scale.commander_steps_M counts inherited steps",
+ "cpu_years_equivalent": 1.9,
+ "cmd_runs_v4_all": 176,
+ "cmd_runs_v4_scratch": 114,
+ "table1_points": 336
+}

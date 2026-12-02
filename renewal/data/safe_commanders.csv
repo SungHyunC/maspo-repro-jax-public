@@ -1,0 +1,10 @@
+tag,seed,size,win_pct,draw_pct,loss_pct,ref_tag,ref_win_pct,ref_draw_pct,ref_loss_pct
+safe_maspo_s1_30M,1,3,72.3,14.2,13.5,maspo,72.4,6.3,21.3
+safe_maspo_s1_30M,1,5,72.7,17.2,10.1,maspo,78.9,5.8,15.3
+safe_maspo_s1_30M,1,10,81.0,16.2,2.8,maspo,91.7,2.6,5.7
+safe_maspo_s2_30M,2,3,75.1,11.1,13.8,base_maspo_s2_30M,76.1,1.1,22.8
+safe_maspo_s2_30M,2,5,82.6,11.3,6.1,base_maspo_s2_30M,80.7,5.5,13.8
+safe_maspo_s2_30M,2,10,88.7,9.6,1.7,base_maspo_s2_30M,92.1,4.6,3.3
+safe_maspo_s3_30M,3,3,79.2,10.4,10.4,base_maspo_s3_30M,80.3,3.9,15.8
+safe_maspo_s3_30M,3,5,84.7,10.0,5.3,base_maspo_s3_30M,89.7,3.2,7.1
+safe_maspo_s3_30M,3,10,88.1,9.8,2.1,base_maspo_s3_30M,96.6,1.4,2.0

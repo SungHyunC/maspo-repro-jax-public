@@ -1,0 +1,18 @@
+step,step_name,metric,value,unit,source
+1,flight dynamics,"max altitude error over 10 short flights (300 frames, 29 variables)",8.3e-09,ft,numbers.json:C.fdm.max_alt_err_ft
+1,flight dynamics,state variables compared per frame,29,count,numbers.json:C.fdm.variables
+1,flight dynamics,"short flights (F-16, A-4 x 5 initial conditions)",10,count,numbers.json:C.fdm.short_runs
+2,lock-step episodes,episodes with identical ending (step and outcome),72/72,count/total,numbers.json:C.lockstep.identical_endings
+2,lock-step episodes,steps compared,24382,count,numbers.json:C.lockstep.steps
+2,lock-step episodes,steps with observation difference > 1e-4 (opponent near ground),81,count,numbers.json:C.lockstep.mismatched_steps
+2,lock-step episodes,commander env: battles / identical / commander steps / mismatched,"{""battles"": 6, ""identical_status"": 6, ""commander_steps"": 153, ""mismatched_steps"": 0}",json,numbers.json:C.lockstep.commander_env
+3,trainer,one SPO update from identical weights and batch agrees to,2e-7 (update size 2.5e-2),relative,TMLR main.tex Sec. 5 step 3 (parity_trainer_hier PASS in sim2sim_jax/results_ctrl4; exact value not in 06 files)
+4,same-policy evaluation,commander-size pairs,435,count,evidence.json:commanders.pairs
+4,same-policy evaluation,mean JSBSim - JAX win difference,-0.17,pp,evidence.json:commanders.mean_diff_pp
+4,same-policy evaluation,95% CI of the mean difference,"[-0.44, 0.10]",pp,evidence.json:commanders.ci95_mean_diff_pp
+4,same-policy evaluation,TOST margin (90% CI within +-),0.39,pp,evidence.json:commanders.tost_margin_pp
+4,same-policy evaluation,chi-square of standardized differences (df) / p,405.9 (435) / 0.84,,evidence.json:commanders.chi2*
+4,same-policy evaluation,skill pairs: mean difference,0.44,pp,evidence.json:skills.mean_diff_pp
+5,training outcomes,"attack skill F-16: JSBSim- vs JAX-trained kill rate, permutation p",0.5,p,evidence.json:training_equivalence.skill_cannon_L1_f16
+5,training outcomes,attack skill A-4: permutation p,0.8,p,evidence.json:training_equivalence.skill_cannon_L1_A4
+5,training outcomes,commanders after 2M steps: permutation p (3v3/5v5/10v10),0.53/0.61/0.27,p,evidence.json:training_equivalence.commander_2M_*

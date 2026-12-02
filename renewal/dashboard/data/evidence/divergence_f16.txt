@@ -1,0 +1,7 @@
+[f16] 6 initial conditions x 60 s; times (s) at which the separation passes 1 / 100 / 1000 ft
+  IC 0: altitude     -41-  22481 ft | JAX vs JSBSim    nan   nan   nan | JSBSim(+1e-9 ft/s) vs JSBSim   55.7   nan   nan | separation at 1 s: 3.0e-09 / 9.7e-10 ft, at 10 s: 1.9e-09 / 9.0e-09 ft
+  IC 1: altitude     -39-  22809 ft | JAX vs JSBSim    nan   nan   nan | JSBSim(+1e-9 ft/s) vs JSBSim    nan   nan   nan | separation at 1 s: 2.8e-09 / 9.8e-10 ft, at 10 s: 6.7e-09 / 8.3e-09 ft
+  IC 2: altitude     -21-  23454 ft | JAX vs JSBSim   49.4  54.6   nan | JSBSim(+1e-9 ft/s) vs JSBSim   48.9   nan   nan | separation at 1 s: 1.4e-09 / 9.7e-10 ft, at 10 s: 2.8e-09 / 9.3e-09 ft
+  IC 3: altitude     -39-  26522 ft | JAX vs JSBSim    nan   nan   nan | JSBSim(+1e-9 ft/s) vs JSBSim   51.9   nan   nan | separation at 1 s: 3.7e-09 / 1.0e-09 ft, at 10 s: 4.1e-09 / 8.9e-09 ft
+  IC 4: altitude     -41-  23591 ft | JAX vs JSBSim    nan   nan   nan | JSBSim(+1e-9 ft/s) vs JSBSim    nan   nan   nan | separation at 1 s: 2.8e-09 / 9.4e-10 ft, at 10 s: 5.6e-10 / 9.2e-09 ft
+  IC 5: altitude     -37-  26218 ft | JAX vs JSBSim   41.1  47.5   nan | JSBSim(+1e-9 ft/s) vs JSBSim   41.0  48.5   nan | separation at 1 s: 1.5e-09 / 9.8e-10 ft, at 10 s: 1.2e-09 / 1.2e-08 ft

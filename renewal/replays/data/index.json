@@ -1,0 +1,453 @@
+{
+  "schema": "maspo-replay-index/1",
+  "battles": [
+    {
+      "file": "data/a_maspo_best.json",
+      "preview": "previews/a_maspo_best.png",
+      "scenario": "a_maspo_best",
+      "title": "MA-SPO commander, RLlib-style update, training seed 4 (strongest: 94.7 % Table I 3v3 wins in JSBSim)",
+      "family": "MA-SPO",
+      "mode": "hier",
+      "policy": "hier_base_maspo_rllib_s4_30M",
+      "n_per_team": 3,
+      "seed": 100228,
+      "shield": null,
+      "outcome": "win",
+      "t_end_s": 189.3,
+      "steps": 128,
+      "frames": 1894,
+      "aircraft": 6,
+      "red_lost": {
+        "shot": 2,
+        "crash": 1
+      },
+      "blue_lost": {
+        "shot": 0,
+        "crash": 0
+      },
+      "crash_causes": {
+        "R4": "ceiling"
+      },
+      "bytes": 853770,
+      "server_record": {
+        "seed": 100228,
+        "steps": 161,
+        "opp_dead": 3,
+        "opp_shot": 2,
+        "own_dead": 0,
+        "own_shot": 0,
+        "n_opp": 3,
+        "n_own": 3,
+        "outcome": "win",
+        "opp_crash": 1,
+        "own_crash": 0
+      },
+      "server_match_outcome_and_counts": true,
+      "server_match_steps": false
+    },
+    {
+      "file": "data/b2_maspo_weak_selfcrash.json",
+      "preview": "previews/b2_maspo_weak_selfcrash.png",
+      "scenario": "b2_maspo_weak_selfcrash",
+      "title": "Same weak MA-SPO commander as b_maspo_weak, another battle: all three own aircraft lost to the limits (ceiling, floor, map edge) without being shot",
+      "family": "MA-SPO",
+      "mode": "hier",
+      "policy": "hier_base_maspo_s7_30M",
+      "n_per_team": 3,
+      "seed": 100255,
+      "shield": null,
+      "outcome": "loss",
+      "t_end_s": 991.5,
+      "steps": 663,
+      "frames": 9916,
+      "aircraft": 6,
+      "red_lost": {
+        "shot": 0,
+        "crash": 2
+      },
+      "blue_lost": {
+        "shot": 0,
+        "crash": 3
+      },
+      "crash_causes": {
+        "R6": "ceiling",
+        "B1": "ceiling",
+        "R5": "floor",
+        "B2": "floor",
+        "B3": "map_edge"
+      },
+      "bytes": 4410186,
+      "server_record": {
+        "seed": 100255,
+        "steps": 549,
+        "opp_dead": 2,
+        "opp_shot": 0,
+        "own_dead": 3,
+        "own_shot": 0,
+        "n_opp": 3,
+        "n_own": 3,
+        "outcome": "loss",
+        "opp_crash": 2,
+        "own_crash": 3
+      },
+      "server_match_outcome_and_counts": true,
+      "server_match_steps": false
+    },
+    {
+      "file": "data/b_maspo_weak.json",
+      "preview": "previews/b_maspo_weak.png",
+      "scenario": "b_maspo_weak",
+      "title": "MA-SPO commander, public-code update, training seed 7 (weakest: 59.3 % wins, 1.28 self-crashes per battle)",
+      "family": "MA-SPO",
+      "mode": "hier",
+      "policy": "hier_base_maspo_s7_30M",
+      "n_per_team": 3,
+      "seed": 100122,
+      "shield": null,
+      "outcome": "loss",
+      "t_end_s": 738.4,
+      "steps": 495,
+      "frames": 7385,
+      "aircraft": 6,
+      "red_lost": {
+        "shot": 0,
+        "crash": 2
+      },
+      "blue_lost": {
+        "shot": 1,
+        "crash": 2
+      },
+      "crash_causes": {
+        "B2": "floor",
+        "R4": "ceiling",
+        "R6": "ceiling",
+        "B3": "map_edge"
+      },
+      "bytes": 3358731,
+      "server_record": {
+        "seed": 100122,
+        "steps": 684,
+        "opp_dead": 2,
+        "opp_shot": 0,
+        "own_dead": 3,
+        "own_shot": 1,
+        "n_opp": 3,
+        "n_own": 3,
+        "outcome": "loss",
+        "opp_crash": 2,
+        "own_crash": 2
+      },
+      "server_match_outcome_and_counts": true,
+      "server_match_steps": false
+    },
+    {
+      "file": "data/c2_mappo_median_loss.json",
+      "preview": "previews/c2_mappo_median_loss.png",
+      "scenario": "c2_mappo_median_loss",
+      "title": "Same MA-PPO commander as c_mappo_median, one of its lost battles (two shot down, one ceiling crash)",
+      "family": "MA-PPO",
+      "mode": "hier",
+      "policy": "hier_base_mappo_rllib_s17_30M",
+      "n_per_team": 3,
+      "seed": 100220,
+      "shield": null,
+      "outcome": "loss",
+      "t_end_s": 235.0,
+      "steps": 158,
+      "frames": 2351,
+      "aircraft": 6,
+      "red_lost": {
+        "shot": 0,
+        "crash": 1
+      },
+      "blue_lost": {
+        "shot": 2,
+        "crash": 1
+      },
+      "crash_causes": {
+        "R4": "ceiling",
+        "B3": "ceiling"
+      },
+      "bytes": 1033152,
+      "server_record": {
+        "seed": 100220,
+        "steps": 237,
+        "opp_dead": 1,
+        "opp_shot": 0,
+        "own_dead": 3,
+        "own_shot": 2,
+        "n_opp": 3,
+        "n_own": 3,
+        "outcome": "loss",
+        "opp_crash": 1,
+        "own_crash": 1
+      },
+      "server_match_outcome_and_counts": true,
+      "server_match_steps": false
+    },
+    {
+      "file": "data/c_mappo_median.json",
+      "preview": "previews/c_mappo_median.png",
+      "scenario": "c_mappo_median",
+      "title": "MA-PPO commander, RLlib-style update, training seed 17 (family median: 72.0 % Table I 3v3 wins in JSBSim); same start as a_maspo_best",
+      "family": "MA-PPO",
+      "mode": "hier",
+      "policy": "hier_base_mappo_rllib_s17_30M",
+      "n_per_team": 3,
+      "seed": 100228,
+      "shield": null,
+      "outcome": "win",
+      "t_end_s": 268.4,
+      "steps": 180,
+      "frames": 2685,
+      "aircraft": 6,
+      "red_lost": {
+        "shot": 1,
+        "crash": 2
+      },
+      "blue_lost": {
+        "shot": 0,
+        "crash": 0
+      },
+      "crash_causes": {
+        "R4": "ceiling",
+        "R5": "floor"
+      },
+      "bytes": 1199265,
+      "server_record": {
+        "seed": 100228,
+        "steps": 192,
+        "opp_dead": 3,
+        "opp_shot": 1,
+        "own_dead": 0,
+        "own_shot": 0,
+        "n_opp": 3,
+        "n_own": 3,
+        "outcome": "win",
+        "opp_crash": 2,
+        "own_crash": 0
+      },
+      "server_match_outcome_and_counts": true,
+      "server_match_steps": false
+    },
+    {
+      "file": "data/d_fcspo_flat.json",
+      "preview": "previews/d_fcspo_flat.png",
+      "scenario": "d_fcspo_flat",
+      "title": "FC-SPO flat policy (no commander, low-level controls every 0.1 s; 4.7 % Table I 3v3 wins in JSBSim)",
+      "family": "FC-SPO",
+      "mode": "flat",
+      "policy": "flat_fcspo_v4",
+      "n_per_team": 3,
+      "seed": 100218,
+      "shield": null,
+      "outcome": "loss",
+      "t_end_s": 173.9,
+      "steps": 1739,
+      "frames": 1740,
+      "aircraft": 6,
+      "red_lost": {
+        "shot": 0,
+        "crash": 2
+      },
+      "blue_lost": {
+        "shot": 0,
+        "crash": 3
+      },
+      "crash_causes": {
+        "R5": "overload",
+        "R6": "ceiling",
+        "B1": "ceiling",
+        "B3": "ceiling",
+        "B2": "map_edge"
+      },
+      "bytes": 793379,
+      "server_record": {
+        "seed": 100218,
+        "steps": 1684,
+        "opp_dead": 2,
+        "opp_shot": 0,
+        "own_dead": 3,
+        "own_shot": 0,
+        "n_opp": 3,
+        "n_own": 3,
+        "outcome": "loss",
+        "opp_crash": 2,
+        "own_crash": 3
+      },
+      "server_match_outcome_and_counts": true,
+      "server_match_steps": false
+    },
+    {
+      "file": "data/e_d1b_gaming.json",
+      "preview": "previews/e_d1b_gaming.png",
+      "scenario": "e_d1b_gaming",
+      "title": "D1b commander (Dirichlet opponent-mix randomisation), seed 1: wins mostly through opponent self-crashes",
+      "family": "D1b",
+      "mode": "hier",
+      "policy": "hier_d1b_s1_35M",
+      "n_per_team": 3,
+      "seed": 100226,
+      "shield": null,
+      "outcome": "win",
+      "t_end_s": 837.0,
+      "steps": 559,
+      "frames": 8371,
+      "aircraft": 6,
+      "red_lost": {
+        "shot": 0,
+        "crash": 3
+      },
+      "blue_lost": {
+        "shot": 0,
+        "crash": 0
+      },
+      "crash_causes": {
+        "R6": "ceiling",
+        "R5": "floor",
+        "R4": "ceiling"
+      },
+      "bytes": 3695262,
+      "server_record": {
+        "seed": 100226,
+        "steps": 585,
+        "opp_dead": 3,
+        "opp_shot": 0,
+        "own_dead": 0,
+        "own_shot": 0,
+        "n_opp": 3,
+        "n_own": 3,
+        "outcome": "win",
+        "opp_crash": 3,
+        "own_crash": 0
+      },
+      "server_match_outcome_and_counts": true,
+      "server_match_steps": false
+    },
+    {
+      "file": "data/f_maspo_weak_shield.json",
+      "preview": "previews/f_maspo_weak_shield.png",
+      "scenario": "f_maspo_weak_shield",
+      "title": "Same commander as b_maspo_weak with the test-time safety shield (look-ahead 6 s, margin 300 m)",
+      "family": "MA-SPO+shield",
+      "mode": "hier",
+      "policy": "hier_base_maspo_s7_30M",
+      "n_per_team": 3,
+      "seed": 100122,
+      "shield": {
+        "team": "blue",
+        "look_ahead_s": 6.0,
+        "margin_m": 300.0
+      },
+      "outcome": "win",
+      "t_end_s": 503.8,
+      "steps": 338,
+      "frames": 5039,
+      "aircraft": 6,
+      "red_lost": {
+        "shot": 0,
+        "crash": 3
+      },
+      "blue_lost": {
+        "shot": 1,
+        "crash": 0
+      },
+      "crash_causes": {
+        "R4": "ceiling",
+        "R5": "floor",
+        "R6": "map_edge"
+      },
+      "bytes": 2327904,
+      "server_record": {
+        "seed": 100122,
+        "steps": 195,
+        "opp_dead": 3,
+        "opp_shot": 0,
+        "own_dead": 1,
+        "own_shot": 1,
+        "n_opp": 3,
+        "n_own": 3,
+        "outcome": "win",
+        "opp_crash": 3,
+        "own_crash": 0
+      },
+      "server_match_outcome_and_counts": true,
+      "server_match_steps": false
+    },
+    {
+      "file": "data/g_maspo_best_10v10.json",
+      "preview": "previews/g_maspo_best_10v10.png",
+      "scenario": "g_maspo_best_10v10",
+      "title": "10v10: the strongest MA-SPO commander (99 % Table I 10v10 wins in JSBSim)",
+      "family": "MA-SPO",
+      "mode": "hier",
+      "policy": "hier_base_maspo_rllib_s4_30M",
+      "n_per_team": 10,
+      "seed": 100052,
+      "shield": null,
+      "outcome": "win",
+      "t_end_s": 217.8,
+      "steps": 151,
+      "frames": 2179,
+      "aircraft": 20,
+      "red_lost": {
+        "shot": 8,
+        "crash": 2
+      },
+      "blue_lost": {
+        "shot": 1,
+        "crash": 0
+      },
+      "crash_causes": {
+        "R12": "overload",
+        "R19": "ceiling"
+      },
+      "bytes": 3222827,
+      "server_record": {
+        "seed": 100052,
+        "steps": 113,
+        "opp_dead": 10,
+        "opp_shot": 9,
+        "own_dead": 3,
+        "own_shot": 3,
+        "n_opp": 10,
+        "n_own": 10,
+        "outcome": "win",
+        "opp_crash": 1,
+        "own_crash": 0
+      },
+      "server_match_outcome_and_counts": false,
+      "server_match_steps": false
+    },
+    {
+      "file": "data/h_duel_L4_vs_L3.json",
+      "preview": "previews/h_duel_L4_vs_L3.png",
+      "scenario": "h_duel_L4_vs_L3",
+      "title": "1v1 attack-skill duel: attack L4 (blue) vs attack L3 (red), both F-16 (paper Sec. V-B)",
+      "family": "skill duel",
+      "mode": "duel",
+      "policy": "cannon_L4_f16",
+      "n_per_team": 1,
+      "seed": 100030,
+      "shield": null,
+      "outcome": "win",
+      "t_end_s": 50.3,
+      "steps": 503,
+      "frames": 504,
+      "aircraft": 2,
+      "red_lost": {
+        "shot": 1,
+        "crash": 0
+      },
+      "blue_lost": {
+        "shot": 0,
+        "crash": 0
+      },
+      "crash_causes": {},
+      "bytes": 78872,
+      "server_record": null,
+      "server_match_outcome_and_counts": null,
+      "server_match_steps": null
+    }
+  ]
+}

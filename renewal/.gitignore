@@ -1,0 +1,6 @@
+/figures/
+/figures_src/fonts_ttf/Pretendard-*.ttf
+/dashboard/screens/
+/blender/renders/
+/blender/models/*.blend*
+/data/src/_checks_auto.json

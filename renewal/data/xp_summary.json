@@ -1,0 +1,61 @@
+{
+ "participants": 20,
+ "ordered_pairs": 400,
+ "battles_per_ordered_pair": 500,
+ "battles": 200000,
+ "config": {
+  "skills": "runs_v4",
+  "n": 3,
+  "strategy": "aggressive",
+  "horizon": 1000,
+  "episodes": 500,
+  "seed": 777,
+  "num_missiles": 10,
+  "sim": "jax",
+  "participants": {
+   "HH1": "runs_hier_v4/maspo",
+   "HH2": "runs_hier_v4x/base_maspo_s2_30M",
+   "HH3": "runs_hier_v4x/base_maspo_s3_30M",
+   "HH4": "runs_hier_v4x/base_maspo_s4_30M",
+   "HH5": "runs_hier_v4x/base_maspo_s5_30M",
+   "RL1": "runs_hier_v4x/base_maspo_rllib_s1_30M",
+   "RL2": "runs_hier_v4x/base_maspo_rllib_s2_30M",
+   "RL3": "runs_hier_v4x/base_maspo_rllib_s3_30M",
+   "RL4": "runs_hier_v4x/base_maspo_rllib_s4_30M",
+   "RL5": "runs_hier_v4x/base_maspo_rllib_s5_30M",
+   "D1b1": "runs_hier_v4x/d1b_scratch_s1_30M",
+   "D1b2": "runs_hier_v4x/d1b_scratch_s2_30M",
+   "D1b3": "runs_hier_v4x/d1b_scratch_s3_30M",
+   "X1": "runs_hier_v4x/x6_ftA30_35M",
+   "X2": "runs_hier_v4x/x8_ftA30_s2_35M",
+   "X3": "runs_hier_v4x/x10_ftA30_s3_35M",
+   "MARS": "runs_hier_v4/mamars",
+   "PPO": "runs_hier_v4x/base_mappo_s2_30M",
+   "ATK": "rule:attack",
+   "SCR": "script"
+  }
+ },
+ "spearman_table1_vs_elo": 0.8947,
+ "pearson_table1_vs_elo": 0.9244,
+ "n_corr": 18,
+ "family_tests_elo_gap_p": {
+  "HH_vs_RL": [
+   -20.3,
+   0.6239
+  ],
+  "HH_vs_D1b": [
+   -38.1,
+   0.1459
+  ],
+  "RL_vs_D1b": [
+   -17.9,
+   0.6953
+  ],
+  "HH_vs_X": [
+   -36.0,
+   0.2165
+  ]
+ },
+ "intransitive_triples": 0,
+ "side_bias_selfplay_mean": -0.0067
+}

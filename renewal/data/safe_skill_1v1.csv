@@ -1,0 +1,21 @@
+skill,airframe,variant,variant_label,crash_pct,kill_pct,killed_pct,episodes,horizon,source
+attack,A-4,lf,+30M on 300 s episodes (no altitude term),19.3,29.0,10.5,1000,h3000,ORIG/09_프로젝트_전체/GoogleDrive_MASPO_repro/sim2sim_jax/results_v4/lf\cannon_L4_A4_lf_h3000.json
+attack,A-4,orig,original L4 skill,16.8,26.9,10.0,1000,h3000,ORIG/09_프로젝트_전체/GoogleDrive_MASPO_repro/sim2sim_jax/results_v4/lf\cannon_L4_A4_orig_h3000.json
+attack,F-16,lf,+30M on 300 s episodes (no altitude term),17.8,31.7,11.6,1000,h3000,ORIG/09_프로젝트_전체/GoogleDrive_MASPO_repro/sim2sim_jax/results_v4/lf\cannon_L4_f16_lf_h3000.json
+attack,F-16,orig,original L4 skill,40.9,23.7,10.6,1000,h3000,ORIG/09_프로젝트_전체/GoogleDrive_MASPO_repro/sim2sim_jax/results_v4/lf\cannon_L4_f16_orig_h3000.json
+defend,A-4,lf,+30M on 300 s episodes (no altitude term),67.1,0.0,7.9,1000,h3000,ORIG/09_프로젝트_전체/GoogleDrive_MASPO_repro/sim2sim_jax/results_v4/lf\escape_L4_A4_lf_h3000.json
+defend,A-4,orig,original L4 skill,72.4,0.2,6.6,1000,h3000,ORIG/09_프로젝트_전체/GoogleDrive_MASPO_repro/sim2sim_jax/results_v4/lf\escape_L4_A4_orig_h3000.json
+defend,F-16,lf,+30M on 300 s episodes (no altitude term),22.0,0.0,4.3,1000,h3000,ORIG/09_프로젝트_전체/GoogleDrive_MASPO_repro/sim2sim_jax/results_v4/lf\escape_L4_f16_lf_h3000.json
+defend,F-16,orig,original L4 skill,12.5,0.0,4.4,1000,h3000,ORIG/09_프로젝트_전체/GoogleDrive_MASPO_repro/sim2sim_jax/results_v4/lf\escape_L4_f16_orig_h3000.json
+engage,A-4,lf,+30M on 300 s episodes (no altitude term),46.8,0.6,9.7,1000,h3000,ORIG/09_프로젝트_전체/GoogleDrive_MASPO_repro/sim2sim_jax/results_v4/lf\track_L4_A4_lf_h3000.json
+engage,A-4,orig,original L4 skill,44.0,0.7,11.8,1000,h3000,ORIG/09_프로젝트_전체/GoogleDrive_MASPO_repro/sim2sim_jax/results_v4/lf\track_L4_A4_orig_h3000.json
+engage,F-16,lf,+30M on 300 s episodes (no altitude term),24.8,0.2,5.5,1000,h3000,ORIG/09_프로젝트_전체/GoogleDrive_MASPO_repro/sim2sim_jax/results_v4/lf\track_L4_f16_lf_h3000.json
+engage,F-16,orig,original L4 skill,24.1,0.7,8.3,1000,h3000,ORIG/09_프로젝트_전체/GoogleDrive_MASPO_repro/sim2sim_jax/results_v4/lf\track_L4_f16_orig_h3000.json
+attack,A-4,lf2,"lf2: 300 s fine-tune, entropy restart, no altitude term",7.0,51.9,9.1,1000,h3000,ORIG/09_프로젝트_전체/GoogleDrive_MASPO_repro/sim2sim_jax/results_v4/lf2\cannon_L4_A4_lf2_h3000.json
+attack,A-4,lf2alt,lf2alt: 300 s fine-tune with potential-based altitude term,8.0,60.5,9.0,1000,h3000,ORIG/09_프로젝트_전체/GoogleDrive_MASPO_repro/sim2sim_jax/results_v4/lf2\cannon_L4_A4_lf2alt_h3000.json
+attack,F-16,lf2,"lf2: 300 s fine-tune, entropy restart, no altitude term",15.9,25.4,14.4,1000,h3000,ORIG/09_프로젝트_전체/GoogleDrive_MASPO_repro/sim2sim_jax/results_v4/lf2\cannon_L4_f16_lf2_h3000.json
+attack,F-16,lf2alt,lf2alt: 300 s fine-tune with potential-based altitude term,19.7,26.3,10.8,1000,h3000,ORIG/09_프로젝트_전체/GoogleDrive_MASPO_repro/sim2sim_jax/results_v4/lf2\cannon_L4_f16_lf2alt_h3000.json
+defend,A-4,lf2alt,lf2alt: 300 s fine-tune with potential-based altitude term,53.4,0.1,6.3,1000,h3000,ORIG/09_프로젝트_전체/GoogleDrive_MASPO_repro/sim2sim_jax/results_v4/lf2\escape_L4_A4_lf2alt_h3000.json
+defend,F-16,lf2alt,lf2alt: 300 s fine-tune with potential-based altitude term,8.3,0.0,6.8,1000,h3000,ORIG/09_프로젝트_전체/GoogleDrive_MASPO_repro/sim2sim_jax/results_v4/lf2\escape_L4_f16_lf2alt_h3000.json
+engage,A-4,lf2alt,lf2alt: 300 s fine-tune with potential-based altitude term,40.4,0.0,10.0,1000,h3000,ORIG/09_프로젝트_전체/GoogleDrive_MASPO_repro/sim2sim_jax/results_v4/lf2\track_L4_A4_lf2alt_h3000.json
+engage,F-16,lf2alt,lf2alt: 300 s fine-tune with potential-based altitude term,9.6,0.0,4.0,1000,h3000,ORIG/09_프로젝트_전체/GoogleDrive_MASPO_repro/sim2sim_jax/results_v4/lf2\track_L4_f16_lf2alt_h3000.json
