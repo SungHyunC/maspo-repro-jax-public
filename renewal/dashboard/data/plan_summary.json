@@ -1,0 +1,1896 @@
+{
+ "config": "h10k8z1",
+ "main": {
+  "k": 16,
+  "off": 81.5,
+  "plan": 98.2,
+  "up": 16,
+  "p_sign": 3.0517578125e-05,
+  "rllib_off": 86.4,
+  "rllib_plan": 99.4,
+  "public_off": 76.6,
+  "public_plan": 97.0,
+  "min_plan": [
+   88.0,
+   "public s7"
+  ],
+  "kills_off": 2.7,
+  "kills_plan": 3.0,
+  "opp_crash_off": 1.7,
+  "opp_crash_plan": 1.0,
+  "changed": 3.9,
+  "wall_h": 2.1
+ },
+ "rule_opponent": {
+  "k": 5,
+  "off": 53.4,
+  "plan": 89.4,
+  "up": 5
+ },
+ "rule_pending": [],
+ "per_commander": [
+  {
+   "commander": "RLlib s1",
+   "off": {
+    "win": 88.0,
+    "draw": 3.0,
+    "loss": 9.0,
+    "kills": 2.83,
+    "own_crash": 0.51,
+    "opp_crash": 1.79,
+    "len": 312.0,
+    "changed": 0.0,
+    "wall_h": 0.1
+   },
+   "plan": {
+    "win": 100.0,
+    "draw": 0.0,
+    "loss": 0.0,
+    "kills": 3.0,
+    "own_crash": 0.02,
+    "opp_crash": 1.02,
+    "len": 173.0,
+    "changed": 4.1,
+    "wall_h": 1.99
+   }
+  },
+  {
+   "commander": "RLlib s2",
+   "off": {
+    "win": 89.0,
+    "draw": -0.0,
+    "loss": 11.0,
+    "kills": 2.83,
+    "own_crash": 0.63,
+    "opp_crash": 1.82,
+    "len": 290.0,
+    "changed": 0.0,
+    "wall_h": 0.09
+   },
+   "plan": {
+    "win": 100.0,
+    "draw": 0.0,
+    "loss": 0.0,
+    "kills": 3.0,
+    "own_crash": 0.02,
+    "opp_crash": 0.92,
+    "len": 164.0,
+    "changed": 4.6,
+    "wall_h": 1.75
+   }
+  },
+  {
+   "commander": "RLlib s3",
+   "off": {
+    "win": 79.0,
+    "draw": 4.0,
+    "loss": 17.0,
+    "kills": 2.63,
+    "own_crash": 0.84,
+    "opp_crash": 1.73,
+    "len": 377.0,
+    "changed": 0.0,
+    "wall_h": 0.09
+   },
+   "plan": {
+    "win": 97.0,
+    "draw": 1.0,
+    "loss": 2.0,
+    "kills": 2.97,
+    "own_crash": 0.15,
+    "opp_crash": 1.03,
+    "len": 238.0,
+    "changed": 3.6,
+    "wall_h": 2.11
+   }
+  },
+  {
+   "commander": "RLlib s4",
+   "off": {
+    "win": 97.0,
+    "draw": 3.0,
+    "loss": 0.0,
+    "kills": 2.96,
+    "own_crash": 0.3,
+    "opp_crash": 1.62,
+    "len": 260.0,
+    "changed": 0.0,
+    "wall_h": 0.09
+   },
+   "plan": {
+    "win": 100.0,
+    "draw": 0.0,
+    "loss": 0.0,
+    "kills": 3.0,
+    "own_crash": 0.02,
+    "opp_crash": 0.76,
+    "len": 163.0,
+    "changed": 4.9,
+    "wall_h": 1.68
+   }
+  },
+  {
+   "commander": "RLlib s5",
+   "off": {
+    "win": 75.0,
+    "draw": 9.0,
+    "loss": 16.0,
+    "kills": 2.54,
+    "own_crash": 0.73,
+    "opp_crash": 1.6,
+    "len": 346.0,
+    "changed": 0.0,
+    "wall_h": 0.08
+   },
+   "plan": {
+    "win": 100.0,
+    "draw": 0.0,
+    "loss": 0.0,
+    "kills": 3.0,
+    "own_crash": 0.01,
+    "opp_crash": 1.16,
+    "len": 196.0,
+    "changed": 4.1,
+    "wall_h": 1.65
+   }
+  },
+  {
+   "commander": "RLlib s6",
+   "off": {
+    "win": 87.0,
+    "draw": 3.0,
+    "loss": 10.0,
+    "kills": 2.78,
+    "own_crash": 0.6,
+    "opp_crash": 1.65,
+    "len": 295.0,
+    "changed": 0.0,
+    "wall_h": 0.1
+   },
+   "plan": {
+    "win": 100.0,
+    "draw": 0.0,
+    "loss": 0.0,
+    "kills": 3.0,
+    "own_crash": 0.02,
+    "opp_crash": 0.97,
+    "len": 181.0,
+    "changed": 4.8,
+    "wall_h": 2.22
+   }
+  },
+  {
+   "commander": "RLlib s7",
+   "off": {
+    "win": 93.0,
+    "draw": 3.0,
+    "loss": 4.0,
+    "kills": 2.86,
+    "own_crash": 0.45,
+    "opp_crash": 1.78,
+    "len": 283.0,
+    "changed": 0.0,
+    "wall_h": 0.09
+   },
+   "plan": {
+    "win": 99.0,
+    "draw": 1.0,
+    "loss": 0.0,
+    "kills": 2.99,
+    "own_crash": 0.02,
+    "opp_crash": 1.05,
+    "len": 170.0,
+    "changed": 4.7,
+    "wall_h": 2.18
+   }
+  },
+  {
+   "commander": "RLlib s8",
+   "off": {
+    "win": 83.0,
+    "draw": 8.0,
+    "loss": 9.0,
+    "kills": 2.76,
+    "own_crash": 0.62,
+    "opp_crash": 1.65,
+    "len": 355.0,
+    "changed": 0.0,
+    "wall_h": 0.08
+   },
+   "plan": {
+    "win": 99.0,
+    "draw": 1.0,
+    "loss": 0.0,
+    "kills": 2.99,
+    "own_crash": 0.01,
+    "opp_crash": 0.97,
+    "len": 175.0,
+    "changed": 4.5,
+    "wall_h": 2.5
+   }
+  },
+  {
+   "commander": "public s1",
+   "off": {
+    "win": 69.0,
+    "draw": 5.0,
+    "loss": 26.0,
+    "kills": 2.62,
+    "own_crash": 0.95,
+    "opp_crash": 1.75,
+    "len": 394.0,
+    "changed": 0.0,
+    "wall_h": 0.1
+   },
+   "plan": {
+    "win": 96.0,
+    "draw": 3.0,
+    "loss": 1.0,
+    "kills": 2.96,
+    "own_crash": 0.13,
+    "opp_crash": 1.0,
+    "len": 247.0,
+    "changed": 3.6,
+    "wall_h": 2.36
+   }
+  },
+  {
+   "commander": "public s2",
+   "off": {
+    "win": 73.0,
+    "draw": 1.0,
+    "loss": 26.0,
+    "kills": 2.57,
+    "own_crash": 0.95,
+    "opp_crash": 1.69,
+    "len": 362.0,
+    "changed": 0.0,
+    "wall_h": 0.09
+   },
+   "plan": {
+    "win": 100.0,
+    "draw": 0.0,
+    "loss": 0.0,
+    "kills": 3.0,
+    "own_crash": 0.09,
+    "opp_crash": 0.95,
+    "len": 217.0,
+    "changed": 3.5,
+    "wall_h": 2.2
+   }
+  },
+  {
+   "commander": "public s3",
+   "off": {
+    "win": 86.0,
+    "draw": 3.0,
+    "loss": 11.0,
+    "kills": 2.77,
+    "own_crash": 0.61,
+    "opp_crash": 1.69,
+    "len": 328.0,
+    "changed": 0.0,
+    "wall_h": 0.09
+   },
+   "plan": {
+    "win": 99.0,
+    "draw": 0.0,
+    "loss": 1.0,
+    "kills": 2.99,
+    "own_crash": 0.03,
+    "opp_crash": 0.95,
+    "len": 217.0,
+    "changed": 3.7,
+    "wall_h": 1.92
+   }
+  },
+  {
+   "commander": "public s4",
+   "off": {
+    "win": 88.0,
+    "draw": 3.0,
+    "loss": 9.0,
+    "kills": 2.85,
+    "own_crash": 0.52,
+    "opp_crash": 1.83,
+    "len": 354.0,
+    "changed": 0.0,
+    "wall_h": 0.1
+   },
+   "plan": {
+    "win": 99.0,
+    "draw": 0.0,
+    "loss": 1.0,
+    "kills": 2.99,
+    "own_crash": 0.05,
+    "opp_crash": 1.07,
+    "len": 197.0,
+    "changed": 3.3,
+    "wall_h": 1.67
+   }
+  },
+  {
+   "commander": "public s5",
+   "off": {
+    "win": 85.0,
+    "draw": 0.0,
+    "loss": 15.0,
+    "kills": 2.79,
+    "own_crash": 0.66,
+    "opp_crash": 1.7,
+    "len": 412.0,
+    "changed": 0.0,
+    "wall_h": 0.09
+   },
+   "plan": {
+    "win": 96.0,
+    "draw": 4.0,
+    "loss": 0.0,
+    "kills": 2.96,
+    "own_crash": 0.12,
+    "opp_crash": 1.13,
+    "len": 304.0,
+    "changed": 2.3,
+    "wall_h": 2.51
+   }
+  },
+  {
+   "commander": "public s6",
+   "off": {
+    "win": 74.0,
+    "draw": 1.0,
+    "loss": 25.0,
+    "kills": 2.64,
+    "own_crash": 0.82,
+    "opp_crash": 1.56,
+    "len": 316.0,
+    "changed": 0.0,
+    "wall_h": 0.09
+   },
+   "plan": {
+    "win": 99.0,
+    "draw": 1.0,
+    "loss": 0.0,
+    "kills": 2.99,
+    "own_crash": 0.09,
+    "opp_crash": 1.31,
+    "len": 271.0,
+    "changed": 2.9,
+    "wall_h": 2.56
+   }
+  },
+  {
+   "commander": "public s7",
+   "off": {
+    "win": 60.0,
+    "draw": 4.0,
+    "loss": 36.0,
+    "kills": 2.48,
+    "own_crash": 1.19,
+    "opp_crash": 1.54,
+    "len": 447.0,
+    "changed": 0.0,
+    "wall_h": 0.1
+   },
+   "plan": {
+    "win": 88.0,
+    "draw": 8.0,
+    "loss": 4.0,
+    "kills": 2.88,
+    "own_crash": 0.22,
+    "opp_crash": 0.96,
+    "len": 301.0,
+    "changed": 3.4,
+    "wall_h": 2.41
+   }
+  },
+  {
+   "commander": "public s8",
+   "off": {
+    "win": 78.0,
+    "draw": 7.0,
+    "loss": 15.0,
+    "kills": 2.64,
+    "own_crash": 0.74,
+    "opp_crash": 1.53,
+    "len": 368.0,
+    "changed": 0.0,
+    "wall_h": 0.42
+   },
+   "plan": {
+    "win": 99.0,
+    "draw": 0.0,
+    "loss": 1.0,
+    "kills": 2.99,
+    "own_crash": 0.05,
+    "opp_crash": 0.93,
+    "len": 199.0,
+    "changed": 3.7,
+    "wall_h": 1.69
+   }
+  }
+ ],
+ "checks": [
+  {
+   "check": "rule opponent",
+   "what": "RLlib s1",
+   "off": {
+    "win": 68.0,
+    "draw": 6.0,
+    "loss": 26.0,
+    "kills": 2.37,
+    "own_crash": 0.64,
+    "opp_crash": 1.67,
+    "len": 392.0,
+    "changed": 0.0,
+    "wall_h": 0.09
+   },
+   "plan": {
+    "win": 88.0,
+    "draw": 7.0,
+    "loss": 5.0,
+    "kills": 2.82,
+    "own_crash": 0.05,
+    "opp_crash": 1.22,
+    "len": 315.0,
+    "changed": 3.2,
+    "wall_h": 2.54
+   }
+  },
+  {
+   "check": "rule opponent",
+   "what": "RLlib s3",
+   "off": {
+    "win": 51.0,
+    "draw": 12.0,
+    "loss": 37.0,
+    "kills": 2.18,
+    "own_crash": 1.07,
+    "opp_crash": 1.5,
+    "len": 421.0,
+    "changed": 0.0,
+    "wall_h": 0.07
+   },
+   "plan": {
+    "win": 88.0,
+    "draw": 8.0,
+    "loss": 4.0,
+    "kills": 2.84,
+    "own_crash": 0.16,
+    "opp_crash": 1.47,
+    "len": 366.0,
+    "changed": 3.1,
+    "wall_h": 2.14
+   }
+  },
+  {
+   "check": "rule opponent",
+   "what": "RLlib s8",
+   "off": {
+    "win": 46.0,
+    "draw": 13.0,
+    "loss": 41.0,
+    "kills": 2.19,
+    "own_crash": 1.13,
+    "opp_crash": 1.62,
+    "len": 442.0,
+    "changed": 0.0,
+    "wall_h": 0.08
+   },
+   "plan": {
+    "win": 96.0,
+    "draw": 0.0,
+    "loss": 4.0,
+    "kills": 2.91,
+    "own_crash": 0.04,
+    "opp_crash": 1.34,
+    "len": 260.0,
+    "changed": 3.7,
+    "wall_h": 2.46
+   }
+  },
+  {
+   "check": "rule opponent",
+   "what": "public s4",
+   "off": {
+    "win": 58.0,
+    "draw": 4.0,
+    "loss": 38.0,
+    "kills": 2.28,
+    "own_crash": 0.7,
+    "opp_crash": 1.56,
+    "len": 393.0,
+    "changed": 0.0,
+    "wall_h": 0.1
+   },
+   "plan": {
+    "win": 92.0,
+    "draw": 4.0,
+    "loss": 4.0,
+    "kills": 2.9,
+    "own_crash": 0.11,
+    "opp_crash": 1.53,
+    "len": 361.0,
+    "changed": 3.0,
+    "wall_h": 2.59
+   }
+  },
+  {
+   "check": "rule opponent",
+   "what": "public s7",
+   "off": {
+    "win": 44.0,
+    "draw": 0.0,
+    "loss": 56.0,
+    "kills": 1.99,
+    "own_crash": 1.09,
+    "opp_crash": 1.37,
+    "len": 385.0,
+    "changed": 0.0,
+    "wall_h": 0.09
+   },
+   "plan": {
+    "win": 83.0,
+    "draw": 5.0,
+    "loss": 12.0,
+    "kills": 2.71,
+    "own_crash": 0.28,
+    "opp_crash": 1.44,
+    "len": 397.0,
+    "changed": 3.6,
+    "wall_h": 2.67
+   }
+  },
+  {
+   "check": "battle set 778",
+   "what": "RLlib s3",
+   "off": {
+    "win": 69.0,
+    "draw": 12.0,
+    "loss": 19.0,
+    "kills": 2.5,
+    "own_crash": 0.95,
+    "opp_crash": 1.64,
+    "len": 419.0,
+    "changed": 0.0,
+    "wall_h": 0.07
+   },
+   "plan": {
+    "win": 95.0,
+    "draw": 5.0,
+    "loss": 0.0,
+    "kills": 2.94,
+    "own_crash": 0.11,
+    "opp_crash": 1.19,
+    "len": 272.0,
+    "changed": 3.7,
+    "wall_h": 2.47
+   }
+  },
+  {
+   "check": "battle set 778",
+   "what": "public s7",
+   "off": {
+    "win": 59.0,
+    "draw": 3.0,
+    "loss": 38.0,
+    "kills": 2.47,
+    "own_crash": 1.21,
+    "opp_crash": 1.53,
+    "len": 395.0,
+    "changed": 0.0,
+    "wall_h": 0.12
+   },
+   "plan": {
+    "win": 94.0,
+    "draw": 2.0,
+    "loss": 4.0,
+    "kills": 2.94,
+    "own_crash": 0.27,
+    "opp_crash": 1.14,
+    "len": 317.0,
+    "changed": 3.6,
+    "wall_h": 2.88
+   }
+  },
+  {
+   "check": "wrong hit probability (0.5, true 0.8)",
+   "what": "RLlib s3",
+   "off": {
+    "win": 79.0,
+    "draw": 4.0,
+    "loss": 17.0,
+    "kills": 2.63,
+    "own_crash": 0.84,
+    "opp_crash": 1.73,
+    "len": 377.0,
+    "changed": 0.0,
+    "wall_h": 0.09
+   },
+   "plan": {
+    "win": 96.0,
+    "draw": 2.0,
+    "loss": 2.0,
+    "kills": 2.93,
+    "own_crash": 0.11,
+    "opp_crash": 1.13,
+    "len": 260.0,
+    "changed": 3.2,
+    "wall_h": 6.85
+   }
+  },
+  {
+   "check": "wrong opponent skills (JSBSim-trained)",
+   "what": "RLlib s3",
+   "off": {
+    "win": 79.0,
+    "draw": 4.0,
+    "loss": 17.0,
+    "kills": 2.63,
+    "own_crash": 0.84,
+    "opp_crash": 1.73,
+    "len": 377.0,
+    "changed": 0.0,
+    "wall_h": 0.09
+   },
+   "plan": {
+    "win": 91.0,
+    "draw": 6.0,
+    "loss": 3.0,
+    "kills": 2.91,
+    "own_crash": 0.14,
+    "opp_crash": 1.18,
+    "len": 296.0,
+    "changed": 4.0,
+    "wall_h": 5.76
+   }
+  },
+  {
+   "check": "unlimited ammo",
+   "what": "RLlib s3",
+   "off": {
+    "win": 79.0,
+    "draw": 4.0,
+    "loss": 17.0,
+    "kills": 2.7,
+    "own_crash": 0.59,
+    "opp_crash": 1.28,
+    "len": 343.0,
+    "changed": 0.0,
+    "wall_h": 0.18
+   },
+   "plan": {
+    "win": 93.0,
+    "draw": 5.0,
+    "loss": 2.0,
+    "kills": 2.93,
+    "own_crash": 0.17,
+    "opp_crash": 0.81,
+    "len": 314.0,
+    "changed": 4.8,
+    "wall_h": 5.22
+   }
+  },
+  {
+   "check": "safe skills + shield + geofence",
+   "what": "RLlib s3",
+   "off": {
+    "win": 96.0,
+    "draw": 4.0,
+    "loss": 0.0,
+    "kills": 2.96,
+    "own_crash": 0.01,
+    "opp_crash": 1.9,
+    "len": 340.0,
+    "changed": 0.0,
+    "wall_h": 0.08
+   },
+   "plan": {
+    "win": 98.0,
+    "draw": 2.0,
+    "loss": 0.0,
+    "kills": 2.98,
+    "own_crash": 0.0,
+    "opp_crash": 1.29,
+    "len": 276.0,
+    "changed": 2.1,
+    "wall_h": 2.48
+   }
+  },
+  {
+   "check": "MA-PPO commander",
+   "what": "MA-PPO RLlib s4",
+   "off": {
+    "win": 67.0,
+    "draw": 11.0,
+    "loss": 22.0,
+    "kills": 2.62,
+    "own_crash": 0.93,
+    "opp_crash": 2.02,
+    "len": 469.0,
+    "changed": 0.0,
+    "wall_h": 0.11
+   },
+   "plan": {
+    "win": 92.0,
+    "draw": 6.0,
+    "loss": 2.0,
+    "kills": 2.92,
+    "own_crash": 0.31,
+    "opp_crash": 1.5,
+    "len": 360.0,
+    "changed": 2.1,
+    "wall_h": 2.83
+   }
+  }
+ ],
+ "ensemble": {
+  "prob|none": {
+   "win": 85.8,
+   "members_mean": 80.5,
+   "members_max": 93.8,
+   "kills": 2.78,
+   "opp_crash": 1.51,
+   "own_crash": 0.62
+  },
+  "vote|none": {
+   "win": 88.6,
+   "members_mean": 80.5,
+   "members_max": 93.8,
+   "kills": 2.82,
+   "opp_crash": 1.51,
+   "own_crash": 0.58
+  },
+  "prob|safe_shield_geo": {
+   "win": 98.4,
+   "members_mean": 96.0,
+   "members_max": 98.2,
+   "kills": 2.97,
+   "opp_crash": 1.61,
+   "own_crash": 0.02
+  },
+  "vote|safe_shield_geo": {
+   "win": 97.6,
+   "members_mean": 96.0,
+   "members_max": 98.2,
+   "kills": 2.95,
+   "opp_crash": 1.56,
+   "own_crash": 0.03
+  },
+  "prob|condopp": {
+   "win": 56.0,
+   "members_mean": 50.5,
+   "members_max": 69.4,
+   "kills": 2.23,
+   "opp_crash": 1.27,
+   "own_crash": 0.95
+  },
+  "vote|condopp": {
+   "win": 61.4,
+   "members_mean": 50.5,
+   "members_max": 69.4,
+   "kills": 2.29,
+   "opp_crash": 1.34,
+   "own_crash": 0.87
+  },
+  "prob|condopp_shield": {
+   "win": 79.4,
+   "members_mean": 68.8,
+   "members_max": 75.8,
+   "kills": 2.66,
+   "opp_crash": 1.71,
+   "own_crash": 0.16
+  },
+  "vote|condopp_shield": {
+   "win": 79.4,
+   "members_mean": 68.8,
+   "members_max": 75.8,
+   "kills": 2.65,
+   "opp_crash": 1.69,
+   "own_crash": 0.13
+  },
+  "prob|none|778": {
+   "win": 88.6,
+   "members_mean": 81.7,
+   "members_below": 11,
+   "members": 16
+  }
+ },
+ "jsbsim": {
+  "config": "h10k8z1",
+  "battles": "Table I 3v3, battles 100000-100099 (HHMARL seeds)",
+  "main": {
+   "k": 16,
+   "k_total": 16,
+   "off": 80.25,
+   "plan": 98.44,
+   "up": 16,
+   "down": 0,
+   "p_sign": 3.0517578125e-05,
+   "p_sign_min": 3.1e-05,
+   "mcnemar_p_max": 0.25,
+   "fisher_p_max": 0.24623115577889448,
+   "wins_gained": 304,
+   "wins_lost": 13,
+   "rllib_k": 8,
+   "rllib_off": 83.88,
+   "rllib_plan": 98.62,
+   "public_k": 8,
+   "public_off": 76.62,
+   "public_plan": 98.25,
+   "min_plan": [
+    96.0,
+    "RLlib s8"
+   ],
+   "own_crash_off": 0.76,
+   "own_crash_plan": 0.06,
+   "own_shot_off": 0.44,
+   "own_shot_plan": 0.16,
+   "shot_off": 0.99,
+   "shot_plan": 1.9,
+   "opp_crash_off": 1.72,
+   "opp_crash_plan": 1.08,
+   "kills_off": 2.71,
+   "kills_plan": 2.98,
+   "len_off": 353.06,
+   "len_plan": 228.12,
+   "changed": 3.75,
+   "wall_h": 1.75,
+   "wall_h_off": 0.16,
+   "identical": 1600,
+   "identical_paired": 1600,
+   "identical_k": 16,
+   "all_identical": true,
+   "jax_k": 16,
+   "jax_off": 81.5,
+   "jax_plan": 98.19,
+   "off_runs": 16,
+   "off_runs_identical": 1600,
+   "off_runs_paired": 1600,
+   "off_runs_identical_with_options": 1599,
+   "off_runs_all_identical": true,
+   "off_runs_waiting": []
+  },
+  "pending": [],
+  "per_commander": [
+   {
+    "commander": "RLlib s1",
+    "tag": "base_maspo_rllib_s1_30M",
+    "off": {
+     "win": 84.0,
+     "draw": 1.0,
+     "loss": 15.0,
+     "kills": 2.73,
+     "shot": 0.9,
+     "opp_crash": 1.83,
+     "own_crash": 0.65,
+     "own_shot": 0.54,
+     "len": 334.0,
+     "changed": 0.0,
+     "cmd_mismatch": 0.0,
+     "battles": 100,
+     "unfinished": 0,
+     "platform": "cpu",
+     "wall_h": 0.15
+    },
+    "plan": {
+     "win": 98.0,
+     "draw": 1.0,
+     "loss": 1.0,
+     "kills": 2.97,
+     "shot": 1.89,
+     "opp_crash": 1.08,
+     "own_crash": 0.03,
+     "own_shot": 0.15,
+     "len": 206.0,
+     "changed": 4.3,
+     "cmd_mismatch": 0.029,
+     "battles": 100,
+     "unfinished": 0,
+     "platform": "gpu",
+     "wall_h": 1.69
+    },
+    "paired": 100,
+    "wins_gained": 15,
+    "wins_lost": 1,
+    "mcnemar_p": 0.000518798828125,
+    "fisher_p": 0.0007905787521542906,
+    "outcomes": {
+     "draw->win": 1,
+     "loss->draw": 1,
+     "loss->win": 14,
+     "win->loss": 1,
+     "win->win": 83
+    },
+    "stored": {
+     "identical": 100,
+     "identical_with_options": 100,
+     "paired": 100,
+     "ref": "results_v4/table1_jsbsim_x_base_maspo_rllib_s1_30M_3v3.json"
+    },
+    "jax": {
+     "off": 88.0,
+     "plan": 100.0,
+     "own_crash_off": 0.51,
+     "own_crash_plan": 0.02,
+     "changed": 4.1
+    }
+   },
+   {
+    "commander": "RLlib s2",
+    "tag": "base_maspo_rllib_s2_30M",
+    "off": {
+     "win": 86.0,
+     "draw": 4.0,
+     "loss": 10.0,
+     "kills": 2.78,
+     "shot": 0.9,
+     "opp_crash": 1.88,
+     "own_crash": 0.58,
+     "own_shot": 0.43,
+     "len": 306.0,
+     "changed": 0.0,
+     "cmd_mismatch": 0.0,
+     "battles": 100,
+     "unfinished": 0,
+     "platform": "cpu",
+     "wall_h": 0.17
+    },
+    "plan": {
+     "win": 100.0,
+     "draw": 0.0,
+     "loss": 0.0,
+     "kills": 3.0,
+     "shot": 1.89,
+     "opp_crash": 1.11,
+     "own_crash": 0.0,
+     "own_shot": 0.1,
+     "len": 190.0,
+     "changed": 3.7,
+     "cmd_mismatch": 0.033,
+     "battles": 100,
+     "unfinished": 0,
+     "platform": "gpu",
+     "wall_h": 1.52
+    },
+    "paired": 100,
+    "wins_gained": 14,
+    "wins_lost": 0,
+    "mcnemar_p": 0.0001220703125,
+    "fisher_p": 7.49063497746157e-05,
+    "outcomes": {
+     "draw->win": 4,
+     "loss->win": 10,
+     "win->win": 86
+    },
+    "stored": {
+     "identical": 100,
+     "identical_with_options": 100,
+     "paired": 100,
+     "ref": "results_v4/table1_jsbsim_x_base_maspo_rllib_s2_30M_3v3.json"
+    },
+    "jax": {
+     "off": 89.0,
+     "plan": 100.0,
+     "own_crash_off": 0.63,
+     "own_crash_plan": 0.02,
+     "changed": 4.6
+    }
+   },
+   {
+    "commander": "RLlib s3",
+    "tag": "base_maspo_rllib_s3_30M",
+    "off": {
+     "win": 66.0,
+     "draw": 15.0,
+     "loss": 19.0,
+     "kills": 2.52,
+     "shot": 0.9,
+     "opp_crash": 1.62,
+     "own_crash": 1.06,
+     "own_shot": 0.45,
+     "len": 446.0,
+     "changed": 0.0,
+     "cmd_mismatch": 0.0,
+     "battles": 100,
+     "unfinished": 0,
+     "platform": "cpu",
+     "wall_h": 0.17
+    },
+    "plan": {
+     "win": 97.0,
+     "draw": 3.0,
+     "loss": 0.0,
+     "kills": 2.97,
+     "shot": 1.92,
+     "opp_crash": 1.05,
+     "own_crash": 0.08,
+     "own_shot": 0.13,
+     "len": 236.0,
+     "changed": 4.0,
+     "cmd_mismatch": 0.039,
+     "battles": 100,
+     "unfinished": 0,
+     "platform": "gpu",
+     "wall_h": 2.15
+    },
+    "paired": 100,
+    "wins_gained": 32,
+    "wins_lost": 1,
+    "mcnemar_p": 7.916241884231567e-09,
+    "fisher_p": 6.962891285680646e-09,
+    "outcomes": {
+     "draw->win": 15,
+     "loss->draw": 2,
+     "loss->win": 17,
+     "win->draw": 1,
+     "win->win": 65
+    },
+    "stored": {
+     "identical": 100,
+     "identical_with_options": 100,
+     "paired": 100,
+     "ref": "results_v4/table1_jsbsim_x_base_maspo_rllib_s3_30M_3v3.json"
+    },
+    "jax": {
+     "off": 79.0,
+     "plan": 97.0,
+     "own_crash_off": 0.84,
+     "own_crash_plan": 0.15,
+     "changed": 3.6
+    }
+   },
+   {
+    "commander": "RLlib s4",
+    "tag": "base_maspo_rllib_s4_30M",
+    "off": {
+     "win": 97.0,
+     "draw": 0.0,
+     "loss": 3.0,
+     "kills": 2.92,
+     "shot": 1.26,
+     "opp_crash": 1.66,
+     "own_crash": 0.35,
+     "own_shot": 0.33,
+     "len": 268.0,
+     "changed": 0.0,
+     "cmd_mismatch": 0.002,
+     "battles": 100,
+     "unfinished": 0,
+     "platform": "cpu",
+     "wall_h": 0.15
+    },
+    "plan": {
+     "win": 100.0,
+     "draw": 0.0,
+     "loss": 0.0,
+     "kills": 3.0,
+     "shot": 2.08,
+     "opp_crash": 0.92,
+     "own_crash": 0.03,
+     "own_shot": 0.18,
+     "len": 180.0,
+     "changed": 4.5,
+     "cmd_mismatch": 0.039,
+     "battles": 100,
+     "unfinished": 0,
+     "platform": "gpu",
+     "wall_h": 1.97
+    },
+    "paired": 100,
+    "wins_gained": 3,
+    "wins_lost": 0,
+    "mcnemar_p": 0.25,
+    "fisher_p": 0.24623115577889448,
+    "outcomes": {
+     "loss->win": 3,
+     "win->win": 97
+    },
+    "stored": {
+     "identical": 100,
+     "identical_with_options": 99,
+     "paired": 100,
+     "ref": "results_v4/table1_jsbsim_x_base_maspo_rllib_s4_30M_3v3.json"
+    },
+    "jax": {
+     "off": 97.0,
+     "plan": 100.0,
+     "own_crash_off": 0.3,
+     "own_crash_plan": 0.02,
+     "changed": 4.9
+    }
+   },
+   {
+    "commander": "RLlib s5",
+    "tag": "base_maspo_rllib_s5_30M",
+    "off": {
+     "win": 82.0,
+     "draw": 6.0,
+     "loss": 12.0,
+     "kills": 2.74,
+     "shot": 0.9,
+     "opp_crash": 1.84,
+     "own_crash": 0.77,
+     "own_shot": 0.36,
+     "len": 350.0,
+     "changed": 0.0,
+     "cmd_mismatch": 0.0,
+     "battles": 100,
+     "unfinished": 0,
+     "platform": "cpu",
+     "wall_h": 0.16
+    },
+    "plan": {
+     "win": 99.0,
+     "draw": 1.0,
+     "loss": 0.0,
+     "kills": 2.99,
+     "shot": 1.83,
+     "opp_crash": 1.16,
+     "own_crash": 0.02,
+     "own_shot": 0.19,
+     "len": 219.0,
+     "changed": 4.3,
+     "cmd_mismatch": 0.03,
+     "battles": 100,
+     "unfinished": 0,
+     "platform": "gpu",
+     "wall_h": 1.72
+    },
+    "paired": 100,
+    "wins_gained": 18,
+    "wins_lost": 1,
+    "mcnemar_p": 7.62939453125e-05,
+    "fisher_p": 3.588162197022027e-05,
+    "outcomes": {
+     "draw->win": 6,
+     "loss->win": 12,
+     "win->draw": 1,
+     "win->win": 81
+    },
+    "stored": {
+     "identical": 100,
+     "identical_with_options": 100,
+     "paired": 100,
+     "ref": "results_v4/table1_jsbsim_x_base_maspo_rllib_s5_30M_3v3.json"
+    },
+    "jax": {
+     "off": 75.0,
+     "plan": 100.0,
+     "own_crash_off": 0.73,
+     "own_crash_plan": 0.01,
+     "changed": 4.1
+    }
+   },
+   {
+    "commander": "RLlib s6",
+    "tag": "base_maspo_rllib_s6_30M",
+    "off": {
+     "win": 86.0,
+     "draw": 5.0,
+     "loss": 9.0,
+     "kills": 2.75,
+     "shot": 1.14,
+     "opp_crash": 1.61,
+     "own_crash": 0.64,
+     "own_shot": 0.4,
+     "len": 322.0,
+     "changed": 0.0,
+     "cmd_mismatch": 0.0,
+     "battles": 100,
+     "unfinished": 0,
+     "platform": "cpu",
+     "wall_h": 0.14
+    },
+    "plan": {
+     "win": 99.0,
+     "draw": 1.0,
+     "loss": 0.0,
+     "kills": 2.99,
+     "shot": 2.01,
+     "opp_crash": 0.98,
+     "own_crash": 0.0,
+     "own_shot": 0.13,
+     "len": 177.0,
+     "changed": 4.7,
+     "cmd_mismatch": 0.008,
+     "battles": 100,
+     "unfinished": 0,
+     "platform": "gpu",
+     "wall_h": 1.61
+    },
+    "paired": 100,
+    "wins_gained": 14,
+    "wins_lost": 1,
+    "mcnemar_p": 0.0009765625,
+    "fisher_p": 0.0006387175846373145,
+    "outcomes": {
+     "draw->win": 5,
+     "loss->win": 9,
+     "win->draw": 1,
+     "win->win": 85
+    },
+    "stored": {
+     "identical": 100,
+     "identical_with_options": 100,
+     "paired": 100,
+     "ref": "results_v4/table1_jsbsim_x_base_maspo_rllib_s6_30M_3v3.json"
+    },
+    "jax": {
+     "off": 87.0,
+     "plan": 100.0,
+     "own_crash_off": 0.6,
+     "own_crash_plan": 0.02,
+     "changed": 4.8
+    }
+   },
+   {
+    "commander": "RLlib s7",
+    "tag": "base_maspo_rllib_s7_30M",
+    "off": {
+     "win": 88.0,
+     "draw": 2.0,
+     "loss": 10.0,
+     "kills": 2.8,
+     "shot": 1.13,
+     "opp_crash": 1.67,
+     "own_crash": 0.64,
+     "own_shot": 0.43,
+     "len": 301.0,
+     "changed": 0.0,
+     "cmd_mismatch": 0.0,
+     "battles": 100,
+     "unfinished": 0,
+     "platform": "cpu",
+     "wall_h": 0.15
+    },
+    "plan": {
+     "win": 100.0,
+     "draw": 0.0,
+     "loss": 0.0,
+     "kills": 3.0,
+     "shot": 1.95,
+     "opp_crash": 1.05,
+     "own_crash": 0.02,
+     "own_shot": 0.13,
+     "len": 182.0,
+     "changed": 4.3,
+     "cmd_mismatch": 0.03,
+     "battles": 100,
+     "unfinished": 0,
+     "platform": "gpu",
+     "wall_h": 1.13
+    },
+    "paired": 100,
+    "wins_gained": 12,
+    "wins_lost": 0,
+    "mcnemar_p": 0.00048828125,
+    "fisher_p": 0.0003439665141949307,
+    "outcomes": {
+     "draw->win": 2,
+     "loss->win": 10,
+     "win->win": 88
+    },
+    "stored": {
+     "identical": 100,
+     "identical_with_options": 100,
+     "paired": 100,
+     "ref": "results_v4/table1_jsbsim_x_base_maspo_rllib_s7_30M_3v3.json"
+    },
+    "jax": {
+     "off": 93.0,
+     "plan": 99.0,
+     "own_crash_off": 0.45,
+     "own_crash_plan": 0.02,
+     "changed": 4.7
+    }
+   },
+   {
+    "commander": "RLlib s8",
+    "tag": "base_maspo_rllib_s8_30M",
+    "off": {
+     "win": 82.0,
+     "draw": 9.0,
+     "loss": 9.0,
+     "kills": 2.71,
+     "shot": 0.95,
+     "opp_crash": 1.76,
+     "own_crash": 0.67,
+     "own_shot": 0.49,
+     "len": 369.0,
+     "changed": 0.0,
+     "cmd_mismatch": 0.0,
+     "battles": 100,
+     "unfinished": 0,
+     "platform": "cpu",
+     "wall_h": 0.15
+    },
+    "plan": {
+     "win": 96.0,
+     "draw": 4.0,
+     "loss": 0.0,
+     "kills": 2.96,
+     "shot": 1.98,
+     "opp_crash": 0.98,
+     "own_crash": 0.02,
+     "own_shot": 0.24,
+     "len": 227.0,
+     "changed": 3.8,
+     "cmd_mismatch": 0.044,
+     "battles": 100,
+     "unfinished": 0,
+     "platform": "gpu",
+     "wall_h": 1.74
+    },
+    "paired": 100,
+    "wins_gained": 16,
+    "wins_lost": 2,
+    "mcnemar_p": 0.001312255859375,
+    "fisher_p": 0.002568276974149181,
+    "outcomes": {
+     "draw->draw": 2,
+     "draw->win": 7,
+     "loss->win": 9,
+     "win->draw": 2,
+     "win->win": 80
+    },
+    "stored": {
+     "identical": 100,
+     "identical_with_options": 100,
+     "paired": 100,
+     "ref": "results_v4/table1_jsbsim_x_base_maspo_rllib_s8_30M_3v3.json"
+    },
+    "jax": {
+     "off": 83.0,
+     "plan": 99.0,
+     "own_crash_off": 0.62,
+     "own_crash_plan": 0.01,
+     "changed": 4.5
+    }
+   },
+   {
+    "commander": "public s1",
+    "tag": "maspo",
+    "off": {
+     "win": 70.0,
+     "draw": 5.0,
+     "loss": 25.0,
+     "kills": 2.6,
+     "shot": 0.92,
+     "opp_crash": 1.68,
+     "own_crash": 0.98,
+     "own_shot": 0.48,
+     "len": 397.0,
+     "changed": 0.0,
+     "cmd_mismatch": 0.0,
+     "battles": 100,
+     "unfinished": 0,
+     "platform": "cpu",
+     "wall_h": 0.16
+    },
+    "plan": {
+     "win": 96.0,
+     "draw": 3.0,
+     "loss": 1.0,
+     "kills": 2.96,
+     "shot": 1.9,
+     "opp_crash": 1.06,
+     "own_crash": 0.15,
+     "own_shot": 0.11,
+     "len": 278.0,
+     "changed": 3.6,
+     "cmd_mismatch": 0.045,
+     "battles": 100,
+     "unfinished": 0,
+     "platform": "gpu",
+     "wall_h": 2.12
+    },
+    "paired": 100,
+    "wins_gained": 27,
+    "wins_lost": 1,
+    "mcnemar_p": 2.1606683731079102e-07,
+    "fisher_p": 8.536725870199395e-07,
+    "outcomes": {
+     "draw->draw": 1,
+     "draw->win": 4,
+     "loss->draw": 2,
+     "loss->win": 23,
+     "win->loss": 1,
+     "win->win": 69
+    },
+    "stored": {
+     "identical": 100,
+     "identical_with_options": 100,
+     "paired": 100,
+     "ref": "results_v4/table1_jsbsim_maspo_3v3.json"
+    },
+    "jax": {
+     "off": 69.0,
+     "plan": 96.0,
+     "own_crash_off": 0.95,
+     "own_crash_plan": 0.13,
+     "changed": 3.6
+    }
+   },
+   {
+    "commander": "public s2",
+    "tag": "base_maspo_s2_30M",
+    "off": {
+     "win": 70.0,
+     "draw": 0.0,
+     "loss": 30.0,
+     "kills": 2.58,
+     "shot": 1.03,
+     "opp_crash": 1.55,
+     "own_crash": 1.03,
+     "own_shot": 0.5,
+     "len": 353.0,
+     "changed": 0.0,
+     "cmd_mismatch": 0.0,
+     "battles": 100,
+     "unfinished": 0,
+     "platform": "cpu",
+     "wall_h": 0.15
+    },
+    "plan": {
+     "win": 99.0,
+     "draw": 1.0,
+     "loss": 0.0,
+     "kills": 2.99,
+     "shot": 1.91,
+     "opp_crash": 1.08,
+     "own_crash": 0.09,
+     "own_shot": 0.16,
+     "len": 259.0,
+     "changed": 3.2,
+     "cmd_mismatch": 0.044,
+     "battles": 100,
+     "unfinished": 0,
+     "platform": "gpu",
+     "wall_h": 1.93
+    },
+    "paired": 100,
+    "wins_gained": 30,
+    "wins_lost": 1,
+    "mcnemar_p": 2.9802322387695312e-08,
+    "fisher_p": 2.6738208795957427e-09,
+    "outcomes": {
+     "loss->win": 30,
+     "win->draw": 1,
+     "win->win": 69
+    },
+    "stored": {
+     "identical": 100,
+     "identical_with_options": 100,
+     "paired": 100,
+     "ref": "results_v4/table1_jsbsim_x_base_maspo_s2_30M_3v3.json"
+    },
+    "jax": {
+     "off": 73.0,
+     "plan": 100.0,
+     "own_crash_off": 0.95,
+     "own_crash_plan": 0.09,
+     "changed": 3.5
+    }
+   },
+   {
+    "commander": "public s3",
+    "tag": "base_maspo_s3_30M",
+    "off": {
+     "win": 85.0,
+     "draw": 2.0,
+     "loss": 13.0,
+     "kills": 2.79,
+     "shot": 0.97,
+     "opp_crash": 1.82,
+     "own_crash": 0.6,
+     "own_shot": 0.43,
+     "len": 327.0,
+     "changed": 0.0,
+     "cmd_mismatch": 0.0,
+     "battles": 100,
+     "unfinished": 0,
+     "platform": "cpu",
+     "wall_h": 0.16
+    },
+    "plan": {
+     "win": 97.0,
+     "draw": 1.0,
+     "loss": 2.0,
+     "kills": 2.96,
+     "shot": 1.81,
+     "opp_crash": 1.15,
+     "own_crash": 0.08,
+     "own_shot": 0.19,
+     "len": 239.0,
+     "changed": 3.3,
+     "cmd_mismatch": 0.031,
+     "battles": 100,
+     "unfinished": 0,
+     "platform": "gpu",
+     "wall_h": 1.44
+    },
+    "paired": 100,
+    "wins_gained": 14,
+    "wins_lost": 2,
+    "mcnemar_p": 0.004180908203125,
+    "fisher_p": 0.005192222901416689,
+    "outcomes": {
+     "draw->win": 2,
+     "loss->loss": 1,
+     "loss->win": 12,
+     "win->draw": 1,
+     "win->loss": 1,
+     "win->win": 83
+    },
+    "stored": {
+     "identical": 100,
+     "identical_with_options": 100,
+     "paired": 100,
+     "ref": "results_v4/table1_jsbsim_x_base_maspo_s3_30M_3v3.json"
+    },
+    "jax": {
+     "off": 86.0,
+     "plan": 99.0,
+     "own_crash_off": 0.61,
+     "own_crash_plan": 0.03,
+     "changed": 3.7
+    }
+   },
+   {
+    "commander": "public s4",
+    "tag": "base_maspo_s4_30M",
+    "off": {
+     "win": 88.0,
+     "draw": 0.0,
+     "loss": 12.0,
+     "kills": 2.83,
+     "shot": 1.11,
+     "opp_crash": 1.72,
+     "own_crash": 0.6,
+     "own_shot": 0.45,
+     "len": 310.0,
+     "changed": 0.0,
+     "cmd_mismatch": 0.0,
+     "battles": 100,
+     "unfinished": 0,
+     "platform": "cpu",
+     "wall_h": 0.14
+    },
+    "plan": {
+     "win": 100.0,
+     "draw": 0.0,
+     "loss": 0.0,
+     "kills": 3.0,
+     "shot": 1.86,
+     "opp_crash": 1.14,
+     "own_crash": 0.03,
+     "own_shot": 0.2,
+     "len": 226.0,
+     "changed": 3.1,
+     "cmd_mismatch": 0.044,
+     "battles": 100,
+     "unfinished": 0,
+     "platform": "gpu",
+     "wall_h": 1.6
+    },
+    "paired": 100,
+    "wins_gained": 12,
+    "wins_lost": 0,
+    "mcnemar_p": 0.00048828125,
+    "fisher_p": 0.0003439665141949307,
+    "outcomes": {
+     "loss->win": 12,
+     "win->win": 88
+    },
+    "stored": {
+     "identical": 100,
+     "identical_with_options": 100,
+     "paired": 100,
+     "ref": "results_v4/table1_jsbsim_x_base_maspo_s4_30M_3v3.json"
+    },
+    "jax": {
+     "off": 88.0,
+     "plan": 99.0,
+     "own_crash_off": 0.52,
+     "own_crash_plan": 0.05,
+     "changed": 3.3
+    }
+   },
+   {
+    "commander": "public s5",
+    "tag": "base_maspo_s5_30M",
+    "off": {
+     "win": 84.0,
+     "draw": 4.0,
+     "loss": 12.0,
+     "kills": 2.74,
+     "shot": 0.87,
+     "opp_crash": 1.87,
+     "own_crash": 0.68,
+     "own_shot": 0.46,
+     "len": 404.0,
+     "changed": 0.0,
+     "cmd_mismatch": 0.0,
+     "battles": 100,
+     "unfinished": 0,
+     "platform": "cpu",
+     "wall_h": 0.21
+    },
+    "plan": {
+     "win": 99.0,
+     "draw": 1.0,
+     "loss": 0.0,
+     "kills": 2.99,
+     "shot": 1.83,
+     "opp_crash": 1.16,
+     "own_crash": 0.08,
+     "own_shot": 0.06,
+     "len": 262.0,
+     "changed": 2.6,
+     "cmd_mismatch": 0.042,
+     "battles": 100,
+     "unfinished": 0,
+     "platform": "gpu",
+     "wall_h": 1.93
+    },
+    "paired": 100,
+    "wins_gained": 16,
+    "wins_lost": 1,
+    "mcnemar_p": 0.000274658203125,
+    "fisher_p": 0.00015428665574731092,
+    "outcomes": {
+     "draw->win": 4,
+     "loss->win": 12,
+     "win->draw": 1,
+     "win->win": 83
+    },
+    "stored": {
+     "identical": 100,
+     "identical_with_options": 100,
+     "paired": 100,
+     "ref": "results_v4/table1_jsbsim_x_base_maspo_s5_30M_3v3.json"
+    },
+    "jax": {
+     "off": 85.0,
+     "plan": 96.0,
+     "own_crash_off": 0.66,
+     "own_crash_plan": 0.12,
+     "changed": 2.3
+    }
+   },
+   {
+    "commander": "public s6",
+    "tag": "base_maspo_s6_30M",
+    "off": {
+     "win": 72.0,
+     "draw": 3.0,
+     "loss": 25.0,
+     "kills": 2.61,
+     "shot": 0.95,
+     "opp_crash": 1.66,
+     "own_crash": 0.96,
+     "own_shot": 0.43,
+     "len": 352.0,
+     "changed": 0.0,
+     "cmd_mismatch": 0.0,
+     "battles": 100,
+     "unfinished": 0,
+     "platform": "cpu",
+     "wall_h": 0.15
+    },
+    "plan": {
+     "win": 98.0,
+     "draw": 2.0,
+     "loss": 0.0,
+     "kills": 2.98,
+     "shot": 1.76,
+     "opp_crash": 1.22,
+     "own_crash": 0.08,
+     "own_shot": 0.11,
+     "len": 252.0,
+     "changed": 3.3,
+     "cmd_mismatch": 0.032,
+     "battles": 100,
+     "unfinished": 0,
+     "platform": "gpu",
+     "wall_h": 1.45
+    },
+    "paired": 100,
+    "wins_gained": 27,
+    "wins_lost": 1,
+    "mcnemar_p": 2.1606683731079102e-07,
+    "fisher_p": 1.269990074108056e-07,
+    "outcomes": {
+     "draw->draw": 1,
+     "draw->win": 2,
+     "loss->win": 25,
+     "win->draw": 1,
+     "win->win": 71
+    },
+    "stored": {
+     "identical": 100,
+     "identical_with_options": 100,
+     "paired": 100,
+     "ref": "results_v4/table1_jsbsim_x_base_maspo_s6_30M_3v3.json"
+    },
+    "jax": {
+     "off": 74.0,
+     "plan": 99.0,
+     "own_crash_off": 0.82,
+     "own_crash_plan": 0.09,
+     "changed": 2.9
+    }
+   },
+   {
+    "commander": "public s7",
+    "tag": "base_maspo_s7_30M",
+    "off": {
+     "win": 65.0,
+     "draw": 8.0,
+     "loss": 27.0,
+     "kills": 2.62,
+     "shot": 0.91,
+     "opp_crash": 1.71,
+     "own_crash": 1.1,
+     "own_shot": 0.45,
+     "len": 430.0,
+     "changed": 0.0,
+     "cmd_mismatch": 0.0,
+     "battles": 100,
+     "unfinished": 0,
+     "platform": "cpu",
+     "wall_h": 0.18
+    },
+    "plan": {
+     "win": 98.0,
+     "draw": 1.0,
+     "loss": 1.0,
+     "kills": 2.98,
+     "shot": 1.82,
+     "opp_crash": 1.16,
+     "own_crash": 0.15,
+     "own_shot": 0.24,
+     "len": 293.0,
+     "changed": 3.6,
+     "cmd_mismatch": 0.033,
+     "battles": 100,
+     "unfinished": 0,
+     "platform": "gpu",
+     "wall_h": 2.05
+    },
+    "paired": 100,
+    "wins_gained": 34,
+    "wins_lost": 1,
+    "mcnemar_p": 2.0954757928848267e-09,
+    "fisher_p": 3.9330765496007743e-10,
+    "outcomes": {
+     "draw->win": 8,
+     "loss->draw": 1,
+     "loss->win": 26,
+     "win->loss": 1,
+     "win->win": 64
+    },
+    "stored": {
+     "identical": 100,
+     "identical_with_options": 100,
+     "paired": 100,
+     "ref": "results_v4/table1_jsbsim_x_base_maspo_s7_30M_3v3.json"
+    },
+    "jax": {
+     "off": 60.0,
+     "plan": 88.0,
+     "own_crash_off": 1.19,
+     "own_crash_plan": 0.22,
+     "changed": 3.4
+    }
+   },
+   {
+    "commander": "public s8",
+    "tag": "base_maspo_s8_30M",
+    "off": {
+     "win": 79.0,
+     "draw": 5.0,
+     "loss": 16.0,
+     "kills": 2.71,
+     "shot": 1.07,
+     "opp_crash": 1.64,
+     "own_crash": 0.86,
+     "own_shot": 0.34,
+     "len": 380.0,
+     "changed": 0.0,
+     "cmd_mismatch": 0.0,
+     "battles": 100,
+     "unfinished": 0,
+     "platform": "cpu",
+     "wall_h": 0.15
+    },
+    "plan": {
+     "win": 99.0,
+     "draw": 0.0,
+     "loss": 1.0,
+     "kills": 2.98,
+     "shot": 2.0,
+     "opp_crash": 0.98,
+     "own_crash": 0.06,
+     "own_shot": 0.17,
+     "len": 224.0,
+     "changed": 3.7,
+     "cmd_mismatch": 0.04,
+     "battles": 100,
+     "unfinished": 0,
+     "platform": "gpu",
+     "wall_h": 2.02
+    },
+    "paired": 100,
+    "wins_gained": 20,
+    "wins_lost": 0,
+    "mcnemar_p": 1.9073486328125e-06,
+    "fisher_p": 3.7592178026546717e-06,
+    "outcomes": {
+     "draw->win": 5,
+     "loss->loss": 1,
+     "loss->win": 15,
+     "win->win": 79
+    },
+    "stored": {
+     "identical": 100,
+     "identical_with_options": 100,
+     "paired": 100,
+     "ref": "results_v4/table1_jsbsim_x_base_maspo_s8_30M_3v3.json"
+    },
+    "jax": {
+     "off": 78.0,
+     "plan": 99.0,
+     "own_crash_off": 0.74,
+     "own_crash_plan": 0.05,
+     "changed": 3.7
+    }
+   }
+  ],
+  "validation": {
+   "obs_diff_max": 5.960464477539063e-08,
+   "obs_diff_n": 929714,
+   "obs_diff_over_1e-4": 0,
+   "off_decisions": 1210773,
+   "off_cmd_mismatch": 1,
+   "off_platforms": [
+    "cpu"
+   ],
+   "plan_decisions": 996511,
+   "plan_cmd_mismatch": 356,
+   "plan_cmd_mismatch_battles": 303,
+   "plan_platforms": [
+    "gpu"
+   ],
+   "check_rllib_s3_300": {
+    "battles": 300,
+    "decisions": 235922,
+    "cmd_mismatch": 0,
+    "identical": 300,
+    "identical_with_options": 300,
+    "paired": 300
+   }
+  }
+ }
+}

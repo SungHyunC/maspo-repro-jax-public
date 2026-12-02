@@ -1,0 +1,31 @@
+scope,sim,size,diff_pp,t,ci95_lo,ci95_hi,p_perm,n_rllib,n_public,derived,source
+RL20_vs_HH8,jax,3,6.4,1.98,-0.9,13.6,0.023,20,8,0,final.json:cmp_rl_hh.jax.3
+RL5_vs_HH5,jax,3,4.5,,,,0.317,5,5,0,final.json:cmp_rl_hh5.jax.3
+RL8_vs_HH8,jax,3,8.7,,,,0.032,8,8,0,numbers.json:D.rllib_minus_public.spo.orig16.jax.3v3
+RL1_vs_HH1,jax,3,16.8,,,,,1,1,1,derived from t1_runs.csv (seed 1 of each update)
+RL3_vs_HH3,jax,3,7.87,1.48,-9.6,25.3,0.3,3,3,1,"derived from t1_runs.csv (seeds 1-3 of each update; Welch t, exact permutation p)"
+RL20_vs_HH8,jax,5,4.5,1.6,-1.7,10.7,0.079,20,8,0,final.json:cmp_rl_hh.jax.5
+RL5_vs_HH5,jax,5,1.5,,,,0.762,5,5,0,final.json:cmp_rl_hh5.jax.5
+RL8_vs_HH8,jax,5,5.0,,,,0.17,8,8,0,numbers.json:D.rllib_minus_public.spo.orig16.jax.5v5
+RL1_vs_HH1,jax,5,11.3,,,,,1,1,1,derived from t1_runs.csv (seed 1 of each update)
+RL3_vs_HH3,jax,5,1.8,0.28,-17.9,21.5,0.8,3,3,1,"derived from t1_runs.csv (seeds 1-3 of each update; Welch t, exact permutation p)"
+RL20_vs_HH8,jax,10,0.3,0.14,-3.6,4.1,0.898,20,8,0,final.json:cmp_rl_hh.jax.10
+RL5_vs_HH5,jax,10,-2.0,,,,0.714,5,5,0,final.json:cmp_rl_hh5.jax.10
+RL8_vs_HH8,jax,10,0.4,,,,0.89,8,8,0,numbers.json:D.rllib_minus_public.spo.orig16.jax.10v10
+RL1_vs_HH1,jax,10,3.8,,,,,1,1,1,derived from t1_runs.csv (seed 1 of each update)
+RL3_vs_HH3,jax,10,-2.93,-0.52,-24.0,18.1,0.8,3,3,1,"derived from t1_runs.csv (seeds 1-3 of each update; Welch t, exact permutation p)"
+RL20_vs_HH8,jsbsim,3,6.9,1.89,-1.3,15.0,0.031,20,8,0,final.json:cmp_rl_hh.jsbsim.3
+RL5_vs_HH5,jsbsim,3,2.4,,,,0.698,5,5,0,final.json:cmp_rl_hh5.jsbsim.3
+RL8_vs_HH8,jsbsim,3,7.4,,,,0.11,8,8,0,numbers.json:D.rllib_minus_public.spo.orig16.jsbsim.3v3
+RL1_vs_HH1,jsbsim,3,15.0,,,,,1,1,1,derived from t1_runs.csv (seed 1 of each update)
+RL3_vs_HH3,jsbsim,3,3.33,0.46,-19.4,26.0,0.6,3,3,1,"derived from t1_runs.csv (seeds 1-3 of each update; Welch t, exact permutation p)"
+RL20_vs_HH8,jsbsim,5,3.0,1.2,-2.4,8.4,0.266,20,8,0,final.json:cmp_rl_hh.jsbsim.5
+RL5_vs_HH5,jsbsim,5,1.1,,,,0.857,5,5,0,final.json:cmp_rl_hh5.jsbsim.5
+RL8_vs_HH8,jsbsim,5,3.9,,,,0.3,8,8,0,numbers.json:D.rllib_minus_public.spo.orig16.jsbsim.5v5
+RL1_vs_HH1,jsbsim,5,13.5,,,,,1,1,1,derived from t1_runs.csv (seed 1 of each update)
+RL3_vs_HH3,jsbsim,5,0.17,0.02,-28.0,28.3,1.0,3,3,1,"derived from t1_runs.csv (seeds 1-3 of each update; Welch t, exact permutation p)"
+RL20_vs_HH8,jsbsim,10,0.7,0.46,-2.6,4.1,0.674,20,8,0,final.json:cmp_rl_hh.jsbsim.10
+RL5_vs_HH5,jsbsim,10,-0.6,,,,0.944,5,5,0,final.json:cmp_rl_hh5.jsbsim.10
+RL8_vs_HH8,jsbsim,10,1.0,,,,0.72,8,8,0,numbers.json:D.rllib_minus_public.spo.orig16.jsbsim.10v10
+RL1_vs_HH1,jsbsim,10,4.0,,,,,1,1,1,derived from t1_runs.csv (seed 1 of each update)
+RL3_vs_HH3,jsbsim,10,-1.67,-0.34,-22.4,19.0,1.0,3,3,1,"derived from t1_runs.csv (seeds 1-3 of each update; Welch t, exact permutation p)"

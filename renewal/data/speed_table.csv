@@ -1,0 +1,15 @@
+task,platform,value,unit,source
+"commander training, 30M commander steps","JSBSim, public code, 32 CPU cores",143-151,h (extrapolated from 3 x 2M-step runs),numbers.json:B.cpu.cmd_v4.hours_30M
+"commander training, 30M commander steps","JAX, A100 1g.10gb MIG slice",21.1,h,numbers.json:B.gpu.cmd_x.1g.hours_30M
+commander training speed,"JSBSim, public code, 32 CPU cores",55.3/55.9/58.2,commander steps/s (3 seeds),numbers.json:B.cpu.cmd_v4.steps_per_s
+commander training speed,"JAX, A100 1g slice (median)",395,commander steps/s,numbers.json:B.gpu.cmd_x.1g.steps_per_s
+commander training speed-up,JAX 1g slice / CPU,7.0,x,numbers.json:B.speedup.cmd_1g_vs_cpu
+"skill training, one level (30M steps)","JSBSim, public code, CPU (6 jobs at once)",22.5/23.5/23.9,"h [min, median, max]",numbers.json:B.cpu.skill_v4.hours_per_level
+skill training speed-up,JAX 1g slice / CPU,7.7,x,numbers.json:B.speedup.skill_1g_vs_cpu
+24 skills (3 skills x 2 airframes x L1-L4),"JSBSim, 32 CPU cores",~94,h,TMLR main.tex tab:speed; consistent with 4 levels x 23.5 h (median of numbers.json:B.cpu.skill_v4.hours_per_level)
+24 skills (3 skills x 2 airframes x L1-L4),"JAX, A100 MIG slice",~20,h,TMLR main.tex tab:speed [[MISSING: derivation not in ORIG/06; see CHECKS.md]]
+"one Table I evaluation, 3v3, 1000 battles","JSBSim, 8 CPU cores",0.97,h (3.51 s/battle x 1000),derived from numbers.json:B.eval.jsbsim_s_per_battle_3v3 (TMLR: ~1 h)
+"one Table I evaluation, 3v3, 1000 battles","JAX, one GPU slice",4.5,min (0.27 s/battle x 1000),derived from numbers.json:B.eval.jax_s_per_battle_3v3 (TMLR: ~5 min)
+evaluation speed-up per battle,JSBSim 8 cores / JAX slice,13.0,x,numbers.json:B.eval.speedup_3v3
+paper's stated commander training time,"RLlib, 32-core 3.6 GHz CPU (paper)",30,h per commander (up to),numbers.json:A.paper.quote.training_time
+GPU slice-hours used in total (approx.),A100 MIG slices + RTX PRO 6000,3600.0,slice-h,numbers.json:B.gpu.hours_total_approx

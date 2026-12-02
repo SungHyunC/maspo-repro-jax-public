@@ -1,0 +1,136 @@
+{
+ "rows": [
+  {
+   "id": "N1",
+   "what": "지휘관 아래 스킬 관측의 거리 정규화 (50 km 대 80 km)",
+   "effect": "작음 (0 ~ −3%p)"
+  },
+  {
+   "id": "N2",
+   "what": "기체당 기관포 연사 10회 (논문에 없음)",
+   "effect": "큼 (탄약 절)"
+  },
+  {
+   "id": "N3",
+   "what": "두 지휘관이 미니배치 하나를 나눠 씀",
+   "effect": "N3·N4를 합친 업데이트 방식: 3대3에서만 작은 효과 (구현 방식 절)"
+  },
+  {
+   "id": "N4",
+   "what": "critic 하나를 두 지휘관이 공유",
+   "effect": "N3과 함께 측정 (요소 분리는 각 1회)"
+  },
+  {
+   "id": "N5",
+   "what": "미세조정 실험의 시드들이 기준선 하나를 공유",
+   "effect": "기준선 다중 시드로 해소"
+  },
+  {
+   "id": "N6",
+   "what": "팀 편성 고정 (F16/A4/F16 순환)",
+   "effect": "기록"
+  },
+  {
+   "id": "N7",
+   "what": "HHMARL 스로틀 상한 0.9",
+   "effect": "동등성 검증에 포함"
+  },
+  {
+   "id": "N8",
+   "what": "천장 10 km · 9 g 추락 규칙 (논문에 없음)",
+   "effect": "추락의 주원인 중 하나"
+  },
+  {
+   "id": "N9",
+   "what": "기관포 원뿔의 축이 기수가 아니라 속도 벡터",
+   "effect": "기록"
+  },
+  {
+   "id": "N10",
+   "what": "스킬 학습·결투에서 상대는 고도·경계로 추락하지 않음",
+   "effect": "결투에서 영향 작음 (결투 절)"
+  },
+  {
+   "id": "N11",
+   "what": "KL 벌점이 실제로는 거의 꺼짐, 가치 손실 상한에 걸리는 비율 6~9%",
+   "effect": "기록"
+  },
+  {
+   "id": "N12",
+   "what": "옵션 선택 비율 (우리 공격 47~64%, 논문 72~77%)",
+   "effect": "재현 안 됨 (옵션 절)"
+  },
+  {
+   "id": "N13",
+   "what": "결투의 동시 격추 집계, 논문의 AA/ATA 표기",
+   "effect": "기록"
+  }
+ ],
+ "en": {
+  "N1": {
+   "id": "N1",
+   "what": "skill distance normalization under the commander (50 vs. 80 km map)",
+   "effect": "small (0 to −3 pp)"
+  },
+  "N2": {
+   "id": "N2",
+   "what": "ten cannon bursts per aircraft (not in the paper)",
+   "effect": "large"
+  },
+  "N3": {
+   "id": "N3",
+   "what": "both commanders share one minibatch",
+   "effect": "not significant"
+  },
+  "N4": {
+   "id": "N4",
+   "what": "one critic shared by both commanders",
+   "effect": "not significant"
+  },
+  "N5": {
+   "id": "N5",
+   "what": "fine-tuning seeds share one base",
+   "effect": "resolved by independent seeds"
+  },
+  "N6": {
+   "id": "N6",
+   "what": "fixed team composition (F16/A4/F16)",
+   "effect": "recorded"
+  },
+  "N7": {
+   "id": "N7",
+   "what": "throttle capped at 0.9 in HHMARL",
+   "effect": "part of the equivalence test"
+  },
+  "N8": {
+   "id": "N8",
+   "what": "10 km ceiling and 9 g crash rules (not in the paper)",
+   "effect": "main crash causes"
+  },
+  "N9": {
+   "id": "N9",
+   "what": "cannon cone around the velocity vector, not the nose",
+   "effect": "recorded"
+  },
+  "N10": {
+   "id": "N10",
+   "what": "opponents in skill training and duels are exempt from crash rules",
+   "effect": "small in duels"
+  },
+  "N11": {
+   "id": "N11",
+   "what": "adaptive KL penalty effectively off; value clipping on 6–9% of samples",
+   "effect": "recorded"
+  },
+  "N12": {
+   "id": "N12",
+   "what": "option shares (ours attack 47–64%, paper 72–77%)",
+   "effect": "not reproduced"
+  },
+  "N13": {
+   "id": "N13",
+   "what": "duel counts mutual kills as wins; AA/ATA labels in the paper",
+   "effect": "recorded"
+  }
+ }
+}

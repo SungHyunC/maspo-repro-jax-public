@@ -1,0 +1,14 @@
+quantity,model,size,airframe,win_pct,draw_pct,loss_pct,attack_pct,engage_pct,defend_pct,source
+table1,MA-SPO,3.0,,90.0,3.0,7.0,76.0,20.0,4.0,paper_arXiv_2510.11474.pdf p.6 Table I (verified by text extraction; numbers.json:A.paper.*)
+table1,MA-SPO,5.0,,87.0,4.0,9.0,77.0,18.0,5.0,paper_arXiv_2510.11474.pdf p.6 Table I (verified by text extraction; numbers.json:A.paper.*)
+table1,MA-SPO,10.0,,83.0,6.0,11.0,72.0,21.0,7.0,paper_arXiv_2510.11474.pdf p.6 Table I (verified by text extraction; numbers.json:A.paper.*)
+table1,MA-PPO,3.0,,88.0,3.0,9.0,56.0,40.0,4.0,paper_arXiv_2510.11474.pdf p.6 Table I (verified by text extraction; numbers.json:A.paper.*)
+table1,MA-PPO,5.0,,82.0,6.0,12.0,59.0,36.0,5.0,paper_arXiv_2510.11474.pdf p.6 Table I (verified by text extraction; numbers.json:A.paper.*)
+table1,MA-PPO,10.0,,80.0,7.0,13.0,61.0,33.0,6.0,paper_arXiv_2510.11474.pdf p.6 Table I (verified by text extraction; numbers.json:A.paper.*)
+table1,FC-SPO,3.0,,0.0,2.0,98.0,100.0,,,paper_arXiv_2510.11474.pdf p.6 Table I (verified by text extraction; numbers.json:A.paper.*) ; FC-SPO option column = pi_fc (100%)
+table1,FC-SPO,5.0,,0.0,5.0,95.0,100.0,,,paper_arXiv_2510.11474.pdf p.6 Table I (verified by text extraction; numbers.json:A.paper.*) ; FC-SPO option column = pi_fc (100%)
+table1,FC-SPO,10.0,,0.0,6.0,94.0,100.0,,,paper_arXiv_2510.11474.pdf p.6 Table I (verified by text extraction; numbers.json:A.paper.*) ; FC-SPO option column = pi_fc (100%)
+duel_L4_vs_L3,attack skill L4 vs L3,1.0,F-16,64.0,21.0,15.0,,,,"paper p.5 Sec. V-B (draw = remainder, as stated in the paper)"
+duel_L4_vs_L3,attack skill L4 vs L3,1.0,A-4,56.0,25.0,19.0,,,,"paper p.5 Sec. V-B (draw = remainder, as stated in the paper)"
+opponent_mix_training,scripted opponent commander,,,,,,40.0,40.0,20.0,paper p.4 Sec. IV-D
+opponent_mix_evaluation,scripted opponent commander,,,,,,70.0,20.0,10.0,paper p.5-6 Sec. V-C

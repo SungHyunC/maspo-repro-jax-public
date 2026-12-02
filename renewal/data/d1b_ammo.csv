@@ -1,0 +1,4 @@
+size,win_10bursts_pct,win_unlimited_pct,source
+3,88.4,59.1,numbers.json:H.d1b.win
+5,91.0,60.9,numbers.json:H.d1b.win
+10,97.2,62.6,numbers.json:H.d1b.win

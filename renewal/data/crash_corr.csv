@@ -1,0 +1,18 @@
+scope,sim,size,n_commanders,r,slope_pp_per_crash,source
+MA-SPO paper-protocol (final.json),jax,3,27,-0.927,-41.3,final.json:crash_corr.3
+MA-SPO paper-protocol (final.json),jax,5,27,-0.919,-23.0,final.json:crash_corr.5
+MA-SPO paper-protocol (final.json),jax,10,27,-0.836,-7.9,final.json:crash_corr.10
+MA-SPO orig16,jax,3,16,-0.97,-44.5,numbers.json:E.corr.spo.orig16.jax.3v3
+MA-SPO orig16,jsbsim,3,16,-0.98,-41.3,numbers.json:E.corr.spo.orig16.jsbsim.3v3
+MA-SPO all,jax,3,28,-0.93,-41.6,numbers.json:E.corr.spo.all.jax.3v3
+MA-SPO all,jsbsim,3,28,-0.93,-40.2,numbers.json:E.corr.spo.all.jsbsim.3v3
+MA-SPO+MA-PPO orig16,jax,3,32,-0.91,-38.7,numbers.json:E.corr.both.orig16.jax.3v3
+MA-SPO+MA-PPO orig16,jsbsim,3,32,-0.92,-38.0,numbers.json:E.corr.both.orig16.jsbsim.3v3
+MA-SPO+MA-PPO all,jax,3,56,-0.84,-36.6,numbers.json:E.corr.both.all.jax.3v3
+MA-SPO+MA-PPO all,jsbsim,3,56,-0.84,-36.1,numbers.json:E.corr.both.all.jsbsim.3v3
+MA-SPO 28 (recomputed from t1_runs),jax,3,28,-0.932,-41.6,derived from crash_vs_win.csv
+MA-SPO 28 (recomputed from t1_runs),jax,5,28,-0.918,-22.4,derived from crash_vs_win.csv
+MA-SPO 28 (recomputed from t1_runs),jax,10,28,-0.82,-7.6,derived from crash_vs_win.csv
+MA-SPO 28 (recomputed from t1_runs),jsbsim,3,28,-0.932,-40.2,derived from crash_vs_win.csv
+MA-SPO 28 (recomputed from t1_runs),jsbsim,5,28,-0.819,-18.2,derived from crash_vs_win.csv
+MA-SPO 28 (recomputed from t1_runs),jsbsim,10,28,-0.77,-6.2,derived from crash_vs_win.csv

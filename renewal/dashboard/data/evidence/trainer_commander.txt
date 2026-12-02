@@ -1,0 +1,29 @@
+$ .venv/bin/python tests/parity_trainer_hier.py
+started 2026-10-20 11:29:47
+
+== one step on the whole batch: 1 gradient steps; largest weight change: F-16 9.99e-05, A-4 9.99e-05, critic 1.00e-04; active share 0.71
+  GAE advantages (standardized)      max |diff| 1.19e-06
+  GAE returns (rel)                  max |diff| 9.54e-07
+  actor loss per minibatch (rel)     max |diff| 0.00e+00
+  critic loss per minibatch (rel)    max |diff| 1.50e-07
+  KL per minibatch                   max |diff| 1.08e-09
+  F-16 commander weights             max |diff| 2.98e-08
+  A-4 commander weights              max |diff| 2.98e-08
+  critic weights                     max |diff| 2.98e-08
+  updated option probabilities       max |diff| 1.49e-07
+
+== full paper update (30 epochs x 36 minibatches): 1080 gradient steps; largest weight change: F-16 4.38e-02, A-4 4.24e-02, critic 4.48e-02; active share 0.71
+  GAE advantages (standardized)      max |diff| 1.19e-06
+  GAE returns (rel)                  max |diff| 9.54e-07
+  actor loss per minibatch (rel)     max |diff| 2.69e-05
+  critic loss per minibatch (rel)    max |diff| 4.59e-07
+  KL per minibatch                   max |diff| 1.30e-08
+  F-16 commander weights             max |diff| 2.38e-07
+  A-4 commander weights              max |diff| 2.38e-07
+  critic weights                     max |diff| 2.38e-07
+  updated option probabilities       max |diff| 1.49e-07
+  mean KL of the update              max |diff| 3.95e-10
+  new KL coefficient                 max |diff| 0.00e+00
+
+PASS (weights: one step within 1% of the step size, full update within 0.1% of the total change)
+exit 0  (2026-10-20 11:30:29)

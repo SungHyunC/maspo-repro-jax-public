@@ -1,0 +1,10 @@
+$ .venv/bin/python tests/parity_env.py A4 3 0 1.0 random 1 track
+started 2026-10-20 11:26:19
+episode 0: IC B1={'ic_long_gc_deg': -0.031707501179694016, 'ic_lat_geod_deg': 0.055834640807789444, 'ic_h_sl_ft': 25175, 'ic_psi_true_deg': 10, 'ic_u_fps': 829} R2={'ic_long_gc_deg': -0.02302132862361297, 'ic_lat_geod_deg': 0.07821770123928726, 'ic_h_sl_ft': 25912, 'ic_psi_true_deg': 0, 'ic_u_fps': 621} reset obs diff 2.75e-16
+  ended at step 119: hh term/trunc/oppkill/killed/crashed=(True, False, False, False, True)  jax=(True, False, False, False, True)
+episode 1: IC B1={'ic_long_gc_deg': 0.05310690587293209, 'ic_lat_geod_deg': 0.03720305105158417, 'ic_h_sl_ft': 25249, 'ic_psi_true_deg': 354, 'ic_u_fps': 873} R2={'ic_long_gc_deg': 0.045046369632593536, 'ic_lat_geod_deg': 0.0707092974820154, 'ic_h_sl_ft': 25423, 'ic_psi_true_deg': 353, 'ic_u_fps': 665} reset obs diff 1.66e-16
+  ended at step 158: hh term/trunc/oppkill/killed/crashed=(True, False, False, False, True)  jax=(True, False, False, False, True)
+episode 2: IC B1={'ic_long_gc_deg': -0.027482615048902134, 'ic_lat_geod_deg': -0.05004086525380281, 'ic_h_sl_ft': 25334, 'ic_psi_true_deg': 3, 'ic_u_fps': 862} R2={'ic_long_gc_deg': -0.02015088565858767, 'ic_lat_geod_deg': 0.05569672805495899, 'ic_h_sl_ft': 25728, 'ic_psi_true_deg': 15, 'ic_u_fps': 537} reset obs diff 1.66e-16
+  ended at step 296: hh term/trunc/oppkill/killed/crashed=(True, False, False, False, True)  jax=(True, False, False, False, True)
+paper4 track L1 A4: 573 steps, worst obs diff 9.313e-10, worst reward diff 1.388e-17, mismatched steps 0
+exit 0  (2026-10-20 11:26:32)

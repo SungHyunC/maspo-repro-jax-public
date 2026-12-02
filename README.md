@@ -9,6 +9,12 @@ ported the authors' JSBSim environments to JAX, trained on GPU, and evaluated ev
 the original JSBSim environment. Most reports are written in Korean; the numbers, tables, figures and code are
 language-independent.
 
+## What's new (2026-12)
+
+[Open the results dashboard and recorded simulations](renewal/). Explore the seed-level comparisons, play ten recorded JSBSim episodes, or rebuild the figures from the included tables.
+
+[![Seed-level results in the pygame dashboard](renewal/images/seed-results.webp)](renewal/)
+
 ## The paper we reproduced
 
 **Selmonaj, Del Rio, Schneider, Antonucci. *Coordinated Strategies in Realistic Air Combat by Hierarchical Multi-Agent
