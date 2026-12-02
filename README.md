@@ -1,3 +1,129 @@
+# 심사위원용 빠른 실행 / Quick start for reviewers
+
+이 연구는 계층형 다중 에이전트 강화학습 논문의 결과가 시드와 팀 크기를 바꿔도 재현되는지 확인했습니다.
+JSBSim 평가에서 논문의 3대3·5대5 결과는 관측된 시드 범위에 들었지만, 10대10 결과와 팀 크기에 따른 추세는 달랐습니다.
+
+**5분 심사 경로** — 아래 명령으로 대시보드를 열고 **2**를 누르세요. 점 하나는 학습 시드 하나의 결과이고, 점선은 논문 보고값입니다. **V**로 수치를 확인한 뒤 15쪽에서 저장된 비행 기록을 볼 수 있습니다. 설치 전에도 [시드별 결과 그림](renewal/images/seed-results.webp)과 [리플레이 화면](renewal/images/replay.webp)을 열 수 있습니다.
+
+This study tests whether a hierarchical multi-agent reinforcement learning result holds across training seeds and team sizes.
+In JSBSim, the published 3v3 and 5v5 results fell within the observed seed ranges. The 10v10 result and the trend with team size differed.
+
+**Five-minute review** — Launch the dashboard below and press **2**. Each dot represents one training seed and the dashed line marks the published result. Press **V** for the underlying values, then open page 15 to view a saved flight. [Seed plot](renewal/images/seed-results.webp) · [Replay preview](renewal/images/replay.webp)
+
+### 실행 환경 / Requirements
+
+Windows 10/11, macOS, Linux · Git · Python 3.10–3.12 (Windows에서 3.12 검증 / tested on Windows with 3.12). 대시보드, 저장된 리플레이, 그림 생성은 CPU에서 실행됩니다. 아래 명령은 심사용 `renewal/` 폴더만 받습니다. 대시보드용으로 약 200 MB를 확보하세요. 이 PC에서는 Git 데이터를 포함한 부분 체크아웃과 가상환경이 약 177 MB였습니다. 그림 패키지와 생성 파일에는 추가 공간이 필요합니다.
+
+The dashboard, recorded replays and plots run on CPU. Allow about 200 MB for the dashboard setup. On the test PC, the sparse checkout (including Git data) and dashboard environment used 177 MB combined. Plotting packages and generated files need additional space. A full checkout contains about 707 MB of tracked files before dependencies.
+
+### 대시보드 실행 / Run the dashboard
+
+**Windows PowerShell** · Python 3.10–3.12가 `python`으로 실행되는 환경 / with Python 3.10–3.12 on PATH
+
+```powershell
+git clone --depth 1 --filter=blob:none --sparse --branch release https://github.com/SungHyunC/maspo-repro-jax-public.git
+cd maspo-repro-jax-public
+git sparse-checkout set renewal
+python -m venv .venv
+.\.venv\Scripts\Activate.ps1
+python -m pip install -r renewal/dashboard/requirements.txt
+python renewal/dashboard/run.py
+```
+
+PowerShell에서 활성화 스크립트 실행이 차단되면 이후 명령의 `python`을 `.\.venv\Scripts\python.exe`로 바꾸세요. If PowerShell blocks activation, use `.\.venv\Scripts\python.exe` for the remaining Python commands.
+
+**macOS / Linux** · Bash 또는 Zsh / Bash or Zsh
+
+```sh
+git clone --depth 1 --filter=blob:none --sparse --branch release https://github.com/SungHyunC/maspo-repro-jax-public.git
+cd maspo-repro-jax-public
+git sparse-checkout set renewal
+python3 -m venv .venv
+source .venv/bin/activate
+python -m pip install -r renewal/dashboard/requirements.txt
+python renewal/dashboard/run.py
+```
+
+창을 닫은 후 저장소 루트에서 아래 명령 중 하나를 실행하세요. Close the viewer and run either command from the repository root. The export runs without a display and writes light and dark PNGs plus `MISSING.md` to `dashboard-screens/`.
+
+```sh
+python renewal/dashboard/run.py --page 15
+python renewal/dashboard/run.py --export-screens --out dashboard-screens
+```
+
+| 키 / Key | 기능 | Action |
+|---|---|---|
+| ← / → | 이전 / 다음 쪽 | Previous / next page |
+| 1–9 | 1–9쪽 바로가기 | Jump to pages 1–9 |
+| T | 밝게 / 어둡게 | Toggle theme |
+| V | 현재 표 열기 / 닫기 | Toggle the data table when available |
+| S | 현재 화면 저장 | Save a screenshot |
+| F11 | 전체 화면 전환 | Toggle fullscreen |
+| Space | 15쪽 리플레이 재생 / 일시정지 | Play / pause the recording on page 15 |
+
+<details>
+<summary>15개 화면 안내 / Page guide</summary>
+
+| 쪽 / Page | 확인할 내용 | What to inspect |
+|---:|---|---|
+| 1 | 재현 연구 개요와 주요 결과 | Study overview and main findings |
+| 2 | 팀 크기별 Table I 결과와 시드 분포 | Table I by team size and training seed |
+| 3 | JAX와 JSBSim의 5단계 비교 | Five checks comparing the two simulators |
+| 4 | 학습·평가 소요 시간 | Training and evaluation times |
+| 5 | 시드와 실험 규칙에 따른 결과 차이 | Variation across seeds and experimental rules |
+| 6 | 평가 규칙을 바꿨을 때의 민감도 | Sensitivity to the evaluation rules |
+| 7 | 교차 평가 순위 | Cross-play rankings |
+| 8 | 기록된 행동 범주의 선택 비율 | Frequencies of recorded skill choices |
+| 9 | 1대1 평가 규칙의 대칭성 | Symmetric and asymmetric one-on-one evaluations |
+| 10 | 시험 시점 안전 장치의 짝지은 비교 | Paired results for test-time safety interventions |
+| 11 | 시험 시점 계획기 유무에 따른 비교 | Paired results with and without test-time planning |
+| 12 | 학습 조건 변경 실험 | Comparisons across training variants |
+| 13 | 학습 단계별 곡선 | Learning curves over training |
+| 14 | 논문과 공개 구현의 차이 | Audit of differences between the paper and implementation |
+| 15 | 저장된 비행 기록 10개의 3D 재생 | 3D playback of ten illustrative recordings |
+
+</details>
+
+### 결과 그림 다시 만들기 / Rebuild a figure
+
+같은 가상환경에서 다음 명령을 실행하면 2쪽의 시드 분포를 영어·한국어 PDF와 PNG로 저장합니다. Use the same virtual environment to rebuild the seed plot in both languages. Outputs are `renewal/figures/{en,ko}/seeds_double.{pdf,png}`. Dependencies are NumPy, pandas, SciPy, Matplotlib, Pillow and fontTools. Korean fonts are bundled. Install Times New Roman to match the original English typography.
+
+```sh
+python -m pip install -r renewal/figures_src/requirements.txt
+python renewal/figures_src/make_all.py --only seeds --lang en,ko --width double
+```
+
+### 선택 사항 · Blender / Optional Blender render
+
+Blender 5.2가 PATH에 있으면 아래 명령으로 전시용 기체의 정지 이미지를 만듭니다. With Blender 5.2 on PATH, render a model close-up to `renewal/blender/renders/stills/` from the repository root.
+
+```sh
+blender -b --factory-startup -P renewal/blender/scripts/render_stills.py -- --only closeup --samples 4 --res 640x360
+```
+
+### 저장소 구성 / Repository map
+
+| 폴더 / Folder | 내용 | Contents |
+|---|---|---|
+| [renewal/](renewal/) | 대시보드, 기록, 데이터 사전, 그림 및 3D 모델 | Reviewer dashboard, recordings, data dictionary, plots and display models |
+| `sim2sim_jax/` | JAX 시뮬레이터와 실험 기록 | JAX simulator and experiment archive |
+| `hhmarl_patch/` | 외부 HHMARL 구현에 대한 연구용 변경 사항 | Project changes to the external HHMARL implementation |
+| [docs/](docs/) | 본문 삽화 | Illustrations used in the README |
+| [report_v4/](report_v4/) | 실험 요약, 분석 결과와 그림 | Analysis scripts, result summaries and figures |
+| [reports/](reports/) | 한국어 해설문과 검증 보고서 | Korean study guide and verification reports |
+
+원 연구 환경은 Linux, Python 3.12, JAX와 NVIDIA GPU(CUDA 12)였고, 기준 시뮬레이터는 JSBSim 1.3.0이었습니다. 전체 저장소에는 내보낸 JAX 가중치가 포함됩니다. HHMARL 원본 코드, CPU 체크포인트와 중간 학습 체크포인트는 별도 자료입니다.
+
+The original JAX training environment used Linux, Python 3.12 and an NVIDIA GPU with CUDA 12. The reference evaluation used JSBSim 1.3.0 on CPU. The full repository includes exported JAX weights. The upstream HHMARL source, HHMARL CPU checkpoints and intermediate training checkpoints are separate from this release.
+
+[재현 방법 개요](README.ko.md#어떻게-재현했나) · [Study design and evaluation protocol](README.md#how-we-reproduced-it)
+
+대시보드 3쪽의 시뮬레이터 비교를 검산하려면 아래 표에서 같은 행의 `jax_win_pct`와 `jsbsim_win_pct`를 비교하세요. `jsbsim_minus_jax_pp`는 두 승률의 차이(JSBSim − JAX)를 퍼센트포인트로 표시합니다.
+
+To check the simulator comparison on page 3, open the paired results table. Each row compares the same commander and team size. The two battle-count columns give the denominator for each simulator’s win rate. [짝지은 평가 결과 / Paired evaluation results](renewal/data/s2s_pairs.csv) · [데이터 사전 / Data dictionary](renewal/data/DATA_DICTIONARY.md)
+
+---
+
 # MA-SPO hierarchical air combat: a JAX reproduction verified in JSBSim
 
 **English** | [한국어](README.ko.md)
