@@ -1,0 +1,1469 @@
+{
+ "ammo": {
+  "MA-SPO": {
+   "n": 28,
+   "per_commander": [
+    {
+     "tag": "maspo",
+     "ten": [
+      72.4,
+      78.9,
+      91.7
+     ],
+     "unlimited": [
+      88.2,
+      90.6,
+      97.6
+     ]
+    },
+    {
+     "tag": "base_maspo_s2_30M",
+     "ten": [
+      76.1,
+      80.7,
+      92.1
+     ],
+     "unlimited": [
+      91.2,
+      93.7,
+      98.2
+     ]
+    },
+    {
+     "tag": "base_maspo_s3_30M",
+     "ten": [
+      80.3,
+      89.7,
+      96.6
+     ],
+     "unlimited": [
+      89.6,
+      92.8,
+      96.7
+     ]
+    },
+    {
+     "tag": "base_maspo_s4_30M",
+     "ten": [
+      88.7,
+      92.0,
+      97.9
+     ],
+     "unlimited": [
+      92.0,
+      93.9,
+      97.9
+     ]
+    },
+    {
+     "tag": "base_maspo_s5_30M",
+     "ten": [
+      86.8,
+      83.9,
+      93.5
+     ],
+     "unlimited": [
+      92.6,
+      92.6,
+      96.8
+     ]
+    },
+    {
+     "tag": "base_maspo_s6_30M",
+     "ten": [
+      77.5,
+      82.0,
+      90.5
+     ],
+     "unlimited": [
+      90.5,
+      93.9,
+      98.1
+     ]
+    },
+    {
+     "tag": "base_maspo_s7_30M",
+     "ten": [
+      61.7,
+      68.7,
+      84.8
+     ],
+     "unlimited": [
+      83.7,
+      86.9,
+      94.4
+     ]
+    },
+    {
+     "tag": "base_maspo_s8_30M",
+     "ten": [
+      75.7,
+      79.0,
+      90.2
+     ],
+     "unlimited": [
+      91.1,
+      92.4,
+      97.9
+     ]
+    },
+    {
+     "tag": "base_maspo_rllib_s1_30M",
+     "ten": [
+      89.2,
+      90.2,
+      95.5
+     ],
+     "unlimited": [
+      91.5,
+      91.9,
+      96.4
+     ]
+    },
+    {
+     "tag": "base_maspo_rllib_s2_30M",
+     "ten": [
+      88.7,
+      90.7,
+      96.3
+     ],
+     "unlimited": [
+      90.0,
+      94.1,
+      95.4
+     ]
+    },
+    {
+     "tag": "base_maspo_rllib_s3_30M",
+     "ten": [
+      74.5,
+      73.8,
+      79.8
+     ],
+     "unlimited": [
+      77.2,
+      86.5,
+      93.6
+     ]
+    },
+    {
+     "tag": "base_maspo_rllib_s4_30M",
+     "ten": [
+      93.8,
+      95.6,
+      99.3
+     ],
+     "unlimited": [
+      94.1,
+      94.9,
+      97.9
+     ]
+    },
+    {
+     "tag": "base_maspo_rllib_s5_30M",
+     "ten": [
+      80.4,
+      82.4,
+      90.8
+     ],
+     "unlimited": [
+      89.9,
+      91.6,
+      94.2
+     ]
+    },
+    {
+     "tag": "base_maspo_rllib_s6_30M",
+     "ten": [
+      87.3,
+      86.4,
+      94.0
+     ],
+     "unlimited": [
+      91.4,
+      93.6,
+      96.9
+     ]
+    },
+    {
+     "tag": "base_maspo_rllib_s7_30M",
+     "ten": [
+      90.1,
+      91.4,
+      95.8
+     ],
+     "unlimited": [
+      92.8,
+      94.4,
+      97.4
+     ]
+    },
+    {
+     "tag": "base_maspo_rllib_s8_30M",
+     "ten": [
+      84.5,
+      84.8,
+      88.8
+     ],
+     "unlimited": [
+      90.3,
+      93.9,
+      94.4
+     ]
+    },
+    {
+     "tag": "base_maspo_rllib_s9_30M",
+     "ten": [
+      89.9,
+      90.1,
+      95.0
+     ],
+     "unlimited": [
+      91.2,
+      92.7,
+      95.4
+     ]
+    },
+    {
+     "tag": "base_maspo_rllib_s10_30M",
+     "ten": [
+      84.1,
+      87.6,
+      94.0
+     ],
+     "unlimited": [
+      91.7,
+      92.5,
+      95.8
+     ]
+    },
+    {
+     "tag": "base_maspo_rllib_s11_30M",
+     "ten": [
+      76.3,
+      78.9,
+      87.2
+     ],
+     "unlimited": [
+      84.6,
+      89.4,
+      94.3
+     ]
+    },
+    {
+     "tag": "base_maspo_rllib_s12_30M",
+     "ten": [
+      81.7,
+      84.3,
+      88.0
+     ],
+     "unlimited": [
+      89.8,
+      92.9,
+      95.0
+     ]
+    },
+    {
+     "tag": "base_maspo_rllib_s13_30M",
+     "ten": [
+      82.6,
+      89.3,
+      95.7
+     ],
+     "unlimited": [
+      89.5,
+      92.8,
+      96.6
+     ]
+    },
+    {
+     "tag": "base_maspo_rllib_s14_30M",
+     "ten": [
+      74.5,
+      76.7,
+      83.0
+     ],
+     "unlimited": [
+      87.4,
+      90.7,
+      95.6
+     ]
+    },
+    {
+     "tag": "base_maspo_rllib_s15_30M",
+     "ten": [
+      83.0,
+      89.2,
+      95.3
+     ],
+     "unlimited": [
+      89.7,
+      91.5,
+      96.0
+     ]
+    },
+    {
+     "tag": "base_maspo_rllib_s16_30M",
+     "ten": [
+      76.7,
+      82.9,
+      93.7
+     ],
+     "unlimited": [
+      89.8,
+      92.4,
+      96.9
+     ]
+    },
+    {
+     "tag": "base_maspo_rllib_s17_30M",
+     "ten": [
+      83.3,
+      88.1,
+      93.5
+     ],
+     "unlimited": [
+      89.2,
+      92.0,
+      96.5
+     ]
+    },
+    {
+     "tag": "base_maspo_rllib_s18_30M",
+     "ten": [
+      85.5,
+      88.9,
+      93.5
+     ],
+     "unlimited": [
+      90.8,
+      93.2,
+      95.6
+     ]
+    },
+    {
+     "tag": "base_maspo_rllib_s19_30M",
+     "ten": [
+      85.7,
+      87.3,
+      93.3
+     ],
+     "unlimited": [
+      90.6,
+      93.1,
+      95.3
+     ]
+    },
+    {
+     "tag": "base_maspo_rllib_s20_30M",
+     "ten": [
+      83.9,
+      88.4,
+      95.9
+     ],
+     "unlimited": [
+      92.4,
+      93.1,
+      96.8
+     ]
+    }
+   ],
+   "3v3": {
+    "ten": 82.0,
+    "unlimited": 89.7,
+    "unl_min": 77.2,
+    "lower_with_unlimited": 0,
+    "below_50": 0
+   },
+   "5v5": {
+    "ten": 85.1,
+    "unlimited": 92.3,
+    "unl_min": 86.5,
+    "lower_with_unlimited": 1,
+    "below_50": 0
+   },
+   "10v10": {
+    "ten": 92.3,
+    "unlimited": 96.2,
+    "unl_min": 93.6,
+    "lower_with_unlimited": 2,
+    "below_50": 0
+   }
+  },
+  "MA-PPO": {
+   "n": 28,
+   "per_commander": [
+    {
+     "tag": "base_mappo_s1_30M",
+     "ten": [
+      73.7,
+      74.3,
+      84.8
+     ],
+     "unlimited": [
+      63.5,
+      61.8,
+      62.8
+     ]
+    },
+    {
+     "tag": "base_mappo_s2_30M",
+     "ten": [
+      64.5,
+      71.3,
+      79.9
+     ],
+     "unlimited": [
+      74.4,
+      78.3,
+      84.5
+     ]
+    },
+    {
+     "tag": "base_mappo_s3_30M",
+     "ten": [
+      64.3,
+      58.6,
+      71.2
+     ],
+     "unlimited": [
+      73.1,
+      77.2,
+      84.2
+     ]
+    },
+    {
+     "tag": "base_mappo_s4_30M",
+     "ten": [
+      74.0,
+      80.6,
+      87.7
+     ],
+     "unlimited": [
+      67.9,
+      71.3,
+      74.6
+     ]
+    },
+    {
+     "tag": "base_mappo_s5_30M",
+     "ten": [
+      50.3,
+      52.0,
+      50.1
+     ],
+     "unlimited": [
+      12.5,
+      7.9,
+      1.7
+     ]
+    },
+    {
+     "tag": "base_mappo_s6_30M",
+     "ten": [
+      56.4,
+      60.6,
+      70.3
+     ],
+     "unlimited": [
+      22.0,
+      22.5,
+      18.7
+     ]
+    },
+    {
+     "tag": "base_mappo_s7_30M",
+     "ten": [
+      62.9,
+      63.5,
+      67.3
+     ],
+     "unlimited": [
+      78.4,
+      78.0,
+      83.6
+     ]
+    },
+    {
+     "tag": "base_mappo_s8_30M",
+     "ten": [
+      77.3,
+      82.0,
+      93.3
+     ],
+     "unlimited": [
+      59.6,
+      64.6,
+      69.1
+     ]
+    },
+    {
+     "tag": "base_mappo_rllib_s1_30M",
+     "ten": [
+      68.4,
+      70.8,
+      82.8
+     ],
+     "unlimited": [
+      58.7,
+      60.7,
+      62.2
+     ]
+    },
+    {
+     "tag": "base_mappo_rllib_s2_30M",
+     "ten": [
+      81.4,
+      84.5,
+      89.6
+     ],
+     "unlimited": [
+      84.5,
+      87.8,
+      90.6
+     ]
+    },
+    {
+     "tag": "base_mappo_rllib_s3_30M",
+     "ten": [
+      81.8,
+      87.1,
+      92.6
+     ],
+     "unlimited": [
+      63.0,
+      66.0,
+      64.6
+     ]
+    },
+    {
+     "tag": "base_mappo_rllib_s4_30M",
+     "ten": [
+      68.1,
+      67.6,
+      81.2
+     ],
+     "unlimited": [
+      84.4,
+      86.4,
+      91.9
+     ]
+    },
+    {
+     "tag": "base_mappo_rllib_s5_30M",
+     "ten": [
+      73.5,
+      76.4,
+      83.0
+     ],
+     "unlimited": [
+      86.3,
+      88.7,
+      89.3
+     ]
+    },
+    {
+     "tag": "base_mappo_rllib_s6_30M",
+     "ten": [
+      69.2,
+      77.8,
+      89.7
+     ],
+     "unlimited": [
+      51.6,
+      55.6,
+      59.4
+     ]
+    },
+    {
+     "tag": "base_mappo_rllib_s7_30M",
+     "ten": [
+      56.8,
+      46.6,
+      48.6
+     ],
+     "unlimited": [
+      74.5,
+      76.7,
+      82.5
+     ]
+    },
+    {
+     "tag": "base_mappo_rllib_s8_30M",
+     "ten": [
+      74.0,
+      84.6,
+      94.6
+     ],
+     "unlimited": [
+      50.3,
+      55.3,
+      55.8
+     ]
+    },
+    {
+     "tag": "base_mappo_rllib_s9_30M",
+     "ten": [
+      53.7,
+      50.7,
+      50.8
+     ],
+     "unlimited": [
+      82.6,
+      83.1,
+      88.0
+     ]
+    },
+    {
+     "tag": "base_mappo_rllib_s10_30M",
+     "ten": [
+      69.4,
+      64.9,
+      71.3
+     ],
+     "unlimited": [
+      25.0,
+      20.8,
+      7.5
+     ]
+    },
+    {
+     "tag": "base_mappo_rllib_s11_30M",
+     "ten": [
+      77.8,
+      72.9,
+      82.2
+     ],
+     "unlimited": [
+      78.4,
+      78.6,
+      82.0
+     ]
+    },
+    {
+     "tag": "base_mappo_rllib_s12_30M",
+     "ten": [
+      74.4,
+      75.8,
+      74.3
+     ],
+     "unlimited": [
+      81.8,
+      83.8,
+      84.9
+     ]
+    },
+    {
+     "tag": "base_mappo_rllib_s13_30M",
+     "ten": [
+      85.6,
+      84.6,
+      89.4
+     ],
+     "unlimited": [
+      65.5,
+      68.9,
+      73.5
+     ]
+    },
+    {
+     "tag": "base_mappo_rllib_s14_30M",
+     "ten": [
+      92.8,
+      95.6,
+      98.3
+     ],
+     "unlimited": [
+      67.2,
+      67.0,
+      67.4
+     ]
+    },
+    {
+     "tag": "base_mappo_rllib_s15_30M",
+     "ten": [
+      71.8,
+      69.9,
+      84.8
+     ],
+     "unlimited": [
+      68.1,
+      72.6,
+      79.4
+     ]
+    },
+    {
+     "tag": "base_mappo_rllib_s16_30M",
+     "ten": [
+      60.4,
+      61.5,
+      76.0
+     ],
+     "unlimited": [
+      37.8,
+      29.8,
+      26.2
+     ]
+    },
+    {
+     "tag": "base_mappo_rllib_s17_30M",
+     "ten": [
+      73.1,
+      77.5,
+      86.1
+     ],
+     "unlimited": [
+      90.4,
+      91.2,
+      94.7
+     ]
+    },
+    {
+     "tag": "base_mappo_rllib_s18_30M",
+     "ten": [
+      70.4,
+      73.0,
+      74.8
+     ],
+     "unlimited": [
+      83.6,
+      83.4,
+      87.3
+     ]
+    },
+    {
+     "tag": "base_mappo_rllib_s19_30M",
+     "ten": [
+      84.3,
+      89.4,
+      95.9
+     ],
+     "unlimited": [
+      65.7,
+      66.5,
+      76.2
+     ]
+    },
+    {
+     "tag": "base_mappo_rllib_s20_30M",
+     "ten": [
+      60.7,
+      51.5,
+      55.8
+     ],
+     "unlimited": [
+      65.4,
+      75.3,
+      80.4
+     ]
+    }
+   ],
+   "3v3": {
+    "ten": 70.4,
+    "unlimited": 64.9,
+    "unl_min": 12.5,
+    "lower_with_unlimited": 15,
+    "below_50": 4
+   },
+   "5v5": {
+    "ten": 71.6,
+    "unlimited": 66.4,
+    "unl_min": 7.9,
+    "lower_with_unlimited": 14,
+    "below_50": 4
+   },
+   "10v10": {
+    "ten": 78.8,
+    "unlimited": 68.7,
+    "unl_min": 1.7,
+    "lower_with_unlimited": 16,
+    "below_50": 4
+   }
+  },
+  "tuned MA-PPO": {
+   "n": 8,
+   "per_commander": [
+    {
+     "tag": "ppo_t4_s2_30M",
+     "ten": [
+      85.0,
+      89.9,
+      95.2
+     ],
+     "unlimited": [
+      91.2,
+      95.1,
+      97.1
+     ]
+    },
+    {
+     "tag": "ppo_t4_s3_30M",
+     "ten": [
+      78.8,
+      87.0,
+      91.4
+     ],
+     "unlimited": [
+      91.7,
+      93.0,
+      95.9
+     ]
+    },
+    {
+     "tag": "ppo_t4_s4_30M",
+     "ten": [
+      85.7,
+      90.3,
+      95.4
+     ],
+     "unlimited": [
+      92.2,
+      94.7,
+      97.9
+     ]
+    },
+    {
+     "tag": "ppo_t4_s5_30M",
+     "ten": [
+      87.0,
+      87.8,
+      92.3
+     ],
+     "unlimited": [
+      92.2,
+      94.2,
+      96.1
+     ]
+    },
+    {
+     "tag": "ppo_t4_s6_30M",
+     "ten": [
+      84.0,
+      90.7,
+      96.0
+     ],
+     "unlimited": [
+      91.5,
+      94.2,
+      96.1
+     ]
+    },
+    {
+     "tag": "ppo_t4_s7_30M",
+     "ten": [
+      84.7,
+      90.7,
+      95.9
+     ],
+     "unlimited": [
+      92.6,
+      94.9,
+      97.9
+     ]
+    },
+    {
+     "tag": "ppo_t4_s8_30M",
+     "ten": [
+      85.3,
+      91.2,
+      95.6
+     ],
+     "unlimited": [
+      92.2,
+      94.4,
+      96.9
+     ]
+    },
+    {
+     "tag": "ppo_t4_s9_30M",
+     "ten": [
+      85.0,
+      91.1,
+      94.5
+     ],
+     "unlimited": [
+      93.1,
+      94.4,
+      96.6
+     ]
+    }
+   ],
+   "3v3": {
+    "ten": 84.4,
+    "unlimited": 92.1,
+    "unl_min": 91.2,
+    "lower_with_unlimited": 0,
+    "below_50": 0
+   },
+   "5v5": {
+    "ten": 89.8,
+    "unlimited": 94.4,
+    "unl_min": 93.0,
+    "lower_with_unlimited": 0,
+    "below_50": 0
+   },
+   "10v10": {
+    "ten": 94.5,
+    "unlimited": 96.8,
+    "unl_min": 95.9,
+    "lower_with_unlimited": 0,
+    "below_50": 0
+   }
+  }
+ },
+ "tuned_ppo": {
+  "settings": {
+   "pilot_win_3v3_10M": {
+    "t1": 81.10000000000001,
+    "t2": 78.7,
+    "t3": 80.80000000000001,
+    "t4": 87.5
+   },
+   "tie_pp": 2.0,
+   "choice": "t4",
+   "options": "--epochs 10 --eps 0.2 --lam 0.95 --ent1 0.01 --lr0 5e-5 --lr1 5e-6",
+   "final_seeds": [
+    2,
+    3,
+    4,
+    5,
+    6,
+    7,
+    8,
+    9
+   ],
+   "baseline_rllib_ppo_10M": {
+    "n": 20,
+    "mean": 62.7,
+    "min": 38.1,
+    "max": 87.5
+   },
+   "decided": "2026-12-03 00:32"
+  },
+  "seeds_done_jax": [
+   2,
+   3,
+   4,
+   5,
+   6,
+   7,
+   8,
+   9
+  ],
+  "seeds_done_jsbsim": [
+   2,
+   3,
+   4,
+   5,
+   6,
+   7,
+   8,
+   9
+  ],
+  "jax": {
+   "3v3": {
+    "tuned": {
+     "n": 8,
+     "mean": 84.4,
+     "min": 78.8,
+     "max": 87.0
+    },
+    "maspo": {
+     "n": 28,
+     "mean": 82.0,
+     "min": 61.7,
+     "max": 93.8
+    },
+    "mappo_default": {
+     "n": 28,
+     "mean": 70.4,
+     "min": 50.3,
+     "max": 92.8
+    },
+    "mappo_default_rllib": {
+     "n": 20,
+     "mean": 72.4,
+     "min": 53.7,
+     "max": 92.8
+    },
+    "tuned_minus_maspo": {
+     "diff": 2.5,
+     "p": 0.3304
+    },
+    "tuned_minus_default": {
+     "diff": 14.0,
+     "p": 0.0005
+    },
+    "tuned_minus_default_rllib": {
+     "diff": 12.1,
+     "p": 0.0026
+    }
+   },
+   "5v5": {
+    "tuned": {
+     "n": 8,
+     "mean": 89.8,
+     "min": 87.0,
+     "max": 91.2
+    },
+    "maspo": {
+     "n": 28,
+     "mean": 85.1,
+     "min": 68.7,
+     "max": 95.6
+    },
+    "mappo_default": {
+     "n": 28,
+     "mean": 71.6,
+     "min": 46.6,
+     "max": 95.6
+    },
+    "mappo_default_rllib": {
+     "n": 20,
+     "mean": 73.1,
+     "min": 46.6,
+     "max": 95.6
+    },
+    "tuned_minus_maspo": {
+     "diff": 4.8,
+     "p": 0.0356
+    },
+    "tuned_minus_default": {
+     "diff": 18.2,
+     "p": 0.0004
+    },
+    "tuned_minus_default_rllib": {
+     "diff": 16.7,
+     "p": 0.0018
+    }
+   },
+   "10v10": {
+    "tuned": {
+     "n": 8,
+     "mean": 94.5,
+     "min": 91.4,
+     "max": 96.0
+    },
+    "maspo": {
+     "n": 28,
+     "mean": 92.3,
+     "min": 79.8,
+     "max": 99.3
+    },
+    "mappo_default": {
+     "n": 28,
+     "mean": 78.8,
+     "min": 48.6,
+     "max": 98.3
+    },
+    "mappo_default_rllib": {
+     "n": 20,
+     "mean": 80.1,
+     "min": 48.6,
+     "max": 98.3
+    },
+    "tuned_minus_maspo": {
+     "diff": 2.2,
+     "p": 0.1949
+    },
+    "tuned_minus_default": {
+     "diff": 15.7,
+     "p": 0.0041
+    },
+    "tuned_minus_default_rllib": {
+     "diff": 14.4,
+     "p": 0.0088
+    }
+   }
+  },
+  "jsbsim": {
+   "3v3": {
+    "tuned": {
+     "n": 8,
+     "mean": 84.1,
+     "min": 81.3,
+     "max": 88.3
+    },
+    "maspo": {
+     "n": 28,
+     "mean": 81.4,
+     "min": 59.3,
+     "max": 94.7
+    },
+    "mappo_default": {
+     "n": 28,
+     "mean": 70.2,
+     "min": 54.7,
+     "max": 90.7
+    },
+    "mappo_default_rllib": {
+     "n": 20,
+     "mean": 72.1,
+     "min": 55.0,
+     "max": 90.7
+    },
+    "tuned_minus_maspo": {
+     "diff": 2.7,
+     "p": 0.3473
+    },
+    "tuned_minus_default": {
+     "diff": 13.9,
+     "p": 0.0007
+    },
+    "tuned_minus_default_rllib": {
+     "diff": 12.0,
+     "p": 0.003
+    }
+   },
+   "5v5": {
+    "tuned": {
+     "n": 8,
+     "mean": 90.8,
+     "min": 85.5,
+     "max": 95.5
+    },
+    "maspo": {
+     "n": 28,
+     "mean": 85.8,
+     "min": 69.0,
+     "max": 97.5
+    },
+    "mappo_default": {
+     "n": 28,
+     "mean": 71.7,
+     "min": 39.0,
+     "max": 94.0
+    },
+    "mappo_default_rllib": {
+     "n": 20,
+     "mean": 73.4,
+     "min": 39.0,
+     "max": 94.0
+    },
+    "tuned_minus_maspo": {
+     "diff": 5.0,
+     "p": 0.0388
+    },
+    "tuned_minus_default": {
+     "diff": 19.1,
+     "p": 0.0006
+    },
+    "tuned_minus_default_rllib": {
+     "diff": 17.4,
+     "p": 0.0022
+    }
+   },
+   "10v10": {
+    "tuned": {
+     "n": 8,
+     "mean": 95.9,
+     "min": 91.0,
+     "max": 99.0
+    },
+    "maspo": {
+     "n": 28,
+     "mean": 92.4,
+     "min": 82.0,
+     "max": 99.0
+    },
+    "mappo_default": {
+     "n": 28,
+     "mean": 79.1,
+     "min": 46.0,
+     "max": 99.0
+    },
+    "mappo_default_rllib": {
+     "n": 20,
+     "mean": 79.8,
+     "min": 46.0,
+     "max": 99.0
+    },
+    "tuned_minus_maspo": {
+     "diff": 3.5,
+     "p": 0.021
+    },
+    "tuned_minus_default": {
+     "diff": 16.7,
+     "p": 0.0038
+    },
+    "tuned_minus_default_rllib": {
+     "diff": 16.1,
+     "p": 0.0071
+    }
+   }
+  },
+  "stage_curves_3v3_jax": {
+   "tuned": {
+    "5": {
+     "n": 8,
+     "mean": 80.0,
+     "min": 76.6,
+     "max": 82.9
+    },
+    "10": {
+     "n": 8,
+     "mean": 79.5,
+     "min": 74.0,
+     "max": 87.6
+    },
+    "15": {
+     "n": 8,
+     "mean": 83.6,
+     "min": 77.2,
+     "max": 88.7
+    },
+    "20": {
+     "n": 8,
+     "mean": 84.1,
+     "min": 79.7,
+     "max": 89.0
+    },
+    "25": {
+     "n": 8,
+     "mean": 84.3,
+     "min": 79.3,
+     "max": 89.2
+    },
+    "30": {
+     "n": 8,
+     "mean": 84.4,
+     "min": 78.8,
+     "max": 87.0
+    }
+   },
+   "default_rllib": {
+    "5": {
+     "n": 20,
+     "mean": 58.7,
+     "min": 33.6,
+     "max": 80.3
+    },
+    "10": {
+     "n": 20,
+     "mean": 62.7,
+     "min": 38.1,
+     "max": 87.5
+    },
+    "15": {
+     "n": 20,
+     "mean": 67.2,
+     "min": 40.0,
+     "max": 88.3
+    },
+    "20": {
+     "n": 20,
+     "mean": 69.5,
+     "min": 47.3,
+     "max": 91.8
+    },
+    "25": {
+     "n": 20,
+     "mean": 70.9,
+     "min": 45.1,
+     "max": 91.8
+    },
+    "30": {
+     "n": 20,
+     "mean": 72.4,
+     "min": 53.7,
+     "max": 92.8
+    }
+   }
+  }
+ },
+ "skill_library": {
+  "jax": {
+   "3v3": {
+    "jax_skills": {
+     "n": 8,
+     "mean": 77.4,
+     "min": 61.7,
+     "max": 88.7
+    },
+    "cpu_skills": {
+     "n": 6,
+     "mean": 75.6,
+     "min": 70.8,
+     "max": 82.6
+    },
+    "diff": -1.9,
+    "p": 0.6513
+   },
+   "5v5": {
+    "jax_skills": {
+     "n": 8,
+     "mean": 81.9,
+     "min": 68.7,
+     "max": 92.0
+    },
+    "cpu_skills": {
+     "n": 6,
+     "mean": 80.2,
+     "min": 71.6,
+     "max": 88.1
+    },
+    "diff": -1.6,
+    "p": 0.6597
+   },
+   "10v10": {
+    "jax_skills": {
+     "n": 8,
+     "mean": 92.2,
+     "min": 84.8,
+     "max": 97.9
+    },
+    "cpu_skills": {
+     "n": 6,
+     "mean": 87.0,
+     "min": 76.5,
+     "max": 94.2
+    },
+    "diff": -5.2,
+    "p": 0.0972
+   }
+  },
+  "jsbsim": {
+   "3v3": {
+    "jax_skills": {
+     "n": 8,
+     "mean": 76.5,
+     "min": 59.3,
+     "max": 87.7
+    },
+    "cpu_skills": {
+     "n": 6,
+     "mean": 73.9,
+     "min": 64.7,
+     "max": 81.7
+    },
+    "diff": -2.6,
+    "p": 0.5854
+   },
+   "5v5": {
+    "jax_skills": {
+     "n": 8,
+     "mean": 83.7,
+     "min": 76.0,
+     "max": 91.0
+    },
+    "cpu_skills": {
+     "n": 6,
+     "mean": 78.3,
+     "min": 70.5,
+     "max": 89.5
+    },
+    "diff": -5.4,
+    "p": 0.1369
+   },
+   "10v10": {
+    "jax_skills": {
+     "n": 8,
+     "mean": 91.9,
+     "min": 87.0,
+     "max": 98.0
+    },
+    "cpu_skills": {
+     "n": 6,
+     "mean": 86.7,
+     "min": 74.0,
+     "max": 95.0
+    },
+    "diff": -5.2,
+    "p": 0.1172
+   }
+  }
+ },
+ "planner_robustness": {
+  "RLlib s3": {
+   "off": 79.0,
+   "plan": 97.0,
+   "wrong_hit_prob": 96.0,
+   "wrong_opp_skills": 91.0,
+   "ammo_off": 79.0,
+   "ammo_plan": 93.0
+  },
+  "RLlib s1": {
+   "off": 88.0,
+   "plan": 100.0,
+   "wrong_hit_prob": 99.0,
+   "wrong_opp_skills": 98.0,
+   "ammo_off": 88.0,
+   "ammo_plan": 97.0
+  },
+  "RLlib s8": {
+   "off": 83.0,
+   "plan": 99.0,
+   "wrong_hit_prob": 100.0,
+   "wrong_opp_skills": 96.0,
+   "ammo_off": 85.0,
+   "ammo_plan": 100.0
+  },
+  "public s4": {
+   "off": 88.0,
+   "plan": 99.0,
+   "wrong_hit_prob": 100.0,
+   "wrong_opp_skills": 97.0,
+   "ammo_off": 95.0,
+   "ammo_plan": 99.0
+  },
+  "public s7": {
+   "off": 60.0,
+   "plan": 88.0,
+   "wrong_hit_prob": 96.0,
+   "wrong_opp_skills": 87.0,
+   "ammo_off": 80.0,
+   "ammo_plan": 94.0
+  },
+  "mean": {
+   "off": 79.6,
+   "plan": 96.6,
+   "wrong_hit_prob": 98.2,
+   "wrong_opp_skills": 93.8,
+   "ammo_off": 85.4,
+   "ammo_plan": 96.6
+  }
+ },
+ "crossplay_ppo5": {
+  "participants": 24,
+  "ordered_pairs": 576,
+  "mean_score": {
+   "ATK": 0.339,
+   "D1b1": 0.614,
+   "D1b2": 0.598,
+   "D1b3": 0.599,
+   "HH1": 0.445,
+   "HH2": 0.518,
+   "HH3": 0.58,
+   "HH4": 0.598,
+   "HH5": 0.55,
+   "MARS": 0.447,
+   "PPO": 0.323,
+   "PPO1": 0.446,
+   "PPO3": 0.281,
+   "PPOR1": 0.383,
+   "PPOR2": 0.448,
+   "RL1": 0.593,
+   "RL2": 0.585,
+   "RL3": 0.457,
+   "RL4": 0.727,
+   "RL5": 0.502,
+   "SCR": 0.17,
+   "X1": 0.585,
+   "X2": 0.584,
+   "X3": 0.628
+  },
+  "maspo_vs_mappo": {
+   "mappo": [
+    "PPO",
+    "PPO1",
+    "PPO3",
+    "PPOR1",
+    "PPOR2"
+   ],
+   "mean_score_maspo": 0.665,
+   "pairs": 50,
+   "maspo_ahead": 47,
+   "perm_p_one_sided": 0.0013
+  }
+ }
+}

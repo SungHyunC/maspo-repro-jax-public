@@ -118,6 +118,8 @@ def main():
     ap.add_argument("--no_diagonal", action="store_true", help="skip self-play pairs (a participant against itself)")
     ap.add_argument("--shard", default="0/1", help="i/k: play the pairs whose index is i mod k")
     ap.add_argument("--only_blue", default=None, help="11-09: comma list, play only the pairs with one of these as blue")
+    ap.add_argument("--involving", default=None,
+                    help="12-02: comma list, play only the pairs with one of these on either side (new participants)")
     ap.add_argument("--out", required=True)
     ap.add_argument("participants", nargs="+", help="NAME=SPEC")
     a = ap.parse_args()
@@ -140,6 +142,9 @@ def main():
     pairs = [(b, r) for b, r in itertools.product(names, names) if not (a.no_diagonal and b == r)]
     if a.only_blue:
         pairs = [(b, r) for b, r in pairs if b in a.only_blue.split(",")]
+    if a.involving:
+        inv = set(a.involving.split(","))
+        pairs = [(b, r) for b, r in pairs if b in inv or r in inv]
     pairs = [p for j, p in enumerate(pairs) if j % k_sh == i_sh]
     res = json.load(open(a.out)) if os.path.exists(a.out) else {}
     res.setdefault("config", {"skills": a.skills, "n": a.n, "strategy": a.strategy, "horizon": a.horizon,

@@ -123,14 +123,14 @@ footer div{max-width:1100px;margin:0 auto}
   <div class="topin">
     <div>
       <h1>MA-SPO 공중전 강화학습 재현 연구 해설</h1>
-      <p class="lede"><b>결론부터.</b> 논문(arXiv:2510.11474)의 핵심 주장인 "계층형 지휘관이 평면형 정책보다 압도적으로 낫다"와 "MA-SPO가 MA-PPO보다 낫다"는 재현되었다. 3대3 승률 90%라는 수치는 학습 시드 하나의 좋은 결과에 가깝다. 우리 지휘관 28개의 JSBSim 평균은 81%이고, 범위는 59~95%다.</p>
+      <p class="lede"><b>결론부터.</b> 논문(arXiv:2510.11474)의 핵심 주장인 "계층형 지휘관이 평면형 정책보다 압도적으로 낫다"는 재현되었다. "MA-SPO가 MA-PPO보다 낫다"는 두 알고리즘에 같은 학습 설정을 쓰는 논문 방식에서만 재현되었다. PPO의 설정만 고치면 MA-PPO도 MA-SPO만큼 이긴다(24절). 3대3 승률 90%라는 수치는 학습 시드 하나의 좋은 결과에 가깝다. 우리 지휘관 28개의 JSBSim 평균은 81%이고, 범위는 59~95%다.</p>
       <p>차이를 만든 것은 순서대로 셋이다. 학습 시드, 논문에 적히지 않은 탄약 제한(기체당 연사 10회), 그리고 고도 한계 추락이다. 이후 승률을 정당하게 올리는 방법을 찾았다. 추락을 막는 안전 장치를 달면 96%, 시험 시점에 15초 앞을 시뮬레이션해 보고 고르는 '미리 보기'를 쓰면 98%가 된다. 미리 보기는 원래 시뮬레이터(JSBSim)에서도 지휘관 16개가 모두 올랐다(80.3 → 98.4%). 다만 둘 다 학습법 자체의 개선이 아니라 학습법 위에 얹는 장치다. 학습법을 바꾼 연구 확장 넷(다양한 상대, 관측 보강, 목표 선택, 긴 전투 학습)은 확실한 개선으로 판정되지 않았다.</p>
       <div class="facts">
         <div><b>28개</b><span>논문 방식으로 학습한 MA-SPO 지휘관 (시드). MA-PPO도 28개</span></div>
         <div><b>81 / 86 / 92%</b><span>JSBSim 승률 3대3 / 5대5 / 10대10 (논문 90 / 87 / 83)</span></div>
         <div><b>약 7배</b><span>JAX로 다시 만든 시뮬레이터의 지휘관 학습 속도 (6일 → 21시간)</span></div>
         <div><b>−0.17%p</b><span>같은 정책의 두 시뮬레이터 승률 차 (435쌍 평균)</span></div>
-        <div><b>+11~14%p</b><span>MA-SPO − MA-PPO, JSBSim (지휘관 28개 대 28개)</span></div>
+        <div><b>+11~14%p</b><span>MA-SPO − MA-PPO, 같은 학습 설정 (28개 대 28개). PPO 설정을 고치면 차이 없음 (24절)</span></div>
         <div><b>98.4%</b><span>미리 보기, JSBSim 3대3 (지휘관 16개 모두 상승)</span></div>
       </div>
     </div>
@@ -2261,6 +2261,7 @@ footer div{max-width:1100px;margin:0 auto}
 <tr><td>11/20</td><td>서버 재부팅</td><td>학습 4개가 마지막 저장 지점에서 다시 시작, 결과 손실 없음</td></tr>
 <tr><td>11/17–11/23</td><td>미리 보기의 JSBSim 확인, 연구 확장 최종 판정, MA-PPO 16개, 기준 지휘관 교차 대전</td><td>JSBSim에서도 미리 보기 16/16 상승. 긴 전투 학습은 출발점보다 낫다고 증명 못 함. B2 · B4 효과 없음. MA-SPO가 MA-PPO보다 12~15%p 높음</td></tr>
 <tr><td>11/23–12/01</td><td>RLlib 방식 MA-SPO · MA-PPO 시드 9~20 학습과 평가</td><td>시드 28개씩: MA-SPO가 MA-PPO보다 11~14%p 높음 (12·23절)</td></tr>
+<tr><td>12/2–12/6</td><td>남은 허점 보완: 탄약 무제한 전원, 교차 대전 MA-PPO 5개, 미리 보기 견고성 5개, 다른 스킬 라이브러리, PPO 튜닝 8시드</td><td>PPO 설정을 고치면 MA-SPO와 차이 없음. 나머지 결론은 그대로 (24절)</td></tr>
 </tbody>
 </table>
 <p>저자 답변으로 확인한 것: 결정 주기(물리 10스텝), 기관포 반각(8°), 지휘관 학습 단위(배치 3,000 지휘 스텝), 평가 지평(학습의 10배), 스킬의 연속 행동. 이것과 논문 본문을 반영한 구현을 <b>v4</b>라 부르고, 이후 모든 "논문 방식" 실험의 기준으로 삼았다.</p>
@@ -2462,6 +2463,7 @@ footer div{max-width:1100px;margin:0 auto}
 <tr><td>MA-PPO (시드 28개 평균)</td><td>88 / 82 / 80</td><td>70 / 72 / 79</td><td>70 / 72 / 79</td><td><span class="tag n">낮음</span></td></tr>
 <tr><td>└ 공개 코드식 (시드 8개)</td><td>–</td><td>65 / 68 / 76</td><td>66 / 67 / 78</td><td></td></tr>
 <tr><td>└ RLlib식 (시드 20개)</td><td>–</td><td>72 / 73 / 80</td><td>72 / 73 / 80</td><td></td></tr>
+<tr><td>MA-PPO 튜닝 설정 (새 시드 8개, 12월)</td><td>–</td><td>84 / 90 / 95</td><td>84 / 91 / 96</td><td><span class="tag y">MA-SPO와 비슷</span></td></tr>
 <tr><td>MA-MARS (시드 1, 논문 밖)</td><td>–</td><td>68 / 77 / 90</td><td>66 / 80 / 95</td><td>–</td></tr>
 <tr><td>FC-SPO (평면형)</td><td>0 / 0 / 0</td><td>4 / 2 / 2</td><td>5 / 1 / 4</td><td><span class="tag y">재현</span></td></tr>
 </tbody>
@@ -2469,10 +2471,10 @@ footer div{max-width:1100px;margin:0 auto}
 <p class="small">승률 % (3대3 / 5대5 / 10대10).</p>
 <ul>
 <li><b>계층형이 평면형보다 압도적이다</b>: 재현. FC-SPO는 학습 중에도 평가에서도 거의 이기지 못했고, 패배의 대부분이 추락이었다.</li>
-<li><b>MA-SPO가 MA-PPO보다 높다</b>: 방향은 재현, 차이는 더 크다. MA-SPO 28개 대 MA-PPO 28개(공개 코드식 8개, RLlib식 20개씩)에서 JAX +11.6 / +13.4 / +13.5%p, JSBSim +11.2 / +14.1 / +13.3%p였다(순열 검정 20만 번, 모두 p &lt; 0.0001). 같은 업데이트 방식끼리도 방향이 같다(JAX 공개 코드식 +12.0 / +14.0 / +16.6, RLlib식 +11.4 / +13.2 / +12.3%p). 11월에 새로 학습한 시드 9~20(12쌍)만 따로 봐도 JAX +9.4 / +13.7 / +14.0%p, JSBSim +10.6 / +13.6 / +15.1%p로 같은 결론이다(쌍 비교 부호 뒤집기 검정 p 0.007~0.04). 논문의 차이(2~5%p)보다 크다. 시드에 따른 흔들림(JAX 3대3 표준편차 MA-SPO 6.9%p, MA-PPO 10.1%p)과 비슷한 크기지만, 시드가 많아 통계적으로 확실히 구별된다.</li>
-<li>MA-PPO는 학습이 불안정해, 공개 코드식 시드 일부는 정책 엔트로피가 0으로 떨어지며 붕괴했다. 탄약 무제한 평가에서는 MA-PPO 일부 시드가 3대3 12~22%까지 무너졌다(공개 코드식 시드 5·6). MA-SPO는 같은 평가(10월 시드 16개)에서 가장 낮은 것이 77%였다. PPO 성능이 구현 세부와 하이퍼파라미터에 민감하다는 기존 보고와 맞는다.</li>
+<li><b>MA-SPO가 MA-PPO보다 높다</b>: 논문 방식(두 알고리즘이 같은 학습 설정)에서는 방향이 재현되고 차이는 더 크다. MA-SPO 28개 대 MA-PPO 28개(공개 코드식 8개, RLlib식 20개씩)에서 JAX +11.6 / +13.4 / +13.5%p, JSBSim +11.2 / +14.1 / +13.3%p였다(순열 검정 20만 번, 모두 p &lt; 0.0001). 같은 업데이트 방식끼리도 방향이 같다(JAX 공개 코드식 +12.0 / +14.0 / +16.6, RLlib식 +11.4 / +13.2 / +12.3%p). 11월에 새로 학습한 시드 9~20(12쌍)만 따로 봐도 JAX +9.4 / +13.7 / +14.0%p, JSBSim +10.6 / +13.6 / +15.1%p로 같은 결론이다(쌍 비교 부호 뒤집기 검정 p 0.007~0.04). 논문의 차이(2~5%p)보다 크다. 시드에 따른 흔들림(JAX 3대3 표준편차 MA-SPO 6.9%p, MA-PPO 10.1%p)과 비슷한 크기지만, 시드가 많아 통계적으로 확실히 구별된다. <b>다만 이 차이는 PPO의 학습 설정에서 나온다.</b> PPO 설정만 MAPPO 권장 쪽으로 고치면 MA-PPO(새 시드 8개)가 JAX 84 / 90 / 95%, JSBSim 84 / 91 / 96%로 MA-SPO보다 낮지 않다(24절).</li>
+<li>MA-PPO는 학습이 불안정해, 공개 코드식 시드 일부는 정책 엔트로피가 0으로 떨어지며 붕괴했다. 탄약 무제한 평가(12월에 기준 지휘관 56개 전부로 넓힘)에서는 기존 설정 MA-PPO 28개 가운데 15개의 3대3 승률이 떨어졌고 4개는 50% 아래로 무너졌다(공개 코드식 5번 13%, 공개 코드식 6번 22%, RLlib식 10번 25%, RLlib식 16번 38%). 3대3에서 MA-SPO 28개와 튜닝한 MA-PPO 8개는 모두 올랐다(5대5·10대10에서는 이미 95% 이상이던 MA-SPO 1~2개만 1.4%p 이내로 조금 떨어졌다). PPO 성능이 하이퍼파라미터에 민감하다는 기존 보고와 맞는다.</li>
 </ul>
-<div class="easy" data-k="baseline"><b>쉽게 말하면</b><p>계층형(지휘관 + 스킬)은 대부분 이기고, 계층 없이 조종부터 승패까지 한 번에 배우려던 평면형은 거의 이기지 못한다. SPO로 배운 지휘관이 PPO로 배운 지휘관보다 평균 11~14점 높다. 28명씩 가르쳐 비교했으므로 우연으로 보기 어렵다.</p></div>
+<div class="easy" data-k="baseline"><b>쉽게 말하면</b><p>계층형(지휘관 + 스킬)은 대부분 이기고, 계층 없이 조종부터 승패까지 한 번에 배우려던 평면형은 거의 이기지 못한다. 같은 학습 설정이면 SPO로 배운 지휘관이 PPO로 배운 지휘관보다 평균 11~14점 높다. 28명씩 가르쳐 비교했으므로 우연은 아니다. 그런데 PPO에 맞는 설정으로 가르치면 그 차이가 사라진다(24절).</p></div>
 <figure class="plate"><div class="scroll"><img src="figs/spo_ppo_all.png" alt="MA-SPO 28개(파랑) 대 MA-PPO 28개(초록), 왼쪽 JAX 1,000판, 오른쪽 JSBSim 300·200·100판. 동그라미는 공개 코드식, 세모는 RLlib식 업데이트, 가로선과 막대는 평균과 95% 신뢰구간. 위의 숫자는 평균 차이와 순열 검정 p. 시드 편차가 크지만 시드가 많아 두 집단이 확실히 구별된다." loading="lazy"></div><figcaption>MA-SPO 28개(파랑) 대 MA-PPO 28개(초록), 왼쪽 JAX 1,000판, 오른쪽 JSBSim 300·200·100판. 동그라미는 공개 코드식, 세모는 RLlib식 업데이트, 가로선과 막대는 평균과 95% 신뢰구간. 위의 숫자는 평균 차이와 순열 검정 p. 시드 편차가 크지만 시드가 많아 두 집단이 확실히 구별된다.</figcaption></figure>
 <h3>지휘관 학습 곡선 (논문 Fig. 5)</h3>
 <figure class="plate"><div class="scroll"><img src="figs/tfig_fig5.png" alt="지휘관 학습 곡선 (시드 수는 범례). (a) 평균 에피소드 보상, (b) 판당 격추에서 손실을 뺀 값. 실선은 시드 평균, 음영은 최소~최대. 30M에서 평균 보상은 MA-SPO 공개 코드식 0.59, RLlib식 0.79, MA-PPO 0.15, FC-SPO −0.73. 순서는 논문과 같다." loading="lazy"></div><figcaption>지휘관 학습 곡선 (시드 수는 범례). (a) 평균 에피소드 보상, (b) 판당 격추에서 손실을 뺀 값. 실선은 시드 평균, 음영은 최소~최대. 30M에서 평균 보상은 MA-SPO 공개 코드식 0.59, RLlib식 0.79, MA-PPO 0.15, FC-SPO −0.73. 순서는 논문과 같다.</figcaption></figure>
@@ -3489,12 +3491,12 @@ footer div{max-width:1100px;margin:0 auto}
 <thead><tr><th>항목</th><th>논문</th><th>우리 결과</th><th>판정</th><th>이유</th></tr></thead>
 <tbody>
 <tr><td>계층형 ≫ 평면형</td><td>FC-SPO 0%</td><td>FC-SPO 2~5%</td><td><span class="tag y">재현</span></td><td>평면형은 1,500초 보상을 0.1초 조종으로 배우지 못함</td></tr>
-<tr><td>MA-SPO &gt; MA-PPO</td><td>2~5%p 차이</td><td>약 11~14%p 차이 (28 대 28, p &lt; 0.0001)</td><td><span class="tag y">방향 재현</span></td><td>MA-PPO가 불안정. 일부 시드 붕괴</td></tr>
+<tr><td>MA-SPO &gt; MA-PPO</td><td>2~5%p 차이</td><td>같은 설정: 약 11~14%p 차이 (28 대 28, p &lt; 0.0001). PPO 설정을 고치면 차이 없음 (새 시드 8개)</td><td><span class="tag m">같은 설정에서만</span></td><td>차이는 PPO의 학습 설정에서 나옴 (24절)</td></tr>
 <tr><td>MA-SPO 3대3 승률</td><td>90%</td><td>평균 81% (59~95%)</td><td><span class="tag m">분포 안</span></td><td>시드 편차, 탄약 제한, 고도 추락</td></tr>
 <tr><td>MA-SPO 5대5</td><td>87%</td><td>86%</td><td><span class="tag y">재현</span></td><td></td></tr>
 <tr><td>MA-SPO 10대10</td><td>83%</td><td>92%</td><td><span class="tag n">우리가 높음</span></td><td>편대 크기 추세가 반대</td></tr>
 <tr><td>편대 크기 추세</td><td>커질수록 하락</td><td>커질수록 상승 (28개 모두)</td><td><span class="tag n">반대</span></td><td>손실 교환비 0.66~0.71 &gt; 0.5. 규칙 차이 신호</td></tr>
-<tr><td>MA-PPO Table I</td><td>88 / 82 / 80</td><td>70 / 72 / 79 (28개 평균, JAX)</td><td><span class="tag n">낮음</span></td><td>PPO 불안정, 구현 민감</td></tr>
+<tr><td>MA-PPO Table I</td><td>88 / 82 / 80</td><td>70 / 72 / 79 (28개 평균, JAX). 튜닝하면 84 / 90 / 95 (8개)</td><td><span class="tag n">낮음</span></td><td>PPO 설정에 민감 (24절)</td></tr>
 <tr><td>옵션 비율 (공격)</td><td>72~77%</td><td>47~63%</td><td><span class="tag n">재현 안 됨</span></td><td>우리 공격 스킬의 장시간 추락</td></tr>
 <tr><td>1대1 결투</td><td>64/21/15, 56/25/19</td><td>28/48/24, 8/56/36</td><td><span class="tag n">재현 안 됨</span></td><td>L4가 L3보다 크게 낫지 않음(F-16), 고도 유지 실패(A-4)</td></tr>
 <tr><td>L1 SPO ≥ PPO (Fig. 4)</td><td>조금 높음</td><td>6개 중 5개 높음, 공격은 크게</td><td><span class="tag y">방향 재현</span></td><td>시드 1개씩</td></tr>
@@ -3504,7 +3506,7 @@ footer div{max-width:1100px;margin:0 auto}
 <tr><td>시드 수와 편차</td><td>언급 없음</td><td>28개, 3대3 표준편차 약 7~8%p</td><td><span class="tag m">미기재</span></td><td></td></tr>
 </tbody>
 </table></div>
-<div class="easy" data-k="diff"><b>쉽게 말하면</b><p>핵심 결론(계층형이 훨씬 낫다, SPO가 PPO보다 낫다)은 같게 나왔다. 숫자 몇 개(3대3 90%, 편대가 커질수록 떨어지는 추세, 공격 비율, 1대1 결투)는 달랐고, 그 차이는 대부분 시드 운과 논문에 적히지 않은 규칙으로 설명된다.</p></div>
+<div class="easy" data-k="diff"><b>쉽게 말하면</b><p>핵심 결론 가운데 "계층형이 훨씬 낫다"는 같게 나왔고, "SPO가 PPO보다 낫다"는 같은 학습 설정일 때만 맞았다. 숫자 몇 개(3대3 90%, 편대가 커질수록 떨어지는 추세, 공격 비율, 1대1 결투)는 달랐고, 그 차이는 대부분 시드 운과 논문에 적히지 않은 규칙으로 설명된다.</p></div>
 <div class="why"><b>그래서 논문 수치를 어떻게 읽어야 하나</b>
 <p>논문 수치가 틀렸다고 볼 근거는 없다. 3대3과 5대5는 우리 시드 분포 안에 있고, 탄약 규칙에 따라서는 시드 평균으로도 나온다. 반대로 우리가 시드 1(72%)만 보고 "재현 실패"라고 했다면 틀렸을 것이다. 다만 논문은 시드 수와 편차, 탄약 같은 환경 규칙을 밝히지 않아 정확한 재현과 공정한 비교가 어렵다. 편대 크기 추세가 반대이고 옵션 비율과 결투가 다르다는 점은, 저자의 환경과 공개 코드 사이에 우리가 모르는 차이가 더 있음을 시사한다.</p>
 </div>
@@ -3540,7 +3542,7 @@ footer div{max-width:1100px;margin:0 auto}
 <li><b>약 7배 빠른 학습, 13배 빠른 평가.</b> 지휘관 하나가 약 6일(143~151시간)에서 약 21시간으로 줄었다. CPU였다면 약 1.9년 걸릴 지휘관 학습량을 7주 남짓에 했다.</li>
 <li><b>결과를 원래 시뮬레이터에서 믿을 수 있다.</b> 다섯 단계 동등성 검증으로, JAX에서 학습한 정책을 JSBSim에 그대로 쓸 수 있음을 보였다. 이 절차는 다른 비행 시뮬레이터 이식에도 쓸 수 있다.</li>
 <li><b>시드를 많이 쓸 수 있다.</b> MA-SPO 28개, MA-PPO 28개, 확장 실험 시드 수십 개(두 시뮬레이터에서 모두 평가한 지휘관 145개). 덕분에 시드 1개 비교로는 보이지 않거나 잘못 보이는 것을 바로잡았다.</li>
-<li><b>스스로 정정한 결론이 셋이다.</b> 평가 상대로 학습한 X의 이득(불공정), D1b의 높은 승률(명세 게이밍), 구현 방식의 +17%p(시드 운으로 부풀려짐).</li>
+<li><b>스스로 정정한 결론이 넷이다.</b> 평가 상대로 학습한 X의 이득(불공정), D1b의 높은 승률(명세 게이밍), 구현 방식의 +17%p(시드 운으로 부풀려짐), 그리고 MA-SPO의 MA-PPO 대비 우위(PPO의 학습 설정 때문, 24절).</li>
 <li><b>승률을 분해해 본다.</b> 격추, 자멸, 탄약 소진, 전투 길이를 따로 보고하므로 꼼수와 진짜 개선을 구별할 수 있다.</li>
 <li><b>RLlib식 업데이트는 3대3에서 도움이 될 수 있다</b>(+8.7%p, p = 0.03). 다만 크기는 불확실하다.</li>
 <li><b>다시 학습하지 않고 올리는 방법을 찾았다.</b> 안전 장치(80.5 → 96%)와 미리 보기(JAX 81.5 → 98.2%, JSBSim 80.3 → 98.4%)는 이미 학습한 지휘관에 바로 붙일 수 있다.</li>
@@ -3567,8 +3569,71 @@ footer div{max-width:1100px;margin:0 auto}
 <li><b>동등성 재계산</b>: 두 시뮬레이터에서 모두 평가한 지휘관이 145개(435쌍)로 늘었고, 승률 차 평균 −0.17%p, TOST ±0.39%p로 10월(126쌍, −0.56%p, ±1.05%p)보다 더 좁은 범위에서 같았다(10절).</li>
 <li><b>속도 수치 정정</b>: 지휘관 학습 시간을 v4 설정의 실측으로 다시 계산해 '약 8일, 10배'를 '약 6일, 7배'로 고쳤다. 예전 값은 이산 행동(v3) 시기의 CPU 속도였다.</li>
 <li><b>원고</b>: 학위논문, KIISE, IEEE, TMLR, arXiv 다섯 원고를 모두 LaTeX로 이 수치에 맞췄다. 3대3 승률 향상 연구(17~19절)는 긴 원고(학위논문, TMLR, arXiv)에만 넣었다.</li>
+<li><b>12월 2~6일 보완</b>: 남은 허점 다섯 가지를 새 실험으로 메웠다. MA-SPO와 MA-PPO의 차이가 PPO의 학습 설정에서 나온다는 것이 드러났다(24절).</li>
 <li><b>남은 일</b>: 앙상블의 JSBSim 확인은 아직 하지 않았다(구현은 간단).</li>
 </ul>
+</section>
+
+<section id="s-gap">
+<h2><small>24. 남은 허점 보완 (12월 2~6일)</small>PPO의 학습 설정만 고치면 MA-PPO도 MA-SPO만큼 이긴다. 나머지 결론은 그대로다</h2>
+<p>12월 1일까지의 결과에 남아 있던 허점 다섯 가지를 새 실험으로 메웠다. A100 조각을 약 350 조각-시간 썼고, 수치는 모두 결과 파일에서 다시 읽었다(<code>report_v4/gapfill.json</code>).</p>
+<h3>1. PPO의 학습 설정을 고치면 차이가 사라진다</h3>
+<p>지금까지의 MA-PPO는 논문처럼 MA-SPO와 같은 학습 설정(에폭 30, 클립 0.25, GAE λ 1.0, 엔트로피 0.05→0, 학습률 1e-4→1e-5)으로 학습했다. 이 설정이 PPO에 불리할 수 있어서, MAPPO 연구(Yu 외, 2022)의 권장 쪽으로 단계적으로 바꾼 네 설정을 시드 1개·10M 걸음으로 먼저 비교했다(t1 에폭 10; t2 + 클립 0.2, λ 0.95; t3 + 엔트로피 하한 0.01; t4 + 학습률 절반). 결과를 보기 전에 정한 규칙(10M에서 Table I 3대3 승률이 가장 높은 설정, 2%p 안이면 바꾼 것이 적은 설정)에 따라 t4가 뽑혔다(t1 81.1, t2 78.7, t3 80.8, t4 87.5%; 기존 설정 20개의 10M 평균 62.7%). 고르는 데 쓴 시드 1은 빼고, 새 시드 2~9로 30M까지 학습해 두 시뮬레이터에서 평가했다.</p>
+<div class="scroll"><table>
+<caption>Table I 승률 (%, 3대3 / 5대5 / 10대10). JAX는 1,000판, JSBSim은 300 · 200 · 100판</caption>
+<thead><tr><th>지휘관</th><th class="n">JAX</th><th class="n">JSBSim</th></tr></thead>
+<tbody>
+<tr><td>기존 설정 MA-PPO (28개)</td><td class="n">70.4 / 71.6 / 78.8</td><td class="n">70.2 / 71.7 / 79.1</td></tr>
+<tr class="hl"><td><b>튜닝 MA-PPO (새 시드 8개)</b></td><td class="n">84.4 / 89.8 / 94.5</td><td class="n">84.1 / 90.8 / 95.9</td></tr>
+<tr><td>MA-SPO (28개)</td><td class="n">82.0 / 85.1 / 92.3</td><td class="n">81.4 / 85.8 / 92.4</td></tr>
+<tr><td>튜닝 MA-PPO − MA-SPO (p)</td><td class="n">+2.5 (0.33) / +4.8 (0.04) / +2.2 (0.19)</td><td class="n">+2.7 (0.35) / +5.0 (0.04) / +3.5 (0.02)</td></tr>
+</tbody>
+</table></div>
+<ul>
+<li><b>튜닝한 MA-PPO는 두 시뮬레이터의 모든 크기에서 MA-SPO보다 낮지 않다.</b> 차이는 +2~+5%p이고, 여섯 비교를 Holm 방법으로 함께 보정하면 유의한 것이 없다. 기존 설정 MA-PPO보다는 14~19%p 높다.</li>
+<li>따라서 논문의 "MA-SPO가 MA-PPO보다 낫다"는 PPO를 SPO와 같은 설정으로 학습했을 때의 결과다. SPO라는 알고리즘 자체가 더 낫다는 근거는 되지 못한다.</li>
+<li>단서가 셋 있다. MA-SPO는 따로 튜닝하지 않았다(논문 설정 그대로)라서, 두 알고리즘을 모두 최적으로 맞춘 비교는 남아 있다. 설정은 시드 1개 예비 비교로 골랐다(그래서 최종 비교는 새 시드로 했다). 튜닝한 MA-PPO는 교차 대전에 넣지 않았다.</li>
+</ul>
+<div class="easy" data-k="tune"><b>쉽게 말하면</b><p>두 반을 같은 교재로 가르쳤더니 SPO 반이 11~14점 앞섰다. 그런데 그 교재는 SPO 반에 맞춘 것이었다. PPO 반에 맞는 교재로 바꾸자 PPO 반도 SPO 반만큼 점수가 나왔다. 앞섰던 이유는 학생(알고리즘)이 아니라 교재(학습 설정)에 있었던 것이다.</p></div>
+<h3>2. 탄약 무제한 평가를 기준 지휘관 전부로</h3>
+<div class="scroll"><table>
+<caption>JAX Table I 승률 (%, 3대3 / 5대5 / 10대10): 연사 10회와 탄약 무제한</caption>
+<thead><tr><th>지휘관</th><th class="n">연사 10회</th><th class="n">탄약 무제한</th><th class="n">3대3에서 떨어진 수</th><th class="n">50% 아래</th></tr></thead>
+<tbody>
+<tr><td>MA-SPO (28개)</td><td class="n">82.0 / 85.1 / 92.3</td><td class="n">89.7 / 92.3 / 96.2</td><td class="n">0개</td><td class="n">0개</td></tr>
+<tr><td>기존 설정 MA-PPO (28개)</td><td class="n">70.4 / 71.6 / 78.8</td><td class="n">64.9 / 66.4 / 68.7</td><td class="n">15개</td><td class="n">4개</td></tr>
+<tr><td>튜닝 MA-PPO (8개)</td><td class="n">84.4 / 89.8 / 94.5</td><td class="n">92.1 / 94.4 / 96.8</td><td class="n">0개</td><td class="n">0개</td></tr>
+</tbody>
+</table></div>
+<p>기존 설정 MA-PPO는 절반 넘게 연사 10회 규칙 덕분에 이겼고, 넷은 탄약이 무제한이면 무너졌다(공개 코드식 5번 13%, 공개 코드식 6번 22%, RLlib식 10번 25%, RLlib식 16번 38%). MA-SPO(3대3에서 28개 모두)와 튜닝한 MA-PPO(8개, 모든 크기)는 탄약이 많아질수록 더 잘 싸운다. 5대5·10대10에서 떨어진 MA-SPO 1~2개는 이미 95% 이상이던 지휘관의 1.4%p 이내 변화다. 10월에 본 "MA-PPO는 탄약 무제한에서 무너진다"는 현상도 PPO 알고리즘보다 기존 설정의 문제였다.</p>
+<h3>3. 교차 대전에 MA-PPO 5개</h3>
+<p>10월의 교차 대전(참가자 20개, MA-PPO는 공개 코드식 2번 하나뿐)에 MA-PPO 넷(공개 코드식 1·3번, RLlib식 1·2번)을 더했다. 참가자 24개, 순서쌍 576개를 500판씩 치렀다. MA-SPO 10개는 기존 설정 MA-PPO 5개와 맞붙은 50쌍 가운데 47쌍에서 앞섰다(평균 점수 0.665, 0.5가 대등; 순열 검정 p = 0.0013). 같은 설정끼리의 맞대결에서도 MA-SPO가 강하다는 뜻이다. 튜닝한 MA-PPO는 이 대전에 넣지 않았다.</p>
+<h3>4. 다른 스킬 라이브러리</h3>
+<p>지금까지의 지휘관은 모두 JAX에서 학습한 스킬을 썼다. 저자 코드로 CPU(JSBSim)에서 학습한 스킬 라이브러리로 공개 코드식 MA-SPO 지휘관 6개를 학습해(10월의 2개 + 이번 4개) 같은 학습기의 JAX 스킬 지휘관 8개와 비교했다.</p>
+<div class="scroll"><table>
+<caption>Table I 승률 (%, 3대3 / 5대5 / 10대10): JAX 스킬 8개 대 CPU 스킬 6개</caption>
+<thead><tr><th>평가</th><th class="n">JAX 스킬</th><th class="n">CPU 스킬</th><th class="n">차이</th><th class="n">p</th></tr></thead>
+<tbody>
+<tr><td>JAX</td><td class="n">77.4 / 81.9 / 92.2</td><td class="n">75.6 / 80.2 / 87.0</td><td class="n">−1.9 / −1.6 / −5.2</td><td class="n">0.65 / 0.66 / 0.10</td></tr>
+<tr><td>JSBSim</td><td class="n">76.5 / 83.7 / 91.9</td><td class="n">73.9 / 78.3 / 86.7</td><td class="n">−2.6 / −5.4 / −5.2</td><td class="n">0.59 / 0.14 / 0.12</td></tr>
+</tbody>
+</table></div>
+<p>CPU 스킬 쪽이 조금 낮지만 유의한 차이는 없다. 편대가 클수록 승률이 오르는 경향(12절)도 두 라이브러리에서 같다. 결론은 스킬 라이브러리에 달려 있지 않다.</p>
+<h3>5. 미리 보기의 견고성: 지휘관 5개</h3>
+<p>11월에는 지휘관 하나(RLlib식 3번)로만 확인했던 "모델이 틀려도 되는가"를 넷 더 확인했다. 미리 보기의 모델을 일부러 틀리게 했다: 명중 확률 0.5(실제 0.8), 상대가 다른 스킬 라이브러리(CPU 스킬)를 쓴다고 가정, 그리고 양 팀 탄약 무제한. 각각 Table I 3대3 100판이다.</p>
+<div class="scroll"><table>
+<caption>Table I 3대3 승률 (%, 100판)</caption>
+<thead><tr><th>지휘관</th><th class="n">미리 보기 없음</th><th class="n">미리 보기</th><th class="n">명중 확률 틀림</th><th class="n">상대 스킬 틀림</th><th class="n">탄약 무제한, 없음</th><th class="n">탄약 무제한, 미리 보기</th></tr></thead>
+<tbody>
+<tr><td>RLlib식 1번</td><td class="n">88</td><td class="n">100</td><td class="n">99</td><td class="n">98</td><td class="n">88</td><td class="n">97</td></tr>
+<tr><td>RLlib식 8번</td><td class="n">83</td><td class="n">99</td><td class="n">100</td><td class="n">96</td><td class="n">85</td><td class="n">100</td></tr>
+<tr><td>공개 코드식 4번</td><td class="n">88</td><td class="n">99</td><td class="n">100</td><td class="n">97</td><td class="n">95</td><td class="n">99</td></tr>
+<tr><td>공개 코드식 7번</td><td class="n">60</td><td class="n">88</td><td class="n">96</td><td class="n">87</td><td class="n">80</td><td class="n">94</td></tr>
+<tr><td>RLlib식 3번 (11월)</td><td class="n">79</td><td class="n">97</td><td class="n">96</td><td class="n">91</td><td class="n">79</td><td class="n">93</td></tr>
+<tr class="hl"><td><b>평균</b></td><td class="n">79.6</td><td class="n">96.6</td><td class="n">98.2</td><td class="n">93.8</td><td class="n">85.4</td><td class="n">96.6</td></tr>
+</tbody>
+</table></div>
+<p>모델이 틀려도 이득이 대부분 남는다. 상대 스킬을 틀리게 가정하면 1~6%p 줄지만, 미리 보기를 쓰지 않을 때보다는 여전히 높다. 탄약 무제한에서도 이득이 그대로다.</p>
 </section>
 
 <section id="s-terms">
@@ -3602,7 +3667,7 @@ footer div{max-width:1100px;margin:0 auto}
 </section>
 
 </main>
-<footer><div>2026-12-01 기준(모든 실험 완료). 숫자는 모두 결과 파일에서 읽었다: <code>sim2sim_jax/results_v4/</code>, <code>report_v4/*_summary.json</code>, 학위논문 초안(<code>thesis/thesis_draft.html</code>), 검증 보고서(<code>reports/승률향상_방법_검증_20261120.md</code>, 11-23 갱신).</div></footer>
+<footer><div>2026-12-06 기준(모든 실험 완료). 숫자는 모두 결과 파일에서 읽었다: <code>sim2sim_jax/results_v4/</code>, <code>report_v4/*_summary.json</code>, 학위논문 초안(<code>thesis/thesis_draft.html</code>), 검증 보고서(<code>reports/승률향상_방법_검증_20261120.md</code>, 11-23 갱신).</div></footer>
 <script>{new MutationObserver(()=>{for(const c of document.querySelectorAll('.stack td:not([data-l])')){let i=0,p=c;while(p=p.previousElementSibling)i+=p.colSpan||1;c.dataset.l=c.closest('table').rows[0].cells[i]?.textContent||''}}).observe(document,{childList:true,subtree:true});}</script>
 </body>
 </html>

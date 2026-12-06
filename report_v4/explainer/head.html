@@ -123,14 +123,14 @@ footer div{max-width:1100px;margin:0 auto}
   <div class="topin">
     <div>
       <h1>MA-SPO 공중전 강화학습 재현 연구 해설</h1>
-      <p class="lede"><b>결론부터.</b> 논문(arXiv:2510.11474)의 핵심 주장인 "계층형 지휘관이 평면형 정책보다 압도적으로 낫다"와 "MA-SPO가 MA-PPO보다 낫다"는 재현되었다. 3대3 승률 90%라는 수치는 학습 시드 하나의 좋은 결과에 가깝다. 우리 지휘관 28개의 JSBSim 평균은 81%이고, 범위는 59~95%다.</p>
+      <p class="lede"><b>결론부터.</b> 논문(arXiv:2510.11474)의 핵심 주장인 "계층형 지휘관이 평면형 정책보다 압도적으로 낫다"는 재현되었다. "MA-SPO가 MA-PPO보다 낫다"는 두 알고리즘에 같은 학습 설정을 쓰는 논문 방식에서만 재현되었다. PPO의 설정만 고치면 MA-PPO도 MA-SPO만큼 이긴다(24절). 3대3 승률 90%라는 수치는 학습 시드 하나의 좋은 결과에 가깝다. 우리 지휘관 28개의 JSBSim 평균은 81%이고, 범위는 59~95%다.</p>
       <p>차이를 만든 것은 순서대로 셋이다. 학습 시드, 논문에 적히지 않은 탄약 제한(기체당 연사 10회), 그리고 고도 한계 추락이다. 이후 승률을 정당하게 올리는 방법을 찾았다. 추락을 막는 안전 장치를 달면 96%, 시험 시점에 15초 앞을 시뮬레이션해 보고 고르는 '미리 보기'를 쓰면 98%가 된다. 미리 보기는 원래 시뮬레이터(JSBSim)에서도 지휘관 16개가 모두 올랐다(80.3 → 98.4%). 다만 둘 다 학습법 자체의 개선이 아니라 학습법 위에 얹는 장치다. 학습법을 바꾼 연구 확장 넷(다양한 상대, 관측 보강, 목표 선택, 긴 전투 학습)은 확실한 개선으로 판정되지 않았다.</p>
       <div class="facts">
         <div><b>28개</b><span>논문 방식으로 학습한 MA-SPO 지휘관 (시드). MA-PPO도 28개</span></div>
         <div><b>81 / 86 / 92%</b><span>JSBSim 승률 3대3 / 5대5 / 10대10 (논문 90 / 87 / 83)</span></div>
         <div><b>약 7배</b><span>JAX로 다시 만든 시뮬레이터의 지휘관 학습 속도 (6일 → 21시간)</span></div>
         <div><b>−0.17%p</b><span>같은 정책의 두 시뮬레이터 승률 차 (435쌍 평균)</span></div>
-        <div><b>+11~14%p</b><span>MA-SPO − MA-PPO, JSBSim (지휘관 28개 대 28개)</span></div>
+        <div><b>+11~14%p</b><span>MA-SPO − MA-PPO, 같은 학습 설정 (28개 대 28개). PPO 설정을 고치면 차이 없음 (24절)</span></div>
         <div><b>98.4%</b><span>미리 보기, JSBSim 3대3 (지휘관 16개 모두 상승)</span></div>
       </div>
     </div>
@@ -201,7 +201,7 @@ footer div{max-width:1100px;margin:0 auto}
 <main>
 <!--BODY-->
 </main>
-<footer><div>2026-12-01 기준(모든 실험 완료). 숫자는 모두 결과 파일에서 읽었다: <code>sim2sim_jax/results_v4/</code>, <code>report_v4/*_summary.json</code>, 학위논문 초안(<code>thesis/thesis_draft.html</code>), 검증 보고서(<code>reports/승률향상_방법_검증_20261120.md</code>, 11-23 갱신).</div></footer>
+<footer><div>2026-12-06 기준(모든 실험 완료). 숫자는 모두 결과 파일에서 읽었다: <code>sim2sim_jax/results_v4/</code>, <code>report_v4/*_summary.json</code>, 학위논문 초안(<code>thesis/thesis_draft.html</code>), 검증 보고서(<code>reports/승률향상_방법_검증_20261120.md</code>, 11-23 갱신).</div></footer>
 <script>{new MutationObserver(()=>{for(const c of document.querySelectorAll('.stack td:not([data-l])')){let i=0,p=c;while(p=p.previousElementSibling)i+=p.colSpan||1;c.dataset.l=c.closest('table').rows[0].cells[i]?.textContent||''}}).observe(document,{childList:true,subtree:true});}</script>
 </body>
 </html>

@@ -6,7 +6,9 @@
 #   x6: the paper's commander training to 30M (Table I in JAX), then 5M of fine-tuning under the Table I conditions
 #       (aggressive 70/20/10 opponents, horizon 1000, team win/loss +-10, draw penalty 5) to 35M (Table I in JAX and JSBSim)
 #   x4: the Table I conditions from the start; Table I in JAX and JSBSim at 15M and 25M
-# usage: SLOT_GPU=<MIG UUID> SLOT_CPUS=<cores> tests/job_commander_v4cpu.sh <name> <spo|ppo|mars> <x6|x4> [--seed N]
+#   paper (12-02 gap filling): the paper's commander training only, to 30M; Table I in JAX and JSBSim on the 30M
+#       snapshot (more seeds of the 30M part of x6, i.e. like cspo / cspo_s2)
+# usage: SLOT_GPU=<MIG UUID> SLOT_CPUS=<cores> tests/job_commander_v4cpu.sh <name> <spo|ppo|mars> <x6|x4|paper> [--seed N]
 set -u
 cd "$(dirname "$0")/.."
 PY=.venv/bin/python
@@ -60,5 +62,7 @@ case $recipe in
     train_to "$out" 15000000 "$@" $X4; table1 "$out" "${name}_15M" 1
     # shellcheck disable=SC2086
     train_to "$out" 25000000 "$@" $X4; table1 "$out" "${name}_25M" 1 ;;
+  paper)
+    train_to "$out" 30000000 "$@"; table1 "$out" "${name}_30M" 1 ;;
   *) log "job_commander_v4cpu.sh: unknown recipe $recipe"; exit 1 ;;
 esac
