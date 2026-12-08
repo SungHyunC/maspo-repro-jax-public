@@ -133,6 +133,12 @@ To check the simulator comparison on page 3, open the paired results table. Each
 실제와 가까운 공중전을 다룬 계층형 다중 에이전트 강화학습(MARL) 논문의 재현 프로젝트입니다. 저자의 JSBSim 환경을 JAX로
 옮겨 GPU에서 학습하고, 학습된 정책을 원래 JSBSim 환경에서 그대로 다시 평가해 결과를 검증했습니다.
 
+## 2026년 12월 업데이트
+
+[재현 결과 대시보드와 모의 전투 기록](renewal/README.ko.md)에서 시드별 승률을 비교하고 JSBSim 전투 10개를 다시 볼 수 있습니다. 동봉한 표로 한글·영문 도표도 만들 수 있습니다.
+
+[![pygame 대시보드의 시드별 승률](renewal/images/seed-results.webp)](renewal/README.ko.md)
+
 ## 재현한 논문
 
 **Selmonaj, Del Rio, Schneider, Antonucci. *Coordinated Strategies in Realistic Air Combat by Hierarchical Multi-Agent
