@@ -135,12 +135,6 @@ ported the authors' JSBSim environments to JAX, trained on GPU, and evaluated ev
 the original JSBSim environment. Most reports are written in Korean; the numbers, tables, figures and code are
 language-independent.
 
-## What's new (2026-12)
-
-[Open the results dashboard and recorded simulations](renewal/). Explore the seed-level comparisons, play ten recorded JSBSim episodes, or rebuild the figures from the included tables.
-
-[![Seed-level results in the pygame dashboard](renewal/images/seed-results.webp)](renewal/)
-
 ## The paper we reproduced
 
 **Selmonaj, Del Rio, Schneider, Antonucci. *Coordinated Strategies in Realistic Air Combat by Hierarchical Multi-Agent
@@ -199,7 +193,7 @@ compared with the paper.
 - Four changes to training (opponent pool, extra commander observations, target selection, evaluation-length battles)
   gave no established gain.
 
-The most complete write-up is the Korean explainer `reports/MA-SPO_재현연구_해설_20261206.pdf` (81 pages; web
+The most complete write-up is the Korean explainer `reports/MA-SPO_재현연구_해설_20261206.pdf` (82 pages; web
 version `report_v4/explainer/out/index.html`, white background `report_v4/explainer/out_white/index.html`).
 
 ## Key results (1 December 2026; checks added 2-6 December)
@@ -311,7 +305,7 @@ earlier Ray RLlib version and the public code is a new implementation of MAPPO, 
 
 | Path | Contents |
 |-|-|
-| `reports/MA-SPO_재현연구_해설_20261206.pdf` | **The most complete write-up** (Korean, 81 pages): what we did and why, equations, conditions (ammunition, start and end of a battle, forces), all results and their causes, differences from the paper, glossary |
+| `reports/MA-SPO_재현연구_해설_20261206.pdf` | **The most complete write-up** (Korean, 82 pages): what we did and why, equations, conditions (ammunition, start and end of a battle, forces), all results and their causes, differences from the paper, glossary |
 | `reports/승률향상_방법_검증_20261120.md` | Verification of the 3v3 win-rate methods (devices, ensemble, planner) and of the research extensions (Korean, updated 23 November) |
 | `reports/` (other files) | 3v3 method notes (1 November), interim verification reports (14 and 16 November), analysis of the papers citing the baselines (30 October) |
 | `docs/img/` | The figures of this README (`en/`, `ko/`) |

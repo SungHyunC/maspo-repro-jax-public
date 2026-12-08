@@ -133,12 +133,6 @@ To check the simulator comparison on page 3, open the paired results table. Each
 실제와 가까운 공중전을 다룬 계층형 다중 에이전트 강화학습(MARL) 논문의 재현 프로젝트입니다. 저자의 JSBSim 환경을 JAX로
 옮겨 GPU에서 학습하고, 학습된 정책을 원래 JSBSim 환경에서 그대로 다시 평가해 결과를 검증했습니다.
 
-## 2026년 12월 업데이트
-
-[재현 결과 대시보드와 모의 전투 기록](renewal/README.ko.md)에서 시드별 승률을 비교하고 JSBSim 전투 10개를 다시 볼 수 있습니다. 동봉한 표로 한글·영문 도표도 만들 수 있습니다.
-
-[![pygame 대시보드의 시드별 승률](renewal/images/seed-results.webp)](renewal/README.ko.md)
-
 ## 재현한 논문
 
 **Selmonaj, Del Rio, Schneider, Antonucci. *Coordinated Strategies in Realistic Air Combat by Hierarchical Multi-Agent
@@ -193,7 +187,7 @@ JAX로 다시 구현해(`sim2sim_jax`) GPU 조각 하나에서 전투 수천 개
 - 학습법을 바꾼 네 가지(다양한 상대, 지휘관 관측 보강, 목표 선택, 평가와 같은 길이의 전투)에서는 확실한 개선이
   없었습니다.
 
-가장 자세한 설명은 해설 문서 `reports/MA-SPO_재현연구_해설_20261206.pdf`(81쪽)입니다. 웹판은
+가장 자세한 설명은 해설 문서 `reports/MA-SPO_재현연구_해설_20261206.pdf`(82쪽)입니다. 웹판은
 `report_v4/explainer/out/index.html`, 흰 배경판은 `report_v4/explainer/out_white/index.html`입니다.
 
 ## 핵심 결과 (2026-12-01, 12월 2~6일 점검 추가)
@@ -290,7 +284,7 @@ README에 따르면 논문 결과는 이전 Ray RLlib 판에서 나왔고, 공�
 
 | 경로 | 내용 |
 |-|-|
-| `reports/MA-SPO_재현연구_해설_20261206.pdf` | **가장 자세한 설명**(81쪽): 무엇을 왜 했는지, 수식, 조건(탄약, 시작·종료, 전력), 모든 결과와 그 이유, 논문과의 차이, 약어 |
+| `reports/MA-SPO_재현연구_해설_20261206.pdf` | **가장 자세한 설명**(82쪽): 무엇을 왜 했는지, 수식, 조건(탄약, 시작·종료, 전력), 모든 결과와 그 이유, 논문과의 차이, 약어 |
 | `reports/승률향상_방법_검증_20261120.md` | 3대3 승률 향상 방법(장치, 앙상블, 미리 보기)과 연구 확장의 검증(11월 23일 갱신) |
 | `reports/`의 나머지 | 3대3 방법 정리(11월 1일), 중간 검증 보고서(11월 14일, 16일), 기준선 인용 논문 분석(10월 30일) |
 | `docs/img/` | 이 README의 그림(`en/`, `ko/`) |
