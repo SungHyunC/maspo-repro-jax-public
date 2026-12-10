@@ -44,7 +44,7 @@ class Table1(Page):
     nav_en = "Table I per seed"
     title = "Table I 재현: 지휘관 28개씩, 시드마다"
     title_en = "Table I per seed"
-    takeaway = "MA-SPO가 MA-PPO보다 모든 크기에서 높고, 논문 값은 시드 분포 안에 있다. 다만 크기 추세는 논문과 반대다"
+    takeaway = "부분 재현. 논문의 3대3·5대5 승률은 우리 시드 범위에 들지만, 10대10 승률과 팀 크기 추세는 달랐다"
     subtitle = ("Each dot is one trained commander (8 public-code + 20 RLlib-style update). Dashed: paper's Table I. "
                 "Hover a dot for W/D/L.")
 

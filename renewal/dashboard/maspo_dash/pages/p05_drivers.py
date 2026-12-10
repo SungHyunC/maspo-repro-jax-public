@@ -48,7 +48,7 @@ class Drivers(Page):
             one = next((v for k, v in st.items() if k.startswith("시드 1개")), {})
             big = next((v for k, v in st.items() if k.startswith("20개")), {})
             return (f"시드 1개씩 비교한 {pp(one.get('diff'))}는 시드를 8·20개로 늘리자 {pp(big.get('diff'))}로 줄었다 "
-                    f"({self.simname()} 3대3; 5·10대는 차이 없음)")
+                    f"({self.simname()} 3대3). 95% 신뢰구간에 0이 들어 효과는 불확실하다")
         return TAKE[self.view.value]
 
     def _chg(self, v):
@@ -173,7 +173,8 @@ class Drivers(Page):
             ty = plot.y(max(s["diff"], s.get("ci95", [0, s["diff"]])[1]))
             text.draw(surf, pp(s["diff"]), (cx, ty - 10), 19, T.ink, "bold", anchor="midbottom")
             text.draw(surf, s["label"], (cx, plot.rect.bottom + 14), 16, T.ink, "semibold", anchor="midtop")
-            text.draw(surf, pfmt(s["p"]) if s["p"] is not None else "검정 불가 (시드 1개)", (cx, plot.rect.bottom + 40), 14,
+            uncertainty = "Welch 95% CI" if s.get("ci95") else "검정 불가 (시드 1개)"
+            text.draw(surf, pfmt(s["p"]) if s["p"] is not None else uncertainty, (cx, plot.rect.bottom + 40), 14,
                       T.muted, anchor="midtop")
             self.hits.rect(pygame.Rect(cx - 44, plot.y(max(s["diff"], 0)) - 4, 88, abs(plot.y(0) - plot.y(s["diff"])) + 8),
                            tip(f"{s['label']} ({self.simname()} 3대3)", [(pp(s["diff"]), "RLlib식 − 공개 코드식", c, "rect"),
@@ -181,7 +182,7 @@ class Drivers(Page):
                                s["src"]))
         R = pygame.Rect(area.x + lw + 24, area.y, CW - lw - 24, area.h)
         gfx.card(surf, R, 18)
-        self.chart_title(surf, R.x + 28, R.y + 26, "20개 대 8개, 크기별", f"{self.simname()} · Welch 95% CI · 순열 검정")
+        self.chart_title(surf, R.x + 28, R.y + 26, "20개 대 8개, 크기별", f"{self.simname()} · Welch 95% 신뢰구간")
         ss = (self.d.get("style_sizes") or {}).get(sim, {})
         y = R.y + 110
         for n in (3, 5, 10):
@@ -189,7 +190,7 @@ class Drivers(Page):
             text.draw(surf, f"{n}대{n}", (R.x + 28, y), 18, T.ink, "semibold")
             text.draw(surf, pp(v.get("diff")), (R.x + 140, y - 2), 22, T.ink, "bold", tabular=True)
             ci = v.get("ci95") or [None, None]
-            text.draw(surf, f"95% CI {fmt(ci[0], 1)} … {fmt(ci[1], 1)} · {pfmt(v.get('p'))}", (R.x + 28, y + 32), 14, T.muted,
+            text.draw(surf, f"95% CI {fmt(ci[0], 1)} … {fmt(ci[1], 1)}", (R.x + 28, y + 32), 14, T.muted,
                       tabular=True)
             y += 84
         one = st[0]["diff"] if st else None

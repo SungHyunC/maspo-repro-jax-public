@@ -28,8 +28,8 @@ class Planner(Page):
         ch = self.p.get("changed") if jsb else (self.p.get("main_jax") or {}).get("changed")
         return (f"결정의 {fmt(ch, 1)}%만 바꿔도 {'JSBSim' if jsb else 'JAX'} 3대3 승률이 {fmt(win.get('off'), 1)} → "
                 f"{fmt(win.get('on'), 1)}%: 격추가 두 배로 늘고 우리 추락은 거의 사라진다")
-    subtitle = ("Beyond reproduction: per option 8 rollouts of 10 commander steps (15 s) in the simulator with full state; "
-                "switch only if the gain exceeds 1 SE. The simulator is the model.")
+    subtitle = ("Test-time comparison with full state and access to the simulator. Settings were selected on one "
+                "commander's JAX Table I battles; the JSBSim evaluation uses separate battles.")
 
     def build(self):
         self.p = self.D.planner()

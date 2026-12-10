@@ -19,7 +19,7 @@ class Gaming(Page):
     nav_en = "Specification gaming"
     title = "승률이 높다고 잘 싸우는 것은 아니다: D1b"
     title_en = "Specification gaming (D1b)"
-    takeaway = "D1b는 JSBSim 승률 89·92·98%로 논문보다 높지만, 없앤 상대의 82%가 자멸했고 탄약을 풀면 59·61·63%로 무너진다 (JAX)"
+    takeaway = "D1b의 JSBSim 승률은 89·92·98%였다. JAX에서 탄약 제한을 풀자 모든 D1b 시드의 승률이 떨어졌다"
     subtitle = ("D1b randomizes the opponent mix per battle during training. It learned to stall until opponents run out of "
                 "ammunition and crash — a win-rate-only evaluation misses it.")
 

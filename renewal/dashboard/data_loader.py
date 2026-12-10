@@ -13,6 +13,8 @@ HERE = os.path.dirname(os.path.abspath(__file__))
 R = os.path.dirname(HERE)
 RDATA = os.path.join(HERE, "data")
 EVID = os.path.join(RDATA, "evidence")
+# Equivalence margin for the paired JAX/JSBSim evaluation (post hoc smallest effect of interest, ±1 pp).
+EQUIVALENCE_MARGIN_PP = 1.0
 
 SIZES = (3, 5, 10)
 SIZE_LABEL = {3: "3대3", 5: "5대5", 10: "10대10"}
@@ -171,7 +173,7 @@ class Data:
             "seed_range_3": [(t["summary"][("MA-SPO", "jsbsim", 3)] or {}).get("min"),
                              (t["summary"][("MA-SPO", "jsbsim", 3)] or {}).get("max")],
             "sim_pairs": n("C.sim2sim.all.pairs"), "sim_mean": n("C.sim2sim.all.mean_diff_pp"),
-            "sim_tost": n("C.sim2sim.all.tost_pp"), "sim_ci95": n("C.sim2sim.all.ci95_pp"),
+            "sim_tost": EQUIVALENCE_MARGIN_PP, "sim_ci95": n("C.sim2sim.all.ci95_pp"),
             "cpu_days": n("B.cpu.cmd_v4.days_30M"), "gpu_h": n("B.gpu.cmd_x.1g.hours_30M"),
             "speedup": n("B.speedup.cmd_1g_vs_cpu"),
             "battles": self.get("final.json", "scale", "eval_episodes"),
@@ -351,7 +353,8 @@ class Data:
                 style.append({"sim": sim, "label": "8개 대 8개", "n": v8["n"], "diff": v8["diff"], "p": v8["p_perm"],
                               "src": "numbers.json › D.rllib_minus_public.spo.orig16"})
                 v20 = self.get("final.json", "cmp_rl_hh", sim, "3")
-                style.append({"sim": sim, "label": "20개 대 8개", "n": v20["n"], "diff": v20["diff"], "p": v20["p"],
+                # The archived unstudentized permutation p is unsuitable for these unequal groups.
+                style.append({"sim": sim, "label": "20개 대 8개", "n": v20["n"], "diff": v20["diff"], "p": None,
                               "ci95": v20.get("ci95"), "src": "final.json › cmp_rl_hh"})
         except (KeyError, TypeError, IndexError):
             self.miss("구현 방식 비교 (cmp_rl_hh*)", self.path("final.json"))

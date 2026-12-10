@@ -1,27 +1,864 @@
-# 심사위원용 빠른 실행 / Quick start for reviewers
+# MA-SPO 계층형 공중전 재현 연구: JAX GPU 학습과 JSBSim 검증
 
-이 연구는 계층형 다중 에이전트 강화학습 논문의 결과가 시드와 팀 크기를 바꿔도 재현되는지 확인했습니다.
-JSBSim 평가에서 논문의 3대3·5대5 결과는 관측된 시드 범위에 들었지만, 10대10 결과와 팀 크기에 따른 추세는 달랐습니다.
+**한국어** | [English](README.en.md)
 
-**5분 심사 경로** — 아래 명령으로 대시보드를 열고 **2**를 누르세요. 점 하나는 학습 시드 하나의 결과이고, 점선은 논문 보고값입니다. **V**로 수치를 확인한 뒤 15쪽에서 저장된 비행 기록을 볼 수 있습니다. 설치 전에도 [시드별 결과 그림](renewal/images/seed-results.webp)과 [리플레이 화면](renewal/images/replay.webp)을 열 수 있습니다.
+<p align="center">
+  <img src="docs/gallery/replays/blender_follow_kill.gif" width="900" alt="학습한 MA-SPO 지휘관의 JSBSim 전투 기록을 Blender로 렌더링한 장면. 파랑 F-16이 빨강 A-4를 뒤쫓아 격추한다">
+  <br><sub>학습한 MA-SPO 지휘관의 JSBSim 전투 기록을 Blender로 다시 그린 장면입니다. 리플레이는 보여 주기 위한 것이고 보고한 수치에는 쓰지 않았습니다.</sub>
+</p>
 
-This study tests whether a hierarchical multi-agent reinforcement learning result holds across training seeds and team sizes.
-In JSBSim, the published 3v3 and 5v5 results fell within the observed seed ranges. The 10v10 result and the trend with team size differed.
+> **제28회 컴퓨터소프트웨어학과 학술제 CODE ON STAGE 3·4학년 부문 1등** (2026-12-09 본선, 발표 김성현)<br>
+> 2026학년도 2학기 프로젝트학기 · 팀 TOP-GUN: 김성현(팀장), 최민규(팀원) · 지도교수 조병진
 
-**Five-minute review** — Launch the dashboard below and press **2**. Each dot represents one training seed and the dashed line marks the published result. Press **V** for the underlying values, then open page 15 to view a saved flight. [Seed plot](renewal/images/seed-results.webp) · [Replay preview](renewal/images/replay.webp)
+계층형 다중 에이전트 강화학습(MARL)으로 편대 공중전을 학습한 논문을 독립적으로 재현했습니다. 재현 대상은 Selmonaj 외, *Coordinated Strategies in Realistic Air Combat by Hierarchical Multi-Agent Reinforcement Learning* (IEEE ICA 2025, [arXiv:2510.11474](https://arxiv.org/abs/2510.11474))입니다. 논문 수치가 어디까지 맞는지, 그리고 맞지 않는 부분은 왜 다른지를 확인하는 것이 목표였습니다.
 
-### 실행 환경 / Requirements
+저자의 고충실도 비행역학(JSBSim) 환경을 JAX로 다시 구현해 GPU에서 학습했습니다. 학습한 정책은 원래 JSBSim에 그대로 넣어 다시 평가했습니다. 알고리즘마다 학습 시드 28개를 돌렸고, 12월 1일까지 평가한 전투는 2,740,340판입니다.
 
-Windows 10/11, macOS, Linux · Git · Python 3.10–3.12 (Windows에서 3.12 검증 / tested on Windows with 3.12). 대시보드, 저장된 리플레이, 그림 생성은 CPU에서 실행됩니다. 아래 명령은 심사용 `renewal/` 폴더만 받습니다. 대시보드용으로 약 200 MB를 확보하세요. 이 PC에서는 Git 데이터를 포함한 부분 체크아웃과 가상환경이 약 177 MB였습니다. 그림 패키지와 생성 파일에는 추가 공간이 필요합니다.
+## 결론: 부분 재현
 
-The dashboard, recorded replays and plots run on CPU. Allow about 200 MB for the dashboard setup. On the test PC, the sparse checkout (including Git data) and dashboard environment used 177 MB combined. Plotting packages and generated files need additional space. A full checkout contains about 707 MB of tracked files before dependencies.
+| 논문의 주장 | 재현 결과 |
+|---|---|
+| 계층 구조가 필수다 (평면형 FC-SPO는 0 %) | **재현됨.** 평면형 정책의 승률은 5 % 이하였습니다. |
+| MA-SPO 승률 90 / 87 / 83 % (3대3 / 5대5 / 10대10) | **3대3과 5대5는 우리 시드 분포 안에 있습니다.** JSBSim 28개 시드 평균은 81.4 / 85.8 / 92.4 %입니다. 논문의 3대3 값은 우리 분포의 93번째 백분위이고, 28개 중 2개만 90 %에 닿았습니다. |
+| 편대가 커질수록 승률이 낮아진다 | **재현되지 않음.** 28개 시드 모두 10대10이 3대3보다 4~28 %p 높았습니다. 논문의 10대10 값(83 %)보다 낮은 시드는 28개 중 하나(82 %)뿐입니다. |
+| MA-SPO가 MA-PPO보다 낫다 (+2~5 %p) | **조건부로만 성립.** 논문처럼 MA-PPO가 MA-SPO의 학습 설정을 그대로 쓰면 MA-SPO가 +11.2 / +14.1 / +13.3 %p 높습니다(Welch p < 10⁻⁴). PPO 설정을 조정하면 차이가 사라집니다(+2~5 %p로 MA-PPO가 높지만 유의하지 않음). SPO가 더 낫다는 증거라기보다 학습 설정의 효과입니다. 단, MA-SPO의 설정은 따로 조정하지 않았습니다. |
 
-### 대시보드 실행 / Run the dashboard
+수치를 좌우한 것은 알고리즘보다 **학습 시드**(같은 설정에서 3대3 승률 59~95 %)였습니다. 논문에 적혀 있지 않은 **기관포 10회 제한**과 **고도 한계 자기 추락**(잃은 기체의 62 %)도 결과를 크게 바꿨습니다.
 
-**Windows PowerShell** · Python 3.10–3.12가 `python`으로 실행되는 환경 / with Python 3.10–3.12 on PATH
+<p align="center">
+  <img src="docs/img/ko/table1.png" width="900" alt="MA-SPO 28개와 MA-PPO 28개 지휘관의 Table I 승률을 JAX와 JSBSim에서 논문 값과 비교한 그림">
+</p>
+
+## 한눈에 보기
+
+| 항목 | 내용 |
+|---|---|
+| 대상 논문 | Selmonaj, Del Rio, Schneider, Antonucci, IEEE ICA 2025 · [arXiv:2510.11474](https://arxiv.org/abs/2510.11474) · 저자 공개 코드 [IDSIA-papers/HHMARL_AirCombat](https://github.com/IDSIA-papers/HHMARL_AirCombat) |
+| 팀 | TOP-GUN: 김성현(팀장), 최민규(팀원) · 지도교수 조병진 |
+| 기간 | 2026-09-27 서버 첫 실행 → 12-01 기준 실험 종료 → 12-02~06 보완 실험 → 12-09 학술제 본선 |
+| 실험 환경 | 연구실 공용 서버(CPU 32코어, NVIDIA A100의 MIG 조각 2~4개, Linux). 2026-12-10에는 개인 PC(WSL2, RTX 4070 Ti SUPER)에서 평가를 다시 실행해 확인했습니다. |
+| 규모 | 12월 1일까지 지휘관 학습 151회(미세 조정 포함, 지휘 스텝 약 3.3×10⁹), 평가 전투 2,740,340판. JSBSim 속도로 계산하면 CPU 32코어로 약 1.9년이 걸리는 양입니다. 12월 보완 실험에서 지휘관 16개를 더 학습했습니다(A100 MIG 약 350 조각-시간). |
+| 학습 속도 | 지휘관 하나에 143~151시간(공개 코드를 CPU 32코어로 돌린 처리량에서 추정) → 21시간(A100 MIG 조각 하나), 약 7배입니다. 원 논문이 보고한 지휘관당 최대 30시간과 비교하면 약 1.4배입니다. 3대3 평가 1,000판은 약 1시간에서 약 5분으로 줄었습니다. |
+| 산출물 | JAX 비행역학·환경·학습기, 5단계 동등성 검증, 알고리즘별 28개 시드의 가중치와 평가 결과, pygame 분석 대시보드(15쪽), 3D 리플레이 뷰어와 Blender 렌더, 시연 영상, 결과 보고서와 발표 자료 |
+
+## 최근 소식
+
+- **2026-12-10** MA-SPO 관련 저장소를 이 공개 저장소 하나로 정리했습니다.
+  - README를 한국어(기본)와 [영어](README.en.md)로 나눴습니다.
+  - 실험 화면, 대시보드, 리플레이, 발표 자료 등 이미지 80여 장을 [활동 사진과 실험 기록](#9-활동-사진과-실험-기록)에 모았습니다.
+  - [프로젝트학기 결과 보고서와 발표 자료](#15-문서와-발표-자료), 학술제 발표 자료와 시연 영상을 더했습니다.
+  - 이 README의 평가 명령을 RTX 4070 Ti SUPER에서 다시 실행했습니다. 저장된 결과와 0.5 %p 차이로 일치했습니다([10절](#10-readme-명령을-다시-실행해-보기-2026-12-10)).
+  - 대시보드 몇 쪽의 문구를 최종 수치 기준에 맞췄습니다(동등성 기준 ±1 %p, 표본 크기가 다른 두 집단에 맞지 않는 p값 삭제).
+- **2026-12-09** 학술제 CODE ON STAGE 본선에서 3·4학년 부문 1등을 받았습니다.
+- **2026-12-02~06** 남은 허점을 메우는 보완 실험 5가지를 했습니다([6절](#6-12월-보완-실험)).
+- **2026-12-01** 기준 실험을 마쳤습니다. MA-SPO와 MA-PPO를 각각 28개 시드로 학습했습니다.
+
+학술제에 제출한 시점(2026-12-02)의 저장소는 [`release`](https://github.com/SungHyunC/maspo-repro-jax-public/tree/release) 브랜치(커밋 `5348752`)에 그대로 남아 있습니다. 이 브랜치는 바꿀 수 없도록 잠가 두었습니다.
+
+## 목차
+
+1. [프로젝트 개요](#1-프로젝트-개요)
+2. [재현한 논문](#2-재현한-논문)
+3. [어떻게 재현했나](#3-어떻게-재현했나)
+4. [핵심 결과](#4-핵심-결과)
+5. [왜 논문과 다른가](#5-왜-논문과-다른가)
+6. [12월 보완 실험](#6-12월-보완-실험)
+7. [교차 대전 리그](#7-교차-대전-리그)
+8. [재현을 넘어서: 시험 시점 장치](#8-재현을-넘어서-시험-시점-장치)
+9. [활동 사진과 실험 기록](#9-활동-사진과-실험-기록)
+10. [README 명령을 다시 실행해 보기 (2026-12-10)](#10-readme-명령을-다시-실행해-보기-2026-12-10)
+11. [주차별 추진 일정](#11-주차별-추진-일정)
+12. [문제와 해결 과정](#12-문제와-해결-과정)
+13. [생성형 AI 활용과 검증 원칙](#13-생성형-ai-활용과-검증-원칙)
+14. [한계, 향후 계획, 자기평가](#14-한계-향후-계획-자기평가)
+15. [문서와 발표 자료](#15-문서와-발표-자료)
+16. [빠른 실행: 분석 대시보드](#16-빠른-실행-분석-대시보드)
+17. [설치와 실행: 학습과 평가](#17-설치와-실행-학습과-평가)
+18. [저장소 구조](#18-저장소-구조)
+19. [저장소 통합 안내와 포함하지 않은 것](#19-저장소-통합-안내와-포함하지-않은-것)
+20. [인용과 라이선스](#20-인용과-라이선스)
+
+---
+
+## 1. 프로젝트 개요
+
+### 1.1 배경과 문제 정의
+
+고충실도 비행역학 시뮬레이터로 공중전을 학습하면 학습 한 번에 며칠이 걸립니다. 그래서 이 분야의 논문은 대부분 한두 번 학습한 결과만 보고합니다. 그런데 강화학습 결과는 난수 시드, 구현 세부, 평가 방식에 따라 크게 달라진다고 알려져 있습니다. 한 번의 결과만으로는 방법의 우열을 판단하기 어렵습니다.
+
+이 프로젝트는 최신 계층형 MARL 공중전 연구를 독립적으로 재현했습니다. 대상 연구에서는 F-16과 A-4로 이루어진 편대가 JSBSim 비행역학 위에서 기관포로 근접 공중전을 합니다. 하위 정책(스킬)인 공격·추적·회피가 0.1초마다 조종면, 스로틀, 사격을 정합니다. 기종별 상위 정책(지휘관)은 1.5초마다 기체마다 스킬을 고릅니다. 지휘관은 MA-SPO로 학습하고, 논문은 공격적인 규칙 기반 상대에 대해 3대3·5대5·10대10 승률 90·87·83 %를 보고했습니다.
+
+### 1.2 연구 질문
+
+- **재현 여부.** 논문 본문과 저자 답변대로 구현하고 여러 시드로 학습하면 논문의 승률, 편대 크기에 따른 추세, 기준선과의 차이가 재현되는가?
+- **시뮬레이터 동등성.** GPU에서 학습하려고 JAX로 다시 구현한 시뮬레이터에서 학습한 정책을 원래 시뮬레이터(JSBSim)에서 그대로 쓸 수 있는가?
+- **차이의 원인.** 재현되지 않는 부분이 있다면 학습 시드, 구현 세부, 논문에 없는 환경 규칙이 각각 얼마나 영향을 주는가?
+- **학습 이후의 향상.** 학습이 끝난 지휘관에 시험 시점 장치나 계획을 더하면 승률이 얼마나 오르는가? 그 이득은 학습법의 개선과 어떻게 구별되는가?
+
+### 1.3 신청 계획과 실제 수행
+
+신청서에서는 1대1 셀프플레이·리그 학습과 2대2 편대 확장을 계획했습니다. 실제로는 셀프플레이·리그 학습과 편대 협력을 모두 포함하는 위 연구를 기준으로 삼았습니다. 그런데 공개 코드를 그대로 실행한 결과가 논문과 크게 달랐습니다(승률 50~65 %). 그래서 차이의 원인을 밝히는 재현·검증을 프로젝트의 중심으로 삼았습니다.
+
+| 신청 시 계획 | 실제 수행 |
+|---|---|
+| JAX 기반 GPU 병렬 시뮬레이터 정비 | JSBSim(F-16·A-4)과 HHMARL 학습 환경·학습기를 JAX로 이식하고 5단계 동등성 검증 |
+| 1대1 셀프플레이·리그 학습, Elo 평가 | 스킬 학습 단계의 셀프플레이·리그 재현, 학습한 지휘관과 기준 상대의 교차 대전 리그(12월 확장 후 참가 24개, Bradley–Terry 등급) |
+| 2대2 편대 협력·경쟁 분석 | 3대3·5대5·10대10 이기종 편대 교전, MA-SPO와 MA-PPO 비교(각 28개 시드, 설정을 조정한 MA-PPO 8개 추가) |
+| 논문 투고 | 논문 원고 4종 작성(투고 전, 이 저장소에는 넣지 않음) |
+| 오픈소스 공개, 대시보드·3D 리플레이 뷰어 | 이 공개 저장소, pygame 분석 대시보드, 3D 리플레이 뷰어, 시연 영상 |
+
+---
+
+## 2. 재현한 논문
+
+**Selmonaj, Del Rio, Schneider, Antonucci. *Coordinated Strategies in Realistic Air Combat by Hierarchical Multi-Agent Reinforcement Learning.* IEEE ICA 2025.** [arXiv:2510.11474](https://arxiv.org/abs/2510.11474) · 저자 공개 코드 [IDSIA-papers/HHMARL_AirCombat](https://github.com/IDSIA-papers/HHMARL_AirCombat)
+
+<p align="center"><img src="docs/img/ko/architecture.png" width="900" alt="3대3 한 전투의 조종 구조. 파랑 팀은 기종별 지휘관 신경망이 1.5초마다 기체마다 스킬을 정하고 스킬 신경망이 0.1초마다 조종한다. 빨강 팀은 같은 스킬을 정해진 스크립트가 고른다"></p>
+
+| | 논문이 한 것 |
+|-|-|
+| **과제** | F-16과 A-4 두 기종이 JSBSim 비행역학(100 Hz) 위에서 벌이는 3차원 편대 공중전입니다. 3대, 5대, 10대로 이루어진 두 팀이 기관포로만 싸웁니다. 사격 유효 거리는 3.5 km, 원뿔 반각은 8°이고, 연사 중에는 물리 스텝마다 80 % 확률로 격추 판정을 합니다. 두 팀은 같은 전력으로 동시에 출발합니다. 상대를 모두 없애면 이기고, 시간 제한까지 양쪽에 살아남은 기체가 있으면 무승부입니다. |
+| **계층 구조** | 아래층의 **스킬 신경망**이 0.1초마다 기체를 조종합니다. 공격(다가가 사격), 추적, 회피 세 가지가 기종마다 있고, 점점 강한 상대와 싸우는 4단계 커리큘럼(L1–L4)으로 학습합니다. 위층의 **지휘관 신경망**은 기종마다 하나씩이고 같은 기종의 기체들이 함께 씁니다. 1.5초마다 기체 자신의 시점(자기, 가장 가까운 적 2대, 가장 가까운 아군 1대)을 보고 그 기체가 쓸 스킬을 고릅니다. |
+| **학습** | 지휘관은 Simple Policy Optimization(SPO, [arXiv:2401.16025](https://arxiv.org/abs/2401.16025))을 다중 에이전트로 넓힌 **MA-SPO**로 학습합니다. 행동 신경망은 공유하고, 평가 신경망(critic)은 팀 전체를 봅니다(중앙 학습, 분산 실행: CTDE). 비교 기준은 MA-PPO와, 계층 없이 한 신경망으로 조종하는 FC-SPO입니다. |
+| **평가 (Table I)** | 3대3에서 학습한 지휘관을 그대로 5대5와 10대10에 넣습니다. 상대는 공격 70 %, 추적 20 %, 회피 10 %로 스킬을 뽑는 스크립트입니다. 전투는 최대 1,000 지휘 스텝(1,500초)으로, 학습 때의 10배 길이입니다. |
+| **주장** | MA-SPO는 3대3 / 5대5 / 10대10 전투의 90 / 87 / 83 %, MA-PPO는 88 / 82 / 80 %를 이기고, FC-SPO는 한 번도 이기지 못합니다. 계층 구조가 필수이고 MA-SPO가 MA-PPO보다 조금 낫다는 결론입니다. |
+
+SPO는 PPO의 확률 비를 그대로 씁니다. 다만 잘라내기(clip) 대신, 확률 비가 1에서 멀어질수록 커지는 이차 벌점을 이점(advantage)의 크기에 비례해 줍니다.
+
+$$
+L^{\mathrm{PPO}}(\theta)=\mathbb{E}_t\left[\min\left(\rho_t\hat{A}_t,\ \mathrm{clip}(\rho_t,1-\epsilon,1+\epsilon)\,\hat{A}_t\right)\right],
+\qquad
+L^{\mathrm{SPO}}(\theta)=\mathbb{E}_t\left[\rho_t\hat{A}_t-\frac{|\hat{A}_t|}{2\epsilon}\left(\rho_t-1\right)^{2}\right]
+$$
+
+여기서 확률 비는 $\rho_t=\pi_\theta(a_t\mid o_t)/\pi_{\theta_{\mathrm{old}}}(a_t\mid o_t)$, 이점 추정값은 $\hat{A}_t$입니다. PPO는 $\rho_t$가 $[1-\epsilon,\ 1+\epsilon]$ 범위를 벗어나 목적함수가 더 커지는 방향의 기울기를 끊고, SPO는 벌점으로 $\rho_t$를 1 쪽으로 계속 당깁니다.
+
+---
+
+## 3. 어떻게 재현했나
+
+<p align="center"><img src="docs/img/ko/pipeline.png" width="900" alt="재현 과정: 논문과 저자 공개 코드, 비행역학·환경·학습기를 옮긴 JAX 포트, GPU에서 학습한 스킬과 지휘관, JAX와 JSBSim 평가, 그리고 논문 너머의 시험 시점 장치와 다시 학습한 실험"></p>
+
+전체 흐름은 **JAX에서 학습하고 JSBSim에서 검증한다**입니다.
+
+1. JAX로 옮긴 시뮬레이터에서 스킬 24개(스킬 3종 × 4단계 × 기종 2종)와 지휘관을 GPU로 학습합니다.
+2. 학습한 지휘관을 원래 시뮬레이터인 JSBSim에 그대로 넣어 다시 평가합니다. JAX에서는 크기마다 1,000판, JSBSim에서는 300 / 200 / 100판입니다.
+3. 평가 결과 파일에서 통계, 그림, 대시보드를 스크립트로 자동 생성합니다. 문서와 발표 자료의 수치는 하나의 기준 표와 대조합니다.
+
+### 3.1 기술 스택
+
+| 구분 | 사용 기술 | 용도와 선정 이유 |
+|---|---|---|
+| 비행역학 | JSBSim 1.3.0 (F-16, A-4) | 원 논문이 쓴 시뮬레이터. 모든 재현 승률의 최종 평가 기준 |
+| GPU 시뮬레이터 | JAX (Python 3.12, CUDA 12) | 전투 수천 판을 GPU에서 동시에 계산(`vmap`)하고, 실행 전에 컴파일(`jit`)해 속도를 높임 |
+| 기준 코드 | HHMARL 공개 코드 (PyTorch) | 원 저자 구현. 원 코드에 라이선스가 없어 재배포하지 않고 변경분만 패치로 관리 |
+| 학습 알고리즘 | MA-SPO, MA-PPO (CTDE) | 논문의 방법과 기준선. 공개 코드식과 RLlib식 업데이트를 모두 구현 |
+| 통계 분석 | Welch 검정, 동등성 검정(TOST), Bradley–Terry, Holm 보정 | 시드 간 차이, 시뮬레이터 동등성, 리그 강도 추정, 다중 비교 |
+| 시각화·공개 | pygame, Blender, Matplotlib, GitHub | 분석 대시보드, 3D 리플레이·렌더, 그림, 코드와 데이터 공개 |
+
+### 3.2 대상 환경과 학습 절차
+
+- **기체와 규칙.** JSBSim의 F-16과 A-4가 기관포(사거리 3.5 km, 반각 8°)만으로 싸웁니다. 고도 2.5~10 km를 벗어나거나 지도 밖으로 나가면 추락으로 처리합니다. 공개 코드에는 논문에 없는 **기체당 연사 10회 제한**이 있습니다.
+- **스킬 커리큘럼.** 공격·추적·회피 스킬을 4단계로 학습합니다. L1·L2는 규칙 기반 상대와, L3는 같은 스킬의 L2 정책과 겨루는 셀프플레이, L4는 세 스킬의 L3 정책 중 하나를 전투마다 고르는 리그입니다.
+- **지휘관 학습과 평가.** 스킬을 고정하고 3대3 전투에서 지휘관을 학습합니다. 평가(Table I)는 학습 때와 다른 공격 위주의 상대와 3대3·5대5·10대10 전투를 하고, 전투 길이는 학습의 10배입니다.
+
+### 3.3 기준 구현 정하기 (1~7주차)
+
+저자 공개 코드(HHMARL, JSBSim/CPU)에 재현 파이프라인(작업 52개)을 붙여 9월 27일부터 서버에서 실행했습니다. 공개 코드 그대로는 승률이 50~65 %로 논문과 차이가 컸습니다.
+
+공개 저장소의 README는 논문 결과가 Ray RLlib 기반의 이전 구현에서 나왔고, 공개 코드는 새 구현이라고 밝히고 있습니다. 그래서 논문 본문과 원 저자의 기술 답변(10월 6일)을 근거로 기준 구현을 다시 정했습니다. 답변에서 확인한 항목은 결정 주기, 전투 길이, 시작 위치, 기관포 범위, 배치 단위, 행동 공간입니다. 논문·코드·설정 파일을 줄 단위로 대조해 **문서에 없는 차이 13건(N1–N13)** 을 정리했습니다([AUDIT_paper_v4_20261022_ko.md](AUDIT_paper_v4_20261022_ko.md)).
+
+### 3.4 JAX GPU 시뮬레이터 (6~7주차)
+
+JSBSim은 CPU에서 기체를 하나씩 계산합니다. JSBSim 한 프레임의 계산(운동 방정식과 적분기, 대기 모델, 조종 계통, 엔진, 공력 계수 표)을 F-16과 A-4에 대해 JAX로 다시 구현했습니다. 스킬·지휘관 환경, 규칙 기반 상대, 학습기까지 옮겨 GPU 조각 하나에서 전투 수천 판을 동시에 계산하도록 했습니다(`sim2sim_jax/`).
+
+- 지휘관 학습: 143~151시간(CPU 32코어, 추정) → **21시간(A100 MIG 조각 하나), 약 7배**.
+  - 약 7배는 공개 코드를 우리 서버 CPU에서 돌려 잰 처리량으로 환산한 값입니다.
+  - 원 논문은 지휘관당 최대 30시간(RLlib, 32코어 3.6 GHz CPU)을 보고했습니다. 이 값과 비교하면 약 1.4배입니다.
+- 3대3 평가 1,000판: 약 1시간 → 약 5분.
+- 이 속도 덕분에 알고리즘마다 28개 시드를 학습할 수 있었습니다.
+
+### 3.5 5단계 동등성 검증
+
+비행은 초기값에 민감한 혼돈계라서 두 구현의 궤적을 끝까지 일치시킬 수는 없습니다. 그래서 다섯 단계로 동등성을 확인했습니다.
+
+| 단계 | 확인한 것 | 결과 |
+|---|---|---|
+| 1. 비행역학 | 같은 조종 입력으로 300프레임 계산 | 고도 오차 최대 약 10⁻⁸ ft |
+| 2. 전투 | 같은 행동을 넣은 lock-step 전투 72판 | 72판 모두 같은 결말 |
+| 3. 학습기 | SPO 업데이트 1회(경사 스텝 1,080회, CPU float32) | 신경망별 가중치 차이 최대 2.4×10⁻⁷ (전체 배치 1스텝은 3.0×10⁻⁸) |
+| 4. 같은 정책의 평가 | 같은 지휘관을 두 시뮬레이터에서 평가한 435쌍(지휘관 145개: JAX에서 학습한 144개와 JSBSim에서 학습한 1개, 평면형 FC-SPO 포함) | 승률 차이 평균 −0.17 %p, 90 % 신뢰구간 −0.40~+0.06 %p. ±1 %p 기준으로 동등(TOST p ≈ 10⁻⁹, 크기마다 p ≤ 0.016) |
+| 5. 학습 결과 | 공격 스킬과 초기 지휘관을 두 시뮬레이터에서 각각 학습 | 차이가 유의하지 않음. 표본이 작아 검정력이 낮으므로 일관성 점검으로만 봅니다. |
+
+- 3대3만 보면 −0.53 %p(90 % 구간 −0.89~−0.17)의 작은 차이가 있습니다. 기준 지휘관 56개만 보면 −0.36 %p이고 구간이 0을 포함합니다.
+- ±1 %p 기준은 데이터를 본 뒤에 정했습니다(사후 기준, 사전 등록 아님). 주요 비교의 차이(약 6~14 %p)를 참고해 정한 "관심 있는 가장 작은 차이"입니다.
+- 이후 모든 재현 승률은 원래 시뮬레이터인 JSBSim에서 다시 평가한 값으로 보고합니다. JAX 수치를 쓸 때는 "JAX"라고 밝힙니다.
+
+<table>
+<tr>
+<td width="45%"><img src="docs/img/ko/sim2sim.png" width="100%" alt="표의 지휘관 56개를 세 크기에서 JAX 승률과 JSBSim 승률로 비교한 산점도"></td>
+<td width="55%"><img src="docs/gallery/figures/fig_sim2sim.png" width="100%" alt="JAX와 JSBSim의 동등성: 궤적 발산, 같은 지휘관 435쌍의 승률, 표준화한 차이의 분포"></td>
+</tr>
+<tr>
+<td><sub>같은 지휘관의 JAX 승률(가로)과 JSBSim 승률(세로). 대각선에 모입니다.</sub></td>
+<td><sub>(a) 궤적 발산, (b) 같은 지휘관 435쌍의 승률, (c) 표준화한 차이의 분포. 결과 보고서 그림 2입니다.</sub></td>
+</tr>
+</table>
+
+---
+
+## 4. 핵심 결과
+
+### 4.1 Table I: 논문과 재현 결과
+
+Table I 프로토콜은 aggressive 상대(공격 70 / 추적 20 / 회피 10 %), 지휘관 1,000스텝, 승률(%)입니다. 괄호는 시드 범위입니다. 알고리즘마다 시드 28개는 공개 코드식 업데이트 8개와 RLlib식 업데이트 20개입니다.
+
+| 구분 | 3대3 | 5대5 | 10대10 |
+|---|---|---|---|
+| 논문 MA-SPO | 90 | 87 | 83 |
+| **재현 MA-SPO, JSBSim (시드 28개)** | **81.4** (59–95) | **85.8** (69–98) | **92.4** (82–99) |
+| 재현 MA-SPO, JAX (시드 28개) | 82.0 (62–94) | 85.1 (69–96) | 92.3 (80–99) |
+| 재현 MA-SPO, JSBSim, RLlib식 20개만 (논문 구현과 가장 가까움) | 83.4 | 86.7 | 92.6 |
+| 논문 MA-PPO | 88 | 82 | 80 |
+| 재현 MA-PPO, JSBSim (시드 28개, MA-SPO와 같은 학습 설정) | 70.2 (55–91) | 71.7 (39–94) | 79.1 (46–99) |
+| 재현 MA-PPO, JAX (시드 28개) | 70.4 (50–93) | 71.6 (47–96) | 78.8 (49–98) |
+| MA-SPO − MA-PPO, JSBSim (같은 설정) · 논문은 +2 / +5 / +3 | **+11.2 %p** | **+14.1 %p** | **+13.3 %p** |
+| 재현 MA-PPO, PPO 설정 조정, JSBSim (새 시드 8개) | 84.1 (81–88) | 90.8 (86–96) | 95.9 (91–99) |
+| 재현 MA-PPO, PPO 설정 조정, JAX (새 시드 8개) | 84.4 (79–87) | 89.8 (87–91) | 94.5 (91–96) |
+| 논문 FC-SPO (평면형) | 0 | 0 | 0 |
+| 재현 FC-SPO, JSBSim (시드 1개) · JAX 4 / 2 / 2 | 5 | 1 | 4 |
+
+<table>
+<tr>
+<td width="50%"><img src="docs/gallery/figures/fig_seeds.png" width="100%" alt="지휘관(시드)별 승률. 점 하나가 학습 1회, 굵은 선이 28개 평균, 점선이 논문 값"></td>
+<td width="50%"><img src="docs/gallery/figures/fig_teamsize.png" width="100%" alt="편대 크기에 따른 승률: MA-SPO 지휘관 28개와 평균, 논문 값, 손실 비율로 계산한 소모 모델"></td>
+</tr>
+<tr>
+<td><sub>지휘관(시드)별 승률. 점 하나가 학습 1회, 굵은 선이 28개 평균, 점선이 논문 값입니다.</sub></td>
+<td><sub>편대 크기에 따른 승률. (a) MA-SPO 지휘관 28개(가는 선)와 평균(굵은 선), 논문(점선). (b) 우리 손실 비율로 계산한 단순 소모 모델.</sub></td>
+</tr>
+</table>
+
+### 4.2 표에서 읽을 수 있는 것
+
+- **계층 구조는 필수다: 재현됨.** 평면형 FC-SPO는 0~5 %입니다.
+- **논문 수치와 비교.**
+  - 3대3과 5대5는 논문보다 조금 낮지만 시드 분포 안에 있습니다. 논문의 3대3 값은 우리 분포의 93번째 백분위이고, 90 %에 닿은 시드는 28개 중 2개입니다.
+  - 10대10은 논문보다 높습니다. 논문 값(83 %)은 가장 낮은 시드 하나(82 %) 덕분에 범위에 들 뿐 평균과 맞지 않습니다. RLlib식 20개 평균의 95 % 구간은 90.7~94.5 %입니다.
+- **편대 크기에 따른 추세: 반대로 나옴.** 논문은 10대10이 3대3보다 7 %p 낮습니다. 우리 MA-SPO 지휘관 28개는 모두 10대10이 3대3보다 높았습니다(+4~28 %p). 우리 손실 비율을 넣은 단순 소모 모델도 85 / 87 / 92 %로 같은 방향입니다. 다만 이는 일관성 점검일 뿐이고, 논문의 하락 추세를 만드는 환경 요인은 찾지 못했습니다.
+- **MA-SPO 대 MA-PPO: 조건부로만 성립.**
+  - 같은 학습 설정에서는 MA-SPO가 세 크기 모두 11~14 %p 높습니다(Welch p < 10⁻⁴, 가장 큰 p는 10대10의 8.1×10⁻⁵, Hedges g ≈ 1.2~1.3). 논문의 차이(2~5 %p)보다 큽니다.
+  - 그런데 이 설정은 MA-SPO의 것(에폭 30, 클립 0.25 등)을 MA-PPO에 그대로 쓴 것입니다. PPO 설정만 조정하면 MA-PPO가 오히려 2~5 %p 높고, 여섯 비교를 Holm으로 보정하면 유의하지 않습니다([6절](#6-12월-보완-실험)).
+- **두 시뮬레이터는 같은 결론을 냅니다.** JAX 행과 JSBSim 행의 차이는 표본 오차 수준입니다([3.5절](#35-5단계-동등성-검증)).
+
+---
+
+## 5. 왜 논문과 다른가
+
+<table>
+<tr>
+<td width="50%"><img src="docs/gallery/dashboard/05_drivers_seed.jpg" width="100%" alt="대시보드 5쪽: 학습 시드에 따른 승률 차이"></td>
+<td width="50%"><img src="docs/gallery/dashboard/05_drivers_ammo.jpg" width="100%" alt="대시보드 5쪽: 탄약 규칙에 따른 승률 차이"></td>
+</tr>
+<tr>
+<td><sub>대시보드 5쪽, 학습 시드. 같은 코드와 설정에서도 3대3 승률이 59~95 %로 흩어집니다.</sub></td>
+<td><sub>대시보드 5쪽, 탄약 규칙. 기관포 10회 제한을 없애면 MA-SPO는 오르고 같은 설정의 MA-PPO는 상당수가 떨어집니다.</sub></td>
+</tr>
+<tr>
+<td width="50%"><img src="docs/gallery/dashboard/05_drivers_crash.jpg" width="100%" alt="대시보드 5쪽: 자기 추락과 승률의 관계"></td>
+<td width="50%"><img src="docs/gallery/dashboard/05_drivers_style.jpg" width="100%" alt="대시보드 5쪽: 공개 코드식과 RLlib식 업데이트 비교"></td>
+</tr>
+<tr>
+<td><sub>대시보드 5쪽, 자기 추락. 잃은 기체의 62 %가 격추가 아니라 스스로 추락한 것입니다.</sub></td>
+<td><sub>대시보드 5쪽, 업데이트 방식. 시드 하나씩 비교했을 때의 +17 %p가 8개 대 20개에서는 +6.4 %p(p = 0.08)로 줄었습니다.</sub></td>
+</tr>
+</table>
+
+1. **학습 시드가 가장 큰 요인입니다.**
+   - 같은 코드와 설정에서 3대3 승률이 59~95 %로 흩어졌습니다(JSBSim 표준편차 7.8 %p; 공개 코드식 9.5, RLlib식 6.2; JAX 6.9).
+   - MA-SPO 학습 하나는 25M 스텝과 30M 스텝 체크포인트 사이에서 15.4 %p 떨어지기도 했습니다(JAX 3대3).
+2. **시드 하나로 비교하면 결론이 뒤집힐 수 있습니다.**
+   - 업데이트 방식(공개 코드식 대 RLlib식)은 시드 하나씩 비교했을 때 +17 %p로 보였습니다.
+   - 8개 대 20개로 늘리자 +6.4 %p(95 % 구간 −0.9~13.6, Welch p = 0.08)로 줄어 **결론을 내릴 수 없음**으로 정정했습니다.
+3. **논문에 없는 기관포 10회 제한.**
+   - 제한을 없애면(양 팀 1,000회, JAX, 크기마다 1,000판) MA-SPO 28개는 82.0 / 85.1 / 92.3 → **89.7 / 92.3 / 96.2 %** 가 됩니다. 3대3에서는 28개 모두 올랐고, 5대5·10대10에서는 이미 95~99 %였던 1~2개만 1.4 %p 이내로 떨어졌습니다.
+   - 3대3은 논문(90 %)에 가까워지지만 10대10(96.2 대 83 %)은 더 멀어집니다.
+   - 같은 설정의 MA-PPO는 70.4 / 71.6 / 78.8 → 64.9 / 66.4 / 68.7 %로 떨어집니다. 3대3에서 28개 중 15개가 떨어지고 4개는 50 % 아래로 내려갔습니다.
+   - 설정을 조정한 MA-PPO 8개는 84.4 / 89.8 / 94.5 → 92.1 / 94.4 / 96.8 %로 모두 오릅니다.
+   - 결국 한 가지 규칙 설정으로 논문의 두 행(MA-SPO와 MA-PPO)을 함께 재현할 수는 없습니다.
+4. **고도 한계에서의 자기 추락.**
+   - 3대3 전투에서 잃은 우리 기체는 전투당 1.14대입니다. 그중 0.71대(약 62 %)가 격추가 아니라 스스로 추락했고, 격추는 0.43대였습니다(28개 시드, JSBSim).
+   - 진단한 지휘관 5개에서는 자기 추락의 약 4분의 3이 고도 한계(2.5 km / 10 km) 이탈이었습니다.
+   - 시드 사이에서는 자기 추락이 많을수록 승률이 낮았습니다(r = −0.93). 자기 추락 자체가 잃은 기체이므로 기술적 상관일 뿐입니다.
+5. **규칙에 의존한 전략 (D1b).**
+   - 상대 구성을 무작위로 바꾸고, 평가와 같은 길이의 전투에서, 팀 승리 보상으로 학습한 변형(D1b)은 JSBSim 승률이 89 / 92 / 98 %까지 올랐습니다. 5대5·10대10에서는 논문보다 높습니다.
+   - 그런데 탄약을 무제한으로 바꾸자 **모든 시드가 24.6~42.1 %p 떨어졌습니다**(59 / 61 / 63 %). 같은 조건에서 기준 MA-SPO는 3대3에서 모두 올랐습니다. 이 우위는 기관포 10회 규칙에 의존합니다.
+   - "상대의 탄약이 떨어져 추락하기를 기다린다"는 해석은 아직 검증하지 않은 가설입니다. 확인하려면 학습 조건을 맞춘 대조군과, 탄약 소진과 손실의 순서 분석이 필요합니다.
+   - 교훈: 승률만 보지 말고 격추, 자기 추락, 시간 종료로 나눠 보고 기준선과 비교해야 합니다. 규칙을 바꿔 다시 평가하면 이런 의존성이 드러납니다.
+6. **문서에 없는 차이 13건.** 논문, 코드, 설정 파일 사이의 차이(N1–N13)는 [AUDIT_paper_v4_20261022_ko.md](AUDIT_paper_v4_20261022_ko.md)와 대시보드 14쪽에 정리했습니다.
+
+---
+
+## 6. 12월 보완 실험
+
+12월 2~6일에 남은 허점 다섯 가지를 새 실험으로 메웠습니다(A100 MIG 약 350 조각-시간). 수치는 [report_v4/gapfill.json](report_v4/gapfill.json), 요약은 [report_v4/gapfill_framing.md](report_v4/gapfill_framing.md)에 있습니다.
+
+1. **PPO 설정 조정.**
+   - PPO 설정 4가지를 시드 1개, 10M 스텝, JAX 3대3으로 예비 비교했습니다. 고르는 규칙은 미리 정했습니다: 3대3이 가장 높은 것, 2 %p 이내로 비기면 바꾼 항목이 적은 것.
+   - 선택한 t4는 에폭 10, 클립 0.2, GAE λ 0.95, 엔트로피 하한 0.01, 학습률 절반입니다. 예비 비교 결과는 t4 87.5 %, t1 81.1 %, t2 78.7 %, t3 80.8 %, 10M 시점의 기존 MA-PPO 62.7 %였습니다.
+   - 예비 비교에 쓰지 않은 새 시드 8개(2~9)로 30M까지 다시 학습했습니다. 결과는 JSBSim 84.1 / 90.8 / 95.9 %(JAX 84.4 / 89.8 / 94.5 %)입니다.
+   - MA-SPO보다 2~5 %p 높지만 여섯 비교를 Holm으로 보정하면 유의하지 않습니다(보정 p 최솟값 0.13). 같은 설정의 MA-PPO보다는 14~19 %p 높습니다.
+   - **결론.** 논문 방식(MA-PPO가 MA-SPO의 설정을 씀)에서 MA-SPO가 11~14 %p 앞서는 것은 학습 설정의 효과입니다. SPO 자체가 더 낫다는 증거는 아닙니다.
+   - **주의.** MA-SPO는 따로 조정하지 않았으므로 "둘 다 최선일 때"는 아직 열린 문제입니다. 설정을 조정한 MA-PPO는 교차 대전에 넣지 않았고, PPO 설정은 시드 1개의 예비 비교로 골랐습니다(그래서 새 시드로 다시 학습했습니다).
+2. **탄약 무제한 평가를 모든 기준 지휘관으로 확대.** MA-SPO 28개, 기존 설정 MA-PPO 28개, 조정한 MA-PPO 8개 전부를 평가했습니다([5절](#5-왜-논문과-다른가) 3번).
+3. **교차 대전 확대.** MA-PPO 4개를 더해 참가 24개, 순서쌍 576개(쌍마다 500판)가 되었습니다. MA-SPO 10개 대 기존 설정 MA-PPO 5개의 평균 점수는 0.665였고, 50쌍 중 47쌍에서 MA-SPO가 앞섰습니다(단측 순열 검정 p = 0.0013).
+4. **다른 스킬 라이브러리.**
+   - 저자 코드로 CPU에서 학습한 HHMARL 스킬 위에서 MA-SPO 지휘관 6개를 학습해, JAX 스킬 위의 지휘관 8개와 비교했습니다(같은 학습기).
+   - 차이는 JAX −1.9 / −1.6 / −5.2 %p, JSBSim −2.6 / −5.4 / −5.2 %p로 모두 유의하지 않습니다.
+   - 편대가 클수록 승률이 오르는 추세는 두 라이브러리 모두에서 나타났습니다.
+5. **틀린 모델을 쓰는 계획기.** 지휘관 5개로 확인했습니다(JAX 3대3, 각 100판). 결과는 [8절](#8-재현을-넘어서-시험-시점-장치)에 있습니다.
+
+<table>
+<tr>
+<td width="50%"><img src="docs/gallery/presentations/project_semester_11.jpg" width="100%" alt="프로젝트학기 결과 발표 11장: 12월 PPO 설정 조정 결과"></td>
+<td width="50%"><img src="docs/gallery/dashboard/12_training.jpg" width="100%" alt="대시보드 12쪽: 학습 조건을 바꾼 실험 비교"></td>
+</tr>
+<tr>
+<td><sub>프로젝트학기 결과 발표 11장: 12월 PPO 설정 조정. 조정한 MA-PPO 8개와 MA-SPO 28개의 비교입니다.</sub></td>
+<td><sub>대시보드 12쪽: 학습 조건을 바꾼 실험들의 비교입니다.</sub></td>
+</tr>
+</table>
+
+---
+
+## 7. 교차 대전 리그
+
+규칙 기반 상대가 아닌 학습된 상대에 대해서도 순위가 유지되는지 확인했습니다.
+
+- **원래 리그.** 참가자 20개(학습한 지휘관 18개, 스크립트 상대 2개)가 서로 맞붙는 3대3 리그입니다. 순서쌍마다 500판, 모두 200,000판(JAX)입니다. Bradley–Terry 모형으로 강도를 추정했습니다.
+  - 학습한 지휘관 18개의 Table I 승률과 리그 강도의 스피어만 상관은 **0.899**였습니다.
+  - 학습한 참가자끼리만 비교한 평균 점수와의 상관은 **0.848**이었습니다.
+  - 이 리그에는 MA-PPO가 하나 들어 있습니다.
+- **12월 확장.** MA-PPO 4개를 더해 참가 24개, 순서쌍 576개가 되었습니다. MA-SPO 10개는 같은 설정의 MA-PPO 5개와 겨룬 50쌍 중 47쌍에서 앞섰습니다(p = 0.0013). 설정을 조정한 MA-PPO는 리그에 넣지 않았습니다.
+
+<p align="center"><img src="docs/gallery/dashboard/07_crossplay.jpg" width="820" alt="대시보드 7쪽: 교차 대전 리그의 순위와 Table I 승률 비교"></p>
+
+---
+
+## 8. 재현을 넘어서: 시험 시점 장치
+
+> 이 절은 재현 결과와 분리해서 읽어 주세요. 학습이 끝난 지휘관을 다시 학습하지 않고, 시험할 때만 장치를 붙인 진단 실험입니다. MA-SPO 학습의 일부가 아닙니다. 대상은 10월에 학습한 지휘관 16개(업데이트 방식마다 시드 1~8)의 3대3 전투입니다.
+
+- **안전 장치 3종.**
+  - 구성: 6초 뒤 고도를 예측해 한계를 벗어날 것 같으면 잠시 조종을 넘겨받는 고도 방패(Auto-GCAS를 본뜸), 고도 항을 더해 미세 조정한 안전 공격 스킬, 지도 경계 장치.
+  - 승률: **80.5 → 96.0 %(JAX), 80.2 → 96.1 %(JSBSim)**. 16개 모두 올랐습니다(부호 검정 p = 3×10⁻⁵).
+  - 전투당 자기 추락은 0.73대 → 0.05대로 줄었고, 격추 수는 그대로(약 1.0)입니다.
+  - 장치를 켜면 시드 사이 승률의 표본 분산이 93 % 줄어듭니다(표준편차 JAX 8.7 → 2.3 %p, JSBSim 9.2 → 2.4 %p). 상당 부분은 승률 상한(천장) 효과입니다. 기술적 관찰일 뿐 인과 검정이 아닙니다.
+  - 처음 보는 규칙 기반 상대(조건부 공격)에 대해서는 평균 50.5 %로 떨어지고, 고도 방패를 켜도 68.8 %에 그칩니다(JAX). 상대가 바뀔 때의 견고성은 남은 과제입니다.
+- **롤아웃 계획기**(multi-agent rollout, 지휘 10스텝 = 15초 앞, 후보 8개).
+  - 15초 앞을 시뮬레이션해 지휘관의 결정을 고칩니다. 승률은 **80.3 → 98.4 %(JSBSim)**, JAX에서는 81.5 → 98.2 %입니다. 평가에는 설정을 고를 때 쓰지 않은 전투를 지휘관마다 100판씩 썼습니다.
+  - 계획기가 있어야만 이긴 전투가 304판, 없어야만 이긴 전투가 13판이었습니다.
+  - 바꾼 결정은 전체의 3.75 %뿐입니다. 그래도 전투당 격추는 0.99 → 1.90으로 늘고, 우리 추락은 0.76 → 0.06으로 줄었습니다.
+  - **밝혀 둘 점.** 계획기는 전투 전체 상태와 시뮬레이터를 모델로 쓰는 특권 정보 계획입니다. 설정은 지휘관 하나(RLlib식 시드 3)의 JAX Table I 전투로 골랐습니다. 100판에 GPU 조각 하나로 약 1.75시간이 걸립니다.
+  - **틀린 모델로 계획하기(12월, 지휘관 5개).** 계획 없음 79.6 %, 정확한 모델 96.6 %. 명중 확률을 0.8 대신 0.5로 가정하면 98.2 %, 상대가 CPU 스킬을 쓴다고 잘못 가정하면 93.8 %입니다. 탄약 무제한에서도 85.4 → 96.6 %로 이득이 유지됩니다.
+- **앙상블**(지휘관 16개): 확률 평균 85.8 %, 다수결 88.6 %입니다(JAX만).
+- **학습법을 바꾼 네 가지 시도**(상대 풀, 관측 추가, 표적 선택, 평가 길이 전투)에서는 확실한 이득이 없었습니다.
+
+<table>
+<tr>
+<td width="50%"><img src="docs/gallery/figures/fig_devices.png" width="100%" alt="시험 시점 안전 장치의 효과: 지휘관 16개 각각의 3대3 승률 변화 (JAX, JSBSim)"></td>
+<td width="50%"><img src="docs/img/ko/planner.png" width="100%" alt="지휘관 16개 각각의 계획기 없음과 계획기 승률을 JAX와 JSBSim에서 비교"></td>
+</tr>
+<tr>
+<td><sub>안전 장치의 효과. 지휘관 16개 각각의 3대3 승률 변화입니다(결과 보고서 그림 5).</sub></td>
+<td><sub>롤아웃 계획기. 지휘관 16개 각각의 계획 없음과 계획 있음 승률입니다.</sub></td>
+</tr>
+</table>
+
+자세한 내용은 [reports/승률향상_방법_검증_20261120.md](reports/승률향상_방법_검증_20261120.md)에 있습니다.
+
+---
+
+## 9. 활동 사진과 실험 기록
+
+실험은 연구실 공용 서버(원격)와 개인 PC에서 했습니다. 그래서 사람이 찍힌 사진보다 **실제 실행 화면, 학습 로그, 대시보드, 전투 리플레이, 발표 자료**로 기록을 남겼습니다. 아래 이미지는 모두 실제 실행 결과나 실제 발표 자료에서 만들었습니다. 생성형 AI로 만든 가짜 사진은 넣지 않았습니다. 원본은 [docs/gallery/](docs/gallery/)에 있습니다.
+
+### 9.1 실험 중 화면
+
+<table>
+<tr>
+<td width="50%"><img src="docs/gallery/experiments/gpu_rerun_terminal_20261210.png" width="100%" alt="2026-12-10 WSL2 터미널: release 브랜치를 받아 설치하고 README의 JAX 평가 명령을 실행한 로그"></td>
+<td width="50%"><img src="docs/gallery/experiments/gpu_rerun_utilization_20261210.png" width="100%" alt="평가 중 2초 간격 nvidia-smi 기록: GPU 사용률, 메모리, 전력"></td>
+</tr>
+<tr>
+<td><sub><b>2026-12-10 GPU 재실행.</b> 학술제 제출판(<code>release</code>)을 새로 받아 설치하고 README의 평가 명령을 그대로 실행했습니다. 3대3 1,000판 승률 75.6 %, 179초. 실제 실행 로그를 그대로 옮겨 터미널 모양으로 그렸습니다.</sub></td>
+<td><sub><b>평가 중 GPU 상태.</b> 2초 간격 <code>nvidia-smi</code> 기록 89개입니다. 처음 약 45초는 GPU를 거의 쓰지 않는 준비 단계(컴파일 등)이고, 이후 66개 기록에서 사용률 97~100 %, 메모리 약 3 GiB, 전력 약 95 W입니다.</sub></td>
+</tr>
+<tr>
+<td width="50%"><img src="docs/gallery/experiments/gpu_rerun_nvidia_smi_20261210.png" width="100%" alt="평가 도중 실행한 nvidia-smi 출력: RTX 4070 Ti SUPER 사용률 100 %"></td>
+<td width="50%"><img src="docs/gallery/experiments/a100_train_log_maspo_s2.png" width="100%" alt="A100 MIG 조각에서 MA-SPO 지휘관(시드 2)을 30M 스텝 학습한 로그"></td>
+</tr>
+<tr>
+<td><sub><b>평가 도중의 <code>nvidia-smi</code></b>(11:12:47). RTX 4070 Ti SUPER 사용률 100 %, 3,148 / 16,376 MiB, 97 W / 285 W, 62 °C.</sub></td>
+<td><sub><b>A100 MIG 조각에서의 지휘관 학습 로그.</b> 위 평가에 쓴 MA-SPO 지휘관(시드 2)의 <code>train_log.jsonl</code> 2,496줄을 옮겼습니다. 12,000 → 29,994,000 스텝, 초당 약 399 스텝(약 21시간). 설정은 SPO, 환경 40개, 롤아웃 75, 에폭 30, ε 0.25입니다.</sub></td>
+</tr>
+<tr>
+<td width="50%"><img src="docs/gallery/experiments/demo_local_jsbsim_run.jpg" width="100%" alt="이 PC에서 JSBSim 전투 실행: MA-SPO 3대3, 전투 시드 100228, 모의 비행 189.3초, 궤적 1,894프레임"></td>
+<td width="50%"><img src="docs/gallery/experiments/demo_local_3v3_replay.jpg" width="100%" alt="PC에서 다시 실행한 3대3 전투를 3D로 재생한 화면"></td>
+</tr>
+<tr>
+<td><sub><b>PC에서 JSBSim 전투 다시 실행</b>(12-05, 시연 영상 장면). MA-SPO 3대3, 전투 시드 100228, 모의 비행 189.3초, 궤적 1,894프레임. 서버 기록과 승패·손실 수가 일치했습니다(종료 시점은 조금 달랐습니다).</sub></td>
+<td><sub><b>같은 전투의 3D 재생.</b> 학습한 정책을 PC에서 다시 실행한 예시입니다.</sub></td>
+</tr>
+<tr>
+<td width="50%"><img src="docs/gallery/experiments/demo_figure_rebuild.jpg" width="100%" alt="결과 그림 다시 생성 명령: python src/make_all.py --only seeds,sim2sim,teamsize --lang ko --width text"></td>
+<td width="50%"><img src="docs/gallery/dashboard/04_speed.jpg" width="100%" alt="대시보드 4쪽: 학습과 평가 소요 시간"></td>
+</tr>
+<tr>
+<td><sub><b>결과 그림 다시 만들기</b>(시연 영상 장면). 결과 파일에서 그림을 스크립트로 다시 생성합니다. 수치를 손으로 옮기지 않는다는 원칙의 실행 모습입니다.</sub></td>
+<td><sub><b>대시보드 4쪽: 학습·평가 소요 시간.</b> CPU(공개 코드)와 JAX(GPU)의 시간 비교입니다.</sub></td>
+</tr>
+</table>
+
+### 9.2 분석 대시보드 (pygame, 15쪽)
+
+모든 실험을 15쪽으로 정리한 대시보드입니다. 아래 화면은 2026-12-10에 이 저장소의 코드로 직접 내보낸 것입니다(`--export-screens`). 실행 방법은 [16절](#16-빠른-실행-분석-대시보드)에 있습니다.
+
+<table>
+<tr>
+<td width="33%"><img src="docs/gallery/dashboard/01_overview.jpg" width="100%" alt="대시보드 1쪽: 개요"><br><sub>1쪽 개요와 주요 결과</sub></td>
+<td width="33%"><img src="docs/gallery/dashboard/02_table1.jpg" width="100%" alt="대시보드 2쪽: Table I와 시드 분포"><br><sub>2쪽 팀 크기별 Table I와 시드 분포</sub></td>
+<td width="33%"><img src="docs/gallery/dashboard/03_simequiv_step1.jpg" width="100%" alt="대시보드 3쪽: 동등성 1단계"><br><sub>3쪽 동등성 1단계: 비행역학</sub></td>
+</tr>
+<tr>
+<td><img src="docs/gallery/dashboard/03_simequiv_step2.jpg" width="100%" alt="대시보드 3쪽: 동등성 2단계"><br><sub>3쪽 동등성 2단계: lock-step 전투</sub></td>
+<td><img src="docs/gallery/dashboard/03_simequiv_step4.jpg" width="100%" alt="대시보드 3쪽: 동등성 4단계"><br><sub>3쪽 동등성 4단계: 같은 정책 435쌍</sub></td>
+<td><img src="docs/gallery/dashboard/05_drivers_size.jpg" width="100%" alt="대시보드 5쪽: 팀 크기"><br><sub>5쪽 원인: 팀 크기에 따른 변화</sub></td>
+</tr>
+<tr>
+<td><img src="docs/gallery/dashboard/06_gaming.jpg" width="100%" alt="대시보드 6쪽: 평가 규칙 민감도"><br><sub>6쪽 평가 규칙을 바꿨을 때의 민감도(D1b)</sub></td>
+<td><img src="docs/gallery/dashboard/08_options_size.jpg" width="100%" alt="대시보드 8쪽: 스킬 선택 비율"><br><sub>8쪽 기록된 스킬 선택 비율</sub></td>
+<td><img src="docs/gallery/dashboard/09_duel.jpg" width="100%" alt="대시보드 9쪽: 1대1 평가"><br><sub>9쪽 1대1 평가 규칙의 대칭성</sub></td>
+</tr>
+<tr>
+<td><img src="docs/gallery/dashboard/10_devices.jpg" width="100%" alt="대시보드 10쪽: 안전 장치"><br><sub>10쪽 시험 시점 안전 장치</sub></td>
+<td><img src="docs/gallery/dashboard/11_planner.jpg" width="100%" alt="대시보드 11쪽: 계획기"><br><sub>11쪽 롤아웃 계획기</sub></td>
+<td><img src="docs/gallery/dashboard/13_curves_cmd.jpg" width="100%" alt="대시보드 13쪽: 지휘관 학습 곡선"><br><sub>13쪽 지휘관 학습 곡선</sub></td>
+</tr>
+<tr>
+<td><img src="docs/gallery/dashboard/13_curves_skill.jpg" width="100%" alt="대시보드 13쪽: 스킬 학습 곡선"><br><sub>13쪽 스킬 학습 곡선</sub></td>
+<td><img src="docs/gallery/dashboard/14_audit.jpg" width="100%" alt="대시보드 14쪽: 논문과 구현의 차이"><br><sub>14쪽 논문과 구현의 차이(N1–N13)</sub></td>
+<td><img src="docs/gallery/dashboard/15_replay.jpg" width="100%" alt="대시보드 15쪽: 3D 리플레이"><br><sub>15쪽 JSBSim 전투 3D 재생</sub></td>
+</tr>
+</table>
+
+<details>
+<summary>대시보드 화면 더 보기 (15쪽 위에서 본 시점)</summary>
+
+<p align="center"><img src="docs/gallery/dashboard/15_replay_top.jpg" width="820" alt="대시보드 15쪽: 위에서 내려다본 3D 리플레이"></p>
+
+5쪽(시드, 탄약, 추락, 업데이트 방식), 4쪽, 7쪽, 12쪽 화면은 본문 [5절](#5-왜-논문과-다른가), [9.1절](#91-실험-중-화면), [7절](#7-교차-대전-리그), [6절](#6-12월-보완-실험)에 있습니다.
+
+</details>
+
+### 9.3 전투 리플레이와 3D 렌더
+
+학습한 지휘관의 JSBSim 전투 기록을 다시 재생하거나 Blender로 렌더링한 장면입니다. 시각화용이며 보고 수치에는 쓰지 않았습니다.
+
+<table>
+<tr>
+<td width="50%"><img src="docs/gallery/replays/battle_3v3.gif" width="100%" alt="3대3 전투 리플레이 애니메이션"></td>
+<td width="50%"><img src="docs/gallery/replays/battle_10v10_topdown.gif" width="100%" alt="10대10 전투를 위에서 본 리플레이 애니메이션"></td>
+</tr>
+<tr>
+<td><sub>3대3 전투(시연 영상에서 8초)</sub></td>
+<td><sub>10대10 전투를 위에서 본 장면(시연 영상에서 7초)</sub></td>
+</tr>
+<tr>
+<td><img src="docs/gallery/replays/video_battle_3v3_chase.jpg" width="100%" alt="3대3 전투 추적 시점"></td>
+<td><img src="docs/gallery/replays/video_battle_3v3_topdown.jpg" width="100%" alt="3대3 전투를 위에서 본 시점"></td>
+</tr>
+<tr>
+<td><sub>3대3 전투, 추적 시점</sub></td>
+<td><sub>3대3 전투, 위에서 본 시점</sub></td>
+</tr>
+<tr>
+<td><img src="docs/gallery/replays/video_battle_3v3_end.jpg" width="100%" alt="3대3 전투가 끝나는 장면"></td>
+<td><img src="docs/gallery/replays/video_duel_1v1.jpg" width="100%" alt="1대1 전투"></td>
+</tr>
+<tr>
+<td><sub>3대3 전투가 끝나는 장면</sub></td>
+<td><sub>1대1 전투</sub></td>
+</tr>
+<tr>
+<td><img src="docs/gallery/replays/video_battle_10v10.jpg" width="100%" alt="10대10 전투"></td>
+<td><img src="docs/gallery/replays/video_battle_10v10_topdown.jpg" width="100%" alt="10대10 전투를 위에서 본 시점"></td>
+</tr>
+<tr>
+<td><sub>10대10 전투</sub></td>
+<td><sub>10대10 전투, 위에서 본 시점</sub></td>
+</tr>
+<tr>
+<td><img src="docs/gallery/replays/video_commander_mappo.jpg" width="100%" alt="MA-PPO 지휘관의 전투"></td>
+<td><img src="docs/gallery/replays/video_commander_fcspo.jpg" width="100%" alt="평면형 FC-SPO 정책의 전투"></td>
+</tr>
+<tr>
+<td><sub>MA-PPO 지휘관의 전투</sub></td>
+<td><sub>평면형 FC-SPO 정책의 전투(계층 없음)</sub></td>
+</tr>
+<tr>
+<td><img src="docs/gallery/replays/replay_kill.jpg" width="100%" alt="리플레이 뷰어의 격추 장면"></td>
+<td><img src="docs/gallery/replays/replay_10v10.jpg" width="100%" alt="리플레이 뷰어의 10대10 장면"></td>
+</tr>
+<tr>
+<td><sub>리플레이 뷰어: 격추 장면</sub></td>
+<td><sub>리플레이 뷰어: 10대10</sub></td>
+</tr>
+</table>
+
+<table>
+<tr>
+<td width="50%"><img src="docs/gallery/replays/blender_f16_turntable.gif" width="100%" alt="Blender로 만든 F-16 모델 턴테이블"></td>
+<td width="50%"><img src="docs/gallery/replays/blender_hero_formation.jpg" width="100%" alt="Blender 렌더: 편대 비행"></td>
+</tr>
+<tr>
+<td><sub>전시용 F-16 모델 턴테이블(Blender)</sub></td>
+<td><sub>편대 비행(Blender 렌더)</sub></td>
+</tr>
+<tr>
+<td><img src="docs/gallery/replays/blender_topdown_tactical.jpg" width="100%" alt="Blender 렌더: 위에서 본 전술 화면"></td>
+<td><img src="docs/gallery/replays/blender_models_threeview.jpg" width="100%" alt="Blender 렌더: F-16과 A-4 모델 3면도"></td>
+</tr>
+<tr>
+<td><sub>위에서 본 전술 화면(Blender 렌더)</sub></td>
+<td><sub>F-16·A-4 전시용 모델 3면도</sub></td>
+</tr>
+<tr>
+<td><img src="docs/gallery/replays/blender_closeup_f16.jpg" width="100%" alt="Blender 렌더: F-16 근접"></td>
+<td><img src="docs/gallery/replays/blender_closeup_a4_red.jpg" width="100%" alt="Blender 렌더: 빨강 팀 A-4 근접"></td>
+</tr>
+<tr>
+<td><sub>F-16 근접(파랑 팀)</sub></td>
+<td><sub>A-4 근접(빨강 팀)</sub></td>
+</tr>
+<tr>
+<td colspan="2"><img src="docs/gallery/replays/video_aircraft_f16_a4.jpg" width="100%" alt="시연 영상: F-16과 A-4 기체 소개"><br><sub>시연 영상의 기체 소개 장면: F-16과 A-4</sub></td>
+</tr>
+</table>
+
+### 9.4 발표
+
+**학술제 CODE ON STAGE 본선 (2026-12-09, 3·4학년 부문 1등)**
+
+<table>
+<tr>
+<td width="50%"><img src="docs/gallery/presentations/award_code_on_stage_1st.jpg" width="100%" alt="제28회 컴퓨터소프트웨어학과 학술제 CODE ON STAGE 1등 시상판"></td>
+<td width="50%"><img src="docs/gallery/presentations/festival_01.jpg" width="100%" alt="학술제 발표 표지: GPU로 28번 다시 학습해 찾아낸 승률의 비밀"></td>
+</tr>
+<tr>
+<td><sub>시상판. 1등은 1·2학년 부문과 3·4학년 부문에 하나씩 있고, 이 프로젝트는 3·4학년 부문 1등입니다.</sub></td>
+<td><sub>발표 표지: "GPU로 28번 다시 학습해 찾아낸 승률의 비밀"</sub></td>
+</tr>
+<tr>
+<td><img src="docs/gallery/presentations/festival_03.jpg" width="100%" alt="학술제 발표 3장: 논문의 방법 1, 동작"></td>
+<td><img src="docs/gallery/presentations/festival_04.jpg" width="100%" alt="학술제 발표 4장: 논문의 방법 2, PPO와 SPO"></td>
+</tr>
+<tr>
+<td><sub>3장 논문의 방법 ①: 동작</sub></td>
+<td><sub>4장 논문의 방법 ②: PPO와 SPO의 정확한 정의</sub></td>
+</tr>
+<tr>
+<td><img src="docs/gallery/presentations/festival_05.jpg" width="100%" alt="학술제 발표 5장: 핵심 아이디어"></td>
+<td><img src="docs/gallery/presentations/festival_06.jpg" width="100%" alt="학술제 발표 6장: 5단계 검증"></td>
+</tr>
+<tr>
+<td><sub>5장 핵심 아이디어: GPU로 28번</sub></td>
+<td><sub>6장 구현 포인트: 5단계 검증</sub></td>
+</tr>
+<tr>
+<td><img src="docs/gallery/presentations/festival_08.jpg" width="100%" alt="학술제 발표 8장: 결과, 부분 재현"></td>
+<td><img src="docs/gallery/presentations/festival_09.jpg" width="100%" alt="학술제 발표 9장: 왜 달랐나"></td>
+</tr>
+<tr>
+<td><sub>8장 결과: 부분 재현</sub></td>
+<td><sub>9장 왜 달랐나</sub></td>
+</tr>
+<tr>
+<td><img src="docs/gallery/presentations/festival_10.jpg" width="100%" alt="학술제 발표 10장: 시연, 안전 장치"></td>
+<td><img src="docs/gallery/presentations/festival_11.jpg" width="100%" alt="학술제 발표 11장: 분석 대시보드"></td>
+</tr>
+<tr>
+<td><sub>10장 시연 ②: 안전 장치</sub></td>
+<td><sub>11장 분석 대시보드</sub></td>
+</tr>
+<tr>
+<td><img src="docs/gallery/presentations/festival_12.jpg" width="100%" alt="학술제 발표 12장: 정리"></td>
+<td><img src="docs/gallery/presentations/demo_video_endcard.jpg" width="100%" alt="시연 영상 마지막 장면: 제작자와 생성형 AI 사용 고지"></td>
+</tr>
+<tr>
+<td><sub>12장 정리</sub></td>
+<td><sub>시연 영상(2분 35초)의 마지막 장면: 제작자와 생성형 AI 사용 고지</sub></td>
+</tr>
+</table>
+
+**프로젝트학기 결과 발표 (18장)**
+
+<table>
+<tr>
+<td width="50%"><img src="docs/gallery/presentations/project_semester_01.jpg" width="100%" alt="프로젝트학기 결과 발표 표지"></td>
+<td width="50%"><img src="docs/gallery/presentations/project_semester_02.jpg" width="100%" alt="프로젝트학기 결과 발표 2장: 요약"></td>
+</tr>
+<tr>
+<td><sub>1장 표지</sub></td>
+<td><sub>2장 요약</sub></td>
+</tr>
+<tr>
+<td><img src="docs/gallery/presentations/project_semester_05.jpg" width="100%" alt="프로젝트학기 결과 발표 5장: 16주 진행"></td>
+<td><img src="docs/gallery/presentations/project_semester_06.jpg" width="100%" alt="프로젝트학기 결과 발표 6장: 시스템 구성"></td>
+</tr>
+<tr>
+<td><sub>5장 16주 진행</sub></td>
+<td><sub>6장 시스템 구성</sub></td>
+</tr>
+<tr>
+<td><img src="docs/gallery/presentations/project_semester_09.jpg" width="100%" alt="프로젝트학기 결과 발표 9장: 28개 시드 결과"></td>
+<td><img src="docs/gallery/presentations/project_semester_13.jpg" width="100%" alt="프로젝트학기 결과 발표 13장: 재현을 넘어서"></td>
+</tr>
+<tr>
+<td><sub>9장 28개 시드 결과</sub></td>
+<td><sub>13장 재현을 넘어서</sub></td>
+</tr>
+<tr>
+<td colspan="2"><img src="docs/gallery/presentations/project_semester_15.jpg" width="100%" alt="프로젝트학기 결과 발표 15장: 성과물"><br><sub>15장 성과물</sub></td>
+</tr>
+</table>
+
+**프로젝트학기제 성과발표회 (13장, 녹화 발표용)**
+
+<table>
+<tr>
+<td width="50%"><img src="docs/gallery/presentations/showcase_01.jpg" width="100%" alt="성과발표회 표지: 논문 속 AI 승률 90 %, 정말일까?"></td>
+<td width="50%"><img src="docs/gallery/presentations/showcase_02.jpg" width="100%" alt="성과발표회 2장: 문제, 논문은 레시피"></td>
+</tr>
+<tr>
+<td><sub>1장 표지: "논문 속 'AI 승률 90 %', 정말일까?"</sub></td>
+<td><sub>2장 문제: 논문은 레시피</sub></td>
+</tr>
+<tr>
+<td><img src="docs/gallery/presentations/showcase_06.jpg" width="100%" alt="성과발표회 6장: 28번 다시 학습"></td>
+<td><img src="docs/gallery/presentations/showcase_10.jpg" width="100%" alt="성과발표회 10장: 재현을 넘어 안전 장치"></td>
+</tr>
+<tr>
+<td><sub>6장 기술 ②: 28번 다시 학습</sub></td>
+<td><sub>10장 재현을 넘어: 안전 장치</sub></td>
+</tr>
+<tr>
+<td colspan="2"><img src="docs/gallery/presentations/showcase_11.jpg" width="100%" alt="성과발표회 11장: 성과"><br><sub>11장 성과</sub></td>
+</tr>
+</table>
+
+### 9.5 결과 보고서 그림
+
+<table>
+<tr>
+<td width="100%"><img src="docs/gallery/figures/fig_overview.png" width="100%" alt="대상 연구의 계층 구조와 이 프로젝트의 학습·평가 흐름"><br><sub>결과 보고서 그림 1: 대상 연구의 계층 구조(왼쪽)와 이 프로젝트의 학습·평가 흐름(오른쪽)</sub></td>
+</tr>
+</table>
+
+그림 2~5(동등성, 시드별 승률, 편대 크기, 안전 장치)는 [3.5절](#35-5단계-동등성-검증), [4.1절](#41-table-i-논문과-재현-결과), [8절](#8-재현을-넘어서-시험-시점-장치)에 있습니다.
+
+---
+
+## 10. README 명령을 다시 실행해 보기 (2026-12-10)
+
+저장소를 처음 받는 사람과 같은 조건에서 [17절](#17-설치와-실행-학습과-평가)의 평가 명령이 그대로 돌아가는지 확인했습니다.
+
+- **환경.** 개인 PC, Windows 11의 WSL2(Ubuntu 24.04, Linux 6.18), NVIDIA GeForce RTX 4070 Ti SUPER(16 GB, 드라이버 621.01), Python 3.12.3, `jax` 0.11.2(CUDA 12).
+- **절차.**
+  1. 학술제 제출판인 `release` 브랜치(`5348752`)를 sparse clone으로 새로 받았습니다(11:05:45 KST).
+  2. `python3.12 -m venv .venv`를 만들고 `pip install -r requirements.txt`를 실행했습니다(약 6분). JAX가 `CudaDevice(id=0)`을 찾았습니다.
+  3. 아래 명령을 그대로 실행했습니다.
+
+```bash
+.venv/bin/python tests/eval_hier_jax.py --jax_run runs_hier_v4x/base_maspo_s2_30M --skills runs_v4 --n 3 \
+    --episodes 1000 --out ~/maspo_check_20261210/out/table1_s2_3v3_rtx4070tis.json
+```
+
+| | 저장된 결과 (A100 MIG 조각, 서버) | 다시 실행 (RTX 4070 Ti SUPER, 2026-12-10) |
+|---|---|---|
+| 승률 (3대3, 1,000판) | 76.1 % (95 % 구간 ±2.6 %p) | **75.6 %** (95 % 구간 ±2.7 %p) |
+| 무승부 / 패배 | 1.1 % / 22.8 % | 1.1 % / 23.3 % |
+| 전투당 격추 | 2.649 | 2.646 |
+| 전투당 우리 손실 | 1.361 | 1.346 |
+| 평가 시간 | 270.5초 | 178.8초 |
+
+- 차이는 −0.5 %p로, [17절](#17-설치와-실행-학습과-평가)에 적은 "GPU에서는 부동소수점 합산 순서 때문에 승률이 최대 0.8 %p 정도 달라질 수 있다"는 범위 안이고 95 % 구간 안입니다.
+- 저장된 결과 파일은 `sim2sim_jax/results_v4/table1_jax_x_base_maspo_s2_30M_3v3.json`입니다.
+- 평가 시간 비교는 하드웨어가 달라(A100의 MIG 조각 대 소비자용 GPU 전체) 성능 비교로 쓰지는 않습니다.
+- 실행 화면과 GPU 기록은 [9.1절](#91-실험-중-화면)에 있습니다.
+
+---
+
+## 11. 주차별 추진 일정
+
+진행 상황은 현황 보고(10월 7일), 중간 보고서(10월 19일), 종합 보고서(10월 27일, 지도교수 보고용)로 정리했습니다. 10월 말에 받은 지도교수의 검토 의견(실험 조건 보정, 기여점 정리, 지휘관 개선 아이디어)을 반영해 팀 크기별 승률을 시드별로 다시 분석하는 등 내용을 보강했습니다.
+
+| 주차 | 기간 | 주요 추진 내용 | 산출물·결과 |
+|---|---|---|---|
+| 1~4 | 9/1~9/27 | 대상 논문과 공개 코드(HHMARL) 분석, 재현 계획 수립, 서버 환경 구성과 재현 파이프라인 작성 | 재현 파이프라인(작업 52개), 9월 27일 서버 실행 시작 |
+| 5 | 9/28~10/4 | 공개 코드 첫 재현 결과 분석, 공격 보상 변경 실험(가설 기각), 논문 사양에 맞춘 구현 시도 | 첫 재현 결과(9/29): 승률 50~65 % |
+| 6 | 10/5~10/11 | 원 저자에게 기술 사항 문의와 답변 수신(10/6), 기준 구현 재정의, JAX 비행역학 이식과 검증 시작 | 현황 보고(10/7) |
+| 7 | 10/12~10/18 | 연속 행동 기준 구현과 스킬 학습 안정화, 승률 개선 실험과 공정성 정정(10/18) | 기준 구현(v4), JAX 시뮬레이터 |
+| 8 | 10/19~10/25 | 공정 대조 실험, 상대 다양화 학습, 논문 대조 점검, 과적합 검증, 탄약·추락 측정, FC-SPO·MA-PPO 학습 | 중간 보고서(10/19), 동등성 근거 보고서(10/20), 논문 대조 점검(10/22) |
+| 9 | 10/26~11/1 | RLlib식 업데이트 구현과 요소 분리, 시드 확장, 안전 공격 스킬, 교차 대전 리그, 지도교수 의견 반영 | 종합 보고서(10/27), 지도교수 답신 자료(10/30) |
+| 10~12 | 11/2~11/22 | 시험 시점 안전 장치, 앙상블, 롤아웃 계획기, 학습 변경 4종 검증, MA-PPO 시드 확대 | 프로젝트 정리 노트(11/7), 승률 향상 검증 보고(11/14·16·20) |
+| 13 | 11/23~11/29 | RLlib식 시드 9~20 추가 학습, 기준선과 원인 분석 재검토 | 알고리즘별 28개 시드 결과 |
+| 14 | 11/30~12/6 | 기준 실험 종료(12/1), 보완 실험 5종(12/2~6), 논문 원고·대시보드·3D 리플레이·시연 영상 제작, GitHub 공개, 학술제 참가 | 보완 실험 결과, 공개 저장소, 논문 원고 4종, 학술제 본선 진출 |
+| 15~16 | 12/7~12/20 | 보완 실험을 반영한 논문 원고 개정, 학과 학술제 본선 발표(12/9), 결과 보고서 제출, 논문 투고 준비 | 학술제 3·4학년 부문 1등(12/9), 나머지는 진행 중 |
+
+---
+
+## 12. 문제와 해결 과정
+
+시간이 가장 많이 든 부분은 "왜 논문과 다른가"를 좁혀 가는 과정이었습니다. 대표 사례 여섯 가지를 문제, 원인, 해결, 결과 순으로 정리합니다.
+
+<details open>
+<summary><b>사례 1. 공개 코드를 그대로 실행해도 논문 수치가 나오지 않음</b></summary>
+
+- **문제.** 공개 코드로 학습한 지휘관의 승률이 50~65 %로 논문(83~90 %)과 크게 달랐습니다.
+- **원인.** 공개 저장소의 코드는 논문 결과를 낸 구현(Ray RLlib 기반의 이전 코드)이 아닌 새 구현이었습니다. 결정 주기, 전투 길이, 행동 공간처럼 논문만으로는 확정할 수 없는 조건도 있었습니다.
+- **해결.** 원 저자에게 기술 사항을 문의해 답변(10월 6일)을 받았습니다. 논문 본문과 답변을 근거로 기준 구현을 다시 정하고, 논문·코드·설정 파일을 줄 단위로 대조했습니다.
+- **결과.** 문서에 없는 차이 13건을 정리했고, 기준 구현의 3대3 승률은 28개 시드 평균 81.4 %가 되었습니다.
+
+</details>
+
+<details open>
+<summary><b>사례 2. 연속 행동으로 바꾸자 스킬 학습이 붕괴</b></summary>
+
+- **문제.** 저자 답변대로 행동 공간을 연속으로 바꾸자 커리큘럼 2단계(L2)에서 추락률이 85~90 %까지 올랐습니다.
+- **원인.** 정책 평균이 [−1, 1] 밖으로 발산하고 표준편차가 2~27까지 커졌습니다. 또 단계가 바뀔 때마다 학습률과 엔트로피 계수가 처음 값으로 돌아가 정책이 한 번에 크게 바뀌었습니다.
+- **해결.** 평균을 tanh로 묶고 표준편차를 1 이하로 제한했습니다. 학습률은 단계 사이에 이어 가고, 엔트로피 계수만 단계마다 다시 시작하도록 했습니다.
+- **결과.** L2~L4 단계가 정상적으로 학습되었습니다. 예를 들어 F-16 공격 스킬의 L3 격추율이 0.07에서 0.29로 올랐습니다.
+
+</details>
+
+<details open>
+<summary><b>사례 3. CPU 학습이 느려 여러 번 학습할 수 없음</b></summary>
+
+- **문제.** JSBSim(CPU)으로는 지휘관 하나를 학습하는 데 약 6일이 걸려 다중 시드 비교가 불가능했습니다.
+- **원인.** JSBSim은 기체를 하나씩 CPU에서 계산합니다. 또 비행은 초기값에 민감해서, GPU로 옮긴 구현이 원본과 같은지 궤적 비교만으로는 확인할 수 없습니다.
+- **해결.** 비행역학과 학습 환경 전체를 JAX로 이식하고, 궤적 대신 통계로 비교하는 5단계 동등성 검증 절차를 만들었습니다. 재현 승률은 모두 JSBSim에서 다시 평가했습니다.
+- **결과.** 지휘관 학습이 약 6일(CPU, 추정)에서 21시간으로 줄었습니다. 같은 지휘관 435쌍의 승률 차이는 평균 −0.17 %p(±1 %p 이내)였습니다.
+
+</details>
+
+<details open>
+<summary><b>사례 4. 초기 결론을 세 차례 정정</b></summary>
+
+- **문제.** "평가 상대로 미세 조정하면 논문 수준이 된다", "과적합되지 않았다", "RLlib식 업데이트면 논문 수준이 된다"는 초기 결론이 뒤이은 점검에서 유지되지 않았습니다.
+- **원인.** 첫째는 평가 상대로 학습한 불공정한 비교였습니다. 둘째는 학습과 평가가 함께 쓰는 탄약 규칙에 맞춰진 전략이었습니다. 셋째는 시드 1~3개의 결과로 내린 판단이었습니다.
+- **해결.** 학습 상대와 평가 상대를 분리하고, 규칙을 바꿔 다시 평가하고, 시드를 알고리즘별 28개까지 늘렸습니다. 정정한 내용은 보고서에 그대로 기록했습니다.
+- **결과.** 구현 방식의 차이는 +17 %p(시드 1개)에서 +6.4 %p(8개 대 20개, p = 0.08)로 줄어 "결론을 내릴 수 없음"으로 정정했습니다.
+
+</details>
+
+<details open>
+<summary><b>사례 5. 승률만으로는 드러나지 않는 규칙 의존 전략</b></summary>
+
+- **문제.** 상대 구성을 무작위로 바꿔 학습한 변형(D1b)이 JSBSim 승률 89 / 92 / 98 %로 논문 수준에 이른 것처럼 보였습니다.
+- **원인.** 기관포 10회 제한이라는 규칙에 의존한 전략이었습니다. "상대가 탄약을 다 쓰고 추락하기를 기다린다"는 해석은 사건 순서를 검증하지 않은 가설입니다.
+- **해결.** 승패를 격추, 자기 추락, 시간 종료로 나눠 보고, 탄약을 무제한으로 바꾼 조건에서 다시 평가했습니다.
+- **결과.** 탄약 무제한에서 D1b는 모든 시드가 24.6~42.1 %p 떨어졌습니다. 격추와 추락을 나눠 보는 분석은 자기 추락을 줄이는 안전 장치 실험으로 이어졌습니다.
+
+</details>
+
+<details open>
+<summary><b>사례 6. 기준선의 설정을 조정하자 핵심 비교가 사라짐</b></summary>
+
+- **문제.** MA-SPO가 MA-PPO보다 세 크기 모두 11~14 %p 높아, 논문(2~5 %p)보다 큰 우위로 보였습니다.
+- **원인.** 논문 방식대로 MA-PPO가 MA-SPO의 학습 설정(에폭 30, 클립 0.25 등)을 그대로 썼습니다. PPO에 맞지 않는 설정이 차이를 만들었을 수 있었습니다.
+- **해결.** PPO 설정 4가지를 시드 1개로 예비 비교하고, 미리 정한 규칙으로 하나(에폭 10, 클립 0.2, GAE λ 0.95, 엔트로피 하한 0.01, 학습률 절반)를 골랐습니다. 예비 비교에 쓰지 않은 새 시드 8개로 다시 학습해 두 시뮬레이터에서 평가했습니다.
+- **결과.** 설정을 조정한 MA-PPO는 MA-SPO보다 2~5 %p 높았지만 유의하지 않았습니다(Holm 보정). MA-SPO의 우위를 SPO 자체의 장점이 아닌 학습 설정의 효과로 정정했습니다. 단, MA-SPO의 설정은 조정하지 않았습니다.
+
+</details>
+
+---
+
+## 13. 생성형 AI 활용과 검증 원칙
+
+실험 코드와 분석 스크립트 작성, 서버 실험의 실행 관리, 문서·그림·발표 자료·영상 제작에 생성형 AI 도구를 활용했습니다.
+
+| 도구 | 쓴 곳 |
+|---|---|
+| Claude (Anthropic) | 코드 작성 보조, 분석 스크립트, 문서, 그림, 대시보드, 발표 자료, 이 README |
+| Codex / GPT (OpenAI) | Blender 3D 장면, 영상과 발표 자료 제작, 교차 검토 |
+| ElevenLabs | 시연 영상의 배경음악과 효과음 |
+
+AI가 만든 코드와 문장을 그대로 믿지 않기 위해 다음 원칙을 지켰습니다.
+
+- 수치는 손으로 옮기지 않고 평가 결과 파일에서 스크립트로 계산합니다. 문서와 발표 자료의 수치는 하나의 기준 표와 대조합니다.
+- GPU 시뮬레이터에서 얻은 결과는 원래 시뮬레이터(JSBSim)에서 다시 평가한 값으로 보고합니다.
+- 시드 하나의 결과로 결론을 내리지 않습니다. 틀린 결론은 지우지 않고 정정 기록으로 남깁니다([사례 4](#12-문제와-해결-과정)).
+
+AI 도구는 구현과 반복 실험의 속도를 크게 높였지만, 보상 식 구현 오류나 불공정한 비교처럼 따로 점검하지 않으면 드러나지 않는 문제도 생겼습니다. 그래서 논문 대조 점검과 대조 실험을 별도 단계로 두었습니다. 연구 방향의 결정, 원 저자·지도교수와의 소통, 결과의 최종 판단은 팀이 맡았습니다.
+
+---
+
+## 14. 한계, 향후 계획, 자기평가
+
+**한계**
+
+- 평가 상대가 규칙 기반입니다(교차 대전 리그로 보완). MA-SPO의 설정은 조정하지 않았고, 설정을 조정한 MA-PPO는 교차 대전에 넣지 않았습니다.
+- 10대10 승률과 팀 크기에 따른 추세가 논문과 다른 원인은 밝히지 못했습니다. 논문 결과를 낸 원 저자의 이전 코드가 공개되지 않아 직접 비교할 수 없었습니다.
+- 안전 장치와 계획기는 지휘관 16개의 3대3 전투에서만 확인했습니다. 상대를 조건부 공격 규칙으로 바꾸면 평균 승률이 50.5 %로 떨어지고 고도 방패를 켜도 68.8 %에 그칩니다(JAX). 상대가 바뀔 때의 견고성이 남은 과제입니다.
+
+**향후 계획**
+
+- 재현 결과는 국제 저널에, 시뮬레이터와 검증 절차는 국내 학술대회에, 시험 시점 장치 결과는 국제 학회에 나눠 투고할 계획입니다. 12월 보완 실험 결과를 원고에 반영하고 있으며, 아직 투고하지 않았습니다.
+
+**자기평가**
+
+- 독립적으로 재현한 결과, 계층 구조가 필요하다는 대상 연구의 주장은 유지됩니다. 반면 MA-SPO가 MA-PPO보다 낫다는 결과는 같은 학습 설정을 쓸 때만 성립하고, 수치는 학습 시드와 문서에 없는 규칙에 크게 좌우된다는 것을 확인했습니다.
+- 이 과정에서 원 시뮬레이터와의 동등성을 검증한 GPU 시뮬레이터, 알고리즘별 28개 시드의 재현 데이터, 누구나 결과를 확인할 수 있는 공개 도구를 남겼습니다.
+- **잘한 점.** 한 번의 결과에 기대지 않고 통계로 판단했습니다. 빠른 시뮬레이터의 결과를 원래 시뮬레이터에서 다시 확인했습니다. 틀린 결론을 스스로 찾아 정정했습니다.
+- **아쉬운 점.** 신청 때 계획한 1대1 셀프플레이·2대2 확장을 그대로 수행하지 못하고 범위를 조정했습니다. 논문을 학기 안에 투고하지 못했고, 10대10 승률 차이의 원인을 끝내 밝히지 못했습니다.
+- **가장 큰 교훈.** 결과가 좋아 보일수록 조건을 바꿔 다시 확인해야 합니다. 12월 보완 실험에서 기준선의 설정을 조정하자 핵심 비교가 달라진 것도 같은 교훈입니다.
+
+---
+
+## 15. 문서와 발표 자료
+
+| 문서 | 내용 |
+|---|---|
+| [docs/project_semester/result_report_2026-2.pdf](docs/project_semester/result_report_2026-2.pdf) | **프로젝트학기 결과 보고서**(10쪽). 2026-12-10 수정본이며, 공개본에서는 학번을 가렸습니다. |
+| [docs/project_semester/result_presentation_2026-2.pdf](docs/project_semester/result_presentation_2026-2.pdf) | 프로젝트학기 결과 발표(18장) |
+| [docs/project_semester/showcase_presentation_2026-2.pdf](docs/project_semester/showcase_presentation_2026-2.pdf) | 프로젝트학기제 성과발표회 발표(13장) |
+| [docs/project_semester/showcase_script_2026-2.pdf](docs/project_semester/showcase_script_2026-2.pdf) | 성과발표회 발표 대본 |
+| [docs/festival/code_on_stage_2026_deck.pdf](docs/festival/code_on_stage_2026_deck.pdf) | 학술제 CODE ON STAGE 본선 발표(본편 12장, 예비 7장) |
+| [docs/festival/code_on_stage_2026_demo_2m35s.mp4](docs/festival/code_on_stage_2026_demo_2m35s.mp4) | 시연 영상(2분 35초, 14.8 MB, 시뮬레이션 화면만 사용). GitHub 화면에서 재생되지 않으면 내려받아 보세요. |
+| [reports/MA-SPO_재현연구_해설_20261206.pdf](reports/MA-SPO_재현연구_해설_20261206.pdf) | **가장 자세한 설명**(82쪽): 무엇을 왜 했는지, 수식, 조건(탄약, 시작·종료, 전력), 모든 결과와 그 이유, 논문과의 차이, 약어. 웹판은 `report_v4/explainer/out/index.html`, 흰 배경판은 `report_v4/explainer/out_white/index.html` |
+| [evidence_sim2sim_20261020.pdf](evidence_sim2sim_20261020.pdf) | JAX 시뮬레이터가 JSBSim과 같다는 근거(10월 20일) |
+| [AUDIT_paper_v4_20261022_ko.md](AUDIT_paper_v4_20261022_ko.md) | 논문·코드·설정 대조 점검(N1–N13) |
+| [OVERFIT_check_20261022_ko.md](OVERFIT_check_20261022_ko.md) | 과적합과 탄약 의존성 점검 |
+| [REPORT_v4_winrate_ko.md](REPORT_v4_winrate_ko.md) | v4 승률 보고서 |
+| [reports/승률향상_방법_검증_20261120.md](reports/승률향상_방법_검증_20261120.md) | 3대3 승률 향상 방법(장치, 앙상블, 계획기)과 연구 확장의 검증 |
+| `reports/`의 나머지 | 3대3 방법 정리(11월 1일), 중간 검증 보고서(11월 14일, 16일), 기준선 인용 논문 분석(10월 30일) |
+| [report_v4/gapfill_framing.md](report_v4/gapfill_framing.md), [report_v4/gapfill.json](report_v4/gapfill.json) | 12월 보완 실험의 요약과 수치 |
+| [renewal/README.ko.md](renewal/README.ko.md) | 분석 대시보드, 리플레이, 그림 생성 코드 설명 |
+| [README_repro.md](README_repro.md) | HHMARL(JSBSim) 쪽 재현 설명서 |
+
+---
+
+## 16. 빠른 실행: 분석 대시보드
+
+설치 전에 [시드별 결과 그림](renewal/images/seed-results.webp)과 [리플레이 화면](renewal/images/replay.webp)을 먼저 볼 수 있습니다.
+
+**실행 환경.** Windows 10/11, macOS, Linux · Git · Python 3.10–3.12(Windows에서 3.12로 검증). 대시보드, 저장된 리플레이, 그림 생성은 CPU에서 실행됩니다. 아래 명령은 `renewal/` 폴더만 받습니다(sparse checkout). 대시보드용으로 약 200 MB를 확보하세요. 전체 저장소는 의존성 설치 전 약 760 MB입니다.
+
+**Windows PowerShell**
 
 ```powershell
-git clone --depth 1 --filter=blob:none --sparse --branch release https://github.com/SungHyunC/maspo-repro-jax-public.git
+git clone --depth 1 --filter=blob:none --sparse https://github.com/SungHyunC/maspo-repro-jax-public.git
 cd maspo-repro-jax-public
 git sparse-checkout set renewal
 python -m venv .venv
@@ -30,12 +867,12 @@ python -m pip install -r renewal/dashboard/requirements.txt
 python renewal/dashboard/run.py
 ```
 
-PowerShell에서 활성화 스크립트 실행이 차단되면 이후 명령의 `python`을 `.\.venv\Scripts\python.exe`로 바꾸세요. If PowerShell blocks activation, use `.\.venv\Scripts\python.exe` for the remaining Python commands.
+PowerShell에서 활성화 스크립트가 차단되면 이후 명령의 `python`을 `.\.venv\Scripts\python.exe`로 바꾸세요.
 
-**macOS / Linux** · Bash 또는 Zsh / Bash or Zsh
+**macOS / Linux**
 
 ```sh
-git clone --depth 1 --filter=blob:none --sparse --branch release https://github.com/SungHyunC/maspo-repro-jax-public.git
+git clone --depth 1 --filter=blob:none --sparse https://github.com/SungHyunC/maspo-repro-jax-public.git
 cd maspo-repro-jax-public
 git sparse-checkout set renewal
 python3 -m venv .venv
@@ -44,340 +881,147 @@ python -m pip install -r renewal/dashboard/requirements.txt
 python renewal/dashboard/run.py
 ```
 
-창을 닫은 후 저장소 루트에서 아래 명령 중 하나를 실행하세요. Close the viewer and run either command from the repository root. The export runs without a display and writes light and dark PNGs plus `MISSING.md` to `dashboard-screens/`.
+학술제 심사 당시의 판을 그대로 보려면 `git clone` 명령에 `--branch release`를 더하세요.
+
+창을 닫은 뒤 저장소 루트에서 다음 명령으로 특정 쪽을 바로 열거나, 화면 없이 모든 쪽을 PNG로 내보낼 수 있습니다. 내보내기는 밝은 화면과 어두운 화면 PNG, 그리고 `MISSING.md`를 `dashboard-screens/`에 씁니다.
 
 ```sh
 python renewal/dashboard/run.py --page 15
 python renewal/dashboard/run.py --export-screens --out dashboard-screens
 ```
 
-| 키 / Key | 기능 | Action |
-|---|---|---|
-| ← / → | 이전 / 다음 쪽 | Previous / next page |
-| 1–9 | 1–9쪽 바로가기 | Jump to pages 1–9 |
-| T | 밝게 / 어둡게 | Toggle theme |
-| V | 현재 표 열기 / 닫기 | Toggle the data table when available |
-| S | 현재 화면 저장 | Save a screenshot |
-| F11 | 전체 화면 전환 | Toggle fullscreen |
-| Space | 15쪽 리플레이 재생 / 일시정지 | Play / pause the recording on page 15 |
+| 키 | 기능 |
+|---|---|
+| ← / → | 이전 / 다음 쪽 |
+| 1–9 | 1–9쪽 바로가기 |
+| T | 밝은 화면 / 어두운 화면 |
+| V | 현재 표 열기 / 닫기 |
+| S | 현재 화면 저장 |
+| F11 | 전체 화면 전환 |
+| Space | 15쪽 리플레이 재생 / 일시정지 |
 
 <details>
-<summary>15개 화면 안내 / Page guide</summary>
+<summary>15쪽 화면 안내</summary>
 
-| 쪽 / Page | 확인할 내용 | What to inspect |
-|---:|---|---|
-| 1 | 재현 연구 개요와 주요 결과 | Study overview and main findings |
-| 2 | 팀 크기별 Table I 결과와 시드 분포 | Table I by team size and training seed |
-| 3 | JAX와 JSBSim의 5단계 비교 | Five checks comparing the two simulators |
-| 4 | 학습·평가 소요 시간 | Training and evaluation times |
-| 5 | 시드와 실험 규칙에 따른 결과 차이 | Variation across seeds and experimental rules |
-| 6 | 평가 규칙을 바꿨을 때의 민감도 | Sensitivity to the evaluation rules |
-| 7 | 교차 평가 순위 | Cross-play rankings |
-| 8 | 기록된 행동 범주의 선택 비율 | Frequencies of recorded skill choices |
-| 9 | 1대1 평가 규칙의 대칭성 | Symmetric and asymmetric one-on-one evaluations |
-| 10 | 시험 시점 안전 장치의 짝지은 비교 | Paired results for test-time safety interventions |
-| 11 | 시험 시점 계획기 유무에 따른 비교 | Paired results with and without test-time planning |
-| 12 | 학습 조건 변경 실험 | Comparisons across training variants |
-| 13 | 학습 단계별 곡선 | Learning curves over training |
-| 14 | 논문과 공개 구현의 차이 | Audit of differences between the paper and implementation |
-| 15 | 저장된 비행 기록 10개의 3D 재생 | 3D playback of ten illustrative recordings |
+| 쪽 | 확인할 내용 |
+|---:|---|
+| 1 | 재현 연구 개요와 주요 결과 |
+| 2 | 팀 크기별 Table I 결과와 시드 분포 |
+| 3 | JAX와 JSBSim의 5단계 비교 |
+| 4 | 학습·평가 소요 시간 |
+| 5 | 시드와 실험 규칙에 따른 결과 차이 |
+| 6 | 평가 규칙을 바꿨을 때의 민감도 |
+| 7 | 교차 대전 순위 |
+| 8 | 기록된 스킬 선택 비율 |
+| 9 | 1대1 평가 규칙의 대칭성 |
+| 10 | 시험 시점 안전 장치의 짝지은 비교 |
+| 11 | 시험 시점 계획기 유무에 따른 비교 |
+| 12 | 학습 조건 변경 실험 |
+| 13 | 학습 단계별 곡선 |
+| 14 | 논문과 공개 구현의 차이 |
+| 15 | 저장된 비행 기록 10개의 3D 재생 |
 
 </details>
 
-### 결과 그림 다시 만들기 / Rebuild a figure
-
-같은 가상환경에서 다음 명령을 실행하면 2쪽의 시드 분포를 영어·한국어 PDF와 PNG로 저장합니다. Use the same virtual environment to rebuild the seed plot in both languages. Outputs are `renewal/figures/{en,ko}/seeds_double.{pdf,png}`. Dependencies are NumPy, pandas, SciPy, Matplotlib, Pillow and fontTools. Korean fonts are bundled. Install Times New Roman to match the original English typography.
+**결과 그림 다시 만들기.** 같은 가상환경에서 아래 명령을 실행하면 2쪽의 시드 분포를 영어·한국어 PDF와 PNG(`renewal/figures/{en,ko}/seeds_double.{pdf,png}`)로 저장합니다. 의존성은 NumPy, pandas, SciPy, Matplotlib, Pillow, fontTools이고 한글 글꼴은 포함되어 있습니다. 영문 그림의 원래 서체를 맞추려면 Times New Roman을 설치하세요.
 
 ```sh
 python -m pip install -r renewal/figures_src/requirements.txt
 python renewal/figures_src/make_all.py --only seeds --lang en,ko --width double
 ```
 
-### 선택 사항 · Blender / Optional Blender render
-
-Blender 5.2가 PATH에 있으면 아래 명령으로 전시용 기체의 정지 이미지를 만듭니다. With Blender 5.2 on PATH, render a model close-up to `renewal/blender/renders/stills/` from the repository root.
+**선택 사항: Blender 렌더.** Blender 5.2가 PATH에 있으면 저장소 루트에서 아래 명령으로 전시용 기체의 정지 이미지를 `renewal/blender/renders/stills/`에 만듭니다.
 
 ```sh
 blender -b --factory-startup -P renewal/blender/scripts/render_stills.py -- --only closeup --samples 4 --res 640x360
 ```
 
-### 저장소 구성 / Repository map
-
-| 폴더 / Folder | 내용 | Contents |
-|---|---|---|
-| [renewal/](renewal/) | 대시보드, 기록, 데이터 사전, 그림 및 3D 모델 | Reviewer dashboard, recordings, data dictionary, plots and display models |
-| `sim2sim_jax/` | JAX 시뮬레이터와 실험 기록 | JAX simulator and experiment archive |
-| `hhmarl_patch/` | 외부 HHMARL 구현에 대한 연구용 변경 사항 | Project changes to the external HHMARL implementation |
-| [docs/](docs/) | 본문 삽화 | Illustrations used in the README |
-| [report_v4/](report_v4/) | 실험 요약, 분석 결과와 그림 | Analysis scripts, result summaries and figures |
-| [reports/](reports/) | 한국어 해설문과 검증 보고서 | Korean study guide and verification reports |
-
-원 연구 환경은 Linux, Python 3.12, JAX와 NVIDIA GPU(CUDA 12)였고, 기준 시뮬레이터는 JSBSim 1.3.0이었습니다. 전체 저장소에는 내보낸 JAX 가중치가 포함됩니다. HHMARL 원본 코드, CPU 체크포인트와 중간 학습 체크포인트는 별도 자료입니다.
-
-The original JAX training environment used Linux, Python 3.12 and an NVIDIA GPU with CUDA 12. The reference evaluation used JSBSim 1.3.0 on CPU. The full repository includes exported JAX weights. The upstream HHMARL source, HHMARL CPU checkpoints and intermediate training checkpoints are separate from this release.
-
-[재현 방법 개요](README.ko.md#어떻게-재현했나) · [Study design and evaluation protocol](README.md#how-we-reproduced-it)
-
-대시보드 3쪽의 시뮬레이터 비교를 검산하려면 아래 표에서 같은 행의 `jax_win_pct`와 `jsbsim_win_pct`를 비교하세요. `jsbsim_minus_jax_pp`는 두 승률의 차이(JSBSim − JAX)를 퍼센트포인트로 표시합니다.
-
-To check the simulator comparison on page 3, open the paired results table. Each row compares the same commander and team size. The two battle-count columns give the denominator for each simulator’s win rate. [짝지은 평가 결과 / Paired evaluation results](renewal/data/s2s_pairs.csv) · [데이터 사전 / Data dictionary](renewal/data/DATA_DICTIONARY.md)
+대시보드 3쪽의 시뮬레이터 비교를 검산하려면 [짝지은 평가 결과](renewal/data/s2s_pairs.csv)에서 같은 행의 `jax_win_pct`와 `jsbsim_win_pct`를 비교하세요. `jsbsim_minus_jax_pp`는 두 승률의 차이(JSBSim − JAX)를 %p로 표시합니다. 열 설명은 [데이터 사전](renewal/data/DATA_DICTIONARY.md)에 있습니다.
 
 ---
 
-# MA-SPO hierarchical air combat: a JAX reproduction verified in JSBSim
-
-**English** | [한국어](README.ko.md)
-
-<p align="center"><img src="docs/img/en/architecture.png" width="900" alt="How one 3v3 battle is controlled: on the blue team a commander policy per aircraft type picks a skill for each aircraft every 1.5 s, skill policies fly every 0.1 s; the red team uses the same skills, chosen by a fixed script"></p>
-
-This repository reproduces a hierarchical multi-agent reinforcement learning (MARL) paper on realistic air combat. We
-ported the authors' JSBSim environments to JAX, trained on GPU, and evaluated every trained policy again, unchanged, in
-the original JSBSim environment. Most reports are written in Korean; the numbers, tables, figures and code are
-language-independent.
-
-## What's new (2026-12)
-
-[Open the results dashboard and recorded simulations](renewal/). Explore the seed-level comparisons, play ten recorded JSBSim episodes, or rebuild the figures from the included tables.
-
-[![Seed-level results in the pygame dashboard](renewal/images/seed-results.webp)](renewal/)
-
-## The paper we reproduced
-
-**Selmonaj, Del Rio, Schneider, Antonucci. *Coordinated Strategies in Realistic Air Combat by Hierarchical Multi-Agent
-Reinforcement Learning.* IEEE ICA 2025.** [arXiv:2510.11474](https://arxiv.org/abs/2510.11474) · authors' code
-[IDSIA-papers/HHMARL_AirCombat](https://github.com/IDSIA-papers/HHMARL_AirCombat)
-
-| | What the paper does |
-|-|-|
-| **Task** | Team air combat in 3D between two aircraft types, F-16 and A-4, simulated with JSBSim flight dynamics at 100 Hz. Teams of 3, 5 or 10 aircraft fight with cannons only: a weapon engagement zone of 3.5 km and an 8° half-angle cone, with an 80 % hit chance per physics step while a burst lasts. Both teams start with the same forces at the same time. A team wins by destroying all opponents; a battle that reaches the time limit with survivors on both sides is a draw. |
-| **Hierarchy** | Low-level **skill policies** fly the aircraft every 0.1 s: attack (close in and fire), engage (pursue) and defend (evade), one set per aircraft type, each trained with a four-level curriculum (L1–L4) of stronger and stronger opponents. A high-level **commander policy**, one per aircraft type and shared by all aircraft of that type, picks a skill for each aircraft every 1.5 s from that aircraft's view: itself, its two nearest enemies and its nearest friend. |
-| **Learning** | The commanders are trained with **MA-SPO**, a multi-agent version of Simple Policy Optimization (SPO, [arXiv:2401.16025](https://arxiv.org/abs/2401.16025)), with a shared actor and a centralized critic (centralized training, decentralized execution). Baselines: MA-PPO, and FC-SPO, a flat policy without the hierarchy. |
-| **Evaluation (Table I)** | Commanders are trained in 3v3 and then run unchanged in 5v5 and 10v10 against scripted opponents whose commanders draw attack 70 %, engage 20 %, defend 10 %. Battles last up to 1,000 commander steps (1,500 s), ten times the training horizon. |
-| **Claims** | MA-SPO wins 90 / 87 / 83 % of the battles (3v3 / 5v5 / 10v10) and MA-PPO 88 / 82 / 80 %, while FC-SPO never wins: the hierarchy is essential, and MA-SPO is slightly better than MA-PPO. |
-
-SPO keeps PPO's probability ratio but replaces the clipping with a quadratic penalty that pulls the ratio back toward 1,
-weighted by the size of the advantage:
-
-$$
-L^{\mathrm{PPO}}(\theta)=\mathbb{E}_t\left[\min\left(\rho_t\hat{A}_t,\ \mathrm{clip}(\rho_t,1-\epsilon,1+\epsilon)\,\hat{A}_t\right)\right],
-\qquad
-L^{\mathrm{SPO}}(\theta)=\mathbb{E}_t\left[\rho_t\hat{A}_t-\frac{|\hat{A}_t|}{2\epsilon}\left(\rho_t-1\right)^{2}\right]
-$$
-
-with the probability ratio $\rho_t=\pi_\theta(a_t\mid o_t)/\pi_{\theta_{\mathrm{old}}}(a_t\mid o_t)$ and the advantage
-estimate $\hat{A}_t$.
-
-## How we reproduced it
-
-<p align="center"><img src="docs/img/en/pipeline.png" width="900" alt="Reproduction pipeline: the paper and the authors' public code; our JAX port of the flight dynamics, environments and trainers; skills and commanders trained on GPU; evaluation in JAX and, unchanged, in JSBSim; and test-time add-ons and retraining experiments beyond the paper"></p>
-
-The authors' public code runs JSBSim on the CPU, which is slow for the number of training runs a reproduction needs.
-We re-implemented its flight dynamics and environments in JAX (`sim2sim_jax`), so that thousands of battles run in
-parallel on one GPU slice (one commander: about 21 hours instead of about 6 days on 32 CPU cores), and trained the
-skills and the commanders there with the paper's settings. Every trained
-commander was then evaluated twice: in JAX (1,000 battles per team size) and, unchanged, in the authors' JSBSim
-environment (300 / 200 / 100 battles). The two simulators agree within sampling noise, so results from either can be
-compared with the paper.
-
-**Summary of the findings**
-
-- The JAX flight dynamics match JSBSim 1.3.0 to round-off. 435 commander-size pairs (145 commanders) evaluated in both
-  simulators differ by -0.17 pp on average (TOST equivalence margin ±0.39 pp).
-- Over 28 training seeds with the paper protocol, MA-SPO wins 82.0 / 85.1 / 92.3 % (JAX) and 81.4 / 85.8 / 92.4 %
-  (JSBSim) of 3v3 / 5v5 / 10v10 battles, against the paper's 90 / 87 / 83 %.
-- MA-PPO (28 seeds) wins 70.4 / 71.6 / 78.8 % (JAX), 11-14 pp below MA-SPO at every size in both simulators
-  (permutation test p < 0.0001). The paper's gap is 2-5 pp. The 12 seed pairs trained last (seeds 9-20) give the same
-  result on their own.
-- With PPO's training settings tuned (four settings compared on one seed, then 8 fresh seeds), MA-PPO wins
-  84.4 / 89.8 / 94.5 % (JAX) and 84.1 / 90.8 / 95.9 % (JSBSim), not worse than MA-SPO at any size. The paper's "MA-SPO beats
-  MA-PPO" holds only when both algorithms share the paper's hyperparameters (checks of 2-6 December, below).
-- The seed-to-seed spread (62-94 % at 3v3 in JAX) is larger than any implementation effect we tested. An ammunition
-  rule of the public code that the paper does not mention (10 cannon bursts per aircraft) changes the outcome a lot.
-- Without retraining, test-time devices raise 3v3: safety devices from 80.5 to 96.0 % (mean of the 16 October commanders),
-  and a 15-second multi-agent rollout planner from 81.5 to 98.2 % in JAX and from 80.3 to 98.4 % in JSBSim
-  (all 16 commanders improved).
-- Four changes to training (opponent pool, extra commander observations, target selection, evaluation-length battles)
-  gave no established gain.
-
-The most complete write-up is the Korean explainer `reports/MA-SPO_재현연구_해설_20261206.pdf` (82 pages; web
-version `report_v4/explainer/out/index.html`, white background `report_v4/explainer/out_white/index.html`).
-
-## Key results (1 December 2026; checks added 2-6 December)
-
-### Table I
-
-Table I protocol: aggressive opponents (attack 70 / engage 20 / defend 10 %), commander horizon 1000 steps, win rate
-in %. Seed ranges in parentheses.
-
-| | 3v3 | 5v5 | 10v10 |
-|-|-|-|-|
-| Paper, MA-SPO | 90 | 87 | 83 |
-| Ours, MA-SPO, JAX evaluation (28 seeds) | 82.0 (62-94) | 85.1 (69-96) | 92.3 (80-99) |
-| Ours, MA-SPO, JSBSim evaluation (28 seeds) | 81.4 (59-95) | 85.8 (69-98) | 92.4 (82-99) |
-| Paper, MA-PPO | 88 | 82 | 80 |
-| Ours, MA-PPO, JAX evaluation (28 seeds) | 70.4 (50-93) | 71.6 (47-96) | 78.8 (49-98) |
-| Ours, MA-PPO, JSBSim evaluation (28 seeds) | 70.2 (55-91) | 71.7 (39-94) | 79.1 (46-99) |
-| Ours, MA-PPO with tuned PPO settings, JAX (8 seeds) | 84.4 (79-87) | 89.8 (87-91) | 94.5 (91-96) |
-| Ours, MA-PPO with tuned PPO settings, JSBSim (8 seeds) | 84.1 (81-88) | 90.8 (86-96) | 95.9 (91-99) |
-
-<p align="center"><img src="docs/img/en/table1.png" width="900" alt="Table I win rates of the 28 MA-SPO and 28 MA-PPO commanders in JAX and in JSBSim, with the paper's values"></p>
-
-Each dot is one commander (circles: public-code update, triangles: RLlib-style update); black bars: mean and 95 %
-confidence interval; open diamonds: the paper's values. The 28 seeds per algorithm are 8 trained with the public code's
-update and 20 with an RLlib-style update (seeds 9-20 were added from 23 November to 1 December). JAX: 1,000 battles
-per size; JSBSim: 300 / 200 / 100.
-
-What the table shows:
-
-- **Hierarchy.** FC-SPO (flat, no hierarchy) wins 0-5 %, which reproduces the paper's conclusion that the hierarchy is
-  essential.
-- **MA-SPO against MA-PPO.** MA-SPO is 11-14 pp higher at every size in both simulators (permutation test
-  p < 0.0001), more than the paper's 2-5 pp. The 12 seed pairs added last give +9 to +15 pp on their own (sign-flip
-  test p = 0.007-0.04). But the gap is a hyperparameter effect: with tuned PPO settings MA-PPO (8 fresh seeds) is not
-  worse than MA-SPO at any size (+2 to +5 pp, none significant after a Holm correction over six comparisons). MA-SPO
-  itself was not tuned.
-- **Against the paper.** 3v3 and 5v5 fall slightly below the paper's numbers and 10v10 above; each paper value lies
-  inside our seed range at its own size, but no single seed reproduces all three together.
-- **Update style.** With 8 public-code and 20 RLlib-style seeds, the RLlib-style update is higher at 3v3 (JAX +6.4 pp,
-  permutation test p = 0.023; JSBSim +6.9 pp, p = 0.031) and close at 5v5 and 10v10 (p ≥ 0.08). None of the six
-  comparisons survives a correction for multiple tests.
-- **Ammunition rule.** The 10-burst cannon limit of the public code, which the paper does not mention, matters a lot:
-  at 3v3 all 28 MA-SPO commanders win more with unlimited ammunition (89.7 / 92.3 / 96.2 % against 82.0 / 85.1 / 92.3 % with ten
-  bursts, JAX; at 5v5 / 10v10 only one / two near 95-99 % drop, by at most 1.4 pp), and all 8 tuned MA-PPO gain at every
-  size, but 15 of the 28 default MA-PPO lose 3v3 win rate and 4 collapse below
-  50 %: many default MA-PPO commanders won through the ammunition rule.
-- **Crashes.** 62 % of the aircraft we lose crash on their own instead of being shot down (MA-SPO, JSBSim 3v3, 8,400
-  battles); in five diagnosed commanders about three quarters of those crashes leave the altitude limits
-  (2.5 km / 10 km).
-- **Specification gaming (D1b).** A commander that holds out after its ammunition runs out and wins through the
-  opponents' own crashes. The win rate alone does not show this failure mode (explainer, section 15).
-
-### The two simulators agree
-
-<p align="center"><img src="docs/img/en/sim2sim.png" width="520" alt="JSBSim win rate against JAX win rate for the 56 commanders of the table at three team sizes"></p>
-
-The flight dynamics agree with JSBSim to round-off (~1e-9 ft), and 72 lock-step episodes end at the same step with
-the same outcome. For the 56 commanders of the table, the JSBSim win rate differs from the JAX one by +0.1 pp on
-average (SD 2.7 pp over 168 commander-size pairs), close to the sampling noise of 100-300 JSBSim battles. Over all 145
-commanders evaluated in both simulators (435 pairs) the mean difference is -0.17 pp, equivalent within ±0.39 pp by
-TOST (October, 126 pairs: -0.56 pp, ±1.05 pp; `evidence_sim2sim_20261020.pdf`).
-
-### Raising 3v3 without retraining
-
-<p align="center"><img src="docs/img/en/planner.png" width="900" alt="Win rate of each of the 16 commanders without and with the rollout planner, in JAX and in JSBSim"></p>
-
-Applied only at test time to the 16 commanders trained in October (seeds 1-8 of each update style). All safety devices (shield, safe attack skill, flight-phase
-geofence) raise the mean from 80.5 to 96.0 %. The rollout planner (h10k8z1), which simulates 15 seconds ahead and
-changes about 4 % of the decisions, gives 81.5 → 98.2 % in JAX and 80.3 → 98.4 % in JSBSim; all 16 improve (sign test
-p = 3×10⁻⁵). It wins by shooting: in JSBSim, shoot-downs per battle go from 0.99 to 1.90 and own crashes from 0.76 to
-0.06. In JSBSim, the JSBSim state of every aircraft is copied to JAX at each decision for planning. This is model-based
-planning at test time with the simulator as the model and the full state, not a better training method
-(`reports/승률향상_방법_검증_20261120.md`, Korean). On five commanders, deliberately wrong planner models (hit
-probability 0.5 instead of 0.8; opponents assumed to fly another skill library) and unlimited ammunition keep the gain:
-98.2, 93.8 and 96.6 % against 79.6 % without planning.
-
-### Checks added on 2-6 December
-
-Five remaining weaknesses were filled with new runs (numbers: `report_v4/gapfill.json`, summary:
-`report_v4/gapfill_framing.md`):
-
-- **Tuned MA-PPO** (above): the MA-SPO advantage comes from PPO's training settings.
-- **Unlimited ammunition for all 56 baselines and the 8 tuned MA-PPO** (above).
-- **Cross-play with five MA-PPO**: MA-SPO is ahead in 47 of 50 head-to-head pairs against the default MA-PPO
-  (permutation p = 0.0013); the tuned MA-PPO did not take part.
-- **Another skill library**: commanders trained on the skills the authors' code learned on the CPU (6 seeds) do
-  not differ significantly from those on our JAX skills (8 seeds; -5.4 to -1.6 pp), and win rate rises with team
-  size on both.
-- **Planner robustness on five commanders** (above).
-
-### Research extensions (retraining, 9-22 November)
-
-An opponent pool (B1, 3 seeds), extra commander observations (B2, 5), target selection (B4, 5) and training on
-evaluation-length battles (8) gave no established gain. Long battles beat a 150-second fine-tuning control from the
-same start by +7.1 pp at 3v3 (7 of 8 seeds, p = 0.023), but only +4.4 pp over the start itself (5/8, p = 0.11), and
-they win by crashing less while shooting down fewer opponents.
-
-**Scale.** 135 trained commanders with actor weights, 4,456 result files.
-
-## About the authors' code
-
-The authors' public code ([IDSIA-papers/HHMARL_AirCombat](https://github.com/IDSIA-papers/HHMARL_AirCombat)) has no
-license file, so it is not redistributed here. `hhmarl_patch/` contains our changes as a patch against upstream commit
-`b300fab` (paper configurations, the reproduction pipeline `repro/`, environment changes) and `setup_hhmarl.sh`,
-which downloads that commit and applies the patch. According to the upstream README, the paper's results came from an
-earlier Ray RLlib version and the public code is a new implementation of MAPPO, MASPO and MARS.
-
-## Repository layout
-
-| Path | Contents |
-|-|-|
-| `reports/MA-SPO_재현연구_해설_20261206.pdf` | **The most complete write-up** (Korean, 82 pages): what we did and why, equations, conditions (ammunition, start and end of a battle, forces), all results and their causes, differences from the paper, glossary |
-| `reports/승률향상_방법_검증_20261120.md` | Verification of the 3v3 win-rate methods (devices, ensemble, planner) and of the research extensions (Korean, updated 23 November) |
-| `reports/` (other files) | 3v3 method notes (1 November), interim verification reports (14 and 16 November), analysis of the papers citing the baselines (30 October) |
-| `docs/img/` | The figures of this README (`en/`, `ko/`) |
-| `evidence_sim2sim_20261020.pdf` | Evidence that the JAX simulator matches JSBSim |
-| `AUDIT_paper_v4_20261022_ko.md`, `OVERFIT_check_20261022_ko.md`, `REPORT_v4_winrate_ko.md` | Paper-versus-implementation audit (N1-N13), overfitting and ammunition checks, v4 win-rate report (Korean) |
-| `README_repro.md` | How the HHMARL (JSBSim) side was reproduced (Korean) |
-| `report_v4/` | Figure, table and summary scripts with their JSON (`final_figures.py`, `seed_compare.py`, `plan_summary.py`, `ext_summary.py`, `winrate_doc.py`, ...), result dashboards (`dashboard/`, `seed_dashboard/`; replay videos not included), the explainer pages (`explainer/out/`, `explainer/out_white/`) |
-| `sim2sim_jax/s2s/` | JAX simulator and trainers: `fdm.py` (JSBSim flight dynamics), `env.py` (skill environment), `hier_env.py` (commander environment), `train.py` (skill SPO/PPO), `train_hier.py` (public-code-style MA-SPO/PPO/MARS), `train_hier_rl.py` (RLlib style) |
-| `sim2sim_jax/tests/` | Consistency checks, JAX/JSBSim evaluation (`eval_hier_jax.py`, `eval_hier_jsbsim.py`), rollout planner (`plan_hier_jax.py`, `plan_hier_jsbsim.py`), crash diagnostics, job scripts (`run_v4.sh`, `after_skills.sh`, `job_*.sh`), shared-GPU helpers (`gpu_guard.sh`, `slot_free.py`) |
-| `sim2sim_jax/results_*/` | All evaluation results (JSON). Planner results in `results_v4/plan/` (JAX) and `results_v4/plan_jsbsim/` (JSBSim) |
-| `sim2sim_jax/runs_v4/` | Actor weights of the 24 v4 skills (3 skills × L1-L4 × F-16/A-4) |
-| `sim2sim_jax/runs_hier_v4/`, `runs_hier_v4x/` | Actor weights (`commander_f16.npz`, `commander_A4.npz`), configs and training logs of the commanders in the reports: baselines (`base_*_30M`), safe-skill and shield training (`safe_maspo_*`, `shield_rllib_*`), research extensions (`ext_*`) |
-| `sim2sim_jax/runs_v4lf/`, `runs_v4lf2/`, `runs_v4_ppoL1/` | Crash-mitigation fine-tuning attempts, safe skills, PPO skill curves. `runs_v4safe_attack/` and `runs_v4lf2_lib/` are folders of links that combine these skills |
-| `hhmarl_patch/` | Our changes to the authors' code as a patch against commit `b300fab`, and `setup_hhmarl.sh` |
-
-Only the actors needed for evaluation are included; without optimizer states and critics, training cannot be
-resumed. Not included:
-
-- The paper PDF: use the arXiv link.
-- The authors' HHMARL code: run `hhmarl_patch/setup_hhmarl.sh`.
-- JSBSim C++ sources (`sim2sim_jax/ref`): only needed to compare code; the pip package `jsbsim==1.3.0` is enough to run.
-- Virtual environments, HHMARL CPU checkpoints, intermediate checkpoints and logs.
-- The battle replay videos of the seed dashboard (about 128 MB); `report_v4/seed_replays/` holds the scripts.
-- Our manuscripts, thesis drafts and internal notes.
-
-## Setup and usage
+## 17. 설치와 실행: 학습과 평가
 
 ```bash
-# JAX side (Python 3.12, CUDA 12 GPU; evaluation also runs on CPU)
+# JAX 쪽 (Python 3.12, CUDA 12 GPU; CPU만 있어도 평가는 됩니다)
 cd sim2sim_jax
 python3.12 -m venv .venv && .venv/bin/pip install -r requirements.txt
 export XLA_PYTHON_CLIENT_PREALLOCATE=false
 
-# evaluate an included commander with the Table I protocol (JAX, 1000 battles)
+# 포함된 지휘관을 Table I 프로토콜로 평가 (JAX, 1000 에피소드)
 .venv/bin/python tests/eval_hier_jax.py --jax_run runs_hier_v4x/base_maspo_s2_30M --skills runs_v4 --n 3 \
     --episodes 1000 --out /tmp/table1_s2_3v3.json
-#   unlimited ammunition: --num_missiles 1000;  scripted commander (always attack): --rule attack
+#   탄약 무제한: --num_missiles 1000,  스크립트 지휘관(항상 공격): --rule attack
 
-# rollout planner at test time (15 s look-ahead), paired with the battles of the evaluation above
+# 롤아웃 계획기(시험 시점 계획, 15초 앞): 위 평가와 같은 전투로 짝지어 비교
 .venv/bin/python tests/plan_hier_jax.py --jax_run runs_hier_v4x/base_maspo_rllib_s3_30M --skills runs_v4 --n 3 \
     --episodes 100 --plan_h 10 --plan_k 8 --plan_z 1 --out /tmp/plan_s3_3v3.json
 
-# train from scratch: skill curriculum -> commander -> evaluation
-tests/run_v4.sh                     # the 24 v4 skills (GPU slots are set at the top of the script)
+# 처음부터 학습: 스킬 커리큘럼 → 지휘관 → 평가
+tests/run_v4.sh                     # v4 스킬 24개 (GPU 슬롯 지정은 스크립트 상단)
 .venv/bin/python -m s2s.train_hier --skills runs_v4 --algo spo --total_steps 30000000 --num_envs 40 \
-    --rollout 75 --seed 2 --out runs_hier_v4x/my_maspo                       # public-code-style MA-SPO
-#   RLlib style: s2s.train_hier_rl (same options); with staged evaluation: tests/job_commander_v4x.sh, job_commander_v4rl.sh
+    --rollout 75 --seed 2 --out runs_hier_v4x/my_maspo                       # 공개 코드식 MA-SPO
+#   RLlib식은 s2s.train_hier_rl (같은 옵션). 단계별 평가까지 묶은 실행: tests/job_commander_v4x.sh, job_commander_v4rl.sh
 
-# JSBSim side: fetch the authors' code at b300fab, apply our patch, set up HHMARL (CPU)
+# JSBSim 쪽: 저자 코드(b300fab)를 받아 우리 패치를 적용하고 HHMARL(CPU)을 설치
 cd .. && bash hhmarl_patch/setup_hhmarl.sh
-cd HHMARL_AirCombat && PYTHON=python3.12 bash repro/setup_server.sh   # details: repro/README_repro.md
-#   then: sim2sim_jax/tests/eval_hier_jsbsim.py and tests/job_jsbsim_verify.sh (Table I in JSBSim),
-#         tests/job_plan_jsbsim.sh <hh run dir> [battles] (planner in JSBSim)
+cd HHMARL_AirCombat && PYTHON=python3.12 bash repro/setup_server.sh   # 자세한 내용: repro/README_repro.md
+#   그다음: sim2sim_jax/tests/eval_hier_jsbsim.py, tests/job_jsbsim_verify.sh (JSBSim Table I),
+#           tests/job_plan_jsbsim.sh <hh run dir> [battles] (JSBSim 계획기)
 ```
 
-The job scripts assume the MIG slices and CPU core sets (`taskset`) of our shared server; elsewhere, change the slot and
-core settings at the top of each script. With the same seed, CPU evaluations are bit-identical (with the same number
-of cores); on GPU, the order of floating-point sums can move a win rate by up to about 0.8 pp.
+- 원 연구 환경은 Linux, Python 3.12, JAX, NVIDIA GPU(CUDA 12)였고, 기준 시뮬레이터는 JSBSim 1.3.0(CPU)이었습니다. Windows에서는 WSL2(Ubuntu 24.04)에서 위 JAX 평가가 그대로 돌아가는 것을 확인했습니다([10절](#10-readme-명령을-다시-실행해-보기-2026-12-10)).
+- 실행 스크립트는 공유 서버의 MIG 슬라이스와 CPU 코어 배치(`taskset`)를 전제로 작성돼 있습니다. 다른 환경에서는 각 스크립트 상단의 슬롯과 코어 설정을 바꿔야 합니다.
+- 같은 seed로 평가하면 CPU에서는 (코어 수가 같을 때) 결과가 비트 단위로 같습니다. GPU에서는 부동소수점 합산 순서 때문에 승률이 최대 0.8 %p 정도 달라질 수 있습니다.
+- 가중치는 평가에 필요한 actor만 넣었습니다. 옵티마이저 상태와 critic이 없으므로 학습을 이어서 할 수는 없습니다.
 
-## Citation
+---
 
-Original paper: Selmonaj, Del Rio, Schneider, Antonucci, *Coordinated Strategies in Realistic Air Combat by
-Hierarchical Multi-Agent Reinforcement Learning*, IEEE ICA 2025, [arXiv:2510.11474](https://arxiv.org/abs/2510.11474).
-Authors' public code: [IDSIA-papers/HHMARL_AirCombat](https://github.com/IDSIA-papers/HHMARL_AirCombat).
+## 18. 저장소 구조
 
-## License
+| 경로 | 내용 |
+|---|---|
+| [docs/](docs/) | README 그림(`img/en`, `img/ko`), [활동 사진과 실험 기록](docs/gallery/), [프로젝트학기 문서](docs/project_semester/), [학술제 자료](docs/festival/) |
+| [renewal/](renewal/) | 분석 대시보드(pygame 15쪽), JSBSim 전투 기록 10개와 리플레이 도구, 데이터 사전과 요약 CSV·JSON, 그림 생성 코드, Blender 모델과 렌더 스크립트 |
+| `sim2sim_jax/s2s/` | JAX 시뮬레이터와 학습기: `fdm.py`(JSBSim 비행역학), `env.py`(스킬 환경), `hier_env.py`(지휘관 환경), `train.py`(스킬 SPO/PPO), `train_hier.py`(공개 코드식 MA-SPO/PPO/MARS), `train_hier_rl.py`(RLlib식) |
+| `sim2sim_jax/tests/` | 정합성 검사, JAX/JSBSim 평가(`eval_hier_jax.py`, `eval_hier_jsbsim.py`), 계획기(`plan_hier_jax.py`, `plan_hier_jsbsim.py`), 추락 진단, 실행 스크립트(`run_v4.sh`, `after_skills.sh`, `job_*.sh`), 공유 GPU 관리(`gpu_guard.sh`, `slot_free.py`) |
+| `sim2sim_jax/results_*/` | 모든 평가 결과(JSON 4,300여 개). 계획기는 `results_v4/plan/`(JAX)와 `results_v4/plan_jsbsim/`(JSBSim) |
+| `sim2sim_jax/runs_v4/` | v4 스킬 24개(스킬 3종 × L1–L4 × F-16/A-4)의 actor 가중치 |
+| `sim2sim_jax/runs_hier_v4/`, `runs_hier_v4x/` | 지휘관 130여 개의 actor 가중치(`commander_f16.npz`, `commander_A4.npz`), 설정, 학습 로그. 기준 지휘관(`base_*_30M`), 안전 기술·방패 학습(`safe_maspo_*`, `shield_rllib_*`), 연구 확장(`ext_*`) |
+| `sim2sim_jax/runs_v4lf/`, `runs_v4lf2/`, `runs_v4_ppoL1/` | 추락 완화 미세 조정 시도, 안전 스킬, PPO 스킬 학습 곡선. `runs_v4safe_attack/`과 `runs_v4lf2_lib/`는 이 스킬들을 묶은 링크 폴더 |
+| `report_v4/` | 그림·표·요약 생성 스크립트와 JSON(`final_figures.py`, `seed_compare.py`, `plan_summary.py`, `ext_summary.py`, `gapfill_summary.py`, `winrate_doc.py` 등), 결과 대시보드(`dashboard/`, `seed_dashboard/`, 영상 제외), 해설 웹판(`explainer/out/`, `explainer/out_white/`) |
+| `reports/` | 한국어 해설서(82쪽)와 검증 보고서 |
+| `hhmarl_patch/` | 저자 코드에 대한 우리 변경분(upstream commit `b300fab` 기준 패치)과 `setup_hhmarl.sh` |
+| 루트의 `*.md`, `*.pdf` | 논문 대조 점검, 과적합 점검, v4 승률 보고서, 동등성 근거, HHMARL 쪽 재현 설명서 |
 
-No license has been chosen for this repository yet, so all rights are reserved by default. The authors' HHMARL code is
-not redistributed here.
+---
+
+## 19. 저장소 통합 안내와 포함하지 않은 것
+
+**통합 (2026-12-10).** 이 프로젝트를 하면서 저장소가 여러 개로 나뉘었습니다(비공개 개발 저장소, 프로젝트학기 자료 저장소, 대시보드 배포 저장소 등). 이제 **이 공개 저장소가 하나뿐인 본거지**입니다.
+
+- `main`(기본 브랜치): 최신 코드, 데이터, 문서, 이 README.
+- [`release`](https://github.com/SungHyunC/maspo-repro-jax-public/tree/release): 학술제 제출판(2026-12-02, `5348752`). 바꿀 수 없도록 잠가 두었습니다. 학술제 발표 자료와 프로젝트학기 보고서가 이 주소를 인용합니다.
+- 그 밖의 MA-SPO 관련 저장소는 보관(archive) 처리했습니다. 개발 기록 전체는 비공개 백업 저장소에 남아 있습니다.
+
+**저자 코드에 대해.** 저자 공개 코드([IDSIA-papers/HHMARL_AirCombat](https://github.com/IDSIA-papers/HHMARL_AirCombat))에는 라이선스 파일이 없어서 이 저장소에 다시 싣지 않았습니다. `hhmarl_patch/`에는 upstream commit `b300fab`에 대한 우리 변경분(논문 설정, 재현 파이프라인 `repro/`, 환경 수정)을 담은 패치와, 그 commit을 받아 패치를 적용하는 `setup_hhmarl.sh`가 있습니다. upstream README에 따르면 논문 결과는 이전 Ray RLlib 판에서 나왔고, 공개 코드는 MAPPO·MASPO·MARS를 새로 구현한 것입니다.
+
+**포함하지 않은 것.**
+
+- 논문 PDF: arXiv 링크를 쓰세요.
+- 저자의 HHMARL 코드: `hhmarl_patch/setup_hhmarl.sh`로 받으세요.
+- JSBSim C++ 소스(`sim2sim_jax/ref`): 코드를 대조할 때만 필요하고, 실행에는 pip `jsbsim==1.3.0` 패키지면 충분합니다.
+- 가상환경, HHMARL CPU 체크포인트, 중간 단계 체크포인트와 로그.
+- 시드 대시보드의 전투 영상(약 128 MB): `report_v4/seed_replays/`의 스크립트로 다시 만들 수 있습니다.
+- 투고 전 논문 원고 4종, 학위논문 초안, 내부 노트, 원 저자와 주고받은 메일.
+- 개인정보가 담긴 자료: 정기회의 기록(서명 포함), 학번(공개 보고서에서는 가림), 연락처.
+
+---
+
+## 20. 인용과 라이선스
+
+**원 논문.** Selmonaj, Del Rio, Schneider, Antonucci, *Coordinated Strategies in Realistic Air Combat by Hierarchical Multi-Agent Reinforcement Learning*, IEEE ICA 2025, [arXiv:2510.11474](https://arxiv.org/abs/2510.11474). 저자 공개 코드: [IDSIA-papers/HHMARL_AirCombat](https://github.com/IDSIA-papers/HHMARL_AirCombat).
+
+**SPO.** Simple Policy Optimization, [arXiv:2401.16025](https://arxiv.org/abs/2401.16025).
+
+**라이선스.** 이 저장소의 라이선스는 아직 정하지 않았습니다(기본적으로 모든 권리 보유). 저자의 HHMARL 코드는 여기에 다시 싣지 않았습니다. 재사용을 원하면 이슈로 문의해 주세요.

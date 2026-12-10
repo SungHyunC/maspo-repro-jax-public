@@ -21,7 +21,7 @@ class Training(Page):
     nav_en = "Training changes"
     title = "학습을 바꿔 승률을 올릴 수 있었나"
     title_en = "Training changes"
-    takeaway = "다양한 상대(B1)·관측 보강(B2)·목표 선택(B4)은 이득이 없었고, 긴 전투 학습의 이득은 출발점과 비교하면 작다"
+    takeaway = "학습 상대, 관측, 목표 선택, 학습 시간 길이를 바꿔 비교했다. 네 변경 모두 뚜렷한 개선을 확인하기 어려웠다"
     subtitle = ("Beyond reproduction. Paired comparisons with exact sign-flip p (few seeds: with 5 seeds p cannot go below "
                 "0.0625). After Holm correction over 35 paired items nothing stays below 0.05.")
 

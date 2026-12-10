@@ -4,6 +4,7 @@ from __future__ import annotations
 import math
 
 import pygame
+from data_loader import EQUIVALENCE_MARGIN_PP
 
 from .. import gfx, text
 from ..chart import Plot, fmt, legend, log_ticks, pfmt, sci, tip, ticks
@@ -18,8 +19,8 @@ STEP_TAKE = [
     "같은 조종 입력이면 두 시뮬레이터의 비행이 반올림 오차 수준으로 같다. 늦게 벌어지는 것은 혼돈 때문이다",
     "같은 행동을 넣으면 스킬 환경 72판이 모두 같은 스텝에 같은 결과로 끝난다",
     "같은 데이터로 한 번 업데이트한 신경망 가중치가 2.4×10⁻⁷ 안에서 같다",
-    "같은 지휘관을 두 시뮬레이터로 평가한 승률 차는 표본 오차뿐이다 (435쌍, TOST ±0.39%p)",
-    "각 시뮬레이터에서 처음부터 학습한 정책의 성능 분포가 다르지 않다",
+    "같은 지휘관을 평가한 435쌍에서 평균 승률 차는 −0.17%p로, ±1%p 동등성 기준을 충족했다",
+    "각 시뮬레이터에서 학습한 결과는 대체로 일관됐다. 시드가 적어 작은 차이를 가려내기는 어렵다",
 ]
 
 
@@ -29,8 +30,7 @@ class SimEquiv(Page):
     nav_en = "Simulator equivalence"
     title = "JAX 이식과 JSBSim은 같은 시뮬레이터인가: 5단계 검증"
     title_en = "Simulator equivalence"
-    subtitle = ("Chaotic flight cannot match trajectories forever, so equivalence is shown at five levels: dynamics, "
-                "environment, update, evaluation, training.")
+    subtitle = "Five checks cover dynamics, environment, update, paired evaluation and training-outcome consistency."
 
     def build(self):
         self.d = self.D.sim_equiv()
@@ -352,9 +352,9 @@ class SimEquiv(Page):
         # TOST bar
         R = pygame.Rect(M.right + 24, area.y, CW - w1 - w2 - 48, area.h)
         gfx.card(surf, R, 18)
-        self.chart_title(surf, R.x + 28, R.y + 24, "동등성 검정 (TOST)", "평균 차의 90% CI를 담는 가장 작은 대칭 한계")
+        self.chart_title(surf, R.x + 28, R.y + 24, "동등성 검정 (TOST)", "평균 차의 90% 신뢰구간과 ±1%p 기준")
         tp = Plot((R.x + 40, R.y + 150, R.w - 80, 60), (-1.2, 1.2), (0, 1))
-        m = st.get("tost_margin_pp") or 0
+        m = EQUIVALENCE_MARGIN_PP
         md = st.get("mean_diff_pp") or 0
         ci90 = st.get("ci90_mean_diff_pp") or [0, 0]
         ci95 = st.get("ci95_mean_diff_pp") or [0, 0]
@@ -386,16 +386,16 @@ class SimEquiv(Page):
             text.draw(surf, f"{n}대{n}", (R.x + 28, y), 16, T.ink2, "semibold")
             text.draw(surf, f"{fmt(b.get('mean_diff_pp'), 2, True)}%p", (R.x + 196, y), 16, T.ink, "bold", anchor="topright",
                       tabular=True)
-            text.draw(surf, f"±{fmt(b.get('tost_margin_pp'), 2)}%p", (R.right - 28, y), 16, T.ink2, anchor="topright",
+            text.draw(surf, f"±{fmt(m, 0)}%p", (R.right - 28, y), 16, T.ink2, anchor="topright",
                       tabular=True)
             self.hits.rect(pygame.Rect(R.x + 20, y - 4, R.w - 40, 28),
                            tip(f"{n}대{n} ({b.get('pairs')}쌍)", [(f"{fmt(b.get('mean_diff_pp'), 2, True)}%p", "평균 차", T.s("jsbsim")),
-                                                                 (f"±{fmt(b.get('tost_margin_pp'), 2)}%p", "TOST 한계", None),
+                                                                 (f"±{fmt(m, 0)}%p", "TOST 기준", None),
                                                                  (pfmt(b.get("chi2_p")), "χ² 검정", None)]))
             y += 32
         y += 14
         sd, sl = self.d.get("stats_draw") or {}, self.d.get("stats_loss") or {}
-        note(surf, (R.x + 28, y, R.w - 56, R.bottom - y - 24), "무승부·패배도 같다",
+        note(surf, (R.x + 28, y, R.w - 56, R.bottom - y - 24), "무승부율과 패배율의 차이",
              f"무승부 차 {fmt(sd.get('mean_diff_pp'), 2, True)}%p (χ² {pfmt(sd.get('chi2_p'))}), 패배 차 "
              f"{fmt(sl.get('mean_diff_pp'), 2, True)}%p (χ² {pfmt(sl.get('chi2_p'))}). 히스토그램은 반올림된 쌍별 승률에서 다시 "
              f"계산 (χ² {fmt(zc.get('chi2'), 1)}).", T.s("jsbsim"))
@@ -474,7 +474,7 @@ class SimEquiv(Page):
         st = self.d["stats"] or {}
         rows = [["쌍 수", st.get("pairs")], ["평균 차 (%p)", fmt(st.get("mean_diff_pp"), 3)],
                 ["95% CI", f"{fmt(st.get('ci95_mean_diff_pp', [0, 0])[0], 3)} … {fmt(st.get('ci95_mean_diff_pp', [0, 0])[1], 3)}"],
-                ["TOST 한계 (±%p)", fmt(st.get("tost_margin_pp"), 3)], ["z 평균", fmt(st.get("z_mean"), 4)],
+                ["TOST 기준 (±%p)", fmt(EQUIVALENCE_MARGIN_PP, 0)], ["z 평균", fmt(st.get("z_mean"), 4)],
                 ["z 표준편차", fmt(st.get("z_sd"), 4)], ["χ²", fmt(st.get("chi2"), 2)], ["χ² p", fmt(st.get("chi2_p"), 3)],
                 ["95% 밖 / 기대", f"{st.get('outside_95')} / {fmt(st.get('expected_outside_95'), 2)}"]]
         return ("시뮬레이터 동등성 (evidence.json › commanders)", ["항목", "값"], rows)
