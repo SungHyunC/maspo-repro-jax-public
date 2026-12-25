@@ -23,7 +23,7 @@ We re-implemented the authors' high-fidelity flight-dynamics (JSBSim) environmen
 | Win rate falls as the teams grow | **Not reproduced.** In all 28 seeds 10v10 is 4–28 pp higher than 3v3. Only one seed (82 %) is below the paper's 10v10 value (83 %). |
 | MA-SPO beats MA-PPO (+2–5 pp) | **Holds only under a condition.** When MA-PPO uses MA-SPO's hyperparameters, as in the paper, MA-SPO is +11.2 / +14.1 / +13.3 pp ahead (Welch p < 10⁻⁴). With tuned PPO settings the gap disappears (MA-PPO is 2–5 pp higher, not significant). This is a hyperparameter effect, not evidence that SPO itself is better. MA-SPO itself was not tuned. |
 
-What moved the numbers most was not the algorithm but the **training seed** (3v3 win rates from 59 to 95 % with identical settings). Two rules that the paper does not describe also changed the results a lot: a **10-burst cannon limit** and **self-crashes at the altitude limits** (62 % of our lost aircraft).
+What moved the numbers most was not the algorithm but the **training seed** (3v3 win rates differ by up to about 28 pp even with identical settings). Two rules that the paper does not describe also changed the results a lot: a **10-burst cannon limit** and **self-crashes at the altitude limits** (62 % of our lost aircraft).
 
 <p align="center">
   <img src="docs/img/en/table1.png" width="900" alt="Table I win rates of 28 MA-SPO and 28 MA-PPO commanders in JAX and JSBSim compared with the paper">
@@ -261,7 +261,7 @@ Table I protocol: aggressive opponent (attack 70 / engage 20 / defend 10 %), 1,0
 <td width="50%"><img src="docs/gallery/dashboard/05_drivers_ammo.jpg" width="100%" alt="Dashboard page 5: win rate with and without the ammunition limit"></td>
 </tr>
 <tr>
-<td><sub>Dashboard page 5, training seed. With identical code and settings, 3v3 win rates spread from 59 to 95 %. Korean UI.</sub></td>
+<td><sub>Dashboard page 5, training seed. Even with identical code and settings, 3v3 win rates differ by up to about 28 pp (public-code style 59–88 %, RLlib style 67–95 %). Korean UI.</sub></td>
 <td><sub>Dashboard page 5, ammunition. Without the 10-burst limit MA-SPO rises while many default MA-PPO commanders fall.</sub></td>
 </tr>
 <tr>
@@ -275,7 +275,7 @@ Table I protocol: aggressive opponent (attack 70 / engage 20 / defend 10 %), 1,0
 </table>
 
 1. **The training seed is the largest factor.**
-   - With identical code and settings, 3v3 win rates spread from 59 to 95 % (JSBSim s.d. 7.8 pp; public-code style 9.5, RLlib style 6.2; JAX 6.9).
+   - Even with identical code and settings, 3v3 win rates differed by up to about 28 pp between seeds. In JSBSim the range is 59–88 % for the public-code style (8 seeds, s.d. 9.5 pp) and 67–95 % for the RLlib style (20 seeds, s.d. 6.2 pp). Pooling both styles gives 59–95 % for 28 seeds (s.d. 7.8 pp), and 62–94 % in JAX (s.d. 6.9 pp).
    - One MA-SPO run dropped 15.4 pp between its 25M- and 30M-step checkpoints (JAX 3v3).
 2. **One seed can mislead.**
    - The update style (public-code vs RLlib) looked like +17 pp with one seed per variant.
