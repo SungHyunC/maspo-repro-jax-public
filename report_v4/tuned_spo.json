@@ -1,0 +1,261 @@
+{
+ "what": "MA-SPO tuned with the procedure used for MA-PPO on 2-6 December 2026 (the same four settings t1-t4, one pilot seed, 10M decisions, the same selection rule), compared with the tuned MA-PPO (t4).",
+ "opponent": "Table I opponent: attack / engage / defend with probability 70 / 20 / 10 %",
+ "statistics": "the training seed is the unit; differences are MA-SPO minus MA-PPO in points with 95 % Welch intervals",
+ "pilot_win_rate_3v3_at_10M_decisions": {
+  "t1": 87.8,
+  "t2": 85.8,
+  "t3": 78.8,
+  "t4": 72.3
+ },
+ "selected": "t1: 10 epochs instead of 30, everything else as in the paper",
+ "training": {
+  "algorithm": "MA-SPO",
+  "seeds": [
+   2,
+   3,
+   4,
+   5,
+   6,
+   7,
+   8,
+   9
+  ],
+  "decisions": 30000000,
+  "team_size": "3v3"
+ },
+ "criteria": "3v3 was the only comparison with a criterion: fixed before the training (JAX) and before the battles were flown (JSBSim). 5v5 and 10v10 are reported as sizes.",
+ "note": "In JAX both groups were evaluated on the same new battles, so the tuned MA-PPO values differ slightly from gapfill.json (84.4 / 89.8 / 94.5).",
+ "jax": {
+  "3v3": {
+   "battles_per_group": 3000,
+   "ma_spo_tuned": {
+    "win": 90.5,
+    "draw": 1.7,
+    "loss": 7.7,
+    "per_seed": [
+     89.6,
+     92.0,
+     90.1,
+     90.7,
+     88.5,
+     88.8,
+     89.1,
+     95.5
+    ]
+   },
+   "ma_ppo_tuned": {
+    "win": 85.0,
+    "draw": 0.5,
+    "loss": 14.6,
+    "per_seed": [
+     88.8,
+     82.7,
+     86.1,
+     80.5,
+     82.9,
+     86.1,
+     88.0,
+     84.5
+    ]
+   },
+   "difference": [
+    5.6,
+    2.8,
+    8.3
+   ]
+  },
+  "5v5": {
+   "battles_per_group": 3000,
+   "ma_spo_tuned": {
+    "win": 93.4,
+    "draw": 2.3,
+    "loss": 4.3,
+    "per_seed": [
+     92.3,
+     94.4,
+     92.3,
+     94.1,
+     93.9,
+     91.5,
+     92.5,
+     96.3
+    ]
+   },
+   "ma_ppo_tuned": {
+    "win": 89.8,
+    "draw": 0.7,
+    "loss": 9.6,
+    "per_seed": [
+     92.3,
+     88.5,
+     89.3,
+     89.6,
+     87.5,
+     90.1,
+     90.1,
+     90.7
+    ]
+   },
+   "difference": [
+    3.6,
+    2.0,
+    5.2
+   ]
+  },
+  "10v10": {
+   "battles_per_group": 3000,
+   "ma_spo_tuned": {
+    "win": 97.1,
+    "draw": 1.0,
+    "loss": 1.8,
+    "per_seed": [
+     96.8,
+     96.5,
+     97.6,
+     95.7,
+     97.1,
+     95.7,
+     98.1,
+     99.5
+    ]
+   },
+   "ma_ppo_tuned": {
+    "win": 95.0,
+    "draw": 0.8,
+    "loss": 4.2,
+    "per_seed": [
+     96.5,
+     92.8,
+     95.7,
+     92.8,
+     96.0,
+     96.5,
+     95.5,
+     93.9
+    ]
+   },
+   "difference": [
+    2.2,
+    0.6,
+    3.7
+   ]
+  }
+ },
+ "jsbsim": {
+  "3v3": {
+   "battles_per_group": 2400,
+   "ma_spo_tuned": {
+    "win": 90.3,
+    "draw": 1.5,
+    "loss": 8.2,
+    "per_seed": [
+     90.0,
+     88.7,
+     89.3,
+     92.3,
+     91.7,
+     84.3,
+     91.7,
+     94.7
+    ]
+   },
+   "ma_ppo_tuned": {
+    "win": 84.1,
+    "draw": 0.5,
+    "loss": 15.4,
+    "per_seed": [
+     84.3,
+     81.3,
+     85.0,
+     82.3,
+     83.0,
+     88.3,
+     84.0,
+     84.7
+    ]
+   },
+   "difference": [
+    6.2,
+    3.3,
+    9.1
+   ]
+  },
+  "5v5": {
+   "battles_per_group": 1600,
+   "ma_spo_tuned": {
+    "win": 93.5,
+    "draw": 2.1,
+    "loss": 4.4,
+    "per_seed": [
+     91.5,
+     93.0,
+     91.5,
+     92.0,
+     94.5,
+     93.5,
+     94.5,
+     97.5
+    ]
+   },
+   "ma_ppo_tuned": {
+    "win": 90.8,
+    "draw": 0.3,
+    "loss": 8.9,
+    "per_seed": [
+     95.5,
+     85.5,
+     91.0,
+     88.0,
+     89.0,
+     93.5,
+     91.5,
+     92.5
+    ]
+   },
+   "difference": [
+    2.7,
+    -0.2,
+    5.6
+   ]
+  },
+  "10v10": {
+   "battles_per_group": 800,
+   "ma_spo_tuned": {
+    "win": 96.2,
+    "draw": 1.2,
+    "loss": 2.5,
+    "per_seed": [
+     97.0,
+     97.0,
+     94.0,
+     97.0,
+     97.0,
+     95.0,
+     96.0,
+     97.0
+    ]
+   },
+   "ma_ppo_tuned": {
+    "win": 95.9,
+    "draw": 0.6,
+    "loss": 3.5,
+    "per_seed": [
+     96.0,
+     91.0,
+     96.0,
+     97.0,
+     96.0,
+     99.0,
+     96.0,
+     96.0
+    ]
+   },
+   "difference": [
+    0.4,
+    -1.6,
+    2.3
+   ]
+  }
+ }
+}

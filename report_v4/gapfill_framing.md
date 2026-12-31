@@ -19,6 +19,10 @@ PPO pilot: `sim2sim_jax/logs_v4/ppo_tune_choice.json`. `report_v4/final.json` is
    out) to 30M, Table I in JAX and JSBSim, stage curves, unlimited ammunition.
 
 ## The message (keep it identical everywhere)
+> **Corrected on 2026-12-31.** MA-SPO was tuned later with the same procedure (t1, 8 fresh seeds; `report_v4/tuned_spo.json`). Tuned MA-SPO minus
+> tuned MA-PPO: JSBSim +6.2 (+3.3, +9.1) / +2.7 (−0.2, +5.6) / +0.4 (−1.6, +2.3) pp, JAX +5.6 (+2.8, +8.3) / +3.6 (+2.0, +5.2) / +2.2 (+0.6, +3.7) pp.
+> So the second bullet holds for most of the lead, not for all of it, and the caveat "MA-SPO itself was not tuned" no longer applies. The READMEs follow this note.
+
 - Under the paper's protocol, where MA-PPO uses the same hyperparameters as MA-SPO, MA-SPO beats MA-PPO by 11-14 pp
   (28 vs 28 seeds, p < 1e-4) and in head-to-head cross-play (MA-SPO ahead in 47 of 50 pairs against five MA-PPO,
   p = 0.0013).

@@ -21,7 +21,7 @@ We re-implemented the authors' high-fidelity flight-dynamics (JSBSim) environmen
 | The hierarchy is essential (flat FC-SPO wins 0 %) | **Reproduced.** The flat policy wins at most 5 %. |
 | MA-SPO wins 90 / 87 / 83 % (3v3 / 5v5 / 10v10) | **3v3 and 5v5 lie inside our seed distribution.** The JSBSim mean over 28 seeds is 81.4 / 85.8 / 92.4 %. The paper's 3v3 value sits at our 93rd percentile; 2 of 28 seeds reach 90 %. |
 | Win rate falls as the teams grow | **Not reproduced.** In all 28 seeds 10v10 is 4–28 pp higher than 3v3. Only one seed (82 %) is below the paper's 10v10 value (83 %). |
-| MA-SPO beats MA-PPO (+2–5 pp) | **Holds only under a condition.** When MA-PPO uses MA-SPO's hyperparameters, as in the paper, MA-SPO is +11.2 / +14.1 / +13.3 pp ahead (Welch p < 10⁻⁴). With tuned PPO settings the gap disappears (MA-PPO is 2–5 pp higher, not significant). This is a hyperparameter effect, not evidence that SPO itself is better. MA-SPO itself was not tuned. |
+| MA-SPO beats MA-PPO (+2–5 pp) | **Most of the lead comes from the training settings, but after equal tuning MA-SPO is still ahead against the paper's evaluation opponent.** When MA-PPO uses MA-SPO's hyperparameters, as in the paper, MA-SPO is +11.2 / +14.1 / +13.3 pp ahead (Welch p < 10⁻⁴). When both are tuned with the same procedure the lead shrinks to +6.2 / +2.7 / +0.4 pp. The gap is clear only at 3v3 in JSBSim and at all three sizes in JAX ([Section 6](#6-december-gap-filling-experiments)). |
 
 What moved the numbers most was not the algorithm but the **training seed** (3v3 win rates differ by up to about 28 pp even with identical settings). Two rules that the paper does not describe also changed the results a lot: a **10-burst cannon limit** and **self-crashes at the altitude limits** (62 % of our lost aircraft).
 
@@ -43,6 +43,7 @@ What moved the numbers most was not the algorithm but the **training seed** (3v3
 
 ## News
 
+- **2026-12-31** Corrected the conclusion on MA-SPO vs MA-PPO. We tuned MA-SPO with the procedure used for MA-PPO: most of its lead comes from the training settings, but against the paper's evaluation opponent MA-SPO is still ahead after equal tuning ([Section 6](#6-december-gap-filling-experiments)).
 - **2026-12-10** All MA-SPO repositories now live in this one public repository.
   - The README is split into Korean (default) and English.
   - About 80 images of experiment screens, dashboard pages, replays and slides are collected in [Activity photos and experiment records](#9-activity-photos-and-experiment-records).
@@ -225,6 +226,9 @@ Table I protocol: aggressive opponent (attack 70 / engage 20 / defend 10 %), 1,0
 | MA-SPO − MA-PPO, JSBSim (same hyperparameters) · paper +2 / +5 / +3 | **+11.2 pp** | **+14.1 pp** | **+13.3 pp** |
 | Ours MA-PPO, tuned PPO settings, JSBSim (8 fresh seeds) | 84.1 (81–88) | 90.8 (86–96) | 95.9 (91–99) |
 | Ours MA-PPO, tuned PPO settings, JAX (8 fresh seeds) | 84.4 (79–87) | 89.8 (87–91) | 94.5 (91–96) |
+| Ours MA-SPO, tuned settings, JSBSim (8 fresh seeds) | 90.3 (84–95) | 93.5 (92–98) | 96.2 (94–97) |
+| Ours MA-SPO, tuned settings, JAX (8 fresh seeds) | 90.5 (89–95) | 93.4 (91–96) | 97.1 (96–99) |
+| MA-SPO − MA-PPO, JSBSim (both tuned) | +6.2 pp | +2.7 pp | +0.4 pp |
 | Paper FC-SPO (flat) | 0 | 0 | 0 |
 | Ours FC-SPO, JSBSim (1 seed) · JAX 4 / 2 / 2 | 5 | 1 | 4 |
 
@@ -246,9 +250,9 @@ Table I protocol: aggressive opponent (attack 70 / engage 20 / defend 10 %), 1,0
   - 3v3 and 5v5 are a little below the paper but inside our seed distribution. The paper's 3v3 value sits at our 93rd percentile, and 2 of 28 seeds reach 90 %.
   - 10v10 is above the paper. The paper's value (83 %) is inside our range only because of the single lowest seed (82 %); it does not match the mean. The 95 % interval of the mean of the 20 RLlib-style seeds is 90.7–94.5 %.
 - **Team-size trend: the opposite.** In the paper 10v10 is 7 pp below 3v3. In all 28 of our MA-SPO commanders 10v10 is above 3v3 (+4 to +28 pp). A simple attrition model with our loss ratios points the same way (85 / 87 / 92 %). This is a consistency check only; we did not find the environment factor behind the paper's decline.
-- **MA-SPO vs MA-PPO: only under a condition.**
+- **MA-SPO vs MA-PPO: most of the lead comes from the training settings.**
   - With the same hyperparameters MA-SPO is 11–14 pp ahead at every size (Welch p < 10⁻⁴; the largest p is 8.1×10⁻⁵ at 10v10; Hedges g ≈ 1.2–1.3). That is larger than the paper's 2–5 pp.
-  - But those hyperparameters are MA-SPO's (30 epochs, clip 0.25, …) reused for MA-PPO. Tuning only the PPO settings puts MA-PPO 2–5 pp higher, not significant after Holm over six comparisons ([Section 6](#6-december-gap-filling-experiments)).
+  - But those hyperparameters are MA-SPO's (30 epochs, clip 0.25, …) reused for MA-PPO. Tuning only the PPO settings puts MA-PPO 2–5 pp higher, not significant after Holm over six comparisons. When MA-SPO is tuned with the same procedure, MA-SPO is ahead again (JSBSim +6.2 / +2.7 / +0.4 pp, clear only at 3v3; [Section 6](#6-december-gap-filling-experiments)).
 - **Both simulators agree.** The JAX and JSBSim rows differ by sampling error only ([Section 3.5](#35-five-step-equivalence-check)).
 
 ---
@@ -301,15 +305,18 @@ Table I protocol: aggressive opponent (attack 70 / engage 20 / defend 10 %), 1,0
 
 ## 6. December gap-filling experiments
 
-From 2 to 6 December we closed five remaining gaps with new experiments (≈350 A100 MIG slice-hours). Numbers: [report_v4/gapfill.json](report_v4/gapfill.json); summary: [report_v4/gapfill_framing.md](report_v4/gapfill_framing.md).
+From 2 to 6 December we closed five remaining gaps with new experiments (≈350 A100 MIG slice-hours). Numbers: [report_v4/gapfill.json](report_v4/gapfill.json); summary: [report_v4/gapfill_framing.md](report_v4/gapfill_framing.md). In late December we completed the comparison in item 1 by tuning MA-SPO as well (numbers: [report_v4/tuned_spo.json](report_v4/tuned_spo.json)).
 
-1. **PPO tuning.**
+1. **Tuning both algorithms.** MA-PPO alone in early December, MA-SPO as well in late December.
    - We piloted four PPO settings with one seed, 10M steps, JAX 3v3. The selection rule was fixed in advance: best 3v3; ties within 2 pp go to the setting with fewer changes.
    - The winner, t4, is 10 epochs, clip 0.2, GAE λ 0.95, entropy floor 0.01 and half the learning rate. Pilot results: t4 87.5 %, t1 81.1 %, t2 78.7 %, t3 80.8 %, and the default MA-PPO at 10M 62.7 %.
    - We then trained 8 fresh seeds (2–9, none used in the pilot) to 30M: JSBSim 84.1 / 90.8 / 95.9 % (JAX 84.4 / 89.8 / 94.5 %).
    - That is 2–5 pp above MA-SPO, none significant after Holm over six comparisons (smallest adjusted p 0.13), and 14–19 pp above the default MA-PPO.
-   - **Message.** Under the paper's protocol (MA-PPO reuses MA-SPO's hyperparameters), MA-SPO's 11–14 pp lead is a hyperparameter effect, not evidence that SPO itself is better.
-   - **Caveats.** MA-SPO itself was not tuned, so "both at their best" is still open. The tuned MA-PPO took part in no cross-play. The PPO setting came from a one-seed pilot, which is why we retrained with fresh seeds.
+   - We compared the same four settings for MA-SPO in the same way (one seed, 10M steps, same rule): t1 87.8 %, t2 85.8 %, t3 78.8 %, t4 72.3 %. The rule picked t1 (10 epochs instead of 30, nothing else changed). Eight fresh seeds (2–9) trained to 30M reach 90.3 / 93.5 / 96.2 % in JSBSim (JAX 90.5 / 93.4 / 97.1 %).
+   - Tuned MA-SPO minus tuned MA-PPO is +6.2 (+3.3, +9.1) / +2.7 (−0.2, +5.6) / +0.4 (−1.6, +2.3) pp in JSBSim and +5.6 (+2.8, +8.3) / +3.6 (+2.0, +5.2) / +2.2 (+0.6, +3.7) pp in JAX. Brackets are 95 % intervals; the criterion for 3v3 was fixed in advance. The JAX differences come from new battles shared by both groups (tuned MA-PPO 85.0 / 89.8 / 95.0 %).
+   - **Message.** Under the paper's protocol (MA-PPO reuses MA-SPO's hyperparameters), MA-SPO's 11–14 pp lead is mostly a hyperparameter effect (about half of it at 3v3). Against the paper's evaluation opponent MA-SPO is still ahead after equal tuning.
+   - **Caveats.** This holds for the paper's evaluation opponent (70 % attack); the order may change against other opponents. For both algorithms we compared only four settings with one seed, which is why we retrained with fresh seeds. The tuned commanders took part in no cross-play.
+   - **Correction.** Versions before 2026-12-31 said "MA-SPO's lead is a hyperparameter effect", based on tuning MA-PPO alone.
 2. **Unlimited ammunition for every baseline commander.** All 28 MA-SPO, 28 default MA-PPO and 8 tuned MA-PPO commanders ([Section 5](#5-why-the-numbers-differ), item 3).
 3. **Cross-play extended.** Four more MA-PPO give 24 entrants and 576 ordered pairs (500 battles each). The 10 MA-SPO against the 5 default MA-PPO score 0.665 on average and are ahead in 47 of 50 pairs (one-sided permutation p = 0.0013).
 4. **Another skill library.**
@@ -773,12 +780,12 @@ Most of the time went into narrowing down why our numbers differed from the pape
 </details>
 
 <details open>
-<summary><b>Case 6. Tuning the baseline removes the headline comparison</b></summary>
+<summary><b>Case 6. Correcting a comparison in which only one side was tuned</b></summary>
 
 - **Problem.** MA-SPO was 11–14 pp ahead of MA-PPO at all three sizes, a larger lead than the paper's 2–5 pp.
 - **Cause.** As in the paper, MA-PPO reused MA-SPO's hyperparameters (30 epochs, clip 0.25, …). Settings that do not suit PPO may have made the gap.
 - **Fix.** Pilot four PPO settings with one seed and pick one by a rule fixed in advance (10 epochs, clip 0.2, GAE λ 0.95, entropy floor 0.01, half learning rate). Retrain with 8 fresh seeds not used in the pilot and evaluate in both simulators.
-- **Result.** The tuned MA-PPO was 2–5 pp above MA-SPO, not significant (Holm). We corrected MA-SPO's lead from an advantage of SPO itself to an effect of the hyperparameters. MA-SPO's own settings were not tuned.
+- **Result.** The tuned MA-PPO was 2–5 pp above MA-SPO, not significant (Holm). So we first corrected MA-SPO's lead to an effect of the hyperparameters. But in that comparison only MA-PPO had been tuned. When we tuned MA-SPO with the same procedure in late December, MA-SPO was ahead again against the paper's evaluation opponent (JSBSim +6.2 / +2.7 / +0.4 pp, clear only at 3v3). Most of the lead came from the settings, but not all of it.
 
 </details>
 
@@ -808,7 +815,7 @@ The AI tools made implementation and repeated experiments much faster, but they 
 
 **Limitations**
 
-- The evaluation opponent is scripted (partly offset by the cross-play league). MA-SPO's settings were not tuned, and the tuned MA-PPO is not in the cross-play league.
+- The evaluation opponent is scripted (partly offset by the cross-play league). The tuned commanders (8 MA-SPO, 8 MA-PPO) are not in the cross-play league.
 - We did not find why the 10v10 win rate and the team-size trend differ from the paper. The authors' earlier code that produced the paper's results is not public, so a direct comparison was not possible.
 - The safety devices and the planner were tested only in 3v3 with 16 commanders. Against a conditional-attack scripted opponent the mean falls to 50.5 %, and the altitude shield lifts it only to 68.8 % (JAX); robustness to new opponents remains open.
 
@@ -818,11 +825,11 @@ The AI tools made implementation and repeated experiments much faster, but they 
 
 **Self-assessment**
 
-- Our independent reproduction supports the study's claim that the hierarchy is needed. But MA-SPO beats MA-PPO only under shared hyperparameters, and the numbers depend strongly on the training seed and on undocumented rules.
+- Our independent reproduction supports the study's claim that the hierarchy is needed. But most of MA-SPO's lead over MA-PPO comes from the training settings (after equal tuning only the 3v3 gap is clear in JSBSim), and the numbers depend strongly on the training seed and on undocumented rules.
 - Along the way we built a GPU simulator verified against the original, reproduction data with 28 seeds per algorithm, and open tools that let anyone check the results.
 - **What went well.** We judged by statistics rather than single runs, re-checked fast-simulator results in the original simulator, and found and corrected our own wrong conclusions.
 - **What we would do differently.** We narrowed the planned 1v1 self-play and 2v2 extension, did not submit a paper within the semester, and could not explain the 10v10 gap.
-- **The biggest lesson.** The better a result looks, the more it needs re-checking under changed conditions. Tuning the baseline in December, which changed the headline comparison, taught the same lesson.
+- **The biggest lesson.** The better a result looks, the more it needs re-checking under changed conditions. Tuning the baseline in December changed the headline comparison, and tuning MA-SPO in the same way changed it once more: the same lesson.
 
 ---
 
@@ -846,6 +853,7 @@ Most documents are in Korean.
 | [reports/승률향상_방법_검증_20261120.md](reports/승률향상_방법_검증_20261120.md) | Verification of the 3v3 win-rate methods (devices, ensembles, planner) and the training extensions |
 | Rest of `reports/` | 3v3 methods (1 November), interim verification reports (14 and 16 November), analysis of the papers that cite the baseline (30 October) |
 | [report_v4/gapfill_framing.md](report_v4/gapfill_framing.md), [report_v4/gapfill.json](report_v4/gapfill.json) | December gap-filling experiments: summary and numbers |
+| [report_v4/tuned_spo.json](report_v4/tuned_spo.json) | MA-SPO tuned with the same procedure: numbers, with win rates per seed |
 | [renewal/README.md](renewal/README.md) | Analysis dashboard, replays and figure code |
 | [README_repro.md](README_repro.md) | Reproduction guide for the HHMARL (JSBSim) side |
 
